@@ -309,6 +309,53 @@ button { font: inherit; }
 
 .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 12px; color: var(--muted); }
 
+/* ===== Opening animation ===== */
+.intro {
+  position: fixed; inset: 0; z-index: 1000;
+  background: var(--green); color: var(--paper);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; overflow: hidden;
+  transition: transform .8s cubic-bezier(.7, 0, .2, 1);
+}
+.intro.intro-out { transform: translateY(-100%); }
+.intro-inner { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 24px; }
+.intro-flower { width: 170px; height: 170px; animation: intro-turn 2.6s ease-out both; }
+.intro-flower .petal {
+  transform-box: view-box; transform-origin: 100px 100px;
+  animation: intro-bloom .55s cubic-bezier(.3, 1.4, .5, 1) both;
+  animation-delay: calc(.15s + var(--i) * .12s);
+}
+.intro-flower .core {
+  transform-box: view-box; transform-origin: 100px 100px;
+  animation: intro-bloom .4s ease-out .85s both;
+}
+.intro-flower .stamen {
+  stroke-dasharray: 80; stroke-dashoffset: 80;
+  animation: intro-draw .4s ease-out 1.05s forwards;
+}
+.intro-flower .pollen {
+  transform-box: fill-box; transform-origin: center;
+  animation: intro-bloom .3s ease-out 1.35s both;
+}
+.intro-greet {
+  margin: 12px 0 0; font-family: var(--latin); font-style: italic; font-weight: 800;
+  font-size: clamp(30px, 6vw, 44px); color: var(--turmeric);
+  animation: rise .7s ease-out 1.3s both;
+}
+.intro-title { margin: 0; font-weight: 900; font-size: clamp(18px, 3vw, 22px); animation: rise .7s ease-out 1.5s both; }
+.intro-skip { margin: 18px 0 0; font-size: 12px; color: var(--sand); opacity: .8; animation: rise .5s ease-out 1.8s both; }
+.intro-tiles { position: absolute; left: 0; right: 0; bottom: 0; }
+.intro-tiles svg { display: block; width: 100%; transform-origin: left; animation: intro-wipe 1.2s ease-out .3s both; }
+html.intro-lock body { overflow: hidden; }
+html.intro-on .rise1 { animation-delay: 2.7s; }
+html.intro-on .rise2 { animation-delay: 2.85s; }
+html.intro-on .rise3 { animation-delay: 3s; }
+
+@keyframes intro-bloom { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes intro-draw { to { stroke-dashoffset: 0; } }
+@keyframes intro-turn { from { transform: rotate(-90deg) scale(.85); } to { transform: rotate(0) scale(1); } }
+@keyframes intro-wipe { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
 /* ===== Motion ===== */
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes spinr { to { transform: rotate(-360deg); } }
