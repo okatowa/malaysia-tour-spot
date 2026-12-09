@@ -1,0 +1,19 @@
+name = "malaysia-route-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# このAPIを呼び出してよいサイト（カンマ区切り）。GitHub Pages のオリジンを入れる。
+ALLOWED_ORIGINS = "https://YOUR_GITHUB_NAME.github.io"
+
+# 1つのIPアドレスにつき、60秒で5回まで
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+# ANTHROPIC_API_KEY はシークレットとして登録します（このファイルには書かない）。
