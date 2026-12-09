@@ -5,7 +5,7 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 # このAPIを呼び出してよいサイト（カンマ区切り）。GitHub Pages のオリジンを入れる。
-ALLOWED_ORIGINS = "https://YOUR_GITHUB_NAME.github.io"
+ALLOWED_ORIGINS = "https://okatowa.github.io"
 
 # 1つのIPアドレスにつき、60秒で5回まで
 [[ratelimits]]
