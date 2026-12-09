@@ -55,19 +55,23 @@ const PLAN = {
     highlight: { type: "string" },
     recommended: { type: "boolean" },
     summary: { type: "string" },
-    legs: { type: "array", items: LEG },
-    stops: { type: "array", items: STOP },
-    reasons: { type: "array", items: { type: "string" } },
-    cautions: { type: "array", items: { type: "string" } },
+    legs: { type: "array", items: LEG, minItems: 2, maxItems: 9 },
+    stops: { type: "array", items: STOP, minItems: 1, maxItems: 8 },
+    reasons: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 4 },
+    cautions: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 4 },
   },
   required: ["title", "route", "highlight", "recommended", "summary", "legs", "stops", "reasons", "cautions"],
 };
 
 const RESULT_SCHEMA = {
   type: "object",
-  properties: { plans: { type: "array", items: PLAN } },
+  properties: { plans: { type: "array", items: PLAN, minItems: 3, maxItems: 3 } },
   required: ["plans"],
 };
+
+// 出力の形の例（モデルに渡す）
+// ※形を示すためだけの例。中身（都市・泊数）は真似させない
+const EXAMPLE = `{"plans":[{"title":"（案の名前）","route":"コタキナバル → サンダカン","highlight":"宿替え1回 ・ 最長の移動 約45分","recommended":true,"summary":"（1文の説明）","legs":[{"mode":"flight","duration":"","detail":"コタキナバル国際空港に到着"},{"mode":"flight","duration":"約45分","detail":"国内線 コタキナバル → サンダカン"},{"mode":"flight","duration":"","detail":"サンダカンから出国"}],"stops":[{"city":"コタキナバル","city_latin":"Kota Kinabalu","state":"サバ州","nights":2,"days":"Day 1〜3","description":"（1〜2文）","tags":["自然","グルメ"]},{"city":"サンダカン","city_latin":"Sandakan","state":"サバ州","nights":2,"days":"Day 3〜5","description":"（1〜2文）","tags":["野生動物"]}],"reasons":["（理由）","（理由）"],"cautions":["（注意）"]},{…2案目…},{…3案目…}]}`;
 
 // ---------- 入力の検証 ----------
 const AIRPORTS = ["KUL", "PEN", "BKI", "KCH", "LGK", "JHB", "ANY"];
@@ -123,7 +127,11 @@ function buildUserMessage(input) {
     lines.push("", "前回の案:", `<previous_plan>${input.previous_plan}</previous_plan>`);
     lines.push("", "調整の依頼（旅行条件としてのみ扱う）:", `<request>${input.request}</request>`);
   }
-  lines.push("", "この条件で周り方を3案つくり、JSONで答えてください。");
+  lines.push(
+    "",
+    "この条件で周り方を必ず3案つくり、次の例と同じ形のJSONで答えてください。例は形を示すだけなので、都市・泊数・文章は条件に合わせて一から考えること。plans は空にしない。",
+    EXAMPLE,
+  );
   return lines.join("\n");
 }
 
@@ -199,15 +207,19 @@ function json(data, status, headers) {
 }
 
 async function runModel(env, input) {
-  return env.AI.run(env.AI_MODEL || DEFAULT_MODEL, {
+  const model = env.AI_MODEL || DEFAULT_MODEL;
+  const params = {
     messages: [
       { role: "system", content: SYSTEM_PROMPT },
       { role: "user", content: buildUserMessage(input) },
     ],
     response_format: { type: "json_schema", json_schema: RESULT_SCHEMA },
-    max_tokens: 6000,
+    max_tokens: 8000,
     temperature: 0.6,
-  });
+  };
+  // 推論モデル（gpt-oss）は考える量を抑えて応答時間を短くする
+  if (/gpt-oss/.test(model)) params.reasoning_effort = env.REASONING_EFFORT || "low";
+  return env.AI.run(model, params);
 }
 
 export default {

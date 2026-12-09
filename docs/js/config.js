@@ -3,5 +3,5 @@
 // 例: 'https://malaysia-route-api.<あなたのサブドメイン>.workers.dev'
 // 空欄のあいだは、デモ用のサンプル提案を表示します。
 window.MTS_CONFIG = {
-  API_URL: ''
+  API_URL: 'https://malaysia-route-api.malaysia-route-api.workers.dev'
 };

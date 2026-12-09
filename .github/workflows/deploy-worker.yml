@@ -1,11 +1,13 @@
 name: Deploy API (Cloudflare Worker)
 
+# いまはPCから `npx wrangler deploy` でデプロイしているため、手動実行のみ。
+# GitHubから自動デプロイしたくなったら、Secrets に CLOUDFLARE_API_TOKEN と
+# CLOUDFLARE_ACCOUNT_ID を登録し、下の push トリガーのコメントを外す。
 on:
-  push:
-    branches: [main]
-    paths:
-      - "worker/**"
-      - ".github/workflows/deploy-worker.yml"
+  # push:
+  #   branches: [main]
+  #   paths:
+  #     - "worker/**"
   workflow_dispatch:
 
 jobs:
