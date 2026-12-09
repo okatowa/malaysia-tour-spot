@@ -88,7 +88,7 @@
       MTS.FLOWER_SVG(96, { cls: 'flower' }) +
       '<p class="latin">Sekejap ya...</p>' +
       '<p><b>' + esc(msg || 'AIが周り方を考えています') + '</b></p>' +
-      '<p class="sub">移動時間や季節を確かめながら3案を組み立てています。30秒〜1分ほどかかります。</p>' +
+      '<p class="sub">移動時間や季節を確かめながら3案を組み立てています。1分ほどかかることがあります。</p>' +
       '</div>';
   }
 
@@ -245,7 +245,7 @@
       save();
       renderResult();
     }, function (err) {
-      showError(err.status === 429 ? '混み合っています。少し時間をおいてからもう一度お試しください。' : err.message);
+      showError(err.message === 'Too many requests' ? '続けて送信されたため、少し時間をおいてからもう一度お試しください。' : err.message);
     });
   }
 

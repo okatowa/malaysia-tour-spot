@@ -1,6 +1,6 @@
 # ジャランジャラン・マレーシア（マレーシア周遊ルートプランナー）
 
-日数・空港・行きたい州・旅の目的を選ぶと、AI（Claude）がマレーシアの「都市の周り方」を3案提案するウェブサイトです。
+日数・空港・行きたい州・旅の目的を選ぶと、AIがマレーシアの「都市の周り方」を3案提案するウェブサイトです。
 
 ## 構成
 
@@ -9,11 +9,11 @@ docs/      ウェブサイト本体（GitHub Pages で公開する静的サイ�
   index.html     条件入力ページ
   result.html    ルート提案ページ
   js/config.js   API の URL を書く設定ファイル
-worker/    Claude API を呼び出す中継API（Cloudflare Workers）
+worker/    AIを呼び出す中継API（Cloudflare Workers + Workers AI）
 .github/workflows/deploy-worker.yml   worker/ を変更すると自動でデプロイ
 ```
 
-Anthropic の API キーはブラウザに置くと誰でも見られてしまうため、Cloudflare Worker に置いて、サイトからはその Worker を呼び出します。
+AI には Cloudflare Workers AI（無料枠: 1日10,000 Neurons）を使います。無料枠を超えるとその日は止まるだけで、課金はされません（Workers 無料プランの場合）。枠は毎日 0:00 UTC（日本時間 9:00）にリセットされます。
 
 `docs/js/config.js` の `API_URL` が空のあいだは、サイトはデモ用のサンプル提案を表示します。
 
@@ -23,28 +23,25 @@ Anthropic の API キーはブラウザに置くと誰でも見られてしま�
 
 1. リポジトリの **Settings → Pages** を開く
 2. **Source** を「Deploy from a branch」、**Branch** を `main` / `/docs` にして Save
-3. 数分後に `https://<ユーザー名>.github.io/<リポジトリ名>/` で公開される
+3. 数分後に `https://okatowa.github.io/malaysia-tour-spot/` で公開される
 
 ### 2. Cloudflare Worker（AI API）
 
 1. Cloudflare のアカウントを作る（無料プランで可）
-2. Cloudflare の **My Profile → API Tokens → Create Token** で「Edit Cloudflare Workers」テンプレートからトークンを作る
-3. Cloudflare ダッシュボードの右側などに出ている **Account ID** を控える
-4. Anthropic Console（https://platform.claude.com/）で API キーを作る
-5. GitHub リポジトリの **Settings → Secrets and variables → Actions** で、次の3つを登録する
+2. ダッシュボードの **Workers & Pages** を一度開き、`〇〇.workers.dev` のサブドメインを決める
+3. **My Profile → API Tokens → Create Token** で「Edit Cloudflare Workers」テンプレートを使い、権限に **Account / Workers AI / Edit** を追加してトークンを作る
+4. **Account ID** を控える
+5. GitHub リポジトリの **Settings → Secrets and variables → Actions** で次の2つを登録する
    - `CLOUDFLARE_API_TOKEN`
    - `CLOUDFLARE_ACCOUNT_ID`
-   - `ANTHROPIC_API_KEY`
-6. `worker/wrangler.toml` の `ALLOWED_ORIGINS` を `https://<ユーザー名>.github.io` にする
-7. GitHub の **Actions → Deploy API (Cloudflare Worker) → Run workflow** で実行
-8. 成功すると `https://malaysia-route-api.<サブドメイン>.workers.dev` ができるので、その URL を `docs/js/config.js` の `API_URL` に書いて push する
+6. GitHub の **Actions → Deploy API (Cloudflare Worker) → Run workflow** で実行
+7. 成功すると `https://malaysia-route-api.<サブドメイン>.workers.dev` ができるので、その URL を `docs/js/config.js` の `API_URL` に書いて push する
 
-## 費用と安全のための設定
+## 設定の変更
 
-- モデルは `claude-opus-5-5`。1回の提案で数円〜十数円程度の API 料金がかかります（条件の長さで変わります）。
-- Worker は `ALLOWED_ORIGINS` に書いたサイトからの呼び出しだけを受け付け、1つの IP アドレスにつき60秒で5回までに制限しています。
-- 想定外の請求を避けるため、Anthropic Console で月の利用上限（Spend limit）を設定しておくことをおすすめします。
-- 拒否（refusal）が起きた場合に備えて、サーバー側のフォールバック（`fallbacks: "default"`）を有効にしています。
+- **モデル**: `worker/wrangler.toml` の `AI_MODEL`。JSON Mode に対応したモデルを選んでください（[対応モデル一覧](https://developers.cloudflare.com/workers-ai/features/json-mode/)）。
+- **連続リクエストの制限**: 同じファイルの `[[ratelimits]]`（いまは1つのIPにつき60秒で5回まで）。
+- **呼び出しを許可するサイト**: 同じファイルの `ALLOWED_ORIGINS`。
 
 ## ローカルで確認する
 

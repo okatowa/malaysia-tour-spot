@@ -1,11 +1,17 @@
 name = "malaysia-route-api"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
-compatibility_flags = ["nodejs_compat"]
+
+# Cloudflare Workers AI を使う（無料枠: 1日10,000 Neurons。超えると止まるだけで課金されない）
+[ai]
+binding = "AI"
 
 [vars]
-# このAPIを呼び出してよいサイト（カンマ区切り）。GitHub Pages のオリジンを入れる。
+# このAPIを呼び出してよいサイト（カンマ区切り）
 ALLOWED_ORIGINS = "https://okatowa.github.io"
+# 使うモデル。JSON Mode 対応モデルから選ぶ
+# https://developers.cloudflare.com/workers-ai/features/json-mode/
+AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 
 # 1つのIPアドレスにつき、60秒で5回まで
 [[ratelimits]]
@@ -15,5 +21,3 @@ namespace_id = "1001"
   [ratelimits.simple]
   limit = 5
   period = 60
-
-# ANTHROPIC_API_KEY はシークレットとして登録します（このファイルには書かない）。

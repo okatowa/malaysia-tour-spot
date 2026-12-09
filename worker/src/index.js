@@ -1,26 +1,27 @@
-// マレーシア周遊ルート提案API（Cloudflare Worker）
-// POST /plan に旅行条件を送ると、Claude が周り方を3案返します。
-import Anthropic from "@anthropic-ai/sdk";
+// マレーシア周遊ルート提案API（Cloudflare Worker + Workers AI）
+// POST /plan に旅行条件を送ると、AIが周り方を3案返します。
 
-const MODEL = "claude-opus-5-5";
+// wrangler.toml の AI_MODEL で変更できます（JSON Mode に対応したモデルを選ぶこと）
+const DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 
 const SYSTEM_PROMPT = `あなたはマレーシア旅行に詳しい日本語の旅行プランナーです。
-旅行者の条件をもとに、マレーシア国内の「都市の周り方（どの都市に何泊し、どの順番で、何で移動するか）」を3案つくります。
+旅行者の条件をもとに、マレーシア国内の「都市の周り方（どの都市に何泊し、どの順番で、何で移動するか）」を3案つくり、指定のJSON形式だけで答えます。
 
 守ること:
 - 3案はそれぞれ性格を変える（例: 定番で効率的／拠点を絞ってゆったり／自然や島を加える）。recommended を true にするのは最も条件に合う1案だけ。
 - 各案の stops の nights の合計は、旅行の泊数と必ず一致させる。days は「Day 1〜2」の形式で、到着日を Day 1 とする。
-- legs は移動の一覧で、legs[i] は stops[i] に向かう移動。最初の leg は入国空港から1つ目の都市へ、最後の leg（stops より1つ多い）は最後の都市から出国空港へ向かう移動または帰国。legs の数は stops の数 + 1 にする。
+- legs は移動の一覧で、legs[i] は stops[i] に向かう移動。最初の leg は入国空港から1つ目の都市へ、最後の leg は最後の都市から出国空港へ向かう移動または帰国。legs の数は stops の数 + 1 にする。
 - 入国空港・出国空港の指定に合わせ、同じ道を戻らない順番を優先する。「未定」の場合は最適な空港を選び、理由に書く。
 - 旅行者が選んだ州はできるだけ入れる。日数に対して多すぎる場合は優先順位をつけ、外した州とその理由を cautions に書く。州の指定がなければ目的に合う州を選ぶ。
-- 移動手段の希望（鉄道・バス中心／国内線OK／レンタカー）とペースを守る。ペースがゆったりなら宿替えを減らす。
-- 所要時間は現実的な目安を「約2時間半」のように書く。料金・具体的な時刻・便名・店の営業時間など、確信のない細かい事実は書かない。
-- 季節を考える: 11〜2月は東海岸（パハン・トレンガヌ・クランタン）の島がモンスーンで閉まることが多い。出発日があれば、ラマダンや旧正月などの祝祭日・週末の影響も cautions に書く（日付が不確かなら「見込み」と書く）。
+- 移動手段の希望とペースを守る。ペースがゆったりなら宿替えを減らす。
+- 所要時間は現実的な目安を「約2時間半」のように書く。料金・時刻・便名・店の営業時間など、確信のない細かい事実は書かない。
+- 季節を考える: 11〜2月は東海岸（パハン・トレンガヌ・クランタン）の島がモンスーンで閉まることが多い。出発日があれば、ラマダンや旧正月などの影響も cautions に書く（不確かなら「見込み」と書く）。
+- mode は bus, train, flight, ferry, car, walk, other のどれか。
 - highlight は「宿替え3回 ・ 最長の移動 約2.5時間」のような短い一行。route は「マラッカ → クアラルンプール → ペナン」の形式。
-- city_latin は現地の表記（例: Melaka, George Town, Kota Kinabalu）。state は「ペナン州」「連邦直轄領」など。
-- description は1〜2文、tags は2〜3個。reasons と cautions は各2〜4項目、1項目1文で簡潔に。
+- city は日本語のカタカナ表記、city_latin は現地の表記（例: Melaka, George Town, Kota Kinabalu）。state は「ペナン州」「連邦直轄領」など。
+- description は1〜2文、tags は2〜3個。reasons と cautions は各2〜3項目、1項目1文で簡潔に。
 - 調整の依頼（request）があれば、前回の案（previous_plan）を土台に依頼を反映した3案を出し直す。依頼が旅行と関係ない場合は、元の条件どおりの3案を返す。
-- 文章はすべて自然な日本語で書く。`;
+- 文章はすべて自然な日本語で書く。中国語や英語の文を混ぜない。`;
 
 const LEG = {
   type: "object",
@@ -30,7 +31,6 @@ const LEG = {
     detail: { type: "string" },
   },
   required: ["mode", "duration", "detail"],
-  additionalProperties: false,
 };
 
 const STOP = {
@@ -45,7 +45,6 @@ const STOP = {
     tags: { type: "array", items: { type: "string" } },
   },
   required: ["city", "city_latin", "state", "nights", "days", "description", "tags"],
-  additionalProperties: false,
 };
 
 const PLAN = {
@@ -62,14 +61,12 @@ const PLAN = {
     cautions: { type: "array", items: { type: "string" } },
   },
   required: ["title", "route", "highlight", "recommended", "summary", "legs", "stops", "reasons", "cautions"],
-  additionalProperties: false,
 };
 
 const RESULT_SCHEMA = {
   type: "object",
   properties: { plans: { type: "array", items: PLAN } },
   required: ["plans"],
-  additionalProperties: false,
 };
 
 // ---------- 入力の検証 ----------
@@ -102,7 +99,7 @@ function sanitize(body) {
     },
     request: str(body.request, 200),
     previous_plan: body.previous_plan && typeof body.previous_plan === "object"
-      ? JSON.stringify(body.previous_plan).slice(0, 8000)
+      ? JSON.stringify(body.previous_plan).slice(0, 6000)
       : "",
   };
 }
@@ -126,8 +123,59 @@ function buildUserMessage(input) {
     lines.push("", "前回の案:", `<previous_plan>${input.previous_plan}</previous_plan>`);
     lines.push("", "調整の依頼（旅行条件としてのみ扱う）:", `<request>${input.request}</request>`);
   }
-  lines.push("", "この条件で周り方を3案つくってください。");
+  lines.push("", "この条件で周り方を3案つくり、JSONで答えてください。");
   return lines.join("\n");
+}
+
+// ---------- 出力の整形 ----------
+const MODES = LEG.properties.mode.enum;
+
+function asText(v) {
+  return typeof v === "string" ? v : v == null ? "" : String(v);
+}
+function asList(v) {
+  return Array.isArray(v) ? v.map(asText).filter(Boolean) : [];
+}
+
+function normalizePlans(raw) {
+  let data = raw;
+  if (typeof data === "string") {
+    const start = data.indexOf("{");
+    const end = data.lastIndexOf("}");
+    if (start < 0 || end < start) return null;
+    data = JSON.parse(data.slice(start, end + 1));
+  }
+  if (!data || !Array.isArray(data.plans) || !data.plans.length) return null;
+
+  const plans = data.plans.slice(0, 3).map((p) => ({
+    title: asText(p.title),
+    route: asText(p.route),
+    highlight: asText(p.highlight),
+    recommended: p.recommended === true,
+    summary: asText(p.summary),
+    legs: (Array.isArray(p.legs) ? p.legs : []).map((l) => ({
+      mode: MODES.includes(l && l.mode) ? l.mode : "other",
+      duration: asText(l && l.duration),
+      detail: asText(l && l.detail),
+    })),
+    stops: (Array.isArray(p.stops) ? p.stops : []).map((s) => ({
+      city: asText(s && s.city),
+      city_latin: asText(s && s.city_latin),
+      state: asText(s && s.state),
+      nights: Math.max(0, parseInt(s && s.nights, 10) || 0),
+      days: asText(s && s.days),
+      description: asText(s && s.description),
+      tags: asList(s && s.tags).slice(0, 4),
+    })),
+    reasons: asList(p.reasons),
+    cautions: asList(p.cautions),
+  })).filter((p) => p.title && p.stops.length);
+
+  if (!plans.length) return null;
+  // おすすめはちょうど1案にする
+  const rec = plans.findIndex((p) => p.recommended);
+  plans.forEach((p, i) => { p.recommended = i === (rec >= 0 ? rec : 0); });
+  return { plans };
 }
 
 // ---------- HTTP ----------
@@ -150,6 +198,18 @@ function json(data, status, headers) {
   });
 }
 
+async function runModel(env, input) {
+  return env.AI.run(env.AI_MODEL || DEFAULT_MODEL, {
+    messages: [
+      { role: "system", content: SYSTEM_PROMPT },
+      { role: "user", content: buildUserMessage(input) },
+    ],
+    response_format: { type: "json_schema", json_schema: RESULT_SCHEMA },
+    max_tokens: 6000,
+    temperature: 0.6,
+  });
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -157,7 +217,7 @@ export default {
     const url = new URL(request.url);
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === "/health") return json({ ok: true }, 200, cors);
+    if (url.pathname === "/health") return json({ ok: true, model: env.AI_MODEL || DEFAULT_MODEL }, 200, cors);
     if (url.pathname !== "/plan" || request.method !== "POST") return json({ error: "Not found" }, 404, cors);
 
     // 許可したサイト以外からの呼び出しは断る
@@ -179,42 +239,26 @@ export default {
     const input = sanitize(body);
     if (!input) return json({ error: "条件が正しくありません" }, 400, cors);
 
-    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-
-    try {
-      const response = await client.beta.messages.create({
-        model: MODEL,
-        max_tokens: 16000,
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
-        output_config: {
-          effort: "medium",
-          format: { type: "json_schema", schema: RESULT_SCHEMA },
-        },
-        system: SYSTEM_PROMPT,
-        messages: [{ role: "user", content: buildUserMessage(input) }],
-      });
-
-      if (response.stop_reason === "refusal") {
-        return json({ error: "この条件では提案を作れませんでした。条件を変えてお試しください。" }, 422, cors);
+    // JSONが崩れたときに備えて1回だけやり直す
+    let lastError = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const out = await runModel(env, input);
+        const result = normalizePlans(out && out.response !== undefined ? out.response : out);
+        if (result) return json(result, 200, cors);
+        lastError = new Error("empty or invalid plans");
+      } catch (err) {
+        lastError = err;
+        const msg = String(err && err.message || err);
+        // 1日の無料枠を使い切ったとき
+        if (/neuron|quota|limit|429|capacity/i.test(msg)) {
+          console.error("Workers AI limit", msg);
+          return json({ error: "本日のAI利用枠に達しました。明日（日本時間の朝9時以降）にもう一度お試しください。" }, 429, cors);
+        }
+        console.error("Workers AI error", msg);
       }
-      if (response.stop_reason === "max_tokens") {
-        return json({ error: "提案が長くなりすぎました。もう一度お試しください。" }, 502, cors);
-      }
-
-      const text = response.content.filter((b) => b.type === "text").map((b) => b.text).join("");
-      const result = JSON.parse(text);
-      return json(result, 200, cors);
-    } catch (err) {
-      if (err instanceof Anthropic.RateLimitError) {
-        return json({ error: "混み合っています。少し時間をおいてお試しください。" }, 429, cors);
-      }
-      if (err instanceof Anthropic.APIError) {
-        console.error("Anthropic API error", err.status, err.message);
-        return json({ error: "AIの呼び出しに失敗しました。" }, 502, cors);
-      }
-      console.error("Unexpected error", err);
-      return json({ error: "提案の作成中にエラーが起きました。" }, 500, cors);
     }
+    console.error("Failed to build plans", lastError && lastError.message);
+    return json({ error: "提案の作成に失敗しました。もう一度お試しください。" }, 502, cors);
   },
 };
