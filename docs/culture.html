@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ブダヤ手帖｜マレーシアの文化をひらく</title>
+<meta name="description" content="多民族が暮らすマレーシアの文化を、民族と暮らし、祭り、伝統衣装・工芸、あいさつとマナーからやさしく紹介します。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ブダヤ手帖">
+<meta property="og:title" content="ブダヤ手帖｜マレーシアの文化をひらく">
+<meta property="og:description" content="民族と暮らし、祭り、衣装と工芸、あいさつとマナー。マレーシアの文化をやさしく紹介します。">
+<meta property="og:url" content="https://okatowa.github.io/malaysia-tour-spot/culture.html">
+<meta property="og:image" content="https://okatowa.github.io/malaysia-tour-spot/img/ogp-culture.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1E3557">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* 配色：メイン＝バティックの藍 / アクセント＝ソンケットの金 / 背景＝生成りの綿布 */
+:root {
+  --indigo: #1E3557;       /* メイン */
+  --indigo-2: #2A4670;
+  --gold: #C8952C;         /* アクセント（装飾用） */
+  --gold-text: #865A0E;    /* アクセントの文字用（背景上で 5:1 以上） */
+  --cloth: #FBF6EC;        /* 背景 */
+  --cloth-2: #F3EAD8;
+  --madder: #A3322A;       /* 補助：茜 */
+  --leaf: #3F7D5A;         /* 補助：若葉 */
+  --ink: #1F1B17; --ink-soft: #4B433A; --line: #E2D3B6; --radius: 16px;
+  --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", sans-serif;
+  --latin: "Nunito", "Zen Maru Gothic", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 118px; }
+body { margin: 0; font-family: var(--font); font-weight: 500; color: var(--ink); background: var(--cloth); line-height: 1.85; font-size: 16px; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+a { color: var(--madder); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--gold-text); outline-offset: 3px; border-radius: 6px; }
+.site-header :focus-visible, .hero :focus-visible { outline-color: var(--gold); }
+h1, h2, h3, h4 { line-height: 1.4; margin: 0; font-weight: 900; }
+p { margin: 0; }
+button { font-family: inherit; }
+.wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+.latin { font-family: var(--latin); letter-spacing: .04em; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--gold); color: var(--indigo); padding: 10px 16px; border-radius: 10px; font-weight: 700; }
+.skip:focus { top: 12px; }
+
+/* ===== ヘッダーとメニュー ===== */
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--indigo); color: #fff; box-shadow: 0 2px 0 var(--gold); }
+.head-row { display: flex; align-items: center; gap: 12px; min-height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 900; flex: none; }
+.brand svg { width: 32px; height: 32px; }
+.brand span { line-height: 1.2; white-space: nowrap; }
+.brand small { display: block; font-size: 11px; color: #F2D592; font-weight: 700; }
+.home-link { margin-left: auto; color: #F2D592; font-size: 14px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+.menu { border-top: 1px solid rgba(255, 255, 255, .15); }
+.menu ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 4px 0; overflow-x: auto; scrollbar-width: none; }
+.menu ul::-webkit-scrollbar { display: none; }
+.menu a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: #EDE6D8; text-decoration: none; font-size: 14px; font-weight: 700; white-space: nowrap; border-radius: 999px; }
+.menu a:hover { background: rgba(255, 255, 255, .1); }
+.menu a[aria-current="true"] { background: var(--gold); color: var(--indigo); }
+
+/* ===== オリジナル模様 ===== */
+.pattern-band { height: 18px; background-repeat: repeat-x; background-size: 36px 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'%3E%3Crect width='36' height='18' fill='%231E3557'/%3E%3Cpath d='M0 18L9 4L18 18Z' fill='%23C8952C'/%3E%3Cpath d='M18 18L27 4L36 18Z' fill='%23A3322A'/%3E%3Cpath d='M9 18L9 10' stroke='%23FBF6EC' stroke-width='1.5'/%3E%3Cpath d='M27 18L27 10' stroke='%23FBF6EC' stroke-width='1.5'/%3E%3Ccircle cx='18' cy='4' r='2' fill='%23FBF6EC'/%3E%3C/svg%3E"); }
+.flower-bg { background-color: var(--indigo); background-size: 120px 120px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23C8952C' stroke-opacity='.28' stroke-width='1.6'%3E%3Cpath d='M60 38c8 8 8 16 0 22c-8-6-8-14 0-22zM60 82c8-8 8-16 0-22c-8 6-8 14 0 22zM38 60c8-8 16-8 22 0c-6 8-14 8-22 0zM82 60c-8-8-16-8-22 0c6 8 14 8 22 0z'/%3E%3Ccircle cx='60' cy='60' r='3'/%3E%3Cpath d='M0 0l12 12M120 0l-12 12M0 120l12-12M120 120l-12-12'/%3E%3Cpath d='M60 0v10M60 110v10M0 60h10M110 60h10'/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* ===== ファーストビュー ===== */
+.hero { color: #fff; padding: 48px 0 56px; position: relative; overflow: hidden; }
+.hero-grid { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 880px) { .hero-grid { grid-template-columns: 1.1fr .9fr; } .hero { padding: 72px 0 80px; } }
+.hero .kicker { display: inline-block; font-family: var(--latin); font-weight: 900; letter-spacing: .3em; color: #F2D592; font-size: 13px; border-bottom: 2px solid var(--gold); padding-bottom: 4px; }
+.hero h1 { font-size: clamp(40px, 11vw, 76px); margin: 14px 0 4px; letter-spacing: .06em; }
+.hero h1 small { display: block; font-size: .3em; letter-spacing: .1em; color: #F2D592; margin-top: 4px; }
+.hero .catch { font-size: clamp(18px, 4.6vw, 24px); font-weight: 700; margin-top: 10px; text-wrap: balance; }
+.hero .lead { color: #E3DDD0; margin-top: 12px; max-width: 32em; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 26px; border-radius: 999px; font-weight: 900; font-size: 16px; text-decoration: none; border: 0; cursor: pointer; }
+.btn-gold { background: var(--gold); color: var(--indigo); box-shadow: 0 5px 0 #8E6614; margin-top: 24px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #8E6614; }
+
+/* 写真の仮枠 */
+.ph { position: relative; display: grid; place-items: center; text-align: center; aspect-ratio: 4 / 3; border-radius: var(--radius); padding: 18px; font-size: 13px; line-height: 1.6; color: var(--ink-soft);
+  background: repeating-linear-gradient(-45deg, rgba(200, 149, 44, .1) 0 12px, transparent 12px 24px), var(--cloth-2); border: 2px dashed #C9AE77; }
+.ph::before { content: "PHOTO"; position: absolute; top: 10px; left: 12px; font-family: var(--latin); font-weight: 900; font-size: 11px; letter-spacing: .2em; color: var(--gold-text); }
+.hero .ph { background: repeating-linear-gradient(-45deg, rgba(242, 213, 146, .1) 0 12px, transparent 12px 24px), var(--indigo-2); color: #EDE6D8; border-color: rgba(242, 213, 146, .6); }
+.hero .ph::before { color: #F2D592; }
+
+/* ===== セクション共通 ===== */
+section { padding: 64px 0; }
+.sec-head { margin-bottom: 28px; }
+.sec-no { font-family: var(--latin); font-weight: 900; font-size: 13px; letter-spacing: .2em; color: var(--gold-text); display: flex; align-items: center; gap: 10px; }
+.sec-no::after { content: ""; flex: 0 0 48px; height: 2px; background: var(--gold); }
+.sec-head h2 { font-size: clamp(26px, 6vw, 36px); margin-top: 6px; }
+.sec-head p { color: var(--ink-soft); margin-top: 8px; max-width: 40em; }
+.alt { background: var(--cloth-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.chip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--indigo); background: #fff; color: var(--indigo); font-weight: 700; font-size: 14px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--indigo); color: #fff; }
+.note { font-size: 14px; color: var(--ink-soft); }
+
+/* ===== どんな国？ ===== */
+.about-grid { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 880px) { .about-grid { grid-template-columns: 1.2fr .8fr; } }
+.about-text p { font-size: 17px; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; list-style: none; padding: 0; }
+.keys li { background: #fff; border: 2px solid var(--line); border-top: 6px solid var(--gold); border-radius: 12px; padding: 10px 4px; text-align: center; font-size: 12px; line-height: 1.5; color: var(--ink-soft); }
+.keys b { display: block; font-size: 17px; color: var(--indigo); }
+
+/* ===== 民族と暮らし（タブ） ===== */
+.tablist { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: thin; }
+.tab { flex: none; min-height: 44px; padding: 0 16px; border-radius: 12px 12px 0 0; border: 2px solid var(--line); border-bottom: 0; background: #fff; color: var(--ink); font-weight: 700; font-size: 14px; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+.tabpanel { background: #fff; border: 2px solid var(--indigo); border-radius: 0 var(--radius) var(--radius) var(--radius); padding: 22px; }
+.people-grid { display: grid; gap: 22px; }
+@media (min-width: 820px) { .people-grid { grid-template-columns: 1.3fr .7fr; } }
+.tabpanel h3 { font-size: 24px; }
+.tabpanel h3 .local { font-family: var(--latin); font-size: 14px; color: var(--gold-text); margin-left: 8px; font-weight: 800; }
+.tabpanel .overview { margin-top: 10px; }
+.facts { display: grid; gap: 0; margin: 16px 0 0; }
+.facts div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 10px 0; border-top: 1px dashed var(--line); }
+.facts dt { font-weight: 900; color: var(--indigo); font-size: 14px; }
+.facts dd { margin: 0; font-size: 15px; }
+@media (max-width: 479px) { .facts div { grid-template-columns: 1fr; gap: 2px; } }
+.houses { margin-top: 40px; }
+.houses h3 { font-size: 21px; margin-bottom: 14px; }
+.card-grid { display: grid; gap: 18px; list-style: none; margin: 0; padding: 0; }
+@media (min-width: 640px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .card-grid.three { grid-template-columns: repeat(3, 1fr); } }
+.card { background: #fff; border: 2px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.card .ph { border-radius: 0; border: 0; border-bottom: 2px dashed #C9AE77; }
+.card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card h4 { font-size: 19px; }
+.card h4 .local { display: block; font-family: var(--latin); font-size: 13px; color: var(--gold-text); font-weight: 800; }
+.card p { font-size: 15px; }
+
+/* ===== 祭り ===== */
+.fest { border-top: 6px solid var(--gold); }
+.fest .when { display: inline-flex; align-items: center; gap: 6px; font-weight: 900; color: var(--madder); font-size: 15px; }
+.fest .when.vary { color: var(--indigo); }
+.fest .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.fest .tags span { font-size: 12px; font-weight: 700; padding: 1px 10px; border-radius: 999px; background: var(--cloth-2); color: var(--ink-soft); border: 1px solid var(--line); }
+.fest dl { margin: 0; display: grid; gap: 8px; }
+.fest dt { font-size: 13px; font-weight: 900; color: var(--indigo); }
+.fest dd { margin: 0; font-size: 15px; }
+.fest .caution { background: #FBEDE7; border-left: 4px solid var(--madder); border-radius: 0 10px 10px 0; padding: 8px 12px; }
+.fest .caution dt { color: var(--madder); }
+.result { font-size: 14px; color: var(--ink-soft); margin: -8px 0 16px; }
+
+/* ===== ギャラリー ===== */
+.gallery .card { position: relative; }
+.kind { position: absolute; top: 10px; right: 10px; font-size: 12px; font-weight: 900; color: #fff; padding: 2px 10px; border-radius: 999px; }
+.kind.costume { background: var(--madder); }
+.kind.craft { background: var(--leaf); }
+.gallery dl { margin: 0; display: grid; gap: 6px; }
+.gallery dt { font-size: 13px; font-weight: 900; color: var(--indigo); }
+.gallery dd { margin: 0; font-size: 14px; }
+@media (min-width: 960px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+
+/* ===== 言葉・あいさつ・マナー ===== */
+.phrases { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0; }
+@media (min-width: 640px) { .phrases { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .phrases { grid-template-columns: repeat(3, 1fr); } }
+.phrase-btn { width: 100%; text-align: left; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 12px 16px; cursor: pointer; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; min-height: 64px; color: var(--ink); }
+.phrase-btn:hover { border-color: var(--indigo); }
+.phrase-btn .ms { font-family: var(--latin); font-weight: 900; font-size: 18px; color: var(--indigo); }
+.phrase-btn .kana { font-size: 13px; color: var(--ink-soft); grid-column: 1; }
+.phrase-btn .ja { font-size: 15px; font-weight: 700; grid-column: 1; }
+.phrase-btn .zoom { grid-column: 2; grid-row: 1 / span 3; width: 40px; height: 40px; border-radius: 50%; background: var(--cloth-2); display: grid; place-items: center; color: var(--indigo); }
+.manners-title { font-size: 21px; margin: 40px 0 6px; }
+.manners { display: grid; gap: 14px; list-style: none; padding: 0; margin: 14px 0 0; }
+@media (min-width: 820px) { .manners { grid-template-columns: repeat(2, 1fr); } }
+.manner { background: #fff; border: 2px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.manner h4 { font-size: 17px; margin-bottom: 10px; }
+.do, .dont { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; padding: 8px 0; }
+.do + .dont { border-top: 1px dashed var(--line); }
+.mark { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.do .mark { background: var(--leaf); }
+.dont .mark { background: var(--madder); }
+.do b, .dont b { display: block; font-size: 13px; }
+.do b { color: var(--leaf); }
+.dont b { color: var(--madder); }
+.why { font-size: 14px; color: var(--ink-soft); margin-top: 8px; background: var(--cloth); border-radius: 10px; padding: 8px 12px; }
+
+/* 大きく表示するダイアログ */
+dialog.big { border: 0; padding: 0; width: min(640px, 100% - 24px); border-radius: 22px; background: var(--cloth); color: var(--ink); box-shadow: 0 20px 60px rgba(0, 0, 0, .35); }
+dialog.big::backdrop { background: rgba(30, 53, 87, .7); }
+.big-inner { padding: 36px 24px 26px; text-align: center; position: relative; }
+.big-inner::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 14px; border-radius: 22px 22px 0 0; background: var(--indigo); }
+.big .ms { font-family: var(--latin); font-weight: 900; font-size: clamp(40px, 13vw, 76px); line-height: 1.15; color: var(--indigo); overflow-wrap: anywhere; }
+.big .kana { font-size: clamp(20px, 5vw, 26px); margin-top: 10px; font-weight: 700; }
+.big .ja { font-size: 18px; color: var(--ink-soft); margin-top: 6px; }
+.big-close { margin-top: 24px; background: var(--indigo); color: #fff; }
+
+/* ===== 食文化への入口 ===== */
+.food-box { display: grid; gap: 22px; align-items: center; background: #fff; border: 2px solid var(--line); border-radius: var(--radius); padding: 22px; }
+@media (min-width: 820px) { .food-box { grid-template-columns: .8fr 1.2fr; } }
+.food-box .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.btn-indigo { background: var(--indigo); color: #fff; }
+.btn-line { background: #fff; color: var(--indigo); border: 2px solid var(--indigo); }
+
+/* ===== 参考資料 ===== */
+.refs { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.refs li { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.refs .src { font-size: 12px; font-weight: 700; color: var(--gold-text); }
+.refs a { font-weight: 700; display: inline-flex; min-height: 32px; align-items: center; }
+.refs p { font-size: 14px; color: var(--ink-soft); }
+.ext::after { content: "↗"; margin-left: 4px; font-size: .9em; }
+.pending { margin-top: 16px; background: var(--cloth); border: 2px dashed var(--line); border-radius: 12px; padding: 12px 16px; font-size: 14px; color: var(--ink-soft); }
+
+/* ===== フッター ===== */
+.site-footer { color: #E3DDD0; padding: 36px 0 30px; font-size: 14px; }
+.site-footer a { color: #F2D592; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; padding: 0; margin: 14px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="wrap head-row">
+    <a class="brand" href="#top" aria-label="ブダヤ手帖 ページの先頭へ">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="8" fill="#C8952C"/>
+        <path d="M20 8c5 5 5 10 0 13c-5-3-5-8 0-13zM20 32c5-5 5-10 0-13c-5 3-5 8 0 13zM8 20c5-5 10-5 13 0c-3 5-8 5-13 0zM32 20c-5-5-10-5-13 0c3 5 8 5 13 0z" fill="#1E3557"/>
+      </svg>
+      <span>ブダヤ手帖<small class="latin">BUDAYA NOTE</small></span>
+    </a>
+    <a class="home-link" href="index.html">ホームへ</a>
+  </div>
+  <nav class="menu" aria-label="ページ内メニュー">
+    <div class="wrap">
+      <ul id="menu">
+        <li><a href="#about">どんな国？</a></li>
+        <li><a href="#people">民族と暮らし</a></li>
+        <li><a href="#festivals">祭り・行事</a></li>
+        <li><a href="#crafts">衣装・工芸</a></li>
+        <li><a href="#words">言葉とマナー</a></li>
+        <li><a href="#food">食文化</a></li>
+        <li><a href="#refs">参考資料</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- 1. ファーストビュー -->
+  <div class="hero flower-bg" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">BUDAYA MALAYSIA</p>
+        <h1>ブダヤ手帖<small>マレーシアの文化をひらく</small></h1>
+        <p class="catch">となりに暮らす人の「いつもの」を、のぞいてみよう。</p>
+        <p class="lead">「ブダヤ」はマレー語で文化のこと。民族と暮らし、祭り、衣装と工芸、あいさつとマナーを、旅の前にやさしく紹介します。</p>
+        <a class="btn btn-gold" href="#about">文化を知る
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="ph" role="img" aria-label="写真の仮枠：祭りの日に、バジュ・クロン、チョンサム、サリーなどそれぞれの衣装を着た人々が笑顔で集まる街角">
+        <span aria-hidden="true">祭りの日の街角。バジュ・クロン、チョンサム、サリー、民族衣装など、それぞれの装いの人々が集まる様子（人物の掲載許可を得た写真）</span>
+      </div>
+    </div>
+  </div>
+  <div class="pattern-band" aria-hidden="true"></div>
+
+  <!-- 2. どんな国？ -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div class="about-text">
+        <div class="sec-head"><p class="sec-no">01 ABOUT</p><h2 id="about-title">マレーシアってどんな国？</h2></div>
+        <p>マレーシアは、マレー半島とボルネオ島の北部からなる国です。マレー系、中華系、インド系の人々に加え、先住民族の人々も暮らしています。信仰する宗教も、イスラム教、仏教、ヒンドゥー教、キリスト教などさまざまです。国語はマレー語ですが、英語や中国語、タミル語なども日常的に使われています。それぞれの祭りの日には、ほかの人々も一緒に祝うことがあります。違いを持ち寄りながら暮らしているのが、この国の大きな特徴です。</p>
+        <ul class="keys">
+          <li><b>多民族</b>いくつもの民族</li>
+          <li><b>多宗教</b>さまざまな信仰</li>
+          <li><b>多言語</b>使い分ける言葉</li>
+        </ul>
+      </div>
+      <div class="ph" role="img" aria-label="写真の仮枠：モスク、中国寺院、ヒンドゥー寺院、教会が近くに建つ街並み">
+        <span aria-hidden="true">モスク、中国寺院、ヒンドゥー寺院、教会が近くに建つ街並み（クアラルンプールやペナンなど）。建物の外観のみ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 民族と暮らし -->
+  <section id="people" class="alt" aria-labelledby="people-title">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-no">02 PEOPLE</p><h2 id="people-title">民族と暮らし</h2>
+        <p>同じ民族でも、暮らし方や信仰は人それぞれです。ここでは大まかな特徴を紹介します。</p></div>
+      <div class="tablist" role="tablist" aria-label="民族を選ぶ" id="people-tabs"></div>
+      <div id="people-panel"></div>
+
+      <div class="houses">
+        <h3>住まいの例</h3>
+        <ul class="card-grid three" id="houses"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 祭り・年中行事 -->
+  <section id="festivals" aria-labelledby="fest-title">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-no">03 FESTIVALS</p><h2 id="fest-title">祭り・年中行事</h2>
+        <p>暦によって日付が変わる行事も多くあります。訪れる前に、その年の日程を確かめてください。</p></div>
+      <div class="chips" role="group" aria-label="民族・宗教で絞り込む" id="fest-filters"></div>
+      <p class="result" id="fest-result" aria-live="polite"></p>
+      <ul class="card-grid three" id="fest-list"></ul>
+    </div>
+  </section>
+
+  <!-- 5. 伝統衣装・工芸 -->
+  <section id="crafts" class="alt" aria-labelledby="crafts-title">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-no">04 CRAFTS</p><h2 id="crafts-title">伝統衣装・工芸</h2>
+        <p>布や糸、竹や金属。手仕事の中に、それぞれの土地の美しさが表れています。</p></div>
+      <div class="chips" role="group" aria-label="衣装と工芸の切り替え" id="gallery-filters"></div>
+      <p class="result" id="gallery-result" aria-live="polite"></p>
+      <ul class="card-grid gallery" id="gallery"></ul>
+    </div>
+  </section>
+
+  <!-- 6. 言葉・あいさつ・マナー -->
+  <section id="words" aria-labelledby="words-title">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-no">05 WORDS &amp; MANNERS</p><h2 id="words-title">言葉・あいさつ・マナー</h2>
+        <p>ひとこと声をかけるだけで、距離がぐっと縮まります。フレーズを押すと大きく表示されるので、相手に画面を見せることもできます。</p></div>
+      <ul class="phrases" id="phrases"></ul>
+
+      <h3 class="manners-title">知っておきたいマナー</h3>
+      <p class="note">考え方は人や場面によって違います。迷ったら、まわりの人に合わせると安心です。</p>
+      <ul class="manners" id="manners"></ul>
+    </div>
+  </section>
+
+  <!-- 7. 食文化への入口 -->
+  <section id="food" class="alt" aria-labelledby="food-title">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-no">06 FOOD</p><h2 id="food-title">食文化への入口</h2></div>
+      <div class="food-box">
+        <div class="ph" role="img" aria-label="写真の仮枠：ホーカーセンターのテーブルに並ぶ、さまざまな民族の料理">
+          <span aria-hidden="true">ホーカーセンターのテーブルに、ナシレマ、チャークイティオ、ロティチャナイなど異なる食文化の料理が並ぶ様子</span>
+        </div>
+        <div>
+          <p>屋台街では、マレー系、中華系、インド系、ニョニャの料理がとなり合って並びます。同じテーブルで違う料理を食べる光景は、この国の暮らしそのものです。</p>
+          <p style="margin-top:10px">ハラルの料理や、宗教によって避ける食材があることも、食文化を知る大切な入口です。</p>
+          <div class="links">
+            <a class="btn btn-indigo" href="food.html">食べ物紹介へ</a>
+            <a class="btn btn-line" href="map.html">食べ歩きマップへ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 参考資料 -->
+  <section id="refs" aria-labelledby="refs-title">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-no">07 REFERENCES</p><h2 id="refs-title">参考資料</h2>
+        <p>より詳しく知りたい方へ。外部サイトは新しいタブで開きます。</p></div>
+      <ul class="refs" id="refs-list"></ul>
+      <p class="pending"><b>資料を追加予定：</b>祭りの公式日程、民族衣装や工芸を扱う博物館の資料、日本語で読める書籍を追加する予定です。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer flower-bg">
+  <div class="wrap">
+    <p style="font-weight:900;color:#fff;font-size:18px">ブダヤ手帖 <span class="latin" style="font-size:12px;color:#F2D592">BUDAYA NOTE</span></p>
+    <ul class="foot-nav">
+      <li><a href="#about">どんな国？</a></li><li><a href="#people">民族と暮らし</a></li><li><a href="#festivals">祭り・行事</a></li>
+      <li><a href="#crafts">衣装・工芸</a></li><li><a href="#words">言葉とマナー</a></li><li><a href="#refs">参考資料</a></li>
+      <li><a href="index.html">Malaysia Tour Spot ホーム</a></li>
+    </ul>
+    <p>文化や習慣は、地域・家庭・個人によって異なります。ここで紹介するのは一般的な例です。</p>
+    <p style="margin-top:10px;font-size:12px;color:#C9C2B3">模様はこのサイトのオリジナルです。写真は準備中です。</p>
+  </div>
+</footer>
+
+<dialog class="big" id="big" aria-labelledby="big-ms">
+  <div class="big-inner">
+    <p class="ms" lang="ms" id="big-ms"></p>
+    <p class="kana" id="big-kana"></p>
+    <p class="ja" id="big-ja"></p>
+    <button type="button" class="btn big-close" id="big-close">閉じる</button>
+  </div>
+</dialog>
+
+<script>
+/* =========================================================
+   データ：ここに追加・編集すれば画面に反映されます
+   ========================================================= */
+
+// 民族と暮らし（分量をそろえる）
+const PEOPLES = [
+  { id: 'malay', name: 'マレー系', local: 'Melayu',
+    overview: 'マレー半島などで古くから暮らしてきた人々です。イスラム教を信仰する人が多くいます。',
+    life: '家族や親せきとのつながりを大切にする人が多いです。礼拝の時間やハラルの食事を大切にして暮らす人も多くいます。',
+    lang: 'マレー語', events: 'ハリラヤ・プアサ、ハリラヤ・ハジ', crafts: 'バジュ・クロン、バジュ・ムラユ、ソンケット、ワウ',
+    photo: '村の高床式の家の前で、バジュ・クロンとバジュ・ムラユを着た家族が客を迎える様子' },
+  { id: 'chinese', name: '中華系', local: 'Cina', ms: true,
+    overview: '中国南部にルーツを持つ人々です。移り住んだ時期や出身地は、家族によってさまざまです。',
+    life: '仏教や道教、キリスト教など、信仰は人によって異なります。旧正月などの節目に、家族で集まる人が多いです。',
+    lang: '中国語（福建語、広東語、客家語、北京語など）、英語、マレー語', events: '旧正月、中秋節、ウェサック（仏教徒）', crafts: 'チョンサム、切り絵や提灯の飾り',
+    photo: '旧正月の飾り付けをしたショップハウスの通りと、チョンサムを着た人々' },
+  { id: 'indian', name: 'インド系', local: 'India', ms: true,
+    overview: '南インドのタミル地方にルーツを持つ人が多いです。北インドやスリランカにルーツを持つ人もいます。',
+    life: 'ヒンドゥー教を信仰する人が多く、キリスト教やイスラム教、シク教の人もいます。花やランプで祈りの場を飾ります。',
+    lang: 'タミル語、英語、マレー語など', events: 'ディーパバリ、タイプーサム、ポンガル', crafts: 'サリー、色粉で描く床の模様（コーラム）',
+    photo: 'ディーパバリの時期に、ランプと花で飾られた家の玄関先' },
+  { id: 'nyonya', name: 'ニョニャ（プラナカン）', local: 'Baba Nyonya',
+    overview: '古くに移り住んだ中華系の人々と、現地の文化が混ざり合って生まれた文化です。男性をババ、女性をニョニャと呼びます。',
+    life: '中華系の習慣に、マレーの言葉や料理、衣装が溶け込んでいます。家の装飾や器に、華やかな色使いが見られます。',
+    lang: 'ババ・マレー語（マレー語をもとにした言葉）、英語など', events: '旧正月など中華系の行事', crafts: 'ニョニャ・クバヤ、ビーズ刺繍、色鮮やかな陶磁器',
+    photo: 'マラッカの伝統的な家の室内。彫刻をほどこした家具と、色鮮やかな器' },
+  { id: 'borneo', name: 'サバ・サラワクの先住民族', local: 'Iban, Kadazan-Dusun',
+    overview: 'ボルネオ島のサバ州とサラワク州には、多くの民族が暮らしています。サラワクのイバン、サバのカダザン・ドゥスンなどが知られます。',
+    life: '川や森、田んぼと結びついた暮らしが受け継がれてきました。いまは都市で働き、祭りの時期に里へ帰る人も多くいます。',
+    lang: 'イバン語、カダザン・ドゥスン語など、民族ごとの言葉、マレー語、英語', events: 'ガワイ・ダヤク、ペスタ・カアマタン', crafts: 'プア・クンブ、ビーズ細工、民族衣装',
+    photo: 'サラワクのロングハウスの共有廊下で、民族衣装を着た人々が集う様子' },
+  { id: 'asli', name: '半島の先住民族（オラン・アスリ）', local: 'Orang Asli',
+    overview: 'マレー半島の先住民族の総称で、いくつもの民族集団を含みます。マレー語で「もとからの人」という意味です。',
+    life: '森や川の近くで暮らしてきた人が多く、植物や森の知恵が受け継がれています。いまは町で暮らす人も増えています。',
+    lang: '民族ごとの言葉、マレー語', events: '民族ごとに、収穫や節目の行事があります', crafts: '竹や籐（ラタン）、パンダンの葉を使った編み物',
+    photo: '竹や籐、パンダンの葉で編んだかごやマットを並べた手仕事の様子（作り手の許可を得た写真）' },
+];
+
+// 住まい
+const HOUSES = [
+  { name: '高床式のマレー家屋', local: 'Rumah Melayu', text: '柱で床を高くした木造の家です。風通しがよく、湿気や水に備えた造りといわれます。',
+    photo: '村に建つ高床式の木造家屋。急な屋根と、玄関へ続く階段' },
+  { name: 'ショップハウス', local: 'Shophouse', text: '1階が店、上の階が住まいの建物です。通りに面した軒下の通路が特徴です。',
+    photo: '色とりどりのショップハウスが並ぶ通りと、軒下の通路' },
+  { name: 'ロングハウス', local: 'Rumah Panjang', text: '1つの長い建物に、多くの家族が並んで暮らす住まいです。共有の廊下が集まりの場になります。',
+    photo: 'サラワクの川沿いに建つロングハウスの外観' },
+];
+
+// 祭り・年中行事（date が null の行事は「年によって変わります」と表示）
+const FEST_FILTERS = [
+  { id: 'all', label: 'すべて' },
+  { id: 'islam', label: 'イスラム教' },
+  { id: 'chinese', label: '中華系' },
+  { id: 'hindu', label: 'ヒンドゥー教' },
+  { id: 'buddhist', label: '仏教' },
+  { id: 'christian', label: 'キリスト教' },
+  { id: 'borneo', label: 'サバ・サラワク' },
+  { id: 'national', label: '国の記念日' },
+];
+const FESTIVALS = [
+  { name: 'ハリラヤ・プアサ', local: 'Hari Raya Aidilfitri', date: null, tags: ['islam'],
+    origin: 'ラマダン（断食月）が明けたことを祝う、イスラム教の祭りです。',
+    how: '新しい服を着て礼拝し、家族や親せきを訪ねます。家を開いて客をもてなす「オープンハウス」も行われます。',
+    note: '断食月の日中は、人前での飲食に気を配りましょう。招かれたら、料理は右手で受け取ります。' },
+  { name: '旧正月', local: 'Tahun Baru Cina', date: null, tags: ['chinese'],
+    origin: '旧暦（太陰太陽暦）の新年を祝う行事です。',
+    how: '大みそかに家族で食事をし、親せきを訪ねます。赤い封筒でお年玉を渡す習慣や、獅子舞が見られます。',
+    note: '期間中は休業する店があります。お祝いの席では、白や黒一色の服は避ける人もいます。' },
+  { name: 'ディーパバリ', local: 'Deepavali', date: null, tags: ['hindu'],
+    origin: '光が闇に打ち勝つことを祝う、ヒンドゥー教の祭りです。「光の祭り」とも呼ばれます。',
+    how: '油のランプを灯し、家の前に色粉で模様を描きます。家を開いて客をもてなす人もいます。',
+    note: '玄関先の模様を踏まないように気をつけましょう。' },
+  { name: 'タイプーサム', local: 'Thaipusam', date: null, tags: ['hindu'],
+    origin: 'タミル暦の月に行われる、ヒンドゥー教の祭りです。',
+    how: '誓いを立てた信者が、供え物や飾りを担いで寺院まで歩きます。バトゥ洞窟での行列がよく知られています。',
+    note: '見学は、参加する人の道をふさがない場所から。撮影は節度を持ち、断られたら控えましょう。' },
+  { name: 'ウェサック', local: 'Hari Wesak', date: null, tags: ['buddhist'],
+    origin: '仏教の開祖の誕生、悟り、入滅をしのぶ、仏教の祭りです。',
+    how: '寺院でお参りをし、ろうそくや灯りをともします。夜に灯りの行列が行われる地域もあります。',
+    note: '寺院では肌の露出を控え、静かに見学しましょう。' },
+  { name: 'クリスマス', local: 'Hari Krismas', date: '12月25日', tags: ['christian'],
+    origin: 'イエス・キリストの誕生を祝う、キリスト教の行事です。',
+    how: '教会で礼拝をする人がいます。モールや街の飾り付けを、信仰にかかわらず楽しむ人も多いです。',
+    note: '礼拝中の教会では、静かに見学しましょう。' },
+  { name: 'ペスタ・カアマタン', local: 'Pesta Kaamatan', date: '5月30〜31日', tags: ['borneo'],
+    origin: '米の収穫に感謝する、サバ州のカダザン・ドゥスンなどの人々の祭りです。',
+    how: '民族衣装での踊りや、伝統的な遊び、催しが各地で行われます。',
+    note: '催しの内容や会場は地域によって違います。事前に案内を確かめましょう。' },
+  { name: 'ガワイ・ダヤク', local: 'Gawai Dayak', date: '6月1〜2日', tags: ['borneo'],
+    origin: '米の収穫を祝う、サラワク州のダヤクの人々の祭りです。',
+    how: 'ロングハウスなどに家族や客が集まり、料理や踊りでにぎわいます。',
+    note: 'ロングハウスを訪ねるときは、招いてくれた人の案内に従いましょう。' },
+  { name: '独立記念日', local: 'Hari Merdeka', date: '8月31日', tags: ['national'],
+    origin: '1957年8月31日に、マラヤ連邦が独立したことを記念する日です。',
+    how: 'パレードや式典が行われ、街のあちこちに国旗が飾られます。',
+    note: '式典の会場周辺では、交通規制がかかることがあります。' },
+  { name: 'マレーシア・デー', local: 'Hari Malaysia', date: '9月16日', tags: ['national'],
+    origin: '1963年9月16日に、マレーシアが結成されたことを記念する日です。',
+    how: '各地で式典や催しが行われます。',
+    note: '祝日のため、役所などは休みになります。' },
+];
+
+// 伝統衣装・工芸（kind: costume = 衣装 / craft = 工芸）
+const GALLERY = [
+  { kind: 'costume', name: 'バジュ・クロン', local: 'Baju Kurung',
+    feature: 'ゆったりした長めの上着と、くるぶし丈のスカートを合わせた女性の衣装です。',
+    use: '学校の制服や仕事着から、祝いの日の装いまで、幅広い場面で着られています。', area: 'マレーシア全土',
+    photo: '花柄の布で仕立てたバジュ・クロンの全身（マネキンまたは許可を得た人物）' },
+  { kind: 'costume', name: 'バジュ・ムラユ', local: 'Baju Melayu',
+    feature: '男性の上着とズボンの組み合わせです。腰に布（サンピン）を巻くこともあります。',
+    use: '金曜日の礼拝や、ハリラヤ、結婚式などで着られます。', area: 'マレーシア全土',
+    photo: 'バジュ・ムラユと、腰に巻いたソンケットの布の全身' },
+  { kind: 'costume', name: 'ニョニャ・クバヤ', local: 'Kebaya Nyonya',
+    feature: '刺繍をほどこした薄手の上着に、バティックの巻きスカートを合わせます。',
+    use: '祝いの日や式典で着られます。日常に取り入れる人もいます。', area: 'マラッカ、ペナンなど',
+    photo: '花の刺繍が入ったクバヤの胸元の寄り' },
+  { kind: 'costume', name: 'チョンサム', local: 'Cheongsam',
+    feature: '立ち襟と、体に沿ったすっきりした形が特徴の衣装です。',
+    use: '旧正月や結婚式など、お祝いの場で着られることが多いです。', area: 'マレーシア全土',
+    photo: '赤やピンクの布地のチョンサムの全身' },
+  { kind: 'costume', name: 'サリー', local: 'Saree',
+    feature: '長い一枚の布を、体に巻きつけるようにして着る衣装です。',
+    use: 'ディーパバリや結婚式など、祝いの場で着られることが多いです。', area: 'マレーシア全土',
+    photo: '金の縁取りがある色鮮やかなサリーの全身' },
+  { kind: 'costume', name: 'サバ・サラワクの民族衣装', local: 'Pakaian Tradisional',
+    feature: '黒や濃い色の布に、ビーズや刺繍、銀の飾りを合わせたものが多く見られます。',
+    use: 'カアマタンやガワイなどの祭りで着られます。形や色は民族ごとに違います。', area: 'サバ州、サラワク州',
+    photo: 'ビーズや銀の飾りがついた民族衣装の上半身（許可を得た人物）' },
+  { kind: 'craft', name: 'バティック', local: 'Batik',
+    feature: 'ろうで模様を描いて染めた布です。花や葉をモチーフにした柄がよく見られます。',
+    use: '溶かしたろうで布に模様を描き、染めてから、ろうを落として仕上げます。', area: 'クランタン、トレンガヌなど',
+    photo: 'ろうを入れた道具で布に模様を描いている手元' },
+  { kind: 'craft', name: 'ソンケット', local: 'Songket',
+    feature: '金糸や銀糸を織り込んだ、きらびやかな織物です。',
+    use: '地の糸に、模様の部分だけ金や銀の糸を浮かせながら、手で織り込みます。', area: 'トレンガヌ、クランタンなど',
+    photo: '金糸が光るソンケットの布と、手織りの機（はた）' },
+  { kind: 'craft', name: 'プア・クンブ', local: 'Pua Kumbu',
+    feature: 'サラワクのイバンの人々に伝わる、絣（かすり）の織物です。',
+    use: '糸の束をくくって染め分けてから織り、模様を浮かび上がらせます。', area: 'サラワク州',
+    photo: '赤茶色を基調にした、プア・クンブの布の全体' },
+  { kind: 'craft', name: 'ワウ（伝統凧）', local: 'Wau',
+    feature: '竹の骨組みに紙を張った、大きくて色鮮やかな凧です。',
+    use: '竹を削って骨を組み、色紙を切り抜いて重ね貼りし、模様を作ります。', area: 'クランタン、トレンガヌなど',
+    photo: '青空に揚がる大きなワウと、地上で糸を持つ人' },
+  { kind: 'craft', name: 'ピューター', local: 'Pewter',
+    feature: 'スズを主な材料にした金属の工芸品です。やわらかな銀色の光沢があります。',
+    use: '溶かした金属を型に流し、磨いたり模様を打ち出したりして仕上げます。', area: 'クアラルンプール、セランゴールなど',
+    photo: '槌目模様のピューターのカップや器' },
+  { kind: 'craft', name: 'ニョニャのビーズ刺繍', local: 'Manik Nyonya',
+    feature: '小さなビーズを一粒ずつ縫いつけて、花や鳥の模様を作る手仕事です。',
+    use: '下絵を描いた布に、針でビーズを一粒ずつ縫いとめていきます。靴などに使われます。', area: 'マラッカ、ペナン',
+    photo: '色とりどりのビーズで花模様を刺繍した靴の甲の寄り' },
+];
+
+// マレー語フレーズ
+const PHRASES = [
+  { ms: 'Selamat pagi', kana: 'スラマッ・パギ', ja: 'おはようございます' },
+  { ms: 'Apa khabar?', kana: 'アパ・カバール', ja: 'お元気ですか' },
+  { ms: 'Terima kasih', kana: 'トゥリマ・カシ', ja: 'ありがとう' },
+  { ms: 'Sama-sama', kana: 'サマサマ', ja: 'どういたしまして' },
+  { ms: 'Maaf', kana: 'マアフ', ja: 'ごめんなさい' },
+  { ms: 'Sedap', kana: 'スダップ', ja: 'おいしい' },
+  { ms: 'Berapa harga?', kana: 'ブラパ・ハルガ', ja: 'いくらですか' },
+];
+
+// マナー（してよいこと／避けたいこと＋理由）
+const MANNERS = [
+  { topic: '物の受け渡し', do: '右手、または両手で渡す', dont: '左手だけで渡す',
+    why: '左手は不浄とされることがあるため、右手を使う人が多いです。' },
+  { topic: '頭にふれること', do: '子どもとも、笑顔や言葉でふれあう', dont: '人の頭にさわる・なでる',
+    why: '頭を大切な場所と考える人が多いためです。' },
+  { topic: '人や物を指すとき', do: '親指を軽く立てて示す', dont: '人差し指で人を指す',
+    why: '人差し指で指されると、失礼に感じる人がいるためです。' },
+  { topic: '家や礼拝所での靴', do: '入口で靴を脱ぎ、そろえて置く', dont: '靴のまま上がる',
+    why: '家や礼拝の場を清潔に保つ習慣があるためです。' },
+  { topic: 'モスクを訪ねるとき', do: '腕や脚を覆う服装にし、女性は髪も覆う', dont: '肌の露出が多い服のまま入る',
+    why: '祈りの場への敬意を表すためです。貸し出しのローブを用意しているモスクもあります。' },
+  { topic: '異性とのあいさつ', do: '相手が手を出したら握手で応える', dont: '自分から異性に握手を求める',
+    why: '信仰などの理由で、異性と握手をしない人がいるためです。胸に手を当てるあいさつもあります。' },
+];
+
+// 参考資料（実在を確認できたものだけ）
+const REFS = [
+  { src: 'マレーシア政府観光局（公式サイト・日本語）', title: '【公式】マレーシア政府観光局', url: 'https://www.tourismmalaysia.or.jp/', text: '観光地や祭り、旅の情報を日本語で調べられます。' },
+  { src: 'マレーシア統計局（英語）', title: 'Department of Statistics Malaysia', url: 'https://www.dosm.gov.my/', text: '人口などの公的な統計が公開されています。' },
+  { src: 'Wikipedia', title: 'マレーシア', url: 'https://ja.wikipedia.org/wiki/マレーシア', text: '国の成り立ちや社会の概要がまとめられています。' },
+  { src: 'Wikipedia', title: 'プラナカン', url: 'https://ja.wikipedia.org/wiki/プラナカン', text: 'ニョニャ（プラナカン）の文化についての記事です。' },
+  { src: 'Wikipedia', title: 'オラン・アスリ', url: 'https://ja.wikipedia.org/wiki/オラン・アスリ', text: '半島の先住民族についての記事です。' },
+  { src: 'Wikipedia', title: 'イバン族', url: 'https://ja.wikipedia.org/wiki/イバン族', text: 'サラワクのイバンの人々についての記事です。' },
+  { src: 'Wikipedia', title: 'ロングハウス', url: 'https://ja.wikipedia.org/wiki/ロングハウス', text: 'ロングハウスという住まいについての記事です。' },
+  { src: 'Wikipedia', title: 'バティック', url: 'https://ja.wikipedia.org/wiki/バティック', text: 'ろう染めの布、バティックについての記事です。' },
+  { src: 'Wikipedia', title: 'タイプーサム', url: 'https://ja.wikipedia.org/wiki/タイプーサム', text: 'タイプーサムの祭りについての記事です。' },
+  { src: 'Wikipedia', title: 'ディーワーリー', url: 'https://ja.wikipedia.org/wiki/ディーワーリー', text: 'ディーパバリ（ディーワーリー）についての記事です。' },
+];
+
+/* =========================================================
+   表示処理
+   ========================================================= */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const newTab = '<span class="sr-only">（新しいタブで開きます）</span>';
+const ph = (text) => `<div class="ph" role="img" aria-label="写真の仮枠：${esc(text)}"><span aria-hidden="true">${esc(text)}</span></div>`;
+
+// 民族タブ
+let currentPeople = PEOPLES[0].id;
+function renderPeopleTabs() {
+  $('people-tabs').innerHTML = PEOPLES.map((p) =>
+    `<button type="button" class="tab" role="tab" id="tab-${p.id}" aria-controls="people-panel" aria-selected="${p.id === currentPeople}" tabindex="${p.id === currentPeople ? 0 : -1}" data-id="${p.id}">${esc(p.name)}</button>`).join('');
+}
+function renderPeoplePanel() {
+  const p = PEOPLES.find((x) => x.id === currentPeople);
+  const panel = $('people-panel');
+  panel.className = 'tabpanel';
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', 'tab-' + p.id);
+  panel.tabIndex = 0;
+  panel.innerHTML = `<div class="people-grid"><div>
+      <h3>${esc(p.name)}<span class="local" lang="ms">${esc(p.local)}</span></h3>
+      <p class="overview">${esc(p.overview)}</p>
+      <dl class="facts">
+        <div><dt>暮らしの特徴</dt><dd>${esc(p.life)}</dd></div>
+        <div><dt>主な言語</dt><dd>${esc(p.lang)}</dd></div>
+        <div><dt>代表的な行事</dt><dd>${esc(p.events)}</dd></div>
+        <div><dt>衣装や工芸</dt><dd>${esc(p.crafts)}</dd></div>
+      </dl></div>${ph(p.photo)}</div>`;
+}
+$('people-tabs').addEventListener('click', (e) => {
+  const t = e.target.closest('.tab'); if (!t) return;
+  currentPeople = t.dataset.id; renderPeopleTabs(); renderPeoplePanel();
+  $('tab-' + currentPeople).focus();
+});
+$('people-tabs').addEventListener('keydown', (e) => {
+  const keys = { ArrowRight: 1, ArrowLeft: -1, Home: 'first', End: 'last' };
+  if (!(e.key in keys)) return;
+  e.preventDefault();
+  const i = PEOPLES.findIndex((p) => p.id === currentPeople);
+  const k = keys[e.key];
+  const next = k === 'first' ? 0 : k === 'last' ? PEOPLES.length - 1 : (i + k + PEOPLES.length) % PEOPLES.length;
+  currentPeople = PEOPLES[next].id; renderPeopleTabs(); renderPeoplePanel();
+  const tab = $('tab-' + currentPeople); tab.focus(); tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+});
+
+function renderHouses() {
+  $('houses').innerHTML = HOUSES.map((h) => `<li class="card">${ph(h.photo)}<div class="card-body"><h4>${esc(h.name)}<span class="local" lang="ms">${esc(h.local)}</span></h4><p>${esc(h.text)}</p></div></li>`).join('');
+}
+
+// 祭り
+let festFilter = 'all';
+function renderFestFilters() {
+  $('fest-filters').innerHTML = FEST_FILTERS.map((f) => `<button type="button" class="chip" data-f="${f.id}" aria-pressed="${f.id === festFilter}">${esc(f.label)}</button>`).join('');
+}
+function renderFestivals() {
+  const list = festFilter === 'all' ? FESTIVALS : FESTIVALS.filter((f) => f.tags.includes(festFilter));
+  const label = (id) => FEST_FILTERS.find((f) => f.id === id).label;
+  $('fest-list').innerHTML = list.map((f) => `<li class="card fest"><div class="card-body">
+      <h4>${esc(f.name)}<span class="local" lang="ms">${esc(f.local)}</span></h4>
+      <p class="when${f.date ? '' : ' vary'}">${f.date ? '時期：' + esc(f.date) : '時期：年によって変わります'}</p>
+      <div class="tags">${f.tags.map((t) => `<span>${esc(label(t))}</span>`).join('')}</div>
+      <dl><div><dt>由来</dt><dd>${esc(f.origin)}</dd></div><div><dt>過ごし方</dt><dd>${esc(f.how)}</dd></div>
+      <div class="caution"><dt>訪れるときの注意</dt><dd>${esc(f.note)}</dd></div></dl>
+    </div></li>`).join('');
+  $('fest-result').textContent = (festFilter === 'all' ? 'すべての行事' : '「' + label(festFilter) + '」の行事') + 'を' + list.length + '件表示しています。';
+}
+$('fest-filters').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  festFilter = b.dataset.f; renderFestFilters(); renderFestivals();
+  $('fest-filters').querySelector(`[data-f="${festFilter}"]`).focus();
+});
+
+// ギャラリー
+let galleryFilter = 'all';
+const GALLERY_FILTERS = [{ id: 'all', label: 'すべて' }, { id: 'costume', label: '衣装' }, { id: 'craft', label: '工芸' }];
+function renderGallery() {
+  $('gallery-filters').innerHTML = GALLERY_FILTERS.map((f) => `<button type="button" class="chip" data-f="${f.id}" aria-pressed="${f.id === galleryFilter}">${f.label}</button>`).join('');
+  const list = galleryFilter === 'all' ? GALLERY : GALLERY.filter((g) => g.kind === galleryFilter);
+  $('gallery').innerHTML = list.map((g) => `<li class="card">${ph(g.photo)}
+      <span class="kind ${g.kind}">${g.kind === 'costume' ? '衣装' : '工芸'}</span>
+      <div class="card-body"><h4>${esc(g.name)}<span class="local" lang="ms">${esc(g.local)}</span></h4>
+      <dl><div><dt>特徴</dt><dd>${esc(g.feature)}</dd></div>
+      <div><dt>${g.kind === 'costume' ? '着る場面' : '作り方'}</dt><dd>${esc(g.use)}</dd></div>
+      <div><dt>主な地域</dt><dd>${esc(g.area)}</dd></div></dl></div></li>`).join('');
+  $('gallery-result').textContent = GALLERY_FILTERS.find((f) => f.id === galleryFilter).label + 'を' + list.length + '件表示しています。';
+}
+$('gallery-filters').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  galleryFilter = b.dataset.f; renderGallery();
+  $('gallery-filters').querySelector(`[data-f="${galleryFilter}"]`).focus();
+});
+
+// フレーズ（押すと大きく表示）
+function renderPhrases() {
+  $('phrases').innerHTML = PHRASES.map((p, i) => `<li><button type="button" class="phrase-btn" data-i="${i}" aria-haspopup="dialog">
+      <span class="ms" lang="ms">${esc(p.ms)}</span><span class="kana">${esc(p.kana)}</span><span class="ja">${esc(p.ja)}</span>
+      <span class="zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>
+      <span class="sr-only">（大きく表示）</span></button></li>`).join('');
+}
+let lastPhraseBtn = null;
+$('phrases').addEventListener('click', (e) => {
+  const b = e.target.closest('.phrase-btn'); if (!b) return;
+  const p = PHRASES[b.dataset.i];
+  $('big-ms').textContent = p.ms; $('big-kana').textContent = p.kana; $('big-ja').textContent = p.ja;
+  lastPhraseBtn = b;
+  const d = $('big');
+  if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  $('big-close').focus();
+});
+function closeBig() { const d = $('big'); if (d.close) d.close(); else d.removeAttribute('open'); }
+$('big-close').addEventListener('click', closeBig);
+$('big').addEventListener('click', (e) => { if (e.target === $('big')) closeBig(); });
+$('big').addEventListener('close', () => { if (lastPhraseBtn) lastPhraseBtn.focus(); });
+
+function renderManners() {
+  const ok = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ng = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>';
+  $('manners').innerHTML = MANNERS.map((m) => `<li class="manner"><h4>${esc(m.topic)}</h4>
+      <div class="do"><span class="mark">${ok}</span><div><b>してよいこと</b>${esc(m.do)}</div></div>
+      <div class="dont"><span class="mark">${ng}</span><div><b>避けたいこと</b>${esc(m.dont)}</div></div>
+      <p class="why">理由：${esc(m.why)}</p></li>`).join('');
+}
+
+function renderRefs() {
+  $('refs-list').innerHTML = REFS.map((r) => `<li><span class="src">${esc(r.src)}</span><br>
+      <a href="${encodeURI(r.url)}" target="_blank" rel="noopener noreferrer" class="ext">${esc(r.title)}${newTab}</a><p>${esc(r.text)}</p></li>`).join('');
+}
+
+// 今いるセクションをメニューで示す
+function watchSections() {
+  const links = [...document.querySelectorAll('#menu a')];
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      links.forEach((a) => {
+        const on = a.getAttribute('href') === '#' + en.target.id;
+        if (on) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+        else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach((a) => { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+}
+
+renderPeopleTabs(); renderPeoplePanel(); renderHouses();
+renderFestFilters(); renderFestivals();
+renderGallery(); renderPhrases(); renderManners(); renderRefs();
+watchSections();
+</script>
+</body>
+</html>

@@ -17,7 +17,7 @@ MTS.SECTIONS = [
   { id: 'board', title: '掲示板', ml: 'Papan Kenyataan',
     desc: '旅の質問や現地の最新情報を、旅行者どうしで共有できる場所。',
     icon: '<path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8M8 12h5"></path>' },
-  { id: 'culture', title: '文化紹介', ml: 'Budaya',
+  { id: 'culture', ready: true, href: 'culture.html', title: '文化紹介', ml: 'Budaya',
     desc: 'マレー・中華・インド系が暮らす多民族の国。祭りやマナー、宗教のこと。',
     icon: '<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"></path>' },
   { id: 'university', title: '大学紹介', ml: 'Universiti',
