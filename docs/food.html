@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マカン・マカン｜マレーシア料理の食べ歩き帖</title>
+<meta name="description" content="ナシレマ、ラクサ、ロティチャナイ、テタレ。マレー系・中華系・インド系・ニョニャの料理が並ぶマレーシアの屋台料理を、味・辛さ・注意点つきで紹介します。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="マカン・マカン">
+<meta property="og:title" content="マカン・マカン｜マレーシア料理の食べ歩き帖">
+<meta property="og:description" content="屋台の定番10品を、味・辛さ・注意点つきで紹介。地域の名物、ホーカーでの注文のしかたも。">
+<meta property="og:url" content="https://okatowa.github.io/malaysia-tour-spot/food.html">
+<meta property="og:image" content="https://okatowa.github.io/malaysia-tour-spot/img/ogp-food.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10292D">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== 配色：メイン＝屋台の夜空 / アクセント＝サンバルの赤 / 背景＝ココナッツミルク ===== */
+:root {
+  --night: #10292D;        /* メイン */
+  --night-2: #183A3F;
+  --sambal: #E4572E;       /* アクセント（大きい要素・装飾用） */
+  --sambal-dark: #B23A17;  /* アクセントの文字・ボタン用（白文字で 7:1） */
+  --coconut: #FFF5E4;      /* 背景 */
+  --coconut-2: #F8E7C9;
+  --lamp: #FFC94A;         /* 裸電球の光（補助色） */
+  --pandan: #2F7D4F;       /* パンダンの葉（補助色） */
+  --ink: #1E1A16;
+  --ink-soft: #4A4239;
+  --line: #E3CFAB;
+  --radius: 18px;
+  --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", sans-serif;
+  --latin: "Nunito", "Zen Maru Gothic", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0; font-family: var(--font); font-weight: 500; color: var(--ink);
+  background: var(--coconut); line-height: 1.8; font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--sambal-dark); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; border-radius: 6px; }
+.on-light :focus-visible, main :focus-visible { outline-color: var(--sambal-dark); }
+h1, h2, h3, h4 { line-height: 1.35; margin: 0; font-weight: 900; }
+p { margin: 0; }
+.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+.latin { font-family: var(--latin); letter-spacing: .04em; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--lamp); color: var(--night); padding: 10px 16px; border-radius: 10px; font-weight: 700; }
+.skip:focus { top: 12px; }
+
+/* ===== ヘッダー ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 50; background: rgba(16, 41, 45, .96);
+  backdrop-filter: blur(6px); color: #fff; border-bottom: 1px solid rgba(255, 201, 74, .25);
+}
+.site-header .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 900; }
+.brand-mark { width: 34px; height: 34px; flex: none; }
+.brand small { display: block; font-size: 11px; color: var(--lamp); font-weight: 700; line-height: 1.2; }
+.brand span { line-height: 1.2; }
+.nav { margin-left: auto; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: #F4EBDD; text-decoration: none; font-size: 14px; padding: 8px 10px; border-radius: 999px; white-space: nowrap; }
+.nav a:hover { background: rgba(255, 255, 255, .1); }
+.nav .home-link { color: var(--lamp); }
+@media (max-width: 719px) { .nav .hide-sp { display: none; } }
+
+/* ===== ファーストビュー ===== */
+.hero {
+  position: relative; overflow: hidden; color: #fff;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(255, 201, 74, .18), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 90%, rgba(228, 87, 46, .25), transparent 70%),
+    var(--night);
+  padding: 28px 0 56px;
+}
+.lights { position: absolute; inset: 0 0 auto 0; height: 70px; pointer-events: none; }
+.lights svg { width: 100%; height: 100%; }
+.bulb { fill: var(--lamp); filter: drop-shadow(0 0 6px rgba(255, 201, 74, .9)); animation: twinkle 3.2s ease-in-out infinite; }
+.bulb:nth-child(3n) { animation-delay: .8s; fill: #FFE7A3; }
+.bulb:nth-child(4n) { animation-delay: 1.6s; fill: #FF9D6E; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.hero-grid { position: relative; display: grid; gap: 28px; padding-top: 52px; }
+.stall-sign {
+  display: inline-flex; align-items: center; gap: 10px; background: var(--sambal-dark); color: #fff;
+  padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; transform: rotate(-2deg);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .25);
+}
+.stall-sign b { font-family: var(--latin); background: var(--lamp); color: var(--night); padding: 0 8px; border-radius: 4px; }
+.hero h1 { font-size: clamp(40px, 11vw, 84px); margin: 18px 0 6px; letter-spacing: .02em; }
+.hero h1 .latin { display: block; font-size: .36em; color: var(--lamp); letter-spacing: .3em; margin-bottom: 4px; }
+.hero .catch { font-size: clamp(19px, 4.6vw, 28px); font-weight: 700; }
+.hero .catch em { font-style: normal; color: var(--lamp); }
+.hero .lead { color: #E6DCCB; margin-top: 12px; max-width: 34em; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900;
+  padding: 14px 24px; border-radius: 999px; border: 0; cursor: pointer; font-family: inherit; font-size: 16px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-primary { background: var(--lamp); color: var(--night); box-shadow: 0 6px 0 #C48F12; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #C48F12; }
+.btn-primary:active { transform: translateY(3px); box-shadow: 0 3px 0 #C48F12; }
+.hero-actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.hero-actions .sub { color: #F4EBDD; font-size: 14px; }
+.hero-visual { position: relative; }
+.steam { position: absolute; left: 50%; top: -6px; width: 90px; height: 60px; transform: translateX(-50%); pointer-events: none; z-index: 2; }
+.steam path { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 3; stroke-linecap: round; animation: steam 3s ease-in-out infinite; }
+.steam path:nth-child(2) { animation-delay: .7s; }
+.steam path:nth-child(3) { animation-delay: 1.4s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(14px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+.marquee { background: var(--sambal-dark); color: #fff; overflow: hidden; white-space: nowrap; font-weight: 700; }
+.marquee-track { display: inline-block; padding: 10px 0; animation: marquee 40s linear infinite; }
+.marquee-track span { margin: 0 18px; }
+.marquee-track span::after { content: "●"; color: var(--lamp); margin-left: 36px; font-size: 8px; vertical-align: middle; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (min-width: 880px) {
+  .hero { padding: 40px 0 80px; }
+  .hero-grid { grid-template-columns: 1.1fr .9fr; align-items: center; padding-top: 64px; }
+}
+
+/* ===== 写真の仮枠 ===== */
+.ph {
+  position: relative; display: grid; place-items: center; text-align: center;
+  aspect-ratio: 4 / 3; border-radius: var(--radius); padding: 18px; font-size: 13px; line-height: 1.6;
+  color: var(--ink-soft); background:
+    repeating-linear-gradient(-45deg, rgba(178, 58, 23, .06) 0 12px, transparent 12px 24px), var(--coconut-2);
+  border: 2px dashed #C9A56B;
+}
+.ph::before { content: "PHOTO"; position: absolute; top: 10px; left: 12px; font-family: var(--latin); font-weight: 900; font-size: 11px; letter-spacing: .2em; color: var(--sambal-dark); }
+.ph-dark { background: repeating-linear-gradient(-45deg, rgba(255, 201, 74, .07) 0 12px, transparent 12px 24px), var(--night-2); color: #EFE4D2; border-color: rgba(255, 201, 74, .5); }
+.ph-dark::before { color: var(--lamp); }
+.ph-wide { aspect-ratio: 16 / 10; }
+
+/* ===== セクション共通 ===== */
+section { padding: 64px 0; }
+.sec-head { margin-bottom: 28px; }
+.sec-no { display: inline-block; font-family: var(--latin); font-weight: 900; font-size: 13px; letter-spacing: .18em; color: var(--sambal-dark); border: 2px solid currentColor; border-radius: 6px; padding: 0 8px; }
+.sec-head h2 { font-size: clamp(26px, 6vw, 38px); margin-top: 10px; }
+.sec-head p { color: var(--ink-soft); margin-top: 8px; max-width: 40em; }
+.dark { background: var(--night); color: #F4EBDD; }
+.dark .sec-no { color: var(--lamp); }
+.dark .sec-head p { color: #D9CDB9; }
+.dark a { color: var(--lamp); }
+
+/* ===== マレーシア料理とは ===== */
+.about-grid { display: grid; gap: 28px; }
+.about-text p { font-size: 17px; }
+.about-text .more { margin-top: 16px; font-size: 15px; }
+.culture-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 24px; padding: 0; list-style: none; }
+.culture-chips li { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.culture-chips b { display: block; font-size: 16px; }
+.culture-chips span { font-size: 13px; color: var(--ink-soft); line-height: 1.5; display: block; }
+.culture-chips li:nth-child(1) { border-top: 6px solid var(--pandan); }
+.culture-chips li:nth-child(2) { border-top: 6px solid var(--sambal); }
+.culture-chips li:nth-child(3) { border-top: 6px solid var(--lamp); }
+.culture-chips li:nth-child(4) { border-top: 6px solid #2C7A8C; }
+@media (min-width: 880px) { .about-grid { grid-template-columns: 1fr 1fr; align-items: center; } }
+
+/* ===== 料理一覧 ===== */
+.filters { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; margin: 0 -2px; scrollbar-width: thin; }
+.filter {
+  flex: none; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+  padding: 9px 18px; border-radius: 999px; border: 2px solid var(--night); background: #fff; color: var(--night);
+}
+.filter[aria-pressed="true"] { background: var(--night); color: #fff; }
+.filter .n { font-family: var(--latin); font-size: 12px; margin-left: 4px; opacity: .8; }
+.result-note { font-size: 14px; color: var(--ink-soft); margin-bottom: 16px; }
+.dish-grid { display: grid; gap: 20px; grid-template-columns: 1fr; padding: 0; margin: 0; list-style: none; }
+@media (min-width: 640px) { .dish-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .dish-grid { grid-template-columns: repeat(3, 1fr); } }
+.dish {
+  background: #fff; border-radius: var(--radius); border: 2px solid var(--line); overflow: hidden;
+  display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease;
+  animation: pop .35s ease both;
+}
+.dish:hover { transform: translateY(-3px); box-shadow: 0 10px 0 rgba(16, 41, 45, .08); }
+@keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.dish .ph { border-radius: 0; border: 0; border-bottom: 2px dashed #C9A56B; }
+.dish-body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.dish-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cat-tag { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; color: #fff; }
+.cat-rice { background: var(--pandan); }
+.cat-noodle { background: var(--sambal-dark); }
+.cat-snack { background: #8A5A12; }
+.cat-sweet { background: #1F6B7A; }
+.dish h3 { font-size: 22px; }
+.dish h3 .local { display: block; font-family: var(--latin); font-size: 14px; color: var(--sambal-dark); font-weight: 800; letter-spacing: .03em; }
+.dish .catch { font-weight: 700; color: var(--night); background: linear-gradient(transparent 60%, rgba(255, 201, 74, .55) 60%); display: inline; }
+.dish .desc { font-size: 15px; }
+.spice { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.chilies { display: inline-flex; gap: 2px; }
+.chili { width: 18px; height: 18px; }
+.chili.on path { fill: var(--sambal); stroke: var(--sambal-dark); }
+.chili.off path { fill: none; stroke: #BFAE92; }
+.chili .stem { fill: none !important; stroke: var(--pandan) !important; }
+.chili.off .stem { stroke: #BFAE92 !important; }
+.dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; margin: 0; }
+.dl dt { font-weight: 700; color: var(--night); white-space: nowrap; }
+.dl dd { margin: 0; color: var(--ink-soft); }
+.caution { font-size: 13px; background: #FDEDE6; border-left: 4px solid var(--sambal-dark); border-radius: 0 10px 10px 0; padding: 8px 12px; color: #5C2410; }
+.caution b { color: var(--sambal-dark); }
+.compare { display: grid; gap: 10px; }
+.compare div { border-radius: 12px; padding: 10px 12px; font-size: 14px; background: var(--coconut); border: 1px solid var(--line); }
+.compare b { display: block; color: var(--night); }
+.dish-foot { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 700; }
+.dish-foot .none { color: var(--ink-soft); font-weight: 500; font-size: 13px; }
+.ext::after { content: ""; display: inline-block; width: .8em; height: .8em; margin-left: 4px; vertical-align: -1px;
+  background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z'/%3E%3C/svg%3E") center/contain no-repeat; }
+
+/* ===== 地域ごとの名物 ===== */
+.region-grid { display: grid; gap: 20px; }
+@media (min-width: 720px) { .region-grid { grid-template-columns: repeat(2, 1fr); } }
+.region { background: var(--night-2); border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(255, 201, 74, .2); }
+.region .ph { border-radius: 0; border: 0; aspect-ratio: 16 / 8; }
+.region-body { padding: 18px 20px 22px; }
+.region h3 { font-size: 22px; color: #fff; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.region h3 .latin { font-size: 13px; color: var(--lamp); font-weight: 800; letter-spacing: .14em; }
+.region p { margin-top: 8px; font-size: 15px; color: #E6DCCB; }
+.famous { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.famous li { font-size: 13px; font-weight: 700; border: 1px solid var(--lamp); color: var(--lamp); border-radius: 999px; padding: 3px 12px; }
+
+/* ===== 屋台の楽しみ方 ===== */
+.hawker-grid { display: grid; gap: 32px; }
+@media (min-width: 900px) { .hawker-grid { grid-template-columns: 1.1fr .9fr; } }
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: step; display: grid; gap: 14px; }
+.steps li { position: relative; background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px 14px 64px; counter-increment: step; }
+.steps li::before {
+  content: counter(step, decimal-leading-zero); position: absolute; left: 14px; top: 14px;
+  width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px;
+  background: var(--night); color: var(--lamp); font-family: var(--latin); font-weight: 900; font-size: 15px;
+}
+.steps b { display: block; font-size: 17px; }
+.steps span { font-size: 15px; color: var(--ink-soft); }
+.h3-sub { font-size: 20px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+.h3-sub::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--sambal); transform: rotate(45deg); }
+.manners { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; font-size: 15px; }
+.phrase-box { margin-top: 28px; background: var(--night); color: #F4EBDD; border-radius: var(--radius); padding: 20px; }
+.phrase-box .h3-sub { color: #fff; }
+.phrase-box .note { font-size: 13px; color: #D9CDB9; margin-top: 12px; }
+.phrases { width: 100%; border-collapse: collapse; font-size: 15px; }
+.phrases th, .phrases td { text-align: left; padding: 10px 6px; border-bottom: 1px solid rgba(255, 255, 255, .15); vertical-align: top; }
+.phrases thead th { font-size: 12px; color: var(--lamp); font-weight: 700; }
+.phrases .ml { font-family: var(--latin); font-weight: 800; color: #fff; display: block; }
+.phrases .kana { font-size: 13px; color: #D9CDB9; }
+
+/* ===== もっと知る ===== */
+.more-block + .more-block { margin-top: 44px; }
+.link-grid, .book-grid { display: grid; gap: 16px; padding: 0; margin: 0; list-style: none; }
+@media (min-width: 640px) { .link-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .book-grid { grid-template-columns: repeat(3, 1fr); } }
+.link-card {
+  display: flex; flex-direction: column; gap: 6px; height: 100%; text-decoration: none; color: var(--ink);
+  background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.link-card:hover { border-color: var(--sambal-dark); transform: translateY(-2px); }
+.link-card .site { font-size: 12px; font-weight: 700; color: var(--sambal-dark); letter-spacing: .05em; }
+.link-card .ttl { font-weight: 900; font-size: 17px; line-height: 1.5; }
+.link-card .txt { font-size: 14px; color: var(--ink-soft); }
+.link-card .go { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--sambal-dark); }
+.wiki-line { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px; font-size: 15px; }
+.book { background: #fff; border: 2px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; height: 100%; }
+.book-cover {
+  position: relative; padding: 22px 20px 20px 34px; min-height: 150px; color: #fff; display: flex; align-items: flex-end;
+  background: var(--night);
+}
+.book-cover::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 18px; background: repeating-linear-gradient(0deg, var(--lamp) 0 10px, var(--sambal) 10px 20px, var(--pandan) 20px 30px); }
+.book-cover::after { content: ""; position: absolute; right: 14px; top: 14px; width: 34px; height: 34px; border: 3px solid rgba(255, 201, 74, .6); border-radius: 50%; }
+.book-cover span { font-weight: 900; font-size: 18px; line-height: 1.5; }
+.book:nth-child(2) .book-cover { background: var(--sambal-dark); }
+.book:nth-child(3) .book-cover { background: #1F5E3B; }
+.book-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.book h4 { font-size: 16px; line-height: 1.55; }
+.book .meta { font-size: 13px; color: var(--ink-soft); }
+.book .txt { font-size: 14px; }
+.book .for { font-size: 13px; background: var(--coconut); border-radius: 10px; padding: 8px 12px; }
+.book .for b { color: var(--night); }
+.book .buy { margin-top: auto; font-size: 14px; font-weight: 700; }
+.fine { font-size: 13px; color: var(--ink-soft); margin-top: 14px; }
+
+/* ===== よくある質問 ===== */
+.faq { display: grid; gap: 12px; max-width: 820px; }
+.faq details { background: #fff; border: 2px solid var(--line); border-radius: 16px; }
+.faq summary {
+  cursor: pointer; list-style: none; padding: 16px 52px 16px 18px; font-weight: 700; font-size: 17px; position: relative;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "Q"; font-family: var(--latin); font-weight: 900; color: var(--sambal-dark); margin-right: 10px; }
+.faq summary::after { content: ""; position: absolute; right: 20px; top: 50%; width: 10px; height: 10px; border-right: 3px solid var(--night); border-bottom: 3px solid var(--night); transform: translateY(-70%) rotate(45deg); transition: transform .2s ease; }
+.faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.faq .a { padding: 0 18px 18px 42px; font-size: 15px; color: var(--ink-soft); }
+
+/* ===== フッター ===== */
+.site-footer { background: var(--night); color: #D9CDB9; padding: 40px 0 28px; font-size: 14px; }
+.site-footer .brand { margin-bottom: 12px; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0; padding: 0; list-style: none; }
+.foot-nav a { color: #F4EBDD; }
+.site-footer .copy { margin-top: 18px; font-size: 12px; color: #B9AD99; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="マカン・マカン ページの先頭へ">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#B23A17"/>
+        <path d="M8 21h24a12 12 0 0 1-24 0z" fill="#FFF5E4"/>
+        <path d="M14 15c0-2 1.5-2.5 1.5-4.5M20 15c0-2 1.5-2.5 1.5-4.5M26 15c0-2 1.5-2.5 1.5-4.5" stroke="#FFC94A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span>マカン・マカン<small class="latin">MAKAN MAKAN</small></span>
+    </a>
+    <nav class="nav" aria-label="ページ内メニュー">
+      <a href="#menu">料理一覧</a>
+      <a href="#regions" class="hide-sp">地域の名物</a>
+      <a href="#hawker">屋台の楽しみ方</a>
+      <a href="#faq" class="hide-sp">FAQ</a>
+      <a href="index.html" class="home-link">ホームへ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 1. ファーストビュー -->
+  <div class="hero" id="top">
+    <div class="lights" aria-hidden="true">
+      <svg viewBox="0 0 1200 70" preserveAspectRatio="none" id="lights-svg"></svg>
+    </div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="stall-sign"><b>GERAI 01</b>マレーシアの食べ歩き帖</p>
+        <h1><span class="latin">MAKAN MAKAN</span>マカン・マカン</h1>
+        <p class="catch">夜の屋台で、<em>ひと皿ずつ</em>覚えていこう。</p>
+        <p class="lead">ココナッツで炊いたご飯、すっぱ辛い麺、高く注いで泡立てるミルクティー。マレーシアの屋台に並ぶ定番の10品を、味や辛さ、気をつけたい食材と一緒に紹介します。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">料理一覧を見る
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="sub" href="#hawker">屋台での注文のしかた</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg class="steam" viewBox="0 0 90 60" aria-hidden="true">
+          <path d="M20 58c-8-10 8-16 0-28s6-16 0-28"/>
+          <path d="M45 58c-8-10 8-16 0-28s6-16 0-28"/>
+          <path d="M70 58c-8-10 8-16 0-28s6-16 0-28"/>
+        </svg>
+        <div class="ph ph-dark ph-wide" role="img" aria-label="写真の仮枠：夜のホーカーセンター。裸電球の下、湯気の立つ中華鍋と、テーブルに並んだナシレマ、サテ、テタレ。">
+          <span aria-hidden="true">夜のホーカーセンター（屋台街）。裸電球やネオンの下で、湯気の立つ中華鍋を振る様子と、手前のテーブルにナシレマ・サテ・テタレが並んでいる写真</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+
+  <!-- 2. マレーシア料理とは -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div class="about-text">
+        <div class="sec-head">
+          <span class="sec-no">02 / ABOUT</span>
+          <h2 id="about-title">マレーシア料理とは</h2>
+        </div>
+        <p>マレーシアには、マレー系、中華系、インド系をはじめ、さまざまなルーツを持つ人々が暮らしています。ココナッツや唐辛子を使うマレー系の料理、麺や炒め物が多い中華系の料理、カレーや焼きたてのパンが並ぶインド系の料理が、同じ街の屋台にとなり合って並びます。さらに、中華系とマレー系の食文化が混ざり合って生まれたニョニャ（プラナカン）料理もあります。ひとつの街で、いくつもの食文化を食べ歩けるのが魅力です。</p>
+        <p class="more"><a href="https://ja.wikipedia.org/wiki/%E3%83%9E%E3%83%AC%E3%83%BC%E3%82%B7%E3%82%A2%E6%96%99%E7%90%86" target="_blank" rel="noopener noreferrer" class="ext">Wikipedia「マレーシア料理」で詳しく見る<span class="sr-only">（新しいタブで開きます）</span></a></p>
+        <ul class="culture-chips">
+          <li><b>マレー系</b><span>ココナッツ、サンバル、レモングラス</span></li>
+          <li><b>中華系</b><span>麺、炒め物、スープ</span></li>
+          <li><b>インド系</b><span>カレー、ロティ、スパイス</span></li>
+          <li><b>ニョニャ</b><span>中華とマレーの調味料を合わせた料理</span></li>
+        </ul>
+      </div>
+      <div class="ph" role="img" aria-label="写真の仮枠：マレー系、中華系、インド系、ニョニャの料理を一つのテーブルに並べた写真">
+        <span aria-hidden="true">一つのテーブルに、マレー系（ナシレマ）・中華系（チャークイティオ）・インド系（ロティチャナイとカレー）・ニョニャ料理の皿が並ぶ俯瞰写真</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 料理一覧 -->
+  <section id="menu" aria-labelledby="menu-title" style="background: var(--coconut-2);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">03 / MENU</span>
+        <h2 id="menu-title">料理一覧</h2>
+        <p>まずはこの10品から。カテゴリで絞り込めます。唐辛子のマークは辛さの目安（0〜3）で、店や地域によって変わります。</p>
+      </div>
+      <div class="filters" role="group" aria-label="カテゴリで絞り込む" id="filters"></div>
+      <p class="result-note" id="result-note" aria-live="polite"></p>
+      <ul class="dish-grid" id="dish-grid"></ul>
+    </div>
+  </section>
+
+  <!-- 4. 地域ごとの名物 -->
+  <section id="regions" class="dark" aria-labelledby="regions-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">04 / REGIONS</span>
+        <h2 id="regions-title">地域ごとの名物</h2>
+        <p>同じ料理名でも、地域が変われば味も変わります。旅の行き先に合わせて、食べたいものを決めておくと楽しくなります。</p>
+      </div>
+      <div class="region-grid" id="region-grid"></div>
+    </div>
+  </section>
+
+  <!-- 5. 屋台（ホーカー）の楽しみ方 -->
+  <section id="hawker" aria-labelledby="hawker-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">05 / HAWKER</span>
+        <h2 id="hawker-title">屋台（ホーカー）の楽しみ方</h2>
+        <p>ホーカーセンターは、たくさんの屋台が一つの場所に集まった屋台街です。共通のテーブル席に座り、好きな屋台から少しずつ頼めます。</p>
+      </div>
+      <div class="hawker-grid">
+        <div>
+          <h3 class="h3-sub">注文の流れ</h3>
+          <ol class="steps">
+            <li><b>先に席を見つける</b><span>空いている席に座り、テーブルに書かれた番号を覚えておきます。相席はごく普通です。</span></li>
+            <li><b>屋台を回って注文する</b><span>看板や写真を指さして注文し、テーブル番号を伝えます。料理は席まで運んでくれることが多いです。</span></li>
+            <li><b>飲み物は席で頼む</b><span>飲み物の係の人が席まで注文を取りに来る形が多く見られます。来なければ飲み物の屋台で直接頼みましょう。</span></li>
+            <li><b>支払いをする</b><span>注文時に先に払う店と、料理が届いたときに払う店があります。迷ったら注文のときに聞いてみましょう。</span></li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="h3-sub">マナー</h3>
+          <ul class="manners">
+            <li>相席するときは、空いているか一声かけてから座りましょう。</li>
+            <li>ハラル（イスラム教の戒律に沿った食事）の屋台に、豚肉料理やお酒を持ち込むのは避けましょう。</li>
+            <li>手で食べる料理は、右手を使うのが一般的です。</li>
+            <li>食器の片付けは店によって違います。返却口や表示がある場合は従いましょう。</li>
+          </ul>
+          <div class="phrase-box">
+            <h3 class="h3-sub">辛さの伝え方</h3>
+            <table class="phrases">
+              <thead><tr><th scope="col">マレー語</th><th scope="col">意味</th></tr></thead>
+              <tbody id="phrases"></tbody>
+            </table>
+            <p class="note">英語の「No chili, please.」「Less spicy, please.」も多くの屋台で通じます。サンバルは別の小皿で出てくることも多いので、少しずつ足して調整できます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- もっと知る -->
+  <section id="learn" aria-labelledby="learn-title" style="background: var(--coconut-2);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">06 / LEARN MORE</span>
+        <h2 id="learn-title">もっと知る</h2>
+        <p>料理の背景や作り方をもっと知りたい方へ。外部サイトは新しいタブで開きます。</p>
+      </div>
+
+      <div class="more-block">
+        <h3 class="h3-sub">Wikipedia</h3>
+        <p class="wiki-line">マレーシアの料理全体については<a href="https://ja.wikipedia.org/wiki/%E3%83%9E%E3%83%AC%E3%83%BC%E3%82%B7%E3%82%A2%E6%96%99%E7%90%86" target="_blank" rel="noopener noreferrer" class="ext">Wikipedia「マレーシア料理」<span class="sr-only">（新しいタブで開きます）</span></a>にまとまっています。料理ごとの記事は、各料理カードの下にあるリンクから開けます。</p>
+      </div>
+
+      <div class="more-block">
+        <h3 class="h3-sub">おすすめ記事</h3>
+        <ul class="link-grid" id="article-grid"></ul>
+      </div>
+
+      <div class="more-block">
+        <h3 class="h3-sub">おすすめ書籍</h3>
+        <ul class="book-grid" id="book-grid"></ul>
+        <p class="fine">紹介文は、書名と出版情報をもとにした概要です。購入先リンクは準備中です。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. よくある質問 -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">07 / FAQ</span>
+        <h2 id="faq-title">よくある質問</h2>
+      </div>
+      <div class="faq" id="faq-list"></div>
+    </div>
+  </section>
+</main>
+
+<!-- 7. フッター -->
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#B23A17"/>
+        <path d="M8 21h24a12 12 0 0 1-24 0z" fill="#FFF5E4"/>
+        <path d="M14 15c0-2 1.5-2.5 1.5-4.5M20 15c0-2 1.5-2.5 1.5-4.5M26 15c0-2 1.5-2.5 1.5-4.5" stroke="#FFC94A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span>マカン・マカン<small class="latin">MAKAN MAKAN</small></span>
+    </a>
+    <p>マレーシア料理の名前と特徴を、旅の前に覚えておくための食べ歩き帖です。</p>
+    <ul class="foot-nav">
+      <li><a href="#about">マレーシア料理とは</a></li>
+      <li><a href="#menu">料理一覧</a></li>
+      <li><a href="#regions">地域の名物</a></li>
+      <li><a href="#hawker">屋台の楽しみ方</a></li>
+      <li><a href="#learn">もっと知る</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="index.html">Malaysia Tour Spot ホーム</a></li>
+    </ul>
+    <p>料理の材料や辛さは一般的な例です。アレルギーや食事制限がある方は、注文時にお店で確認してください。</p>
+    <p class="copy">© Malaysia Tour Spot ／ 写真は準備中です。</p>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   データ：ここに追加・編集すれば画面に反映されます
+   ========================================================= */
+
+// カテゴリ（id は料理データの category と対応）
+const CATEGORIES = [
+  { id: 'rice',   label: 'ご飯・主菜' },
+  { id: 'noodle', label: '麺' },
+  { id: 'snack',  label: '軽食・パン' },
+  { id: 'sweet',  label: 'デザート・飲み物' },
+];
+
+const SPICE_LABELS = ['辛くない', 'ほんのり辛い', 'しっかり辛い', 'かなり辛い'];
+
+const WIKI_BASE = 'https://ja.wikipedia.org/wiki/';
+
+// 料理データ
+//   wiki: Wikipedia の記事名（null ならリンクを出さない）
+//   compare: 地域による違いなど、比較して見せたいとき（任意）
+const DISHES = [
+  {
+    id: 'nasi-lemak', name: 'ナシレマ', local: 'Nasi Lemak', category: 'rice',
+    catch: 'ココナッツが香るご飯のひと皿',
+    desc: 'ココナッツミルクとパンダンの葉で炊いたご飯に、甘辛いサンバル、カリッと揚げた小魚、ピーナッツ、ゆで卵、きゅうりを添えた料理です。ふんわり甘い香りのご飯と、サンバルの辛さ、小魚の歯ごたえを一緒に口に運ぶのが楽しい一皿です。',
+    ingredients: ['米', 'ココナッツミルク', 'パンダンの葉', 'サンバル', '小魚（イカンビリス）', 'ピーナッツ', '卵', 'きゅうり'],
+    spice: 2,
+    caution: 'ピーナッツ、魚、卵を含みます。サンバルにエビの発酵調味料（ブラチャン）が使われることが多く、甲殻類に注意が必要です。',
+    wiki: 'ナシレマッ',
+    photo: 'バナナの葉の上に盛られたナシレマ。ご飯、赤いサンバル、揚げた小魚、ピーナッツ、半分に切ったゆで卵、きゅうりが見える真上からの写真',
+  },
+  {
+    id: 'bak-kut-teh', name: 'バクテー', local: 'Bak Kut Teh（肉骨茶）', category: 'rice',
+    catch: '生薬が香る骨付き豚のスープ',
+    desc: '骨付きの豚肉を、八角やシナモンなどの香辛料、生薬、にんにくと一緒にじっくり煮込んだスープ料理です。名前に「茶」とありますが、スープにお茶は入りません。ほろりとほどける肉と、体が温まる香りが特徴で、ご飯と中国茶を添えて食べます。',
+    ingredients: ['骨付き豚肉', 'にんにく', '八角', 'シナモン', '生薬', '醤油'],
+    spice: 0,
+    caution: '豚肉を使う料理です。ムスリム向け（ハラル）の店では提供されません。',
+    wiki: '肉骨茶',
+    photo: '土鍋に入った黒っぽいスープのバクテー。骨付き肉と豆腐、横に白いご飯、揚げパン、小さな湯のみの中国茶が並ぶ写真',
+  },
+  {
+    id: 'satay', name: 'サテ', local: 'Satay', category: 'rice',
+    catch: '炭火で焼く甘辛い串焼き',
+    desc: 'ターメリックやレモングラスなどに漬け込んだ鶏肉や牛肉を串に刺し、炭火で香ばしく焼いた料理です。甘みとコクのあるピーナッツソースにつけ、きゅうりや玉ねぎ、米を固めたクトゥパッと一緒に食べます。焦げ目の香りが食欲をそそります。',
+    ingredients: ['鶏肉または牛肉', 'ターメリック', 'レモングラス', 'ピーナッツソース', 'クトゥパッ（固めた米）', 'きゅうり', '玉ねぎ'],
+    spice: 1,
+    caution: 'ソースにピーナッツを使います。',
+    wiki: 'サテ',
+    photo: '炭火のグリルの上で煙を上げて焼かれる串焼きのサテと、ピーナッツソースの小皿、四角いクトゥパッ、きゅうりのアップ写真',
+  },
+  {
+    id: 'rendang', name: 'ルンダン', local: 'Rendang', category: 'rice',
+    catch: 'スパイスでじっくり煮詰めた肉',
+    desc: '牛肉などをココナッツミルク、唐辛子、レモングラス、ガランガル（しょうがの仲間）などのスパイスと一緒に、汁気がほとんどなくなるまで煮詰めた料理です。濃厚で香ばしく、肉は繊維がほぐれるほどやわらか。お祝いの席でもよく出されます。',
+    ingredients: ['牛肉', 'ココナッツミルク', '唐辛子', 'レモングラス', 'ガランガル', '炒りココナッツ'],
+    spice: 2,
+    caution: '材料に特定の注意食材は少ないですが、店によって異なります。',
+    wiki: 'ルンダン',
+    photo: '濃い茶色に煮詰まった牛肉のルンダンを皿に盛り、ご飯やクトゥパッを添えた写真。肉の質感がわかる寄りのカット',
+  },
+  {
+    id: 'laksa', name: 'ラクサ', local: 'Laksa', category: 'noodle',
+    catch: '地域で味がまるで変わる麺',
+    desc: '米の麺を、スパイスの効いたスープで食べる麺料理の総称です。地域ごとにスープも具も大きく異なり、すっぱ辛いものから、ココナッツミルクでまろやかなものまでさまざま。旅先ごとに食べ比べるのがおすすめです。代表的な2つを比べてみます。',
+    ingredients: ['米の麺', '唐辛子', 'レモングラス', '魚またはエビ', 'ハーブ類'],
+    spice: 2,
+    caution: '魚介を使います。エビの調味料を使うことが多く、甲殻類に注意が必要です。',
+    compare: [
+      { title: 'ペナンのアッサムラクサ', text: '魚をほぐした濁ったスープに、タマリンド（アッサム）の酸味が効いた、すっぱ辛い味です。ミントやパイナップル、玉ねぎがのり、甘いエビのペーストをかけて食べます。' },
+      { title: 'サラワクラクサ', text: 'スパイスのペーストとココナッツミルクのスープに、細い米麺、エビ、裂いた鶏肉、細切りの卵焼きがのります。辛さの中にまろやかなコクがあり、ライムをしぼって食べます。' },
+    ],
+    wiki: 'ラクサ',
+    photo: '2杯を並べた比較写真。左はペナンのアッサムラクサ（茶色っぽいスープ、ミントと玉ねぎ）、右はサラワクラクサ（オレンジ色のスープ、エビと細切り卵）',
+  },
+  {
+    id: 'char-kway-teow', name: 'チャークイティオ', local: 'Char Kway Teow', category: 'noodle',
+    catch: '強火の香りをまとった炒め米麺',
+    desc: '平たい米の麺を、エビ、もやし、ニラ、卵などと一緒に、強火の中華鍋で一気に炒めた料理です。甘辛い醤油のコクに、鍋から移る香ばしい香りが重なります。麺はもちっとしていて、もやしのシャキッとした食感がアクセントになります。',
+    ingredients: ['平たい米の麺', 'エビ', 'もやし', 'ニラ', '卵', '醤油', '唐辛子ペースト'],
+    spice: 1,
+    caution: 'エビ（甲殻類）や貝を使うことがあります。豚の脂や中華ソーセージを使う店もあるので、気になる方はハラルの店を選びましょう。',
+    wiki: 'チャークイティオ',
+    photo: '炎が上がる中華鍋でチャークイティオを炒めている屋台の手元と、皿に盛られた焦げ色のついた平たい麺の写真',
+  },
+  {
+    id: 'roti-canai', name: 'ロティチャナイ', local: 'Roti Canai', category: 'snack',
+    catch: '外はパリッ、中はもちっの焼きパン',
+    desc: '小麦粉の生地を薄く伸ばして折りたたみ、鉄板で焼いたパンです。外側はパリッと、内側はもちっとした層になっていて、手でちぎって豆のカレー（ダール）や魚のカレーにつけて食べます。インド系ムスリムの食堂「ママック」の定番です。',
+    ingredients: ['小麦粉', '油またはギー', '塩', '添えもののカレー'],
+    spice: 1,
+    caution: '小麦を使います。卵を入れたロティ・テロールなどの種類もあります。',
+    wiki: null, // 専用記事が確認できていないためリンクなし
+    photo: '鉄板の上で生地を大きく薄く伸ばす職人の手元と、焼き上がったロティチャナイにダールカレーの小皿が添えられた写真',
+  },
+  {
+    id: 'cendol', name: 'チェンドル', local: 'Cendol', category: 'sweet',
+    catch: 'ヤシ砂糖とココナッツの冷たい甘味',
+    desc: 'かき氷に、ココナッツミルクと、ヤシ砂糖（グラ・ムラカ）のシロップをかけ、パンダンで緑色に色づけした米粉のゼリーをのせたデザートです。ゼリーのつるんとした食感と、黒糖のような深い甘さが楽しめます。小豆が入ることもあります。',
+    ingredients: ['かき氷', 'ココナッツミルク', 'グラ・ムラカ（ヤシ砂糖）', '米粉のゼリー', 'パンダン', '小豆'],
+    spice: 0,
+    caution: '特に注意の多い食材は使いませんが、トッピングは店によって異なります。',
+    wiki: 'チェンドル',
+    photo: 'ガラスの器に入ったチェンドル。白いココナッツミルク、茶色いヤシ砂糖のシロップ、緑色のゼリーの層が横から見える写真',
+  },
+  {
+    id: 'ais-kacang', name: 'アイスカチャン', local: 'Ais Kacang / ABC', category: 'sweet',
+    catch: '具だくさんのカラフルかき氷',
+    desc: 'かき氷の中に、小豆、スイートコーン、仙草ゼリー、ヤシの実などを入れ、赤や茶色のシロップと練乳をかけたデザートです。「ABC」とも呼ばれます。スプーンを入れるたびに違う食感が出てきて、暑い日の休憩にぴったりです。',
+    ingredients: ['かき氷', '小豆', 'スイートコーン', '仙草ゼリー', 'ヤシの実', 'シロップ', '練乳'],
+    spice: 0,
+    caution: '練乳（乳）を使います。ピーナッツがのることもあります。',
+    wiki: 'アイス・カチャン',
+    photo: '赤と茶色のシロップがかかった山盛りのアイスカチャン。てっぺんにコーンや小豆がのり、背景に屋台の明かりがぼけている写真',
+  },
+  {
+    id: 'teh-tarik', name: 'テタレ', local: 'Teh Tarik', category: 'sweet',
+    catch: '高く注いで泡立てるミルクティー',
+    desc: '濃く煮出した紅茶に練乳などを加え、二つのカップの間で高い位置から何度も注ぎ移して泡立てた飲み物です。空気を含んで口当たりがまろやかになり、表面にきめ細かい泡がのります。甘さはしっかりめで、ロティチャナイとよく合います。',
+    ingredients: ['紅茶', '練乳', 'エバミルク', '砂糖'],
+    spice: 0,
+    caution: '乳製品を使います。',
+    wiki: 'テータリック',
+    photo: '店員が片手のカップを高く上げ、もう一方のカップへ紅茶を長く引くように注いでいる瞬間の写真',
+  },
+];
+
+// 地域ごとの名物
+const REGIONS = [
+  {
+    name: 'ペナン', latin: 'PENANG',
+    text: '島の中心地ジョージタウンは、屋台料理の街として知られています。中華系、マレー系、インド系の屋台が並び、夜になると通りごとにぎわいます。',
+    famous: ['アッサムラクサ', 'チャークイティオ', 'ナシカンダー'],
+    photo: 'ジョージタウンの古い街並み（ショップハウス）の前に並ぶ夜の屋台と、行き交う人々の写真',
+  },
+  {
+    name: 'クアラルンプール', latin: 'KUALA LUMPUR',
+    text: '国内各地の料理が集まる首都です。ジャラン・アローのような屋台通りや、夜遅くまで開いているママック（インド系ムスリムの食堂）で、定番の料理を手軽に食べられます。',
+    famous: ['ナシレマ', 'ロティチャナイ', 'サテ', 'テタレ'],
+    photo: 'ネオンと提灯が並ぶクアラルンプールの屋台通りで、路上のテーブルに人が集まる夜の写真',
+  },
+  {
+    name: 'マラッカ', latin: 'MELAKA',
+    text: 'ニョニャ（プラナカン）文化が色濃く残る古い港町です。中華料理とマレー料理の調味料を合わせたニョニャ料理の店が多く、甘味の店も見つかります。',
+    famous: ['ニョニャ料理', 'チキンライスボール', 'チェンドル'],
+    photo: 'マラッカの赤い建物や川沿いの景色と、ニョニャ料理の色鮮やかな皿を組み合わせた写真',
+  },
+  {
+    name: 'サラワク', latin: 'SARAWAK',
+    text: 'ボルネオ島にある州で、半島部とは少し違う食文化があります。朝ごはんにサラワクラクサを食べる人も多く、地元ならではの麺や野菜料理が楽しめます。',
+    famous: ['サラワクラクサ', 'コロミー（汁なしのちぢれ麺）', 'ミディン（シダの新芽の炒め物）'],
+    photo: 'クチンの朝の食堂で湯気を立てるサラワクラクサの器と、ライムを添えたテーブルの写真',
+  },
+];
+
+// 辛さの伝え方
+const PHRASES = [
+  { ml: 'Tak nak pedas', kana: 'タッ ナッ プダス', ja: '辛くしないでください' },
+  { ml: 'Kurang pedas', kana: 'クラン プダス', ja: '辛さ控えめでお願いします' },
+  { ml: 'Pedas sikit', kana: 'プダス スィキッ', ja: '少しだけ辛くしてください' },
+  { ml: 'Sambal asing', kana: 'サンバル アシン', ja: 'サンバルは別にしてください' },
+  { ml: 'Kurang manis', kana: 'クラン マニス', ja: '（飲み物を）甘さ控えめで' },
+];
+
+// おすすめ記事（ここにないURLは追加しない）
+const ARTICLES = [
+  { site: 'All About', title: 'マレー料理の代表メニュー', url: 'https://allabout.co.jp/gm/gc/393506/',
+    text: 'マレー系の代表的な料理を取り上げた記事です。料理名の予習の入り口に。' },
+  { site: 'All About', title: 'ラクサの種類とレシピ', url: 'https://allabout.co.jp/gm/gc/443946',
+    text: 'ラクサの種類と作り方を扱った記事です。地域ごとの違いを知りたい方に。' },
+  { site: 'All About', title: 'マレーシア流の食事の楽しみ方', url: 'https://allabout.co.jp/gm/gc/393513',
+    text: 'マレーシアでの食事の楽しみ方がテーマの記事です。旅の前の心構えに。' },
+  { site: 'まっぷるトラベルガイド', title: 'マレー系の食べ物', url: 'https://www.mapple.net/global/column/c_malaysia/malaysian-foods/',
+    text: 'マレー系の食べ物を紹介する旅行ガイドのコラムです。旅の計画と一緒に。' },
+];
+
+// おすすめ書籍（購入先URLは仮で '#'）
+const BOOKS = [
+  { title: '食べたい、会いたい、マレーシア 多彩な人々がそれぞれ豊かに暮らす国', short: '食べたい、会いたい、\nマレーシア',
+    author: '古川音', publisher: 'サウザンブックス社', year: 2026, isbn: '978-4-909125-75-0',
+    text: '書名のとおり、マレーシアの食と、そこで暮らす多様な人々の両方に目を向けた一冊です。',
+    forWhom: '料理の向こうにある、人や暮らしにも興味がある方', buy: '#' },
+  { title: 'マレーシア 地元で愛される名物食堂', short: 'マレーシア\n地元で愛される名物食堂',
+    author: '古川音', publisher: 'ダイヤモンド・ビッグ社', year: 2019, isbn: '',
+    text: 'マレーシアの、地元の人たちに親しまれている食堂をテーマにした本です。',
+    forWhom: '旅先で、観光客向けではない地元の食堂に入ってみたい方', buy: '#' },
+  { title: 'マレーシアのおいしい家庭料理', short: 'マレーシアの\nおいしい家庭料理',
+    author: '馬来風光美食 エレン', publisher: 'マイナビ', year: 2015, isbn: '978-4-8399-5553-3',
+    text: 'マレーシアの家庭料理をテーマにした料理の本です。',
+    forWhom: '旅で食べた味を、帰ってから家で作ってみたい方', buy: '#' },
+];
+
+// よくある質問
+const FAQS = [
+  { q: '辛いものが苦手でも楽しめますか？',
+    a: '楽しめます。サンバル（唐辛子の調味料）は小皿で別に添えられることが多く、自分で量を調整できます。バクテー、ロティチャナイ（カレーは少しだけつける）、チェンドルやテタレなど、辛くない料理もたくさんあります。注文時に「Tak nak pedas（辛くしないで）」と伝えるのもおすすめです。' },
+  { q: 'ハラルの料理はどうやって見分けますか？',
+    a: 'マレーシアではムスリム（イスラム教徒）が多く、ハラルの店がたくさんあります。ハラル認証のマークを掲げている店や、ムスリムの店員が調理している屋台は一つの目安になります。一方、中華系の店では豚肉を扱うことがあるので、気になる方は店の表示を確認したり、店員に聞いたりしましょう。' },
+  { q: 'ベジタリアンでも食べられるものはありますか？',
+    a: 'インド系のベジタリアン食堂や、中華系の精進料理（素食）の店があり、選択肢は比較的多いです。ただし、サンバルにエビの発酵調味料が入っていたり、スープに魚のだしが使われていたりすることがあります。厳格に避けたい場合は、注文時に確認するのが安心です。' },
+  { q: '屋台では現金が必要ですか？',
+    a: '現金のみの屋台もまだ多いので、少額の紙幣や硬貨を用意しておくと安心です。QRコード決済に対応する店も増えていますが、旅行者が使えるかどうかは決済サービスによって異なります。' },
+  { q: 'チップは必要ですか？',
+    a: '屋台や食堂では、基本的にチップは必要ありません。レストランでは、サービス料があらかじめ会計に含まれていることがあります。レシートの内訳を見てみましょう。' },
+];
+
+/* =========================================================
+   表示処理
+   ========================================================= */
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const catLabel = (id) => (CATEGORIES.find((c) => c.id === id) || {}).label || '';
+const newTab = '<span class="sr-only">（新しいタブで開きます）</span>';
+
+function chiliSvg(on) {
+  return '<svg class="chili ' + (on ? 'on' : 'off') + '" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M6 9c-2 5 1 12 8 13 2 .3 2-1 .5-1.8C10 18 9 13 10 10z" stroke-width="1.6" stroke-linejoin="round"/>' +
+    '<path class="stem" d="M8 9.5c.5-2 2-3 4-3M12 6.5c.5-2 2-3 3.5-3" stroke-width="1.8" stroke-linecap="round"/></svg>';
+}
+
+function spiceHtml(level) {
+  let icons = '';
+  for (let i = 1; i <= 3; i++) icons += chiliSvg(i <= level);
+  return '<p class="spice"><span class="chilies">' + icons + '</span>' +
+    '<span>辛さ ' + level + '/3：' + SPICE_LABELS[level] + '</span></p>';
+}
+
+function dishHtml(d, index) {
+  const wiki = d.wiki
+    ? '<a href="' + WIKI_BASE + encodeURIComponent(d.wiki) + '" target="_blank" rel="noopener noreferrer" class="ext">Wikipediaで詳しく見る' + newTab + '</a>'
+    : '<span class="none">Wikipediaの専用記事は確認中です</span>';
+  const compare = d.compare
+    ? '<div class="compare">' + d.compare.map((c) => '<div><b>' + esc(c.title) + '</b>' + esc(c.text) + '</div>').join('') + '</div>'
+    : '';
+  return '<li class="dish" id="dish-' + esc(d.id) + '" style="animation-delay:' + (index * 50) + 'ms">' +
+    '<div class="ph" role="img" aria-label="写真の仮枠：' + esc(d.photo) + '"><span aria-hidden="true">' + esc(d.photo) + '</span></div>' +
+    '<div class="dish-body">' +
+      '<div class="dish-top"><span class="cat-tag cat-' + esc(d.category) + '">' + esc(catLabel(d.category)) + '</span></div>' +
+      '<h3>' + esc(d.name) + '<span class="local" lang="ms">' + esc(d.local) + '</span></h3>' +
+      '<p><span class="catch">' + esc(d.catch) + '</span></p>' +
+      '<p class="desc">' + esc(d.desc) + '</p>' +
+      compare +
+      spiceHtml(d.spice) +
+      '<dl class="dl"><dt>主な材料</dt><dd>' + d.ingredients.map(esc).join('、') + '</dd></dl>' +
+      (d.caution ? '<p class="caution"><b>注意点</b>　' + esc(d.caution) + '</p>' : '') +
+      '<p class="dish-foot">' + wiki + '</p>' +
+    '</div></li>';
+}
+
+// 絞り込み
+let current = 'all';
+function renderFilters() {
+  const all = [{ id: 'all', label: 'すべて' }].concat(CATEGORIES);
+  document.getElementById('filters').innerHTML = all.map((c) => {
+    const n = c.id === 'all' ? DISHES.length : DISHES.filter((d) => d.category === c.id).length;
+    return '<button type="button" class="filter" data-cat="' + c.id + '" aria-pressed="' + (c.id === current) + '">' +
+      esc(c.label) + '<span class="n">' + n + '</span></button>';
+  }).join('');
+}
+function renderDishes() {
+  const list = current === 'all' ? DISHES : DISHES.filter((d) => d.category === current);
+  document.getElementById('dish-grid').innerHTML = list.map(dishHtml).join('');
+  const label = current === 'all' ? 'すべての料理' : '「' + catLabel(current) + '」';
+  document.getElementById('result-note').textContent = label + 'を' + list.length + '品表示しています。';
+}
+document.getElementById('filters').addEventListener('click', (e) => {
+  const btn = e.target.closest('.filter');
+  if (!btn) return;
+  current = btn.dataset.cat;
+  document.querySelectorAll('.filter').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === current)));
+  renderDishes();
+});
+
+function renderRegions() {
+  document.getElementById('region-grid').innerHTML = REGIONS.map((r) =>
+    '<article class="region">' +
+      '<div class="ph ph-dark" role="img" aria-label="写真の仮枠：' + esc(r.photo) + '"><span aria-hidden="true">' + esc(r.photo) + '</span></div>' +
+      '<div class="region-body">' +
+        '<h3>' + esc(r.name) + '<span class="latin">' + esc(r.latin) + '</span></h3>' +
+        '<p>' + esc(r.text) + '</p>' +
+        '<ul class="famous" aria-label="' + esc(r.name) + 'の名物">' + r.famous.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>' +
+      '</div></article>'
+  ).join('');
+}
+
+function renderPhrases() {
+  document.getElementById('phrases').innerHTML = PHRASES.map((p) =>
+    '<tr><td><span class="ml" lang="ms">' + esc(p.ml) + '</span><span class="kana">' + esc(p.kana) + '</span></td><td>' + esc(p.ja) + '</td></tr>'
+  ).join('');
+}
+
+function renderArticles() {
+  document.getElementById('article-grid').innerHTML = ARTICLES.map((a) =>
+    '<li><a class="link-card" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="site">' + esc(a.site) + '</span>' +
+      '<span class="ttl">' + esc(a.title) + '</span>' +
+      '<span class="txt">' + esc(a.text) + '</span>' +
+      '<span class="go ext">記事を読む' + newTab + '</span>' +
+    '</a></li>'
+  ).join('');
+}
+
+function renderBooks() {
+  document.getElementById('book-grid').innerHTML = BOOKS.map((b) => {
+    const buy = b.buy === '#'
+      ? '<a href="#" aria-disabled="true" onclick="return false;">購入先リンク（準備中）</a>'
+      : '<a href="' + esc(b.buy) + '" target="_blank" rel="noopener noreferrer" class="ext">購入先を見る' + newTab + '</a>';
+    return '<li class="book">' +
+      '<div class="book-cover" aria-hidden="true"><span>' + esc(b.short).replace(/\n/g, '<br>') + '</span></div>' +
+      '<div class="book-body">' +
+        '<h4>『' + esc(b.title) + '』</h4>' +
+        '<p class="meta">' + esc(b.author) + '／' + esc(b.publisher) + '／' + b.year + '年' + (b.isbn ? '<br>ISBN ' + esc(b.isbn) : '') + '</p>' +
+        '<p class="txt">' + esc(b.text) + '</p>' +
+        '<p class="for"><b>こんな人におすすめ：</b>' + esc(b.forWhom) + '</p>' +
+        '<p class="buy">' + buy + '</p>' +
+      '</div></li>';
+  }).join('');
+}
+
+function renderFaq() {
+  document.getElementById('faq-list').innerHTML = FAQS.map((f) =>
+    '<details><summary>' + esc(f.q) + '</summary><p class="a">' + esc(f.a) + '</p></details>'
+  ).join('');
+}
+
+// 飾り：電球の列と、流れる料理名
+function renderDecor() {
+  let s = '<path d="M0 10 Q 150 60 300 18 T 600 18 T 900 18 T 1200 12" stroke="rgba(255,255,255,.35)" stroke-width="1.5" fill="none"/>';
+  for (let i = 0; i < 24; i++) {
+    const x = 25 + i * 50;
+    const t = (x % 300) / 300;
+    const y = 18 + Math.sin(t * Math.PI) * 18 + 6;
+    s += '<circle class="bulb" cx="' + x + '" cy="' + y.toFixed(1) + '" r="5"/>';
+  }
+  document.getElementById('lights-svg').innerHTML = s;
+  const words = DISHES.map((d) => d.local.split(' /')[0].split('（')[0]);
+  const row = words.map((w) => '<span>' + esc(w) + '</span>').join('');
+  document.getElementById('marquee').innerHTML = row + row;
+}
+
+renderDecor();
+renderFilters();
+renderDishes();
+renderRegions();
+renderPhrases();
+renderArticles();
+renderBooks();
+renderFaq();
+</script>
+</body>
+</html>

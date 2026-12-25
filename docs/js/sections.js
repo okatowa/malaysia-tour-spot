@@ -8,7 +8,7 @@ MTS.SECTIONS = [
   { id: 'planner', ready: true, href: 'planner.html', title: 'AIルート提案', ml: 'Perancang Laluan',
     desc: '日数と行きたい州を選ぶだけで、移動と季節まで考えた周り方をAIが3案提案します。',
     icon: '<circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"></path>' },
-  { id: 'food', title: '食べ物紹介', ml: 'Makanan',
+  { id: 'food', ready: true, href: 'food.html', title: '食べ物紹介', ml: 'Makanan',
     desc: 'ナシレマ、ラクサ、ロティチャナイ。屋台の定番から州ごとの名物まで。',
     icon: '<path d="M4 11h16a8 8 0 0 1-16 0z"></path><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"></path>' },
   { id: 'map', title: 'マレーシア全体地図', ml: 'Peta Malaysia',
