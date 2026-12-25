@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キャンパス・マレーシア｜マレーシアの大学20校をくらべる</title>
+<meta name="description" content="マレーシアの公立・私立・海外大学分校あわせて20校を、得意分野・所在地・QS World University Rankings 2027 の順位で紹介。最大3校を比較できます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="キャンパス・マレーシア">
+<meta property="og:title" content="キャンパス・マレーシア｜マレーシアの大学20校をくらべる">
+<meta property="og:description" content="公立・私立・海外大学分校の20校を、得意分野やエリアで探して比較できます。">
+<meta property="og:url" content="https://okatowa.github.io/malaysia-tour-spot/university.html">
+<meta property="og:image" content="https://okatowa.github.io/malaysia-tour-spot/img/ogp-university.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1B3A6B">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* 配色：メイン＝進学情報誌の紺 / アクセント＝南国の日差しのオレンジ / 背景＝明るい紙の白 */
+:root {
+  --navy: #1B3A6B;         /* メイン */
+  --navy-2: #284E8A;
+  --sun: #E8772E;          /* アクセント（装飾用） */
+  --sun-text: #A9480F;     /* アクセントの文字用 */
+  --paper: #F6F8FB;        /* 背景 */
+  --paper-2: #E9EFF7;
+  --public: #1B6B4F; --private: #1B3A6B; --branch: #8E4210;
+  --ink: #18202B; --ink-soft: #46505E; --line: #D6DEEA; --radius: 16px;
+  --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", sans-serif;
+  --latin: "Nunito", "Zen Maru Gothic", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; font-family: var(--font); font-weight: 500; color: var(--ink); background: var(--paper); line-height: 1.8; font-size: 16px; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+a { color: var(--navy-2); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--sun-text); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, h4 { line-height: 1.4; margin: 0; font-weight: 900; }
+p { margin: 0; }
+button, input, select { font-family: inherit; font-size: 16px; }
+.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+.latin { font-family: var(--latin); letter-spacing: .03em; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--sun); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700; }
+.skip:focus { top: 12px; }
+.ext::after { content: "↗"; margin-left: 3px; font-size: .9em; }
+[hidden] { display: none !important; }
+
+/* ヘッダー */
+.site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; align-items: center; gap: 10px; min-height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); font-weight: 900; flex: none; }
+.brand svg { width: 34px; height: 34px; }
+.brand span { line-height: 1.2; white-space: nowrap; }
+.brand small { display: block; font-size: 11px; color: var(--sun-text); font-weight: 800; }
+.nav { margin-left: auto; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; padding: 0 10px; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; border-radius: 999px; }
+.nav a:hover { background: var(--paper-2); }
+@media (max-width: 719px) { .nav .hide-sp { display: none; } }
+@media (max-width: 479px) { .nav .hide-xs { display: none; } .brand span { font-size: 15px; } .nav a { padding: 0 8px; } }
+
+/* ファーストビュー */
+.hero { background: linear-gradient(180deg, #fff 0%, var(--paper) 100%); padding: 36px 0 48px; position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; right: -120px; top: -120px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(232, 119, 46, .22), transparent 70%); }
+.hero-grid { display: grid; gap: 26px; align-items: center; position: relative; }
+@media (min-width: 880px) { .hero-grid { grid-template-columns: 1.05fr .95fr; } .hero { padding: 56px 0 64px; } }
+.issue { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.issue b { background: var(--navy); color: #fff; font-family: var(--latin); padding: 2px 10px; border-radius: 6px; letter-spacing: .08em; }
+.hero h1 { font-size: clamp(28px, 8vw, 62px); text-wrap: balance; color: var(--navy); margin: 12px 0 6px; letter-spacing: .02em; }
+.hero h1 small { display: block; font-size: .32em; color: var(--sun-text); letter-spacing: .08em; }
+.hero .lead { color: var(--ink-soft); max-width: 32em; }
+.stats { display: flex; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; flex-wrap: wrap; }
+.stats li { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 6px 14px; font-size: 13px; color: var(--ink-soft); }
+.stats b { font-family: var(--latin); font-size: 20px; color: var(--navy); margin-right: 4px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 900; text-decoration: none; cursor: pointer; border: 2px solid transparent; font-size: 15px; }
+.btn-main { background: var(--sun); color: #1E1206; border-color: var(--sun); min-height: 50px; padding: 0 28px; font-size: 16px; margin-top: 22px; }
+.btn-main:hover { filter: brightness(1.05); }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-line { background: #fff; color: var(--navy); border-color: var(--navy); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+.ph { position: relative; display: grid; place-items: center; text-align: center; aspect-ratio: 16 / 10; border-radius: var(--radius); padding: 18px; font-size: 13px; line-height: 1.6; color: var(--ink-soft);
+  background: repeating-linear-gradient(-45deg, rgba(27, 58, 107, .06) 0 12px, transparent 12px 24px), #fff; border: 2px dashed #A9B8CF; }
+.ph::before { content: "PHOTO"; position: absolute; top: 10px; left: 12px; font-family: var(--latin); font-weight: 900; font-size: 11px; letter-spacing: .2em; color: var(--navy-2); }
+
+/* セクション共通 */
+section { padding: 60px 0; }
+.alt { background: #fff; border-block: 1px solid var(--line); }
+.sec-head { margin-bottom: 24px; }
+.sec-no { font-family: var(--latin); font-weight: 900; font-size: 13px; letter-spacing: .18em; color: var(--sun-text); }
+.sec-head h2 { font-size: clamp(25px, 6vw, 34px); color: var(--navy); margin-top: 4px; }
+.sec-head p { color: var(--ink-soft); margin-top: 8px; max-width: 42em; }
+
+/* 区分の色 */
+.type { display: inline-block; font-size: 12px; font-weight: 900; color: #fff; padding: 1px 10px; border-radius: 999px; }
+.type.public { background: var(--public); }
+.type.private { background: var(--private); }
+.type.branch { background: var(--branch); }
+
+/* 基礎知識 */
+.basics { display: grid; gap: 16px; list-style: none; padding: 0; margin: 0; }
+@media (min-width: 820px) { .basics { grid-template-columns: repeat(3, 1fr); } }
+.basic { background: var(--paper); border-radius: var(--radius); padding: 18px; border-top: 6px solid; }
+.basic.public { border-color: var(--public); }
+.basic.private { border-color: var(--private); }
+.basic.branch { border-color: var(--branch); }
+.basic h3 { font-size: 20px; display: flex; align-items: center; gap: 10px; }
+.basic p { margin-top: 8px; font-size: 15px; }
+.basic .count { font-family: var(--latin); font-size: 14px; color: var(--ink-soft); font-weight: 800; }
+
+/* 絞り込み */
+.tools { background: #fff; border: 2px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 14px; }
+.tools-row { display: grid; gap: 12px; }
+@media (min-width: 720px) { .tools-row { grid-template-columns: 1.4fr 1fr 1fr 1fr; align-items: end; } }
+.field label, .field legend { display: block; font-size: 13px; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
+.field input, .field select { width: 100%; min-height: 44px; border: 2px solid var(--line); border-radius: 10px; padding: 0 12px; background: #fff; color: var(--ink); }
+.field input:focus, .field select:focus { border-color: var(--navy-2); outline: none; box-shadow: 0 0 0 3px rgba(40, 78, 138, .25); }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; font-size: 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.result-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 18px 0 12px; }
+.result-bar p { font-weight: 700; color: var(--ink-soft); }
+.result-bar p b { color: var(--navy); font-family: var(--latin); font-size: 20px; }
+.empty { text-align: center; background: #fff; border: 2px dashed var(--line); border-radius: var(--radius); padding: 32px 16px; }
+.empty p { margin-bottom: 14px; }
+
+/* 大学カード */
+.uni-grid { display: grid; gap: 16px; list-style: none; padding: 0; margin: 0; }
+@media (min-width: 680px) { .uni-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .uni-grid { grid-template-columns: repeat(3, 1fr); } }
+.uni { background: #fff; border: 2px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; transition: border-color .15s ease, box-shadow .15s ease; }
+.uni:hover { border-color: #A9B8CF; box-shadow: 0 8px 20px rgba(27, 58, 107, .08); }
+.uni.in-compare { border-color: var(--sun); }
+.uni-top { display: flex; gap: 12px; padding: 16px 16px 0; align-items: flex-start; }
+.mono { flex: none; width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; color: #fff; font-family: var(--latin); font-weight: 900; letter-spacing: .02em; position: relative; overflow: hidden; }
+.mono::after { content: ""; position: absolute; inset: auto -10px -18px auto; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .16); }
+.mono.public { background: var(--public); }
+.mono.private { background: var(--private); }
+.mono.branch { background: var(--branch); }
+.uni h3 { font-size: 18px; color: var(--ink); }
+.uni .en { display: block; font-family: var(--latin); font-size: 12px; color: var(--ink-soft); font-weight: 700; }
+.uni-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+.uni-body { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.rank { display: flex; align-items: baseline; gap: 8px; background: var(--paper); border-radius: 10px; padding: 6px 12px; font-size: 13px; }
+.rank b { font-family: var(--latin); font-size: 20px; color: var(--navy); }
+.rank .src { color: var(--ink-soft); font-size: 12px; }
+.rank.none b { font-size: 14px; font-family: var(--font); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 13px; font-weight: 700; padding: 0 10px; min-height: 30px; display: inline-flex; align-items: center; border-radius: 999px; background: #FFF1E6; color: #7A3509; border: 1px solid #F3C9A6; cursor: pointer; }
+.tag:hover { border-color: var(--sun-text); }
+.feature { font-size: 15px; }
+.fit { font-size: 14px; background: #EEF5F1; border-radius: 10px; padding: 8px 12px; color: #1E3D30; }
+.fit b { color: var(--public); }
+.achv { font-size: 13px; border-left: 4px solid var(--sun); padding: 4px 10px; background: #FFF8F1; border-radius: 0 8px 8px 0; }
+.achv b { color: var(--sun-text); display: block; font-size: 12px; }
+.uni-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+.uni-actions .btn { flex: 1 1 auto; min-width: 0; padding: 0 14px; font-size: 14px; }
+.cmp-btn[aria-pressed="true"] { background: var(--sun); border-color: var(--sun); color: #1E1206; }
+
+/* 比較 */
+.cmp-tray { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--navy); color: #fff; padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); transform: translateY(110%); transition: transform .2s ease; }
+.cmp-tray.show { transform: none; }
+.cmp-tray .wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: space-between; }
+.cmp-tray p { font-weight: 700; font-size: 14px; }
+.cmp-tray .btn { min-height: 44px; }
+.cmp-empty { background: #fff; border: 2px dashed var(--line); border-radius: var(--radius); padding: 24px; text-align: center; color: var(--ink-soft); }
+.cmp-table-wrap { overflow-x: auto; border-radius: var(--radius); border: 2px solid var(--line); background: #fff; }
+table.cmp { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
+.cmp th, .cmp td { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.cmp thead th { background: var(--paper); font-size: 15px; }
+.cmp tbody th { width: 130px; color: var(--navy); background: var(--paper); font-size: 13px; }
+.cmp .remove { display: inline-flex; margin-top: 6px; font-size: 13px; min-height: 36px; padding: 0 12px; }
+.cmp-cards { display: none; }
+@media (max-width: 679px) {
+  .cmp-table-wrap { display: none; }
+  .cmp-cards { display: grid; gap: 12px; }
+  .cmp-row { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .cmp-row h3 { font-size: 14px; color: var(--navy); margin-bottom: 6px; }
+  .cmp-row dl { margin: 0; display: grid; gap: 8px; }
+  .cmp-row dl div { display: grid; grid-template-columns: 4.4em 1fr; gap: 8px; }
+  .cmp-row dt { font-family: var(--latin); font-weight: 900; font-size: 13px; color: #fff; background: var(--navy-2); border-radius: 8px; text-align: center; padding: 2px 4px; height: fit-content; }
+  .cmp-row dd { margin: 0; font-size: 14px; }
+  .cmp-heads { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cmp-heads span { display: inline-flex; gap: 6px; align-items: center; background: #fff; border: 2px solid var(--line); border-radius: 999px; padding: 4px 6px 4px 12px; font-size: 14px; font-weight: 700; }
+  .cmp-heads button { min-height: 36px; min-width: 36px; border-radius: 50%; border: 0; background: var(--paper-2); cursor: pointer; }
+}
+
+/* エリア */
+.areas { display: grid; gap: 14px; list-style: none; padding: 0; margin: 0; }
+@media (min-width: 680px) { .areas { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .areas { grid-template-columns: repeat(3, 1fr); } }
+.area { background: var(--paper); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.area h3 { font-size: 19px; color: var(--navy); display: flex; justify-content: space-between; align-items: baseline; }
+.area h3 span { font-size: 13px; color: var(--ink-soft); font-family: var(--latin); }
+.area p { font-size: 14px; color: var(--ink-soft); }
+.area ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.area li button { min-height: 36px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; padding: 0 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--ink); }
+.area li button:hover { border-color: var(--navy-2); }
+.area .btn { align-self: flex-start; margin-top: auto; }
+
+/* チェックリスト */
+.checks { display: grid; gap: 12px; list-style: none; padding: 0; margin: 0; }
+.check { background: #fff; border: 2px solid var(--line); border-radius: 14px; }
+.check label { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 14px 16px; cursor: pointer; align-items: start; }
+.check input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--public); }
+.check b { display: block; font-size: 17px; color: var(--navy); }
+.check span { font-size: 14px; color: var(--ink-soft); }
+.check:has(input:checked) { border-color: var(--public); background: #F3FAF6; }
+.check-progress { margin-top: 12px; font-weight: 700; color: var(--public); }
+
+/* FAQ */
+.faq { display: grid; gap: 10px; max-width: 820px; }
+.faq details { background: #fff; border: 2px solid var(--line); border-radius: 14px; }
+.faq summary { cursor: pointer; list-style: none; padding: 14px 48px 14px 16px; font-weight: 700; position: relative; min-height: 44px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "Q."; font-family: var(--latin); font-weight: 900; color: var(--sun-text); margin-right: 8px; }
+.faq summary::after { content: ""; position: absolute; right: 18px; top: 50%; width: 9px; height: 9px; border-right: 3px solid var(--navy); border-bottom: 3px solid var(--navy); transform: translateY(-70%) rotate(45deg); }
+.faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.faq .a { padding: 0 16px 16px 40px; color: var(--ink-soft); font-size: 15px; }
+
+/* 出典 */
+.sources { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.sources li { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 14px; }
+.sources b { color: var(--navy); }
+.updated { margin-top: 14px; font-weight: 700; }
+.notice { margin-top: 14px; background: #FFF8F1; border: 2px solid #F3C9A6; border-radius: 12px; padding: 12px 16px; font-size: 14px; }
+
+/* 詳細ダイアログ */
+dialog.detail { border: 0; padding: 0; width: min(720px, 100% - 20px); max-height: calc(100vh - 40px); border-radius: 20px; color: var(--ink); box-shadow: 0 24px 60px rgba(0, 0, 0, .3); }
+dialog.detail::backdrop { background: rgba(24, 32, 43, .55); }
+.detail-inner { padding: 20px; }
+.detail-head { display: flex; gap: 12px; align-items: flex-start; }
+.detail-head h2 { font-size: 22px; color: var(--navy); }
+.detail-close { margin-left: auto; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line); background: #fff; cursor: pointer; display: grid; place-items: center; }
+.detail .ph { margin: 16px 0; }
+.detail dl { margin: 0; display: grid; gap: 0; }
+.detail dl div { display: grid; grid-template-columns: 8em 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.detail dt { font-weight: 900; color: var(--navy); font-size: 14px; }
+.detail dd { margin: 0; font-size: 15px; }
+@media (max-width: 479px) { .detail dl div { grid-template-columns: 1fr; gap: 2px; } }
+.detail .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+/* フッター */
+.site-footer { background: var(--navy); color: #DCE4F0; padding: 36px 0 90px; font-size: 14px; }
+.site-footer a { color: #FFD3B0; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; padding: 0; margin: 12px 0; }
+.disclaimer { margin-top: 12px; background: rgba(255, 255, 255, .08); border-radius: 10px; padding: 10px 14px; font-weight: 700; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="キャンパス・マレーシア ページの先頭へ">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#1B3A6B"/><path d="M8 17l12-6 12 6-12 6z" fill="#E8772E"/><path d="M13 20v6c4 3 10 3 14 0v-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>キャンパス・マレーシア<small class="latin">CAMPUS MALAYSIA</small></span>
+    </a>
+    <nav class="nav" aria-label="ページ内メニュー">
+      <a href="#list" class="hide-xs">大学一覧</a>
+      <a href="#compare" class="hide-sp">比較</a>
+      <a href="#areas" class="hide-sp">エリア</a>
+      <a href="index.html">ホームへ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 1. ファーストビュー -->
+  <div class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="issue"><b>GUIDE</b>マレーシア留学の大学ガイド</p>
+        <h1>キャンパス・マレーシア<small>マレーシアの大学20校を、くらべて選ぶ</small></h1>
+        <p class="lead">公立・私立・海外大学分校の20校を、得意分野やエリアから探せます。気になる大学は最大3校まで並べてくらべ、公式サイトで詳しく調べてみましょう。</p>
+        <ul class="stats" id="stats"></ul>
+        <a class="btn btn-main" href="#list">大学を探す
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="ph" role="img" aria-label="写真の仮枠：緑の芝生と青空の下、マレーシアの大学キャンパスを歩く学生たち">
+        <span aria-hidden="true">青空と芝生のあるキャンパスで、さまざまな国の学生が歩いている様子（大学名や校章が写り込まないもの）</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 基礎知識 -->
+  <section id="basics" class="alt" aria-labelledby="basics-title">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-no">01 BASICS</p><h2 id="basics-title">マレーシアの大学の基礎知識</h2>
+        <p>マレーシアの大学は、大きく3つに分けられます。区分によって、雰囲気や学び方に違いがあります。</p></div>
+      <ul class="basics" id="basics-list"></ul>
+    </div>
+  </section>
+
+  <!-- 3. 大学一覧 -->
+  <section id="list" aria-labelledby="list-title">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-no">02 UNIVERSITIES</p><h2 id="list-title">大学一覧</h2>
+        <p>カードを押すと、詳しい情報が開きます。得意分野のタグを押すと、その分野で絞り込めます。</p></div>
+
+      <div class="tools" role="search" aria-label="大学を探す">
+        <div class="tools-row">
+          <div class="field"><label for="q">大学名・略称で検索</label><input id="q" type="search" placeholder="例：マラヤ、UTM、Monash" autocomplete="off"></div>
+          <div class="field"><label for="f-area">エリア</label><select id="f-area"></select></div>
+          <div class="field"><label for="f-field">分野</label><select id="f-field"></select></div>
+          <div class="field"><label for="sort">並べ替え</label><select id="sort"><option value="kana">五十音順</option><option value="qs">QS順位順</option></select></div>
+        </div>
+        <fieldset class="field"><legend>区分</legend><div class="seg" id="f-type"></div></fieldset>
+      </div>
+
+      <div class="result-bar"><p id="count" aria-live="polite"></p><button type="button" class="btn btn-line" id="reset-top">条件をリセット</button></div>
+      <ul class="uni-grid" id="uni-grid"></ul>
+      <div class="empty" id="empty" hidden><p>条件に合う大学が見つかりませんでした。</p><button type="button" class="btn btn-navy" id="reset">条件を解除する</button></div>
+      <p class="notice">ランキングは <b>QS World University Rankings 2027</b> の順位です。順位は評価のひとつの目安で、大学の良し悪しを決めるものではありません。海外大学分校には順位を表示していません（大学全体の順位のため、分校の評価とは異なる場合があります）。</p>
+    </div>
+  </section>
+
+  <!-- 4. 比較表 -->
+  <section id="compare" class="alt" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-no">03 COMPARE</p><h2 id="compare-title">比較表</h2>
+        <p>一覧の「比較に追加」を押すと、最大3校まで並べてくらべられます。</p></div>
+      <div id="compare-body"></div>
+    </div>
+  </section>
+
+  <!-- 5. エリア別 -->
+  <section id="areas" aria-labelledby="areas-title">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-no">04 AREAS</p><h2 id="areas-title">エリア別に見る</h2>
+        <p>暮らす街の雰囲気も、大学選びの大切なポイントです。</p></div>
+      <ul class="areas" id="area-list"></ul>
+    </div>
+  </section>
+
+  <!-- 6. チェックリスト -->
+  <section id="checklist" class="alt" aria-labelledby="check-title">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-no">05 CHECKLIST</p><h2 id="check-title">大学選びのチェックリスト</h2>
+        <p>気になる大学の公式サイトで、次の5つを確かめてみましょう。確認できたらチェックを入れてください。</p></div>
+      <ul class="checks" id="checks"></ul>
+      <p class="check-progress" id="check-progress" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-no">06 FAQ</p><h2 id="faq-title">よくある質問</h2></div>
+      <div class="faq" id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- 8. 出典と更新日 -->
+  <section id="sources" class="alt" aria-labelledby="src-title">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-no">07 SOURCES</p><h2 id="src-title">出典と更新日</h2></div>
+      <ul class="sources" id="source-list"></ul>
+      <p class="updated" id="updated"></p>
+      <p class="notice">学費、入学条件、奨学金、出願時期などは毎年変わります。最新情報は各大学の公式サイトでご確認ください。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="font-weight:900;color:#fff;font-size:17px">キャンパス・マレーシア</p>
+    <ul class="foot-nav">
+      <li><a href="#basics">基礎知識</a></li><li><a href="#list">大学一覧</a></li><li><a href="#compare">比較表</a></li>
+      <li><a href="#areas">エリア別</a></li><li><a href="#checklist">チェックリスト</a></li><li><a href="#faq">よくある質問</a></li>
+      <li><a href="index.html">Malaysia Tour Spot ホーム</a></li>
+    </ul>
+    <p class="disclaimer">このサイトは、各大学とは関係のない紹介サイトです。大学のロゴや校章は使用していません。</p>
+    <p style="margin-top:10px;font-size:12px">写真は準備中です。</p>
+  </div>
+</footer>
+
+<!-- 比較トレイ -->
+<div class="cmp-tray" id="cmp-tray" aria-live="polite">
+  <div class="wrap"><p id="tray-text"></p><a class="btn btn-main" style="margin:0;min-height:44px" href="#compare">比較表を見る</a></div>
+</div>
+
+<!-- 詳細 -->
+<dialog class="detail" id="detail" aria-labelledby="d-title"><div class="detail-inner" id="detail-inner"></div></dialog>
+
+<script>
+/* =========================================================
+   データ：ここを書き換えれば画面に反映されます
+   ========================================================= */
+const UPDATED = '2026-12-25';   // サイト全体の更新日
+const RANK_SOURCE = 'QS World University Rankings 2027';
+const SUBJECT_SOURCE = 'QS World University Rankings by Subject 2026';
+
+const TYPES = [
+  { id: 'public', label: '公立',
+    text: '国が設置した大学です。研究に力を入れる大学が多く、国内の学生が多く学んでいます。' },
+  { id: 'private', label: '私立',
+    text: '民間が運営する大学です。英語で学べる課程や、実務に近い分野を用意する大学が多くあります。' },
+  { id: 'branch', label: '海外大学分校',
+    text: '海外の大学がマレーシアに設けたキャンパスです。制度上は私立大学にあたります。' },
+];
+
+const AREAS = [
+  { id: 'kl', label: 'クアラルンプール', text: '首都の都市部。交通の便がよく、生活に必要なものがそろいます。' },
+  { id: 'selangor', label: 'セランゴール州', text: 'KLを囲む州。郊外の大学町や、商業施設の多い街があります。' },
+  { id: 'north', label: '北部（ペナン・ケダ・ペラ）', text: '島の街や、自然の多い地域。落ち着いた環境で学べます。' },
+  { id: 'south', label: '南部（ジョホール・マラッカ）', text: 'シンガポールに近いジョホールや、歴史ある街マラッカ。' },
+  { id: 'borneo', label: 'ボルネオ（サバ・サラワク）', text: '海や熱帯の森が近く、自然を生かした学びがあります。' },
+];
+
+// 得意分野のタグ → 絞り込み用の分野
+const FIELDS = {
+  medical: { label: '医療・薬学', tags: ['医学', '薬学', '医療系', '獣医学'] },
+  eng: { label: '工学・建築・エネルギー', tags: ['工学', '建築', '石油工学', '化学工学', 'エネルギー'] },
+  it: { label: 'IT・情報', tags: ['コンピューター', 'IT', '情報セキュリティ', 'データ分析', '情報通信', 'データサイエンス'] },
+  biz: { label: 'ビジネス・経営', tags: ['ビジネス', '経営', '会計', 'イスラム金融'] },
+  sci: { label: '理学・環境', tags: ['理学', '応用科学', '海洋科学', '熱帯生物', '生物資源', '地球科学', '環境'] },
+  agri: { label: '農学・食', tags: ['農学', '食品科学'] },
+  social: { label: '法学・社会科学・教育', tags: ['公共政策', '法学', '社会科学', '教育'] },
+  humanities: { label: '人文・地域研究', tags: ['マレー研究', 'イスラム研究'] },
+  arts: { label: 'デザイン・芸術', tags: ['デザイン', '音楽', 'アニメーション'] },
+  hospitality: { label: '観光・ホスピタリティ', tags: ['ホスピタリティ', '調理', '観光'] },
+};
+
+// 大学データ（qs: 並べ替え用の数値。範囲はその下限。分校は null）
+const UNIVERSITIES = [
+  { id: 'um', type: 'public', name: 'マラヤ大学', kana: 'まらや', en: 'Universiti Malaya', abbr: 'UM', city: 'クアラルンプール', areas: ['kl'],
+    qsText: '56位', qs: 56, url: 'um.edu.my', tags: ['医学', '工学', 'ビジネス'],
+    feature: '国内で最も歴史のある総合大学です。首都クアラルンプールにあり、医学や工学、ビジネスなど、学べる分野がとても幅広いのが特徴です。',
+    fit: '幅広い分野の中から、じっくり専攻を選びたい人', place: '首都クアラルンプールの市街地にあり、交通の便がよいエリアです。' },
+  { id: 'usm', type: 'public', name: 'マレーシア科学大学', kana: 'まれーしあかがく', en: 'Universiti Sains Malaysia', abbr: 'USM', city: 'ペナン', areas: ['north'],
+    qsText: '128位', qs: 128, url: 'www.usm.my', tags: ['薬学', '理学', '工学'],
+    feature: 'ペナンにある、理系に強い研究大学です。薬学や理学、工学などの分野で研究に力を入れており、島の落ち着いた環境の中で学べます。',
+    fit: '研究室でじっくり研究に取り組みたい理系志望の人', place: 'ペナン島にあり、海や歴史ある街並みが身近な環境です。' },
+  { id: 'ukm', type: 'public', name: 'マレーシア国民大学', kana: 'まれーしあこくみん', en: 'Universiti Kebangsaan Malaysia', abbr: 'UKM', city: 'セランゴール州バンギ', areas: ['selangor'],
+    qsText: '130位', qs: 130, url: 'ukm.my', tags: ['医学', '理学', 'マレー研究'],
+    feature: 'セランゴール州バンギにある総合大学で、マレー語と国の文化を重んじて生まれました。医学や理学に加え、マレー研究にも力を入れています。',
+    fit: '学問と一緒に、マレーシアの言葉や文化も知りたい人', place: 'KLの南にある郊外の大学町バンギにあり、落ち着いた環境です。' },
+  { id: 'upm', type: 'public', name: 'マレーシア・プトラ大学', kana: 'まれーしあぷとら', en: 'Universiti Putra Malaysia', abbr: 'UPM', city: 'セランゴール州セルダン', areas: ['selangor'],
+    qsText: '138位', qs: 138, url: 'upm.edu.my', tags: ['農学', '獣医学', '食品科学'],
+    feature: '農業学校が起源の研究大学です。広い農場のあるキャンパスで、農学や獣医学、食品科学など、食と生き物にかかわる分野を実践的に学べます。',
+    fit: '農業や食、動物にかかわる仕事をめざしている人', place: 'KLの南の郊外セルダンにあり、広い敷地に農場や緑が広がります。' },
+  { id: 'utm', type: 'public', name: 'マレーシア工科大学', kana: 'まれーしあこうか', en: 'Universiti Teknologi Malaysia', abbr: 'UTM', city: 'ジョホール州ジョホールバル', areas: ['south'],
+    qsText: '158位', qs: 158, url: 'utm.my', tags: ['工学', '建築', 'コンピューター'],
+    feature: '技術者の育成に強い工科系の大学です。ジョホールバルにあり、工学や建築、コンピューターなど、ものづくりと技術の分野を幅広く学べます。',
+    fit: 'エンジニアや建築家としての道を考えている人', place: 'ジョホールバル近郊の広いキャンパスで、シンガポールにも近い地域です。' },
+  { id: 'uum', type: 'public', name: 'マレーシア北部大学', kana: 'まれーしあほくぶ', en: 'Universiti Utara Malaysia', abbr: 'UUM', city: 'ケダ州シントク', areas: ['north'],
+    qsText: '540位', qs: 540, url: 'uum.edu.my', tags: ['経営', '会計', '公共政策'],
+    feature: '経営分野に特化して発展してきた大学です。ケダ州の自然に囲まれた落ち着いた環境で、経営や会計、公共政策を集中して学べます。',
+    fit: '経営や行政を、静かな環境で集中して学びたい人', place: 'ケダ州の自然に囲まれた立地で、学びに集中しやすい環境です。' },
+  { id: 'uitm', type: 'public', name: 'マラ工科大学', kana: 'まらこうか', en: 'Universiti Teknologi MARA', abbr: 'UiTM', city: 'セランゴール州シャーアラム', areas: ['selangor'],
+    qsText: '549位', qs: 549, url: 'uitm.edu.my', tags: ['会計', 'デザイン', '応用科学'],
+    feature: '全国に拠点を持つ大規模な大学です。会計やデザイン、応用科学など幅広い分野があります。留学生の入学条件は公式サイトで確認が必要です。',
+    fit: 'デザインや会計など、実務に近い分野に興味がある人', place: '本部はセランゴール州の州都シャーアラムにあり、全国に拠点があります。' },
+  { id: 'iium', type: 'public', name: '国際イスラム大学マレーシア', kana: 'こくさいいすらむ', en: 'International Islamic University Malaysia', abbr: 'IIUM', city: 'セランゴール州ゴンバック', areas: ['selangor'],
+    qsText: '691位', qs: 691, url: 'iium.edu.my', tags: ['法学', 'イスラム研究', 'イスラム金融'],
+    feature: '各国から学生が集まる、イスラムの価値観を重んじる大学です。法学やイスラム研究、イスラム金融などの分野で知られ、国際色のある環境で学べます。',
+    fit: '国際的な環境で、法学やイスラム金融を学びたい人', place: 'KLの北の郊外ゴンバックにあり、緑の多い環境です。' },
+  { id: 'ums', type: 'public', name: 'マレーシア・サバ大学', kana: 'まれーしあさば', en: 'Universiti Malaysia Sabah', abbr: 'UMS', city: 'サバ州コタキナバル', areas: ['borneo'],
+    qsText: '1001〜1200位', qs: 1001, url: 'www.ums.edu.my', tags: ['海洋科学', '熱帯生物', '観光'],
+    feature: 'ボルネオの豊かな自然を研究に生かせる大学です。コタキナバルを拠点に、海洋科学や熱帯生物、観光などの分野を、現地の環境の中で学べます。',
+    fit: '海や熱帯の森をフィールドにして学びたい人', place: 'サバ州の州都コタキナバルにあり、海が近い環境です。' },
+  { id: 'unimas', type: 'public', name: 'マレーシア・サラワク大学', kana: 'まれーしあさらわく', en: 'Universiti Malaysia Sarawak', abbr: 'UNIMAS', city: 'サラワク州コタサマラハン', areas: ['borneo'],
+    qsText: '1001〜1200位', qs: 1001, url: 'www.unimas.my', tags: ['生物資源', '社会科学', 'デザイン'],
+    feature: 'サラワクの自然と多民族社会を研究に生かせる大学です。生物資源や社会科学、デザインなどの分野を、地域とかかわりながら学べます。',
+    fit: '自然と社会、その両方のつながりに関心がある人', place: 'サラワク州の州都クチンの近郊にある大学町です。' },
+
+  { id: 'utp', type: 'private', name: 'ペトロナス工科大学', kana: 'ぺとろなすこうか', en: 'Universiti Teknologi PETRONAS', abbr: 'UTP', city: 'ペラ州スリ・イスカンダル', areas: ['north'],
+    qsText: '261位', qs: 261, url: 'utp.edu.my', tags: ['石油工学', '化学工学', 'エネルギー'],
+    feature: '国営石油会社ペトロナスが設立した、ペラ州にある大学です。石油工学や化学工学、エネルギーなど、資源とエネルギーの分野に強みがあります。',
+    fit: 'エネルギーや資源の業界で働くことに興味がある人', place: 'ペラ州の郊外にあり、落ち着いた環境で学べます。',
+    achievements: [{ subject: '石油工学', rank: '9位' }] },
+  { id: 'taylors', type: 'private', name: 'テイラーズ大学', kana: 'ているず', en: "Taylor's University", abbr: "Taylor's", city: 'セランゴール州スバンジャヤ', areas: ['selangor'],
+    qsText: '272位', qs: 272, url: 'university.taylors.edu.my', tags: ['ホスピタリティ', '調理', 'ビジネス'],
+    feature: '観光・サービス分野で知られる私立大学です。ホスピタリティや調理、ビジネスなど、将来の仕事につながる実践的な分野を学べます。',
+    fit: 'ホテルやレストランなど、食と接客の仕事をめざす人', place: 'KL郊外のスバンジャヤにあり、住宅地や商業施設が近くにあります。' },
+  { id: 'ucsi', type: 'private', name: 'UCSI大学', kana: 'ゆーしーえすあい', en: 'UCSI University', abbr: 'UCSI', city: 'クアラルンプール', areas: ['kl'],
+    qsText: '282位', qs: 282, url: 'ucsiuniversity.edu.my', tags: ['医療系', '音楽', 'ビジネス'],
+    feature: '理系から芸術まで、選択肢が広い私立大学です。クアラルンプールにあり、医療系の分野に加えて、音楽やビジネスなども学べます。',
+    fit: '医療や音楽など、自分の専門分野を深めたい人', place: 'クアラルンプール市内にあり、都市の便利さの中で学べます。' },
+  { id: 'sunway', type: 'private', name: 'サンウェイ大学', kana: 'さんうぇい', en: 'Sunway University', abbr: 'Sunway', city: 'セランゴール州バンダー・サンウェイ', areas: ['selangor'],
+    qsText: '354位', qs: 354, url: 'sunwayuniversity.edu.my', tags: ['ビジネス', '会計', 'コンピューター'],
+    feature: '商業施設の集まる街にあり、暮らしやすい環境の私立大学です。ビジネスや会計、コンピューターなど、社会で生かしやすい分野を学べます。',
+    fit: '便利な街で暮らしながら、ビジネスを学びたい人', place: '商業施設やレジャー施設が集まる街バンダー・サンウェイにあります。' },
+  { id: 'apu', type: 'private', name: 'アジアパシフィック大学', kana: 'あじあぱしふぃっく', en: 'Asia Pacific University of Technology & Innovation', abbr: 'APU', city: 'クアラルンプール', areas: ['kl'],
+    qsText: '528位', qs: 528, url: 'apu.edu.my', tags: ['IT', '情報セキュリティ', 'データ分析'],
+    feature: 'IT系に強く、留学生が多い私立大学です。クアラルンプールにあり、ITや情報セキュリティ、データ分析など、デジタル分野を専門的に学べます。',
+    fit: 'ITやセキュリティの専門家をめざしている人', place: 'クアラルンプール南部の、技術系の施設が集まるエリアにあります。' },
+  { id: 'mmu', type: 'private', name: 'マルチメディア大学', kana: 'まるちめでぃあ', en: 'Multimedia University', abbr: 'MMU', city: 'サイバージャヤ、マラッカ', areas: ['selangor', 'south'],
+    qsText: '771〜780位', qs: 771, url: 'mmu.edu.my', tags: ['情報通信', 'アニメーション', '工学'],
+    feature: 'IT都市サイバージャヤに立地する私立大学で、マラッカにもキャンパスがあります。情報通信やアニメーション、工学などの分野を学べます。',
+    fit: 'アニメーションや通信技術を仕事にしたい人', place: 'IT都市として整備されたサイバージャヤと、マラッカにキャンパスがあります。' },
+
+  { id: 'monash', type: 'branch', name: 'モナシュ大学マレーシア校', kana: 'もなしゅ', en: 'Monash University Malaysia', abbr: 'Monash', city: 'セランゴール州バンダー・サンウェイ', areas: ['selangor'],
+    qsText: null, qs: null, url: 'monash.edu.my', tags: ['医学', '薬学', '工学'], origin: 'オーストラリア',
+    feature: 'オーストラリアの有力大学のマレーシア分校です。セランゴール州のバンダー・サンウェイにあり、医学や薬学、工学などの分野を学べます。',
+    fit: '医療や薬学を、国際的な環境で学びたい人', place: '商業施設の集まる街バンダー・サンウェイにあります。' },
+  { id: 'nottingham', type: 'branch', name: 'ノッティンガム大学マレーシア校', kana: 'のってぃんがむ', en: 'University of Nottingham Malaysia', abbr: 'UNM', city: 'セランゴール州スメニィ', areas: ['selangor'],
+    qsText: null, qs: null, url: 'nottingham.edu.my', tags: ['工学', 'ビジネス', '教育'], origin: '英国',
+    feature: '英国の大学のマレーシア分校で、緑の多いキャンパスが特徴です。KLの南の郊外にあり、工学やビジネス、教育などの分野を学べます。',
+    fit: '自然に囲まれた広いキャンパスで学びたい人', place: 'KLの南の郊外スメニィにあり、緑に囲まれています。' },
+  { id: 'curtin', type: 'branch', name: 'カーティン大学マレーシア校', kana: 'かーてぃん', en: 'Curtin University Malaysia', abbr: 'Curtin', city: 'サラワク州ミリ', areas: ['borneo'],
+    qsText: null, qs: null, url: 'curtin.edu.my', tags: ['工学', 'ビジネス', '地球科学'], origin: 'オーストラリア',
+    feature: 'ボルネオ島のミリにある、オーストラリアの大学の分校です。工学やビジネス、地球科学など、資源や自然にかかわる分野も学べます。',
+    fit: '資源や地球科学など、自然にかかわる分野に関心がある人', place: 'ボルネオ島北部の街ミリにあり、海や自然が身近です。' },
+  { id: 'tsukuba', type: 'branch', name: '筑波大学マレーシア校', kana: 'つくば', en: 'University of Tsukuba Malaysia', abbr: 'UTMy', city: 'クアラルンプール', areas: ['kl'],
+    qsText: null, qs: null, url: null, tags: ['データサイエンス', '環境', 'デザイン'], origin: '日本',
+    feature: '2024年に開校した、日本の筑波大学の分校です。文系と理系を横断して学ぶことができ、卒業すると日本の学位を取得できます。',
+    fit: '文系・理系の枠を越えて、課題に取り組みたい人', place: 'クアラルンプールにあります。' },
+];
+
+const CHECKS = [
+  { title: '学位', text: '卒業時にどの大学の、どんな学位がもらえるか。分校の場合は本校の学位かどうかも確かめます。' },
+  { title: '授業の言語', text: '授業が英語かマレー語か、課程ごとに確かめます。必要な語学力の目安もあわせて見ておきます。' },
+  { title: '費用', text: '学費に加えて、寮や家賃、生活費、保険などもふくめた総額を確かめます。' },
+  { title: '入学条件', text: '日本の高校・大学からの出願条件、必要な書類、出願の時期を確かめます。' },
+  { title: '立地', text: '都市か郊外か。通学手段や周りの環境、暮らしやすさを確かめます。' },
+];
+
+const FAQS = [
+  { q: '授業は英語で受けられますか？', a: '英語で学べる課程を用意している大学が多くあります。ただし課程によって異なるため、各大学の公式サイトで授業の言語を確認してください。' },
+  { q: '海外大学分校では、どんな学位がもらえますか？', a: '課程によって異なります。本校の学位がもらえるかどうかは、各分校の公式サイトで課程ごとに確認してください。' },
+  { q: '学費や奨学金について知りたいです。', a: '学費や奨学金は大学・課程・年度によって変わるため、このサイトでは掲載していません。最新情報は各大学の公式サイトでご確認ください。' },
+  { q: 'ランキングの順位が高い大学を選べばよいですか？', a: '順位は評価のひとつの目安です。学びたい分野、授業の言語、費用、暮らす環境などをあわせて考えるのがおすすめです。' },
+  { q: '出願や学生ビザの手続きはどうすればよいですか？', a: '手続きの流れや必要書類は大学によって異なります。まずは志望する大学の留学生向け窓口や公式サイトで確認してください。' },
+];
+
+/* =========================================================
+   表示処理
+   ========================================================= */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const newTab = '<span class="sr-only">（新しいタブで開きます）</span>';
+const typeLabel = (t) => TYPES.find((x) => x.id === t).label;
+const areaLabel = (a) => AREAS.find((x) => x.id === a).label;
+const fieldOfTag = (tag) => Object.keys(FIELDS).find((k) => FIELDS[k].tags.includes(tag));
+const fieldsOf = (u) => [...new Set(u.tags.map(fieldOfTag))];
+const officialLink = (u, cls = 'btn btn-line') => u.url
+  ? `<a class="${cls} ext" href="https://${esc(u.url)}" target="_blank" rel="noopener noreferrer">公式サイト<span class="sr-only">：${esc(u.name)}</span>${newTab}</a>`
+  : `<span class="${cls}" aria-disabled="true" style="opacity:.6">公式サイト（URL確認中）</span>`;
+const rankHtml = (u) => u.qs
+  ? `<p class="rank"><span>QS 2027</span><b>${esc(u.qsText)}</b></p>`
+  : `<p class="rank none"><span>QS 2027</span><b>順位の表示なし</b><span class="src">（分校のため）</span></p>`;
+const achvHtml = (u) => u.achievements && u.achievements.length
+  ? `<p class="achv"><b>分野別の実績（${SUBJECT_SOURCE}）</b>${u.achievements.map((a) => esc(a.subject + ' ' + a.rank)).join('、')}</p>` : '';
+const monoSize = (abbr) => abbr.length <= 3 ? 20 : abbr.length <= 4 ? 17 : abbr.length <= 6 ? 13 : 11;
+const mono = (u) => `<span class="mono ${u.type}" aria-hidden="true" style="font-size:${monoSize(u.abbr)}px">${esc(u.abbr)}</span>`;
+
+const state = { q: '', type: 'all', area: 'all', field: 'all', sort: 'kana', compare: [] };
+
+function setupControls() {
+  $('f-type').innerHTML = [{ id: 'all', label: 'すべて' }].concat(TYPES).map((t) =>
+    `<button type="button" data-type="${t.id}" aria-pressed="${t.id === state.type}">${esc(t.label)}</button>`).join('');
+  $('f-area').innerHTML = '<option value="all">すべてのエリア</option>' + AREAS.map((a) => `<option value="${a.id}">${esc(a.label)}</option>`).join('');
+  $('f-field').innerHTML = '<option value="all">すべての分野</option>' + Object.entries(FIELDS).map(([k, f]) => `<option value="${k}">${esc(f.label)}</option>`).join('');
+}
+function syncControls() {
+  $('q').value = state.q; $('f-area').value = state.area; $('f-field').value = state.field; $('sort').value = state.sort;
+  $('f-type').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.type === state.type));
+}
+
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  let list = UNIVERSITIES.filter((u) =>
+    (state.type === 'all' || u.type === state.type) &&
+    (state.area === 'all' || u.areas.includes(state.area)) &&
+    (state.field === 'all' || fieldsOf(u).includes(state.field)) &&
+    (!q || [u.name, u.abbr, u.en, u.kana].some((s) => s.toLowerCase().includes(q))));
+  const byKana = (a, b) => a.kana.localeCompare(b.kana, 'ja');
+  if (state.sort === 'qs') list.sort((a, b) => (a.qs == null) - (b.qs == null) || (a.qs - b.qs) || byKana(a, b));
+  else list.sort(byKana);
+  return list;
+}
+
+function cardHtml(u) {
+  const inCmp = state.compare.includes(u.id);
+  const full = state.compare.length >= 3 && !inCmp;
+  return `<li class="uni${inCmp ? ' in-compare' : ''}" id="u-${u.id}">
+    <div class="uni-top">${mono(u)}<div><h3>${esc(u.name)}<span class="en" lang="en">${esc(u.en)}</span></h3>
+      <div class="uni-meta"><span class="type ${u.type}">${typeLabel(u.type)}</span><span>${esc(u.city)}</span>${u.origin ? `<span>本校：${esc(u.origin)}</span>` : ''}</div></div></div>
+    <div class="uni-body">
+      ${rankHtml(u)}
+      <div class="tags" aria-label="得意分野">${u.tags.map((t) => `<button type="button" class="tag" data-field="${fieldOfTag(t)}" aria-label="${esc(t)}（${esc(FIELDS[fieldOfTag(t)].label)}で絞り込む）">${esc(t)}</button>`).join('')}</div>
+      <p class="feature">${esc(u.feature)}</p>
+      <p class="fit"><b>こんな人に合いそう：</b>${esc(u.fit)}</p>
+      ${achvHtml(u)}
+      <div class="uni-actions">
+        <button type="button" class="btn btn-navy" data-open="${u.id}" aria-haspopup="dialog">詳細を見る<span class="sr-only">：${esc(u.name)}</span></button>
+        <button type="button" class="btn btn-line cmp-btn" data-cmp="${u.id}" aria-pressed="${inCmp}" ${full ? 'disabled aria-describedby="cmp-full"' : ''}>${inCmp ? '比較から外す' : '比較に追加'}<span class="sr-only">：${esc(u.name)}</span></button>
+      </div>
+    </div></li>`;
+}
+
+function renderList() {
+  const list = filtered();
+  $('uni-grid').innerHTML = list.map(cardHtml).join('');
+  $('empty').hidden = list.length > 0;
+  $('uni-grid').hidden = list.length === 0;
+  const parts = [];
+  if (state.type !== 'all') parts.push(typeLabel(state.type));
+  if (state.area !== 'all') parts.push(areaLabel(state.area));
+  if (state.field !== 'all') parts.push(FIELDS[state.field].label);
+  if (state.q.trim()) parts.push('「' + state.q.trim() + '」');
+  $('count').innerHTML = `<b>${list.length}</b> 校を表示中${parts.length ? '（' + esc(parts.join('・')) + '）' : `（全${UNIVERSITIES.length}校）`}`;
+  $('reset-top').hidden = !parts.length;
+}
+
+function resetFilters() {
+  Object.assign(state, { q: '', type: 'all', area: 'all', field: 'all' });
+  syncControls(); renderList();
+}
+
+/* ---------- 比較 ---------- */
+function toggleCompare(id) {
+  const i = state.compare.indexOf(id);
+  if (i >= 0) state.compare.splice(i, 1);
+  else if (state.compare.length < 3) state.compare.push(id);
+  renderList(); renderCompare();
+  const btn = document.querySelector(`[data-cmp="${id}"]`);
+  if (btn) btn.focus();
+}
+function renderCompare() {
+  const unis = state.compare.map((id) => UNIVERSITIES.find((u) => u.id === id));
+  const n = unis.length;
+  $('cmp-tray').classList.toggle('show', n > 0);
+  $('tray-text').textContent = n ? `比較に${n}校を選択中（最大3校）` : '';
+  if (!n) { $('compare-body').innerHTML = '<p class="cmp-empty">まだ大学が選ばれていません。<br>一覧の「比較に追加」を押してください。</p>'; return; }
+  const rows = [
+    ['区分', (u) => `<span class="type ${u.type}">${typeLabel(u.type)}</span>`],
+    ['所在地', (u) => esc(u.city)],
+    ['QS 2027', (u) => u.qs ? esc(u.qsText) : '表示なし（分校）'],
+    ['得意分野', (u) => esc(u.tags.join('、'))],
+    ['特徴', (u) => esc(u.feature)],
+    ['こんな人に', (u) => esc(u.fit)],
+    ['分野別の実績', (u) => u.achievements ? esc(u.achievements.map((a) => a.subject + ' ' + a.rank).join('、')) : '—'],
+    ['立地', (u) => esc(u.place)],
+    ['公式サイト', (u) => u.url ? `<a class="ext" href="https://${esc(u.url)}" target="_blank" rel="noopener noreferrer">${esc(u.url)}${newTab}</a>` : 'URL確認中'],
+  ];
+  const table = `<div class="cmp-table-wrap"><table class="cmp"><caption class="sr-only">選んだ大学の比較表</caption>
+    <thead><tr><th scope="col">項目</th>${unis.map((u) => `<th scope="col">${esc(u.name)}<br><button type="button" class="btn btn-line remove" data-cmp="${u.id}">外す<span class="sr-only">：${esc(u.name)}</span></button></th>`).join('')}</tr></thead>
+    <tbody>${rows.map(([label, fn]) => `<tr><th scope="row">${label}</th>${unis.map((u) => `<td>${fn(u)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  // スマホ：項目ごとに、略称のラベルで並べる
+  const cards = `<div class="cmp-cards">
+    <div class="cmp-heads">${unis.map((u) => `<span>${esc(u.abbr)}：${esc(u.name)}<button type="button" data-cmp="${u.id}" aria-label="${esc(u.name)}を比較から外す">×</button></span>`).join('')}</div>
+    ${rows.map(([label, fn]) => `<div class="cmp-row"><h3>${label}</h3><dl>${unis.map((u) => `<div><dt>${esc(u.abbr)}</dt><dd>${fn(u)}</dd></div>`).join('')}</dl></div>`).join('')}</div>`;
+  $('compare-body').innerHTML = table + cards + (n >= 3 ? '<p class="note" id="cmp-full" style="margin-top:10px">比較できるのは3校までです。入れ替えるときは、どれかを外してください。</p>' : '<p id="cmp-full" hidden></p>');
+}
+
+/* ---------- 詳細 ---------- */
+let lastOpener = null;
+function openDetail(id, opener) {
+  const u = UNIVERSITIES.find((x) => x.id === id);
+  lastOpener = opener;
+  $('detail-inner').innerHTML = `<div class="detail-head">${mono(u)}<div><h2 id="d-title">${esc(u.name)}</h2><span class="latin" lang="en" style="font-size:13px;color:#46505E;font-weight:700">${esc(u.en)}</span>
+      <div class="uni-meta"><span class="type ${u.type}">${typeLabel(u.type)}</span><span>${esc(u.city)}</span></div></div>
+      <button type="button" class="detail-close" id="d-close" aria-label="閉じる"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+    <div class="ph" role="img" aria-label="写真の仮枠：${esc(u.name)}のキャンパスの風景"><span aria-hidden="true">${esc(u.name)}のキャンパスの風景（大学から使用許可を得た写真、または自分で撮影した外観。校章やロゴが目立たないもの）</span></div>
+    <dl>
+      <div><dt>特徴</dt><dd>${esc(u.feature)}</dd></div>
+      <div><dt>主な分野</dt><dd>${esc(u.tags.join('、'))}</dd></div>
+      <div><dt>立地の雰囲気</dt><dd>${esc(u.place)}</dd></div>
+      <div><dt>こんな人に</dt><dd>${esc(u.fit)}</dd></div>
+      <div><dt>${RANK_SOURCE}</dt><dd>${u.qs ? esc(u.qsText) : '順位は表示していません。大学全体の順位のため、分校の評価とは異なる場合があります。'}</dd></div>
+      ${u.achievements ? `<div><dt>分野別の実績</dt><dd>${esc(u.achievements.map((a) => a.subject + ' ' + a.rank).join('、'))}（${SUBJECT_SOURCE}）</dd></div>` : ''}
+      <div><dt>学費・入学条件</dt><dd>最新情報は公式サイトでご確認ください。</dd></div>
+    </dl>
+    <div class="actions">${officialLink(u, 'btn btn-navy')}<button type="button" class="btn btn-line" data-cmp="${u.id}" ${state.compare.length >= 3 && !state.compare.includes(u.id) ? 'disabled' : ''}>${state.compare.includes(u.id) ? '比較から外す' : '比較に追加'}</button></div>`;
+  const d = $('detail');
+  d.showModal();
+  $('d-close').focus();
+}
+function closeDetail() { $('detail').close(); }
+$('detail').addEventListener('close', () => { if (lastOpener && document.body.contains(lastOpener)) lastOpener.focus(); });
+$('detail').addEventListener('click', (e) => {
+  if (e.target === $('detail') || e.target.closest('#d-close')) { closeDetail(); return; }
+  const c = e.target.closest('[data-cmp]');
+  if (c) { const id = c.dataset.cmp; toggleCompare(id); openDetailRefresh(id); }
+});
+function openDetailRefresh(id) { const opener = lastOpener; $('detail').close(); openDetail(id, document.querySelector(`[data-open="${id}"]`) || opener); }
+
+/* ---------- エリア・基礎知識・チェックリスト・FAQ・出典 ---------- */
+function renderStatic() {
+  const counts = TYPES.map((t) => UNIVERSITIES.filter((u) => u.type === t.id).length);
+  $('stats').innerHTML = TYPES.map((t, i) => `<li><b>${counts[i]}</b>${t.label}</li>`).join('');
+  $('basics-list').innerHTML = TYPES.map((t, i) => `<li class="basic ${t.id}"><h3><span class="type ${t.id}">${t.label}</span><span class="count">${counts[i]}校</span></h3><p>${esc(t.text)}</p></li>`).join('');
+  $('area-list').innerHTML = AREAS.map((a) => {
+    const us = UNIVERSITIES.filter((u) => u.areas.includes(a.id)).sort((x, y) => x.kana.localeCompare(y.kana, 'ja'));
+    return `<li class="area"><h3>${esc(a.label)}<span>${us.length}校</span></h3><p>${esc(a.text)}</p>
+      <ul>${us.map((u) => `<li><button type="button" data-open="${u.id}" aria-haspopup="dialog">${esc(u.name)}</button></li>`).join('')}</ul>
+      <button type="button" class="btn btn-line" data-area="${a.id}">このエリアで絞り込む</button></li>`;
+  }).join('');
+  $('checks').innerHTML = CHECKS.map((c, i) => `<li class="check"><label><input type="checkbox" data-check="${i}"><span><b>${esc(c.title)}</b><span>${esc(c.text)}</span></span></label></li>`).join('');
+  $('faq-list').innerHTML = FAQS.map((f) => `<details><summary>${esc(f.q)}</summary><p class="a">${esc(f.a)}</p></details>`).join('');
+  $('source-list').innerHTML = `<li><b>大学の順位：</b>${RANK_SOURCE}（QS Quacquarelli Symonds）</li>
+    <li><b>分野別の実績：</b>${SUBJECT_SOURCE}（QS Quacquarelli Symonds）</li>
+    <li><b>大学の基本情報：</b>各大学の公式サイト</li>`;
+  $('updated').textContent = '情報の更新日：' + UPDATED.replace(/-/g, '/');
+  updateChecks();
+}
+function updateChecks() {
+  const n = document.querySelectorAll('[data-check]:checked').length;
+  $('check-progress').textContent = `${CHECKS.length}項目中 ${n}項目を確認済み`;
+}
+
+/* ---------- 操作 ---------- */
+let qTimer;
+$('q').addEventListener('input', (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = e.target.value; renderList(); }, 150); });
+$('f-area').addEventListener('change', (e) => { state.area = e.target.value; renderList(); });
+$('f-field').addEventListener('change', (e) => { state.field = e.target.value; renderList(); });
+$('sort').addEventListener('change', (e) => { state.sort = e.target.value; renderList(); });
+$('f-type').addEventListener('click', (e) => { const b = e.target.closest('[data-type]'); if (!b) return; state.type = b.dataset.type; syncControls(); renderList(); });
+$('reset').addEventListener('click', () => { resetFilters(); $('q').focus(); });
+$('reset-top').addEventListener('click', () => { resetFilters(); $('q').focus(); });
+document.addEventListener('click', (e) => {
+  if (e.target.closest('dialog')) return;
+  const open = e.target.closest('[data-open]');
+  if (open) { openDetail(open.dataset.open, open); return; }
+  const cmp = e.target.closest('[data-cmp]');
+  if (cmp) { toggleCompare(cmp.dataset.cmp); return; }
+  const tag = e.target.closest('.tag');
+  if (tag) { state.field = tag.dataset.field; syncControls(); renderList(); $('list').scrollIntoView({ block: 'start' }); $('f-field').focus({ preventScroll: true }); return; }
+  const area = e.target.closest('[data-area]');
+  if (area) { state.area = area.dataset.area; syncControls(); renderList(); $('list').scrollIntoView({ block: 'start' }); $('f-area').focus({ preventScroll: true }); }
+});
+$('checks').addEventListener('change', updateChecks);
+
+setupControls(); syncControls(); renderStatic(); renderList(); renderCompare();
+</script>
+</body>
+</html>

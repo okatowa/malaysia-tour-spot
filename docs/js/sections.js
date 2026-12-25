@@ -20,7 +20,7 @@ MTS.SECTIONS = [
   { id: 'culture', ready: true, href: 'culture.html', title: '文化紹介', ml: 'Budaya',
     desc: 'マレー・中華・インド系が暮らす多民族の国。祭りやマナー、宗教のこと。',
     icon: '<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"></path>' },
-  { id: 'university', title: '大学紹介', ml: 'Universiti',
+  { id: 'university', ready: true, href: 'university.html', title: '大学紹介', ml: 'Universiti',
     desc: 'マレーシアの大学と留学情報。キャンパスや学生生活を紹介します。',
     icon: '<path d="M2 9l10-5 10 5-10 5z"></path><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"></path>' },
   { id: 'articles', title: '記事', ml: 'Artikel',
