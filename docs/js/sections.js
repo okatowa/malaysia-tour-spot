@@ -11,8 +11,8 @@ MTS.SECTIONS = [
   { id: 'food', ready: true, href: 'food.html', title: '食べ物紹介', ml: 'Makanan',
     desc: 'ナシレマ、ラクサ、ロティチャナイ。屋台の定番から州ごとの名物まで。',
     icon: '<path d="M4 11h16a8 8 0 0 1-16 0z"></path><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"></path>' },
-  { id: 'map', title: 'マレーシア全体地図', ml: 'Peta Malaysia',
-    desc: '13州と3つの連邦直轄領を地図でひと目で。', sub: ['KLマップ'],
+  { id: 'map', ready: true, href: 'map.html', title: 'マレーシア全体地図', ml: 'Peta Malaysia',
+    desc: '名物料理と名所をイラストで。全体地図とKLマップを切り替えて探せます。', sub: ['KLマップ'],
     icon: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path>' },
   { id: 'board', title: '掲示板', ml: 'Papan Kenyataan',
     desc: '旅の質問や現地の最新情報を、旅行者どうしで共有できる場所。',
@@ -26,7 +26,7 @@ MTS.SECTIONS = [
   { id: 'articles', title: '記事', ml: 'Artikel',
     desc: '運営者が書く、旅のコラムや現地レポート。',
     icon: '<path d="M5 3h10l4 4v14H5z"></path><path d="M14 3v5h5M8 12h8M8 16h6"></path>' },
-  { id: 'klmap', hidden: true, title: 'KLマップ', ml: 'Peta Kuala Lumpur',
+  { id: 'klmap', hidden: true, ready: true, href: 'map.html?map=kl', title: 'KLマップ', ml: 'Peta Kuala Lumpur',
     desc: 'クアラルンプールの見どころ、駅、屋台街をまとめた地図。',
     icon: '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle>' }
 ];

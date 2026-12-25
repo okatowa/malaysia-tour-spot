@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>食べ歩きイラストマップ｜マカン・マカン</title>
+<meta name="description" content="マレーシア全体とクアラルンプールの食べ歩きイラストマップ。どこで何が食べられるか、名所と一緒に絵で探せます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="マカン・マカン">
+<meta property="og:title" content="食べ歩きイラストマップ｜マカン・マカン">
+<meta property="og:description" content="マレーシア全体とKLの食べ歩きイラストマップ。名物料理と名所を絵で探せます。">
+<meta property="og:url" content="https://okatowa.github.io/malaysia-tour-spot/map.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="theme-color" content="#10292D">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* 配色は食べ物紹介ページと共通：メイン＝屋台の夜空 / アクセント＝サンバルの赤 / 背景＝ココナッツミルク */
+:root {
+  --night: #10292D; --night-2: #183A3F; --sambal: #E4572E; --sambal-dark: #B23A17;
+  --coconut: #FFF5E4; --coconut-2: #F8E7C9; --lamp: #FFC94A; --pandan: #2F7D4F;
+  --ink: #1E1A16; --ink-soft: #4A4239; --line: #E3CFAB; --radius: 18px;
+  --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", sans-serif;
+  --latin: "Nunito", "Zen Maru Gothic", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 72px; }
+body { margin: 0; font-family: var(--font); font-weight: 500; color: var(--ink); background: var(--coconut); line-height: 1.75; font-size: 16px; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+a { color: var(--sambal-dark); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--sambal-dark); outline-offset: 3px; border-radius: 6px; }
+.site-header :focus-visible, .dark :focus-visible { outline-color: var(--lamp); }
+h1, h2, h3, h4 { line-height: 1.35; margin: 0; font-weight: 900; }
+p { margin: 0; }
+button { font-family: inherit; }
+.wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+.latin { font-family: var(--latin); letter-spacing: .04em; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--lamp); color: var(--night); padding: 10px 16px; border-radius: 10px; font-weight: 700; }
+.skip:focus { top: 12px; }
+
+/* ヘッダー */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(16, 41, 45, .97); color: #fff; border-bottom: 1px solid rgba(255, 201, 74, .25); }
+.site-header .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 900; flex: none; }
+.brand-mark { width: 34px; height: 34px; flex: none; }
+.brand span { line-height: 1.2; white-space: nowrap; }
+.brand small { display: block; font-size: 11px; color: var(--lamp); font-weight: 700; }
+.nav { margin-left: auto; display: flex; gap: 2px; }
+.nav a { color: #F4EBDD; text-decoration: none; font-size: 14px; padding: 10px; border-radius: 999px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+.nav a:hover { background: rgba(255, 255, 255, .1); }
+.nav a[aria-current="page"] { color: var(--lamp); }
+@media (max-width: 479px) { .nav .hide-sp { display: none; } .nav a { padding: 10px 8px; } .tab { padding: 0 10px; font-size: 13px; } .filter { padding: 0 13px; } }
+
+/* ページ見出し */
+.page-head { background: var(--night); color: #fff; padding: 28px 0 22px; position: relative; overflow: hidden; }
+.page-head::after { content: ""; position: absolute; inset: auto 0 0 0; height: 6px; background: repeating-linear-gradient(90deg, var(--sambal-dark) 0 24px, var(--coconut) 24px 48px); }
+.page-head .kicker { display: inline-flex; gap: 8px; align-items: center; background: var(--sambal-dark); padding: 4px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; transform: rotate(-2deg); }
+.page-head .kicker b { font-family: var(--latin); background: var(--lamp); color: var(--night); padding: 0 6px; border-radius: 4px; }
+.page-head h1 { font-size: clamp(28px, 7vw, 44px); margin: 14px 0 6px; }
+.page-head p { color: #E6DCCB; }
+
+/* 操作 */
+.controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 18px 0 12px; }
+.tabs { display: flex; gap: 0; background: #fff; border: 2px solid var(--night); border-radius: 999px; padding: 3px; }
+.tab { white-space: nowrap; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--night); font-weight: 900; font-size: 15px; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--night); color: #fff; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.filter[aria-pressed="true"] { border-color: var(--sambal-dark); background: var(--sambal-dark); color: #fff; }
+.filter .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; }
+.filter .dot.food { background: #FFE2A8; }
+.filter .dot.sight { background: #CFEADF; }
+.back-btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--night); background: var(--lamp); color: var(--night); font-weight: 900; font-size: 15px; cursor: pointer; }
+.back-btn[hidden] { display: none; }
+
+/* 地図と詳細 */
+.map-layout { display: grid; gap: 20px; align-items: start; padding-bottom: 40px; }
+@media (min-width: 1000px) { .map-layout { grid-template-columns: minmax(0, 1fr) 340px; } }
+.map-box { background: var(--night); border-radius: var(--radius); padding: 10px; border: 3px solid rgba(255, 201, 74, .35); min-width: 0; }
+.map-box.kl { background: #F3DDB6; border-color: var(--line); }
+.map-title { color: #fff; font-weight: 900; font-size: 15px; padding: 2px 6px 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.map-box.kl .map-title { color: var(--night); }
+#map-svg-wrap svg { display: block; width: 100%; height: auto; }
+.map-note { font-size: 13px; color: #E6DCCB; padding: 8px 6px 2px; }
+.map-box.kl .map-note { color: var(--ink-soft); }
+.map-msg { color: #fff; padding: 40px 16px; text-align: center; }
+.map-box.kl .map-msg { color: var(--ink); }
+
+/* 地図の中の場所 */
+.spot { cursor: pointer; outline: none; }
+.spot .card-bg { transition: stroke .15s ease; }
+.spot:hover .card-bg { stroke: var(--sambal-dark); }
+.spot:focus-visible .focus-ring { stroke: var(--lamp); stroke-width: 4; }
+.map-box.kl .spot:focus-visible .focus-ring { stroke: var(--sambal-dark); }
+.spot[aria-pressed="true"] .card-bg { stroke: var(--sambal-dark); stroke-width: 4; }
+.spot[aria-pressed="true"] .label-bg { fill: var(--sambal-dark); }
+.pin.on { r: 9; }
+
+/* 詳細パネル */
+.detail { background: #fff; border: 2px solid var(--line); border-radius: var(--radius); padding: 20px; position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow: auto; }
+.detail .placeholder { color: var(--ink-soft); font-size: 15px; }
+.detail .placeholder svg { display: block; margin: 0 auto 12px; }
+.detail h2 { font-size: 24px; }
+.detail h2 .local { display: block; font-family: var(--latin); font-size: 14px; color: var(--sambal-dark); font-weight: 800; }
+.detail .area-tag { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; color: #fff; background: var(--night); padding: 2px 10px; border-radius: 999px; }
+.detail h3 { font-size: 15px; margin: 18px 0 8px; display: flex; align-items: center; gap: 8px; color: var(--night); }
+.detail h3::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--night); }
+.detail h3.food::before { background: #FFE2A8; }
+.detail h3.sight::before { background: #CFEADF; }
+.detail h3.mall::before { background: var(--lamp); }
+.food-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.food-list li { background: var(--coconut); border-radius: 12px; padding: 10px 12px; }
+.food-list b { display: block; font-size: 16px; }
+.food-list p, .sight-text { font-size: 14px; color: var(--ink-soft); }
+.food-list .more { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; }
+.detail .actions { display: grid; gap: 8px; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 900; font-size: 15px; text-decoration: none; cursor: pointer; border: 2px solid var(--night); }
+.btn-primary { background: var(--lamp); color: var(--night); }
+.btn-ghost { background: #fff; color: var(--night); }
+.close-btn { display: none; }
+.sheet-backdrop { display: none; }
+.ext::after { content: "↗"; font-size: .9em; margin-left: 2px; }
+
+/* スマホ：画面下から出るパネル */
+@media (max-width: 999px) {
+  .detail { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 80; max-height: 72vh; border-radius: 22px 22px 0 0; border: 0; border-top: 4px solid var(--lamp); padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform .25s ease; box-shadow: 0 -10px 30px rgba(0, 0, 0, .3); }
+  .detail.open { transform: none; }
+  .detail .placeholder { display: none; }
+  .close-btn { display: inline-flex; position: sticky; top: 0; float: right; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--night); background: #fff; color: var(--night); align-items: center; justify-content: center; cursor: pointer; margin: -4px -4px 0 8px; z-index: 1; }
+  .sheet-backdrop.open { display: block; position: fixed; inset: 0; z-index: 70; background: rgba(16, 41, 45, .45); }
+}
+
+/* 一覧 */
+.list-section { background: var(--coconut-2); padding: 48px 0 56px; }
+.list-section h2 { font-size: clamp(24px, 5.5vw, 32px); }
+.list-section .lead { color: var(--ink-soft); margin: 6px 0 20px; }
+.list-group + .list-group { margin-top: 32px; }
+.list-group h3 { font-size: 20px; margin-bottom: 12px; display: flex; gap: 10px; align-items: center; }
+.list-group h3 .latin { font-size: 12px; color: var(--sambal-dark); letter-spacing: .15em; }
+.place-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+@media (min-width: 640px) { .place-list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .place-list { grid-template-columns: repeat(3, 1fr); } }
+.place { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.place h4 { font-size: 18px; }
+.place h4 .local { font-family: var(--latin); font-size: 12px; color: var(--sambal-dark); margin-left: 6px; font-weight: 800; }
+.place .row { font-size: 14px; display: flex; gap: 8px; }
+.place .row b { flex: none; font-size: 12px; padding: 1px 8px; border-radius: 999px; height: fit-content; margin-top: 2px; border: 1.5px solid var(--night); }
+.place .row b.food { background: #FFE2A8; }
+.place .row b.sight { background: #CFEADF; }
+.place .row b.mall { background: var(--lamp); }
+.place .go { margin-top: auto; align-self: flex-start; }
+.empty { color: var(--ink-soft); }
+
+.site-footer { background: var(--night); color: #D9CDB9; padding: 32px 0 28px; font-size: 14px; }
+.site-footer a { color: #F4EBDD; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0; padding: 0; list-style: none; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="food.html" aria-label="マカン・マカン 食べ物紹介ページへ">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#B23A17"/>
+        <path d="M8 21h24a12 12 0 0 1-24 0z" fill="#FFF5E4"/>
+        <path d="M14 15c0-2 1.5-2.5 1.5-4.5M20 15c0-2 1.5-2.5 1.5-4.5M26 15c0-2 1.5-2.5 1.5-4.5" stroke="#FFC94A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span>マカン・マカン<small class="latin">MAKAN MAKAN</small></span>
+    </a>
+    <nav class="nav" aria-label="サイト内メニュー">
+      <a href="food.html" class="hide-sp">料理一覧</a>
+      <a href="map.html" aria-current="page">地図</a>
+      <a href="index.html">ホームへ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="kicker"><b>PETA</b>食べ歩きイラストマップ</p>
+      <h1>食べ歩きイラストマップ</h1>
+      <p>どこで何が食べられるかを、絵で探せる地図です。気になる場所を押してみてください。</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="controls">
+      <div class="tabs" role="tablist" aria-label="地図の切り替え">
+        <button type="button" class="tab" role="tab" id="tab-my" aria-controls="map-box" data-map="my">マレーシア全体</button>
+        <button type="button" class="tab" role="tab" id="tab-kl" aria-controls="map-box" data-map="kl">クアラルンプール（KL）</button>
+      </div>
+      <div class="filters" role="group" aria-label="表示する内容の絞り込み">
+        <button type="button" class="filter" data-filter="all">すべて</button>
+        <button type="button" class="filter" data-filter="food"><span class="dot food" aria-hidden="true"></span>食べ物</button>
+        <button type="button" class="filter" data-filter="sight"><span class="dot sight" aria-hidden="true"></span>名所</button>
+      </div>
+      <button type="button" class="back-btn" id="back-btn" hidden>← 全体地図に戻る</button>
+    </div>
+
+    <div class="map-layout">
+      <div class="map-box" id="map-box" role="tabpanel" aria-labelledby="tab-my">
+        <div class="map-title"><span id="map-title"></span><span id="map-hint" style="font-weight:700;font-size:13px;opacity:.85">場所を押すと詳しく見られます</span></div>
+        <div id="map-svg-wrap"></div>
+        <p class="map-note">イラストマップのため、縮尺や位置は実際と異なります。</p>
+      </div>
+
+      <aside class="detail" id="detail" aria-labelledby="detail-title" tabindex="-1">
+        <button type="button" class="close-btn" id="close-btn" aria-label="詳細を閉じる">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        </button>
+        <div id="detail-body">
+          <div class="placeholder">
+            <svg width="88" height="88" viewBox="0 0 48 48" aria-hidden="true" id="placeholder-art"></svg>
+            <h2 id="detail-title" style="font-size:18px;text-align:center">場所を選んでください</h2>
+            <p style="text-align:center;margin-top:6px">地図の絵を押すと、名物料理と名所の説明がここに出ます。</p>
+          </div>
+        </div>
+      </aside>
+      <div class="sheet-backdrop" id="sheet-backdrop"></div>
+    </div>
+  </div>
+
+  <section class="list-section" aria-labelledby="list-title">
+    <div class="wrap">
+      <h2 id="list-title">場所の一覧</h2>
+      <p class="lead">地図と同じ内容を、場所ごとにまとめています。絞り込みはここにも反映されます。</p>
+      <div id="place-lists"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><b style="color:#fff">マカン・マカン</b>　マレーシア料理の食べ歩き帖</p>
+    <ul class="foot-nav">
+      <li><a href="food.html">料理一覧</a></li>
+      <li><a href="map.html">食べ歩きイラストマップ</a></li>
+      <li><a href="index.html">Malaysia Tour Spot ホーム</a></li>
+    </ul>
+    <p style="font-size:13px">地図の形は Natural Earth のデータ（world-atlas）をもとにしています。イラストはこのサイトのオリジナルです。</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script>
+/* =========================================================
+   データ：ここに追加・編集すれば地図と一覧に反映されます
+   food: [{ name, desc, dish }]  dish は食べ物紹介ページの料理カード id（なければ null）
+   art:  { food: アイコン名, sight: アイコン名 }（ICONS のキー）
+   ========================================================= */
+const FOOD_PAGE = 'food.html#dish-';
+
+// マレーシア全体（region: pen = 半島 / bor = ボルネオ）
+const SPOTS_MY = [
+  { id: 'perlis', name: 'プルリス', local: 'Perlis', region: 'pen', lat: 6.66, lon: 100.32, q: 'Padang Besar, Perlis',
+    food: [{ name: 'ハルマニス・マンゴー', desc: 'プルリスの名産として知られるマンゴー。香りが強く、とろりと甘い果肉が特徴です。', dish: null }],
+    sight: { name: '国境の街パダン・ブサール', desc: 'タイとの国境にある街で、鉄道の国境駅があります。国境を越えて行き来する人でにぎわいます。' },
+    art: { food: 'mango', sight: 'borderTrain' } },
+  { id: 'kedah', name: 'クダ', local: 'Kedah', region: 'pen', lat: 6.12, lon: 100.37, q: 'Alor Setar, Kedah',
+    food: [{ name: 'ラクサクダ', desc: '魚でとった酸味のあるスープに、太めの米麺を合わせたクダ州のラクサです。', dish: 'laksa' }],
+    sight: { name: '田園風景', desc: '水田が広がる米どころとして知られる州です。季節によって、緑や黄金色に染まる景色が見られます。' },
+    art: { food: 'laksaKedah', sight: 'paddy' } },
+  { id: 'penang', name: 'ペナン', local: 'Pulau Pinang', region: 'pen', lat: 5.41, lon: 100.33, q: 'George Town, Penang',
+    food: [
+      { name: 'アッサムラクサ', desc: '魚のスープにタマリンドの酸味。ミントやパイナップルがのった、すっぱ辛い麺です。', dish: 'laksa' },
+      { name: 'チャークイティオ', desc: '平たい米麺を強火で炒めた一皿。鍋の香ばしさと甘辛い醤油味が広がります。', dish: 'char-kway-teow' },
+      { name: 'チェンドル', desc: 'ヤシ砂糖とココナッツミルクの冷たい甘味。緑のゼリーはつるんとした食感です。', dish: 'cendol' },
+    ],
+    sight: { name: 'ジョージタウンの街並み', desc: 'カラフルなショップハウスや壁画が並ぶ、世界遺産に登録された街です。歩いて屋台をはしごできます。' },
+    art: { food: 'assamLaksa', sight: 'shophouse' } },
+  { id: 'ipoh', name: 'イポー', local: 'Ipoh', region: 'pen', lat: 4.60, lon: 101.08, q: 'Ipoh, Perak',
+    food: [
+      { name: 'もやしチキン', desc: '太く短いもやしとゆで鶏を、醤油だれで。もやしのシャキッとした歯ざわりが楽しめます。', dish: null },
+      { name: 'ホワイトコーヒー', desc: '練乳を加えた、甘くまろやかなコーヒー。香ばしい香りが立ちのぼります。', dish: null },
+      { name: '屋台プリン', desc: '卵の風味がやさしい、なめらかなプリン。食後の甘味として親しまれています。', dish: null },
+      { name: '点心', desc: '蒸したり揚げたりした小皿料理を、少しずつ頼んで朝ごはんに楽しめます。', dish: null },
+    ],
+    sight: { name: '石灰岩の山と洞窟寺院', desc: '街の周りに石灰岩の切り立った山が点在し、洞窟の中に造られた寺院も見られます。' },
+    art: { food: 'taugeAyam', sight: 'limestoneCave' } },
+  { id: 'cameron', name: 'キャメロンハイランド', local: 'Cameron Highlands', region: 'pen', lat: 4.47, lon: 101.38, q: 'Cameron Highlands',
+    food: [
+      { name: '紅茶', desc: '高原の茶畑で育った茶葉の紅茶。すっきりした味わいを、景色と一緒に楽しめます。', dish: null },
+      { name: 'スコーン', desc: '紅茶のおともに、ジャムやクリームを添えて。外はさっくり、中はほろっとしています。', dish: null },
+    ],
+    sight: { name: '茶畑', desc: '標高が高く涼しい高原で、斜面いっぱいに茶畑が広がります。緑のうねが連なる景色が見どころです。' },
+    art: { food: 'teaScone', sight: 'teaHills' } },
+  { id: 'kl', name: 'クアラルンプール', local: 'Kuala Lumpur', region: 'pen', lat: 3.14, lon: 101.69, q: 'Kuala Lumpur', toKL: true,
+    food: [{ name: 'ナシレマ', desc: 'ココナッツで炊いたご飯に、辛いサンバルと小魚、卵を添えた朝ごはんの定番です。', dish: 'nasi-lemak' }],
+    sight: { name: 'ツインタワー', desc: '2本の高層タワーが空中の連絡橋でつながる、KLを代表する建物です。夜のライトアップも見どころです。' },
+    art: { food: 'nasiLemak', sight: 'twinTowers' } },
+  { id: 'klang', name: 'クラン', local: 'Klang', region: 'pen', lat: 3.04, lon: 101.45, q: 'Klang, Selangor',
+    food: [{ name: 'バクテー', desc: '骨付き豚肉を生薬で煮込んだスープ。クランはバクテーの店が多い街として知られます。', dish: 'bak-kut-teh' }],
+    sight: { name: '港町', desc: 'マラッカ海峡に近い港町です。大きな港があり、昔から人やものが行き交う玄関口になっています。' },
+    art: { food: 'bakKutTeh', sight: 'port' } },
+  { id: 'melaka', name: 'マラッカ', local: 'Melaka', region: 'pen', lat: 2.19, lon: 102.25, q: 'Dutch Square, Melaka',
+    food: [
+      { name: 'ニョニャ料理', desc: '中華とマレーの調味料を合わせた料理。ココナッツとスパイスの香りが重なります。', dish: null },
+      { name: 'チキンライスボール', desc: '鶏のだしで炊いたご飯を丸めたもの。ゆで鶏と一緒に、ひと口ずつ食べます。', dish: null },
+    ],
+    sight: { name: 'オランダ広場', desc: '赤く塗られた建物が並ぶ広場です。オランダ統治時代の建物が残り、街歩きの起点になります。' },
+    art: { food: 'chickenRiceBall', sight: 'redSquare' } },
+  { id: 'jb', name: 'ジョホールバル', local: 'Johor Bahru', region: 'pen', lat: 1.49, lon: 103.74, q: 'Johor Bahru',
+    food: [
+      { name: 'ラクサジョホール', desc: '魚のとろりとしたスープを、スパゲッティの麺にかけて食べるめずらしいラクサです。', dish: 'laksa' },
+      { name: 'フィッシュヘッドカレー', desc: '大きな魚の頭を、野菜と一緒にスパイスの効いたカレーで煮込んだ料理です。', dish: null },
+    ],
+    sight: { name: '海峡の橋', desc: 'ジョホール海峡をはさんでシンガポールと向かい合う街で、2つの国を結ぶ橋が架かっています。' },
+    art: { food: 'laksaJohor', sight: 'bridge' } },
+  { id: 'kotabharu', name: 'コタバル', local: 'Kota Bharu', region: 'pen', lat: 6.13, lon: 102.24, q: 'Kota Bharu, Kelantan',
+    food: [{ name: 'ナシクラブ（青いご飯）', desc: '花で青く色づけたご飯に、ハーブや魚、ココナッツを混ぜて食べる料理です。', dish: null }],
+    sight: { name: '市場', desc: '街の中心に大きな市場があり、野菜や果物、お菓子、総菜がにぎやかに並びます。' },
+    art: { food: 'nasiKerabu', sight: 'market' } },
+  { id: 'terengganu', name: 'トレンガヌ', local: 'Terengganu', region: 'pen', lat: 5.33, lon: 103.14, q: 'Kuala Terengganu',
+    food: [{ name: 'ケロポッレコー', desc: '魚のすり身を細長くまとめて揚げたもの。外はカリッ、中はもっちりです。', dish: null }],
+    sight: { name: '海とウミガメ', desc: '南シナ海に面した州です。海岸や沖の島には、ウミガメが産卵に来る浜もあります。' },
+    art: { food: 'keropokLekor', sight: 'turtle' } },
+  { id: 'kuching', name: 'クチン', local: 'Kuching, Sarawak', region: 'bor', lat: 1.56, lon: 110.34, q: 'Kuching Waterfront',
+    food: [
+      { name: 'サラワクラクサ', desc: 'スパイスとココナッツミルクのスープに、エビや細切り卵。まろやかな辛さです。', dish: 'laksa' },
+      { name: 'コロミー', desc: 'ちぢれた細麺をたれと和えた汁なし麺。チャーシューなどがのります。', dish: null },
+    ],
+    sight: { name: '川沿いの街、猫の像', desc: 'サラワク川沿いに遊歩道が続く街です。猫と結びつけて語られることが多く、街なかに猫の像があります。' },
+    art: { food: 'sarawakLaksa', sight: 'catStatue' } },
+  { id: 'labuan', name: 'ラブアン', local: 'Labuan', region: 'bor', lat: 5.28, lon: 115.24, q: 'Labuan',
+    food: [{ name: 'カジキ', desc: 'カジキなどの海の魚を、焼いたり揚げたりして味わえます。', dish: null }],
+    sight: { name: '島の海辺', desc: 'ボルネオ島の沖に浮かぶ島です。穏やかな海辺の景色が広がります。' },
+    art: { food: 'fishGrill', sight: 'island' } },
+  { id: 'kk', name: 'コタキナバル', local: 'Kota Kinabalu, Sabah', region: 'bor', lat: 5.98, lon: 116.07, q: 'Kota Kinabalu',
+    food: [{ name: '海鮮料理', desc: 'エビやカニ、魚を、炒めものや蒸しものなど好みの味付けで楽しめます。', dish: null }],
+    sight: { name: 'キナバル山', desc: 'マレーシアの最高峰として知られる山です。晴れた日には、街から遠くにその姿が見えることがあります。' },
+    art: { food: 'seafood', sight: 'kinabalu' } },
+];
+
+// クアラルンプール（box: core = 市街地 / north = 郊外・北 / south = 郊外・南）
+const SPOTS_KL = [
+  { id: 'klcc', name: 'KLCC', local: 'Kuala Lumpur City Centre', box: 'core', lat: 3.158, lon: 101.712, q: 'Petronas Twin Towers',
+    food: [{ name: 'フードコートの各種料理', desc: 'タワーのモールには、ローカル料理を一度に選べるフードコートがあります。', dish: null }],
+    sight: { name: 'ペトロナスツインタワー', desc: '2本のタワーを空中の連絡橋が結ぶ、KLを代表する高層ビルです。足元には公園が広がります。' },
+    art: { food: 'foodCourt', sight: 'twinTowers' } },
+  { id: 'bukitbintang', name: 'ブキッ・ビンタン', local: 'Bukit Bintang', box: 'core', lat: 3.146, lon: 101.711, q: 'Jalan Alor, Kuala Lumpur',
+    food: [
+      { name: 'サテ', desc: '炭火で焼いた串焼きを、甘いピーナッツソースにつけて食べます。', dish: 'satay' },
+      { name: '焼き鳥', desc: '炭火で焼いた鶏の手羽先などの串焼き。甘辛いたれが香ばしく焼けています。', dish: null },
+      { name: '海鮮', desc: 'エビやイカ、貝などを、炒めものや焼きものにして出す屋台があります。', dish: null },
+    ],
+    sight: { name: 'アロー通りの屋台街', desc: '夜になると通りの両側に屋台のテーブルが並び、赤い提灯の下で食事を楽しめます。' },
+    art: { food: 'chickenWings', sight: 'lanternStreet' } },
+  { id: 'chinatown', name: 'チャイナタウン', local: 'Petaling Street', box: 'core', lat: 3.144, lon: 101.698, q: 'Petaling Street, Kuala Lumpur',
+    food: [
+      { name: 'ホッケンミー', desc: '太い黄色の麺を、黒い醤油だれでからめて炒め煮にした、KLらしい焼きそばです。', dish: null },
+      { name: '豆花', desc: 'やわらかい豆腐に甘いシロップをかけた甘味。つるりとなめらかです。', dish: null },
+    ],
+    sight: { name: 'ペタリン通り、セントラルマーケット', desc: '屋根付きのペタリン通りに露店が並びます。近くのセントラルマーケットは、工芸品やおみやげの店が集まる建物です。' },
+    art: { food: 'hokkienMee', sight: 'centralMarket' } },
+  { id: 'kampungbaru', name: 'カンポン・バル', local: 'Kampung Baru', box: 'core', lat: 3.165, lon: 101.707, q: 'Kampung Baru, Kuala Lumpur',
+    food: [{ name: 'ナシレマ', desc: 'ココナッツで炊いたご飯に、サンバルと小魚、卵。朝から食べられる定番です。', dish: 'nasi-lemak' }],
+    sight: { name: '伝統的な木造家屋', desc: '高層ビルのすぐそばに、高床式の木造家屋が残るマレー系の住宅地です。新旧の景色の対比が印象的です。' },
+    art: { food: 'nasiLemak', sight: 'stiltHouse' } },
+  { id: 'brickfields', name: 'ブリックフィールズ', local: 'Brickfields', box: 'core', lat: 3.130, lon: 101.686, q: 'Little India Brickfields',
+    food: [
+      { name: 'バナナリーフカレー', desc: 'バナナの葉にご飯と数種類のカレー、野菜のおかずを盛る南インド系の食事です。', dish: null },
+      { name: 'ロティチャナイ', desc: '外はパリッ、中はもちっとした焼きパン。カレーにつけて食べます。', dish: 'roti-canai' },
+    ],
+    sight: { name: 'リトルインディア', desc: 'インド系の店が並ぶエリアです。色とりどりの装飾や、サリーや花輪の店が通りをにぎやかにしています。' },
+    art: { food: 'bananaLeaf', sight: 'littleIndia' } },
+  { id: 'merdeka', name: 'ムルデカ広場周辺', local: 'Dataran Merdeka', box: 'core', lat: 3.149, lon: 101.694, q: 'Sultan Abdul Samad Building',
+    food: [{ name: 'テタレ', desc: '高く注いで泡立てる甘いミルクティー。口当たりがまろやかです。', dish: 'teh-tarik' }],
+    sight: { name: 'スルタン・アブドゥル・サマド・ビル', desc: 'ムルデカ広場の前に建つ、ドームと時計塔が目を引く歴史的な建物です。' },
+    art: { food: 'tehTarik', sight: 'sultanBuilding' } },
+  { id: 'montkiara', name: 'モントキアラ', local: 'Mont Kiara', box: 'core', lat: 3.170, lon: 101.650, q: 'Mont Kiara, Kuala Lumpur',
+    food: [],
+    sight: { name: '駐在日本人が多く住む町', desc: '高層のコンドミニアムが立ち並ぶ住宅エリアで、日本人をはじめ外国人の駐在員家族が多く暮らしています。' },
+    art: { food: null, sight: 'condos' } },
+  { id: 'pj', name: 'ペタリンジャヤ', local: 'Petaling Jaya', box: 'core', lat: 3.107, lon: 101.607, q: 'Petaling Jaya',
+    food: [],
+    sight: { name: '駐在日本人が多く住む町', desc: 'KLの西隣にある都市で、住宅地やオフィス、モールが多く、日本人の駐在員家族も多く暮らしています。' },
+    art: { food: null, sight: 'pjCity' } },
+  { id: 'batucaves', name: 'バトゥ洞窟', local: 'Batu Caves', box: 'north', lat: 3.237, lon: 101.684, q: 'Batu Caves',
+    food: [{ name: '南インド系の菜食料理', desc: '豆や野菜のカレー、薄焼きのドーサなど、肉を使わないスパイス料理です。', dish: null }],
+    sight: { name: '巨大な像とカラフルな階段', desc: '石灰岩の洞窟にあるヒンドゥー教の聖地です。入口には金色の大きな像と、色とりどりの長い階段があります。' },
+    art: { food: 'dosa', sight: 'batuStairs' } },
+  { id: 'kajang', name: 'カジャン', local: 'Kajang', box: 'south', lat: 2.993, lon: 101.787, q: 'Kajang, Selangor',
+    food: [{ name: 'サテ', desc: 'サテの街として知られています。炭火の香りと甘いピーナッツソースを味わえます。', dish: 'satay' }],
+    sight: { name: 'サテの店が並ぶ街並み', desc: 'KLの南東にある街で、サテの看板を掲げた店が見られます。' },
+    art: { food: 'satay', sight: 'satayStreet' } },
+  { id: 'putrajaya', name: 'プトラジャヤ', local: 'Putrajaya', box: 'south', lat: 2.936, lon: 101.689, q: 'Putra Mosque, Putrajaya',
+    food: [],
+    sight: { name: 'プトラ・モスク', desc: '湖のほとりに建つ、ピンク色のドームが印象的なモスクです。プトラジャヤは政府機関が集まる計画都市です。' },
+    art: { food: null, sight: 'pinkMosque' } },
+];
+
+// 主なショッピングモール（KL地図に表示。絞り込みでは「名所」に含めます）
+const MALLS_KL = [
+  { id: 'pavilion-kl', name: 'パビリオンKL', local: 'Pavilion Kuala Lumpur', box: 'core', lat: 3.149, lon: 101.713, desc: 'ブキッ・ビンタンの中心にある大型ショッピングモールです。' },
+  { id: 'midvalley', name: 'ミッドバレー', local: 'Mid Valley Megamall', box: 'core', lat: 3.118, lon: 101.677, desc: 'KL市街の南にある大型ショッピングモールです。' },
+  { id: '1utama', name: 'ワン・ウタマ', local: '1 Utama', box: 'core', lat: 3.150, lon: 101.615, desc: 'ペタリンジャヤ側にある大型ショッピングモールです。' },
+  { id: 'sunway-velocity', name: 'サンウェイ・ベロシティ', local: 'Sunway Velocity Mall', box: 'core', lat: 3.128, lon: 101.724, desc: 'KL市街の南東、チェラス地区にある大型ショッピングモールです。' },
+  { id: 'mytown', name: 'マイタウン', local: 'MyTOWN Shopping Centre', box: 'core', lat: 3.136, lon: 101.722, desc: 'チェラス地区にある大型ショッピングモールです。' },
+  { id: 'pavilion-bj', name: 'パビリオン・ブキッジャリル', local: 'Pavilion Bukit Jalil', box: 'core', lat: 3.059, lon: 101.672, desc: 'KL南部のブキッ・ジャリル地区にある大型ショッピングモールです。' },
+  { id: 'ioicity', name: 'IOIシティモール', local: 'IOI City Mall', box: 'south', lat: 2.970, lon: 101.713, desc: 'プトラジャヤの近くにある大型ショッピングモールです。' },
+];
+
+/* =========================================================
+   イラスト（48×48 の枠に描く。線・色数・影をそろえる）
+   ========================================================= */
+const K = '#2B1D16';
+const O = (w = 1.6) => `stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const C = (cx, cy, r, f, x = '') => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}" ${x}/>`;
+const E = (cx, cy, rx, ry, f, rot = 0, x = '') => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}"${rot ? ` transform="rotate(${rot} ${cx} ${cy})"` : ''} ${x}/>`;
+const R = (x, y, w, h, f, rx = 0, rot = 0, ex = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}"${rot ? ` transform="rotate(${rot} ${x + w / 2} ${y + h / 2})"` : ''} ${ex}/>`;
+const P = (d, f, x = '') => `<path d="${d}" fill="${f}" ${x}/>`;
+const S = (d, c, w, x = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const SH = E(25, 42.5, 15, 3.2, 'rgba(43,29,22,.18)');
+const bowl = (soup, rim) => SH + C(24, 24, 19, '#FFFFFF', O()) + C(24, 24, 15.5, 'none', `stroke="${rim}" stroke-width="2.4"`) + C(24, 24, 13.5, soup);
+const plate = () => SH + C(24, 24, 19, '#FFFFFF', O()) + C(24, 24, 15, '#F7EFE2');
+const sprout = (x, y, r) => `<g transform="rotate(${r} ${x} ${y})">` + S(`M${x - 4} ${y} q4 -2.5 8 0`, '#FFF7E0', 2.2) + C(x + 4, y, 1.3, '#E8C95A') + '</g>';
+
+const ICONS = {
+  // ---- 食べ物 ----
+  mango: () => SH + P('M12 28C9 17 20 9 30 12C39 15 39 28 31 35C24 40 14 37 12 28Z', '#F5C23A', O()) + E(19, 30, 5, 4, '#F08A3A', -20, 'opacity=".55"') + E(26, 18, 4, 2, 'rgba(255,255,255,.55)', -30) +
+    S('M30 12q1-4 4-5', '#5A3A1E', 2) + P('M33 8q7-3 10 2q-6 3-10-2Z', '#4E9A4A', O(1.2)),
+  laksaKedah: () => bowl('#7B5A44', '#2F7D4F') + S('M14 22q5-4 10 0t10 0', '#F7EEDC', 2.6) + S('M15 28q5-4 10 0t10 0', '#F7EEDC', 2.6) +
+    E(18, 16, 3, 1.6, '#5BAA4A', 30) + E(30, 17, 3, 1.6, '#5BAA4A', -30) + R(26, 30, 7, 2.4, '#9CCB7A', 1, 20) + C(20, 32, 2, '#D8342A'),
+  assamLaksa: () => bowl('#A8653A', '#2C7A8C') + S('M14 25q5-4 10 0t10 0', '#F7EEDC', 2.4) + E(19, 17, 3.2, 1.8, '#4E9A4A', 30) + E(24, 15, 3.2, 1.8, '#4E9A4A', -20) +
+    R(28, 21, 7, 3, '#F2C94C', 1, 30) + C(18, 30, 3, 'none', 'stroke="#F0B8B0" stroke-width="1.4"') + S('M27 31q3 2 6 0', '#3A1E12', 2.4),
+  taugeAyam: () => plate() + sprout(14, 20, 20) + sprout(16, 27, -15) + sprout(13, 32, 30) + sprout(20, 33, 0) + sprout(19, 15, -30) +
+    R(24, 15, 12, 5.5, '#F6E6C8', 2, -15, O(1)) + R(25, 22, 12, 5.5, '#F6E6C8', 2, -15, O(1)) + R(25, 29, 12, 5.5, '#F6E6C8', 2, -15, O(1)) + S('M26 18l8 12', '#8A5228', 1.4, 'opacity=".7"'),
+  teaScone: () => SH + E(17, 31, 13, 5, '#FFFFFF', 0, O()) + P('M7 17h20v6a10 8 0 0 1-20 0Z', '#FFFFFF', O()) + E(17, 17, 10, 3, '#A0601F', 0, O(1.2)) + S('M27 19q5 0 4 5q-1 3-4 2', K, 1.6) +
+    P('M30 38q0-10 8-10t8 10Z', '#E2B66A', O()) + R(30, 36, 16, 2.6, '#F7EEDC', 1) + S('M31.5 36.6h13', '#C8341A', 1.8),
+  nasiLemak: () => SH + P('M5 24L24 7L43 24L24 41Z', '#3E8E5A', O()) + S('M9 24H39', '#2E6E44', 1.2) + C(20, 24, 9, '#FFFDF8', O(1.2)) +
+    P('M27 13q6-3 9 2q1 5-4 6q-6 0-5-8Z', '#C8341A', O(1.2)) + C(30, 30, 5, '#FFFFFF', O(1)) + C(30, 30, 2.4, '#F5B321') + E(15, 33, 3, 1.2, '#C98B3E', 30) + E(19, 35, 3, 1.2, '#C98B3E', -10),
+  bakKutTeh: () => SH + E(5, 24, 3, 5, '#4A2C1A', 0, O(1)) + E(43, 24, 3, 5, '#4A2C1A', 0, O(1)) + C(24, 24, 18, '#4A2C1A', O()) + C(24, 24, 14, '#2E1A0F') +
+    S('M14 25l12-6', '#8A4B2A', 6) + C(14, 25, 2.4, '#F3E6CF') + C(26, 19, 2.4, '#F3E6CF') + S('M20 32l11-4', '#8A4B2A', 6) + C(20, 32, 2.4, '#F3E6CF') + C(31, 28, 2.4, '#F3E6CF') + R(29, 15, 6, 6, '#E2A64B', 1.5, 15),
+  chickenRiceBall: () => plate() + C(16, 20, 5.5, '#FFFDF5', O(1.2)) + C(25, 17, 5.5, '#FFFDF5', O(1.2)) + C(19, 29, 5.5, '#FFFDF5', O(1.2)) +
+    R(27, 23, 11, 5, '#F3D6A4', 2, -20, O(1)) + R(28, 29, 11, 5, '#F3D6A4', 2, -20, O(1)) + C(34, 18, 3, '#E4572E', O(1)) + C(30, 35, 1.4, '#5BAA4A') + C(34, 35, 1.4, '#5BAA4A'),
+  laksaJohor: () => plate() + S('M11 20q6-4 12 0t13 0', '#F2CF6B', 2) + S('M11 24q6-4 12 0t13 0', '#F2CF6B', 2) + S('M12 28q6-4 12 0t12 0', '#F2CF6B', 2) +
+    P('M15 19q9-6 18 0q4 8-4 12q-9 3-14-4q-2-4 0-8Z', '#A7703C', 'opacity=".85"') + R(18, 22, 6, 2, '#5BAA4A', 1, 20) + R(26, 26, 6, 2, '#9CCB7A', 1, -20) + C(22, 30, 1.5, '#D8342A'),
+  nasiKerabu: () => plate() + E(19, 22, 9, 7, '#4A78C2', 0, O(1.2)) + E(16, 20, 2, 1, '#8FB2E6', 20) + E(21, 24, 2, 1, '#8FB2E6', -20) + S('M12 30q4-3 8 0M15 33q4-3 8 0', '#5BAA4A', 1.8) +
+    E(31, 28, 7, 3.4, '#B8742E', -20, O(1)) + P('M37 25l4-3v6Z', '#B8742E', O(1)) + C(31, 16, 3.6, '#FFFFFF', O(1)) + C(31, 16, 1.6, '#F08A3A'),
+  keropokLekor: () => SH + E(24, 30, 19, 9, '#FFFFFF', 0, O()) + R(8, 22, 24, 6, '#C98B4A', 3, -12, O(1)) + R(10, 29, 22, 6, '#C98B4A', 3, -6, O(1)) +
+    C(33, 22, 3.2, '#D8A060', O(1)) + C(30, 17, 3.2, '#D8A060', O(1)) + C(37, 33, 5, '#C8341A', O(1)) + E(36, 32, 2, 1, 'rgba(255,255,255,.4)'),
+  sarawakLaksa: () => bowl('#E37B2E', '#B23A17') + S('M14 27q5-3 10 0t10 0M15 23q5-3 10 0t10 0', '#FFF3DD', 1.4) + S('M16 19a5 5 0 1 1 7 4', '#F08A5D', 3.2) +
+    R(25, 15, 9, 2.2, '#F7D154', 1, 30) + R(26, 26, 9, 2.2, '#F7D154', 1, -20) + R(15, 28, 8, 2.6, '#EBD7B5', 1, 10) + C(31, 31, 3.6, '#8DC63F', O(1)),
+  fishGrill: () => SH + E(24, 28, 20, 10, '#FFFFFF', 0, O()) + P('M8 26q12-9 24 0q-12 9-24 0Z', '#C98B4A', O()) + P('M32 26l8-6v12Z', '#C98B4A', O()) +
+    S('M14 22l3 8M20 21l3 9M26 22l3 8', '#7A4A1E', 1.4) + C(12, 25, 1.2, K) + P('M33 34l6-2l-1 5Z', '#8DC63F', O(1)),
+  seafood: () => plate() + E(24, 25, 9, 7, '#D8432A', 0, O()) + S('M15 26l-5 3M15 29l-4 5M33 26l5 3M33 29l4 5', '#D8432A', 2) +
+    C(14, 17, 3.4, '#D8432A', O(1)) + C(34, 17, 3.4, '#D8432A', O(1)) + S('M17 20l3 2M31 20l-3 2', '#D8432A', 2) + C(21, 21, 1.2, K) + C(27, 21, 1.2, K) + E(22, 27, 3, 1.5, 'rgba(255,255,255,.35)'),
+  foodCourt: () => SH + R(4, 12, 40, 28, '#E9D2A6', 4, 0, O()) + C(14, 25, 7, '#FFFFFF', O(1)) + C(14, 25, 3.5, '#FFFDF8') + C(17, 23, 2, '#C8341A') +
+    C(29, 23, 7, '#FFFFFF', O(1)) + S('M25 22q2-2 4 0t4 0M25 25q2-2 4 0t4 0', '#B97A3E', 1.8) + R(36, 26, 6, 11, '#C58A4A', 1.5, 0, O(1)) + R(36, 26, 6, 3, '#F3E2C7', 1),
+  chickenWings: () => plate() + P('M11 26q3-10 12-8q6 2 2 10q-6 5-14-2Z', '#B8632A', O(1.2)) + P('M22 31q4-9 13-6q5 3 0 10q-7 4-13-4Z', '#A8541F', O(1.2)) +
+    E(17, 21, 3, 1.4, 'rgba(255,255,255,.45)', -20) + E(29, 27, 3, 1.4, 'rgba(255,255,255,.45)', -20) + C(33, 16, 3.6, '#8DC63F', O(1)),
+  satay: () => SH + each([0, 7, 14], (d) => S(`M${5 + d} ${36 - d * .3}L${38 + d * .2} ${14 - d * .6}`, '#D9B77E', 1.8) +
+    each([0, 1, 2], (i) => R(13 + d + i * 7, 26 - d * .5 - i * 4.6, 7, 5, i % 2 ? '#B85A24' : '#A44A1E', 1.5, -33, O(0.9)))) +
+    C(38, 35, 6.5, '#FFFFFF', O(1)) + C(38, 35, 4.6, '#B5651D'),
+  hokkienMee: () => plate() + S('M12 19q6-4 12 0t12 0', '#3B2414', 3.4) + S('M11 24q6-4 12 0t13 0', '#4A2C1A', 3.4) + S('M12 29q6-4 12 0t12 0', '#3B2414', 3.4) +
+    S('M14 23q6-3 12 0', 'rgba(255,255,255,.3)', 1) + P('M28 14q6 0 6 5q-5 1-6-5Z', '#5BAA4A', O(1)) + C(18, 33, 2, '#E8C57A', O(.8)) + C(31, 32, 2, '#E8C57A', O(.8)),
+  bananaLeaf: () => SH + R(5, 9, 38, 30, '#3E8E5A', 4, 0, O()) + S('M7 24H41', '#2E6E44', 1.2) + E(18, 25, 8, 6, '#FFFDF8', 0, O(1)) +
+    C(32, 16, 4, '#E8A93A', O(1)) + C(34, 26, 4, '#C2552A', O(1)) + C(27, 33, 3.6, '#8CC27A', O(1)) + C(12, 14, 4.6, '#F2D9A0', O(1)),
+  tehTarik: () => SH + R(3, 3, 10, 8, '#D9DEE2', 1.5, -35, O(1)) + S('M11 9q9 3 11 11', '#C58A4A', 3) + P('M15 18h18l-2 22h-14Z', '#C58A4A', O()) +
+    P('M15.2 18h17.6l-.5 5h-16.6Z', '#F3E2C7') + C(20, 20, 1.2, '#FFF6E6') + C(26, 21, 1.2, '#FFF6E6') + S('M33 22q5 0 4 6q-1 4-5 3', K, 1.6),
+  dosa: () => SH + E(24, 30, 20, 9, '#FFFFFF', 0, O()) + P('M6 24l28-9q7-1 7 5l-28 9q-7 1-7-5Z', '#E6B055', O()) + S('M10 25l26-8', '#C98A3A', 1.2) +
+    C(14, 35, 4.4, '#F2F0E6', O(1)) + C(25, 37, 4.4, '#E37B2E', O(1)),
+  // ---- 名所 ----
+  borderTrain: () => SH + S('M8 42L18 30M40 42L30 30', '#6B5A4A', 2) + S('M12 38h24M15 34h18', '#8A7A6A', 1.6) + R(14, 6, 20, 24, '#2C7A8C', 4, 0, O()) +
+    R(17, 9, 14, 8, '#DDF0F0', 1.5, 0, O(1)) + R(14, 21, 20, 3, '#FFC94A') + C(18, 26.5, 1.8, '#FFF5D0', O(.8)) + C(30, 26.5, 1.8, '#FFF5D0', O(.8)),
+  paddy: () => SH + C(38, 11, 4.5, '#FFC94A', O(1)) + P('M3 27L15 13L23 21L31 11L45 27Z', '#7FA8B8', O()) + P('M3 27H45V39H3Z', '#8CC63F', O()) + S('M5 31H43M5 35H43', '#5E9E4E', 1.4),
+  shophouse: () => SH + R(6, 15, 36, 26, '#E9B44C', 1, 0, O()) + P('M4 16L24 7L44 16Z', '#B5502C', O()) + each([10, 21, 32], (x) => P(`M${x} 24a3 3 0 0 1 6 0v6h-6Z`, '#2A3B3E')) + R(20, 33, 8, 8, '#5A3A26', 1, 0, O(1)),
+  limestoneCave: () => SH + P('M4 41C4 20 10 7 20 7C30 7 33 17 37 21C44 28 44 41 44 41Z', '#9DB59A', O()) + E(14, 15, 4, 2.4, '#6E9A5E') + E(33, 22, 4, 2.4, '#6E9A5E') +
+    P('M16 41q0-10 8-10t8 10Z', '#2E3A34', O(1)) + P('M18 33l6-5l6 5Z', '#C8341A', O(1)),
+  teaHills: () => SH + P('M3 41C10 17 22 17 30 28C36 21 44 23 46 30V41Z', '#4E9A4A', O()) + S('M8 33q8-10 18-3M6 38q10-10 22-3M30 33q7-6 14-1M32 38q6-5 12-1', '#9BD36B', 1.6),
+  twinTowers: () => SH + each([12, 27], (x) => P(`M${x} 41V15l2-3V7l1-4l1 4v5l2 3V41Z`, '#B9C8CF', O()) + S(`M${x + 2} 20v18M${x + 4} 20v18`, '#7F949D', 1)) + R(18, 22, 9, 2.6, '#8FA4AD', .5, 0, O(1)),
+  port: () => SH + R(2, 34, 44, 7, '#5AA7B8', 2, 0, O(1)) + P('M5 29h27l-4 7H9Z', '#C8341A', O()) + R(9, 22, 6, 7, '#2C7A8C', .5, 0, O(.9)) + R(16, 22, 6, 7, '#FFC94A', .5, 0, O(.9)) + R(23, 22, 6, 7, '#2F7D4F', .5, 0, O(.9)) +
+    S('M38 34V7M38 7H46M38 7L31 12M44 7v8', '#E37B2E', 2.4),
+  redSquare: () => SH + R(5, 21, 38, 20, '#A8321E', 1, 0, O()) + P('M3 22L24 14L45 22Z', '#7A2414', O()) + R(19, 6, 10, 16, '#A8321E', 1, 0, O(1)) + P('M18 7L24 1.5L30 7Z', '#7A2414', O(1)) +
+    C(24, 12, 2.6, '#FFF5E4', O(1)) + each([9, 15, 30, 36], (x) => P(`M${x} 29a2 2 0 0 1 4 0v5h-4Z`, '#FFF5E4')),
+  bridge: () => SH + R(2, 28, 44, 13, '#5AA7B8', 2, 0, O(1)) + S('M6 34q4-2 8 0M26 37q4-2 8 0', 'rgba(255,255,255,.6)', 1.4) + S('M8 25v9M20 25v9M32 25v9M44 25v9', '#8A7F70', 2.6) +
+    R(2, 21, 44, 5, '#D9CFC0', 1, 0, O()) + R(2, 12, 7, 9, '#F3E2C7', 1, 0, O(1)) + R(39, 10, 7, 11, '#F3E2C7', 1, 0, O(1)),
+  market: () => SH + P('M4 18L10 8H38L44 18Z', '#C8341A', O()) + S('M16 8l-3 10M24 8v10M32 8l3 10', '#FFF5E4', 3) + R(6, 26, 36, 6, '#B97A3E', 1, 0, O()) +
+    S('M9 32v9M39 32v9', K, 1.8) + each([[12, '#F5C23A'], [18, '#5BAA4A'], [24, '#E4572E'], [30, '#8CC63F'], [36, '#F08A3A']], ([x, c]) => C(x, 23.5, 3, c, O(.8))),
+  turtle: () => SH + S('M2 12q6-4 12 0t12 0t12 0t10 0', '#5AA7B8', 2) + P('M2 33Q24 27 46 33V41H2Z', '#F2D9A0', O()) + E(23, 28, 11, 7, '#6E8F4A', 0, O()) +
+    S('M17 24l3 4l-3 4M29 24l-3 4l3 4M20 28h6', '#4C6B32', 1.2) + C(36, 26, 3.2, '#9DB57A', O(1)) + E(15, 34, 4, 2, '#9DB57A', 20, O(1)) + E(31, 34, 4, 2, '#9DB57A', -20, O(1)),
+  catStatue: () => SH + R(13, 34, 22, 8, '#B9B2A6', 1, 0, O()) + S('M32 32q7-2 4-9', K, 4.2) + S('M32 32q7-2 4-9', '#FFFFFF', 2) + P('M16 34C14 24 18 18 24 18C30 18 34 24 32 34Z', '#FFFFFF', O()) +
+    P('M19 13l1-7l5 4Z', '#FFFFFF', O(1.2)) + P('M29 13l-1-7l-5 4Z', '#FFFFFF', O(1.2)) + C(24, 15, 6, '#FFFFFF', O()) + C(21.5, 14.5, 1, K) + C(26.5, 14.5, 1, K) + S('M23 17.5q1 1 2 0', K, 1),
+  island: () => SH + C(38, 10, 4, '#FFC94A', O(1)) + R(2, 30, 44, 11, '#5AA7B8', 2, 0, O(1)) + E(22, 31, 15, 5, '#F2D9A0', 0, O()) + S('M22 30q2-10-2-18', '#8A5A33', 2.6) +
+    P('M20 12q-8-2-12 4q7-1 12-4Z', '#3E8E5A', O(1)) + P('M20 12q8-3 12 3q-7-1-12-3Z', '#3E8E5A', O(1)) + P('M20 12q-2-7 4-9q-1 6-4 9Z', '#3E8E5A', O(1)),
+  kinabalu: () => SH + P('M2 41L12 23L16 27L22 12L26 18L30 9L36 22L46 41Z', '#4F6F86', O()) + P('M22 12L26 18L30 9L33 16L28 19L24 16Z', '#E6EEF2') + E(13, 31, 8, 3, '#FFFFFF', 0, O(1)) + E(36, 33, 6, 2.4, '#FFFFFF', 0, O(1)),
+  lanternStreet: () => SH + S('M2 7Q24 15 46 7', '#6B5A4A', 1.2) + each([[12, 13], [24, 15], [36, 13]], ([x, y]) => E(x, y + 3, 4, 5, '#D8342A', 0, O(1)) + R(x - 2, y - 2.5, 4, 1.6, '#FFC94A')) +
+    E(14, 35, 9, 2.6, '#E8D2A8', 0, O(1)) + E(34, 35, 9, 2.6, '#E8D2A8', 0, O(1)) + S('M14 37v5M34 37v5', K, 1.6) + C(24, 29, 2, '#FFC94A'),
+  centralMarket: () => SH + R(5, 17, 38, 24, '#6FB3C8', 1, 0, O()) + R(5, 15, 38, 4, '#F4F1E8', 1, 0, O(1)) + R(19, 7, 10, 9, '#6FB3C8', 1, 0, O(1)) +
+    S('M11 21v14M17 21v14M31 21v14M37 21v14', '#F4F1E8', 2) + R(20, 30, 8, 11, '#2A4B57', 1, 0, O(1)),
+  stiltHouse: () => SH + S('M12 42V32M20 42V32M28 42V32M36 42V32', '#5A3A26', 2.4) + R(9, 22, 30, 10, '#B5793F', 1, 0, O()) + P('M6 23L24 7L42 23Z', '#7A4A2A', O()) +
+    R(14, 25, 6, 5, '#FFE9B8', .5, 0, O(.8)) + R(28, 25, 6, 5, '#FFE9B8', .5, 0, O(.8)) + S('M40 32l4 10', '#5A3A26', 1.8),
+  littleIndia: () => SH + P('M8 42V20Q24 3 40 20V42H34V22Q24 12 14 22V42Z', '#E37B2E', O()) + S('M10 21Q24 7 38 21', '#D63E7A', 2.2) + S('M11 25Q24 12 37 25', '#3FA66B', 1.6) +
+    each([14, 19, 24, 29, 34], (x, i) => C(x, 17 - Math.abs(2 - i) * 1.6 + 8, 1.6, '#FFC94A', O(.6))),
+  sultanBuilding: () => SH + R(4, 22, 40, 19, '#B5502C', 1, 0, O()) + S('M5 27H43M5 33H43', '#F4EBDD', 1.4) + R(20, 10, 8, 13, '#B5502C', 1, 0, O(1)) + P('M19 11q5-9 10 0Z', '#5FA08F', O(1)) +
+    E(8, 21, 3, 3, '#5FA08F', 0, O(1)) + E(40, 21, 3, 3, '#5FA08F', 0, O(1)) + C(24, 15, 1.8, '#FFF5E4', O(.8)) + each([9, 15, 31, 37], (x) => P(`M${x - 2} 39v-4a2 2 0 0 1 4 0v4Z`, '#F4EBDD')),
+  batuStairs: () => SH + P('M24 4H46V42H24Z', '#8E9C8A', O()) + P('M30 4q8 6 12 0', '#2E3A34') +
+    each(['#E4572E', '#FFC94A', '#3FA66B', '#2C7A8C', '#D63E7A', '#F08A3A'], (c, i) => R(22 + i * 3, 38 - i * 5.4, 18 - i * 2, 4, c, 1, 0, O(.7))) +
+    P('M7 42V19q0-5 5-5t5 5V42Z', '#E7B530', O()) + C(12, 10, 3.6, '#E7B530', O(1)),
+  satayStreet: () => SH + R(6, 12, 36, 29, '#F3E2C7', 1, 0, O()) + R(8, 6, 32, 8, '#C8341A', 2, 0, O(1)) + S('M12 10h24', '#FFC94A', 2) + R(10, 30, 20, 6, '#3A3A3A', 1, 0, O(1)) +
+    S('M12 28l16-2M12 31l16-2', '#B85A24', 2) + S('M16 26q-3-4 0-7M22 25q-3-4 0-7', 'rgba(120,110,100,.6)', 1.6) + R(32, 22, 8, 19, '#5A3A26', 1, 0, O(1)),
+  condos: () => SH + R(5, 15, 11, 27, '#E9D8B8', 1, 0, O()) + R(19, 6, 11, 36, '#F3E2C7', 1, 0, O()) + R(33, 12, 10, 30, '#E9D8B8', 1, 0, O()) +
+    S('M7 21h7M7 27h7M7 33h7M21 12h7M21 18h7M21 24h7M21 30h7M35 18h6M35 24h6M35 30h6', '#8AA4AA', 1.4) + C(12, 41, 3.4, '#4E9A4A', O(1)) + C(38, 41, 3.4, '#4E9A4A', O(1)),
+  pjCity: () => SH + R(24, 12, 12, 30, '#CFE0E2', 1, 0, O()) + S('M27 17h6M27 23h6M27 29h6', '#7F949D', 1.4) + P('M4 30L12 23L20 30V42H4Z', '#F3C98B', O()) + R(10, 35, 4, 7, '#7A4A2A') +
+    P('M36 32L42 27L46 32V42H36Z', '#F08A6A', O(1)) + C(20, 37, 3.2, '#4E9A4A', O(1)),
+  pinkMosque: () => SH + R(2, 37, 44, 5, '#5AA7B8', 2, 0, O(1)) + R(12, 27, 24, 10, '#F6D2D4', 1, 0, O()) + P('M14 27q10-20 20 0Z', '#E58A9A', O()) +
+    R(38, 11, 4, 26, '#F6D2D4', 1, 0, O(1)) + P('M37 11l3-5l3 5Z', '#E58A9A', O(1)) + each([17, 22, 27], (x) => P(`M${x} 36v-4a2 2 0 0 1 4 0v4Z`, '#B0585F')),
+  mall: () => P('M10 18h28l-2 23H12Z', '#FFC94A', O()) + S('M18 18q0-10 6-10t6 10', K, 2) + C(18, 22, 1.4, K) + C(30, 22, 1.4, K),
+};
+function each(arr, fn) { return arr.map(fn).join(''); }
+
+/* =========================================================
+   レイアウト（PC＝横長 / スマホ＝縦長）
+   ========================================================= */
+const MY_LAYOUT = {
+  wide: { vb: [900, 600], icon: 46, fs: 15,
+    pen: { rect: [8, 8, 482, 584], fit: [[105, 70], [390, 560]], title: '半島マレーシア' },
+    bor: { rect: [506, 8, 386, 584], fit: [[520, 170], [880, 430]], title: 'ボルネオ島（サラワク・サバ）' } },
+  tall: { vb: [400, 1060], icon: 40, fs: 13,
+    pen: { rect: [4, 4, 392, 690], fit: [[50, 110], [350, 640]], title: '半島マレーシア' },
+    bor: { rect: [4, 708, 392, 348], fit: [[20, 790], [380, 990]], title: 'ボルネオ島（サラワク・サバ）' } },
+};
+const KL_LAYOUT = {
+  wide: { vb: [900, 600], icon: 44, fs: 14,
+    core: { rect: [8, 8, 640, 584], pad: 70, title: 'クアラルンプール市街' },
+    north: { rect: [662, 8, 230, 210], title: '郊外・北' },
+    south: { rect: [662, 232, 230, 360], title: '郊外・南' } },
+  tall: { vb: [400, 1160], icon: 40, fs: 13,
+    north: { rect: [4, 4, 392, 170], title: '郊外・北' },
+    core: { rect: [4, 186, 392, 700], pad: 50, title: 'クアラルンプール市街' },
+    south: { rect: [4, 898, 392, 258], title: '郊外・南' } },
+};
+const NEIGHBORS = ['764', '360', '096', '702', '608'];
+const COUNTRY_LABELS = [
+  { t: 'タイ', lon: 101.6, lat: 7.15, panel: 'pen' },
+  { t: 'インドネシア（スマトラ島）', lon: 100.2, lat: 1.0, panel: 'pen' },
+  { t: 'シンガポール', lon: 103.82, lat: 1.2, panel: 'pen', small: true },
+  { t: '南シナ海', lon: 104.6, lat: 4.4, panel: 'pen' },
+  { t: 'インドネシア（カリマンタン）', lon: 113.4, lat: 0.4, panel: 'bor' },
+  { t: '南シナ海', lon: 112.6, lat: 5.6, panel: 'bor' },
+];
+
+/* =========================================================
+   状態と共通処理
+   ========================================================= */
+const state = { map: 'my', filter: 'all', selected: null, mode: 'wide' };
+let geo = null;          // { pen, bor, neighbors } 読み込み後に入る
+let geoError = false;
+const pathCache = {};
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const textW = (s, fs) => [...s].reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? fs : fs * 0.62), 0);
+const gmap = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q + ', Malaysia');
+const allItems = () => SPOTS_MY.concat(SPOTS_KL, MALLS_KL);
+const findItem = (id) => allItems().find((x) => x.id === id);
+const isMall = (x) => !x.art;
+
+// 絞り込み後に見せるアイコン
+function visibleArts(x) {
+  if (isMall(x)) return state.filter === 'food' ? null : ['mall'];
+  const arts = [];
+  if (state.filter !== 'sight' && x.art.food) arts.push(x.art.food);
+  if (state.filter !== 'food' && x.art.sight) arts.push(x.art.sight);
+  return arts.length ? arts : null;
+}
+
+function iconSvg(key, size, x, y, kind) {
+  const tint = kind === 'food' ? '#FFE2A8' : kind === 'mall' ? '#FFF5E4' : '#CFEADF';
+  return `<g transform="translate(${x} ${y}) scale(${size / 48})">` + C(24, 24, 23.5, tint) + ICONS[key]() + '</g>';
+}
+
+// 重ならない位置を探して置く
+function place(items, obstacles) {
+  const placed = [];
+  const hit = (a, b, m) => a.x < b.x + b.w + m && a.x + a.w + m > b.x && a.y < b.y + b.h + m && a.y + a.h + m > b.y;
+  const radii = [0, 44, 60, 76, 92, 110, 130, 150, 172, 196, 222, 250, 280, 320, 360];
+  const pins = items.map((it) => ({ x: it.px - 7, y: it.py - 7, w: 14, h: 14, id: it.id }));
+  items.forEach((it) => {
+    let best = null;
+    for (const r of radii) {
+      for (let k = 0; k < 16; k++) {
+        const a = (k / 16) * Math.PI * 2 + (it.pref || 0);
+        const cx = it.px + Math.cos(a) * r, cy = it.py + Math.sin(a) * r;
+        const box = { x: cx - it.w / 2, y: cy - it.h / 2, w: it.w, h: it.h };
+        const b = it.bound;
+        if (box.x < b.x + 4 || box.y < b.y + 4 || box.x + box.w > b.x + b.w - 4 || box.y + box.h > b.y + b.h - 4) continue;
+        if (placed.some((p) => hit(box, p, 6))) continue;
+        if (obstacles.some((o) => hit(box, o, 4))) continue;
+        if (pins.some((p) => p.id !== it.id && hit(box, p, 2))) continue;
+        const score = r + k * 0.01;
+        if (!best || score < best.score) best = { ...box, score };
+      }
+      if (best) break;
+    }
+    if (!best) best = leastOverlap(it, placed);
+    it.box = best;
+    placed.push(best);
+  });
+}
+
+// 空きがないときは、重なりが一番少ない位置にする
+function leastOverlap(it, placed) {
+  let best = null;
+  const b = it.bound;
+  for (let y = b.y + 6; y + it.h < b.y + b.h - 4; y += 8) {
+    for (let x = b.x + 6; x + it.w < b.x + b.w - 4; x += 8) {
+      let area = 0;
+      placed.forEach((p) => {
+        const ox = Math.min(x + it.w, p.x + p.w) - Math.max(x, p.x), oy = Math.min(y + it.h, p.y + p.h) - Math.max(y, p.y);
+        if (ox > 0 && oy > 0) area += ox * oy;
+      });
+      const score = area * 10 + Math.hypot(x + it.w / 2 - it.px, y + it.h / 2 - it.py);
+      if (!best || score < best.score) best = { x, y, w: it.w, h: it.h, score };
+    }
+  }
+  return best || { x: it.px - it.w / 2, y: it.py - it.h / 2, w: it.w, h: it.h };
+}
+
+function cardSize(name, arts, L) {
+  const pad = 5, gap = 3;
+  const iw = arts.length * L.icon + (arts.length - 1) * gap + pad * 2;
+  const ih = L.icon + pad * 2;
+  const lh = Math.round(L.fs * 1.65);
+  const lw = Math.ceil(textW(name, L.fs)) + 18;
+  const w = Math.max(iw, lw);
+  return { w, h: ih + lh - 6, iw, ih, lw, lh, pad, gap };
+}
+
+function cardSvg(it, L, dark) {
+  const { box, arts, size: s } = it;
+  const x = box.x, y = box.y;
+  const bx = x + (s.w - s.iw) / 2, lx = x + (s.w - s.lw) / 2, ly = y + s.ih - 6;
+  const kinds = isMall(it) ? ['mall'] : arts.map((a) => (a === it.art.food ? 'food' : 'sight'));
+  let icons = '';
+  arts.forEach((a, i) => { icons += iconSvg(a, L.icon, bx + s.pad + i * (L.icon + s.gap), y + s.pad, kinds[i]); });
+  const label = describe(it);
+  return `<g class="spot" data-id="${it.id}" role="button" tabindex="0" aria-pressed="${state.selected === it.id}" aria-label="${esc(label)}">` +
+    `<rect class="focus-ring" x="${x - 4}" y="${y - 4}" width="${s.w + 8}" height="${s.h + 8}" rx="16" fill="transparent" stroke="none"/>` +
+    `<rect x="${bx + 2}" y="${y + 3}" width="${s.iw}" height="${s.ih}" rx="12" fill="rgba(0,0,0,.18)"/>` +
+    `<rect class="card-bg" x="${bx}" y="${y}" width="${s.iw}" height="${s.ih}" rx="12" fill="#FFF8EC" stroke="${dark ? '#FFF5E4' : '#2B1D16'}" stroke-width="2"/>` +
+    icons +
+    `<rect class="label-bg" x="${lx}" y="${ly}" width="${s.lw}" height="${s.lh}" rx="${s.lh / 2}" fill="#10292D" stroke="#FFF5E4" stroke-width="1.5"/>` +
+    `<text x="${lx + s.lw / 2}" y="${ly + s.lh / 2 + L.fs * 0.36}" text-anchor="middle" font-size="${L.fs}" font-weight="700" fill="#FFFFFF">${esc(it.name)}</text>` +
+    '</g>';
+}
+
+function describe(it) {
+  if (isMall(it)) return it.name + '（ショッピングモール）。詳しく見る';
+  const parts = [];
+  if (state.filter !== 'sight' && it.food.length) parts.push('食べ物：' + it.food.map((f) => f.name).join('、'));
+  if (state.filter !== 'food') parts.push('名所：' + it.sight.name);
+  return it.name + '。' + parts.join('。') + (it.toKL ? '。押すとKLの地図に切り替わります' : '。詳しく見る');
+}
+
+function leaderSvg(it, color, under) {
+  const b = it.box, px = it.px, py = it.py;
+  const inside = px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h;
+  if (inside) return '';
+  const qx = Math.max(b.x + 8, Math.min(px, b.x + b.w - 8)), qy = Math.max(b.y + 8, Math.min(py, b.y + b.h - 8));
+  return `<line x1="${px}" y1="${py}" x2="${qx}" y2="${qy}" stroke="${under}" stroke-width="4.5" stroke-linecap="round"/>` +
+    `<line x1="${px}" y1="${py}" x2="${qx}" y2="${qy}" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/>`;
+}
+const pinSvg = (it) => `<circle class="pin${state.selected === it.id ? ' on' : ''}" data-pin="${it.id}" cx="${it.px}" cy="${it.py}" r="6" fill="#E4572E" stroke="#FFF5E4" stroke-width="2.5"/>`;
+
+function titleSvg(t, x, y, fs, dark) {
+  const w = textW(t, fs) + 24, h = fs * 1.9;
+  return { svg: `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${dark ? '#FFC94A' : '#10292D'}"/>` +
+    `<text x="${x + w / 2}" y="${y + h / 2 + fs * .36}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="${dark ? '#10292D' : '#FFFFFF'}">${esc(t)}</text>`,
+    box: { x, y, w, h } };
+}
+
+/* =========================================================
+   マレーシア全体地図
+   ========================================================= */
+function renderMY() {
+  const L = MY_LAYOUT[state.mode];
+  const [W, H] = L.vb;
+  if (!geo) {
+    return `<p class="map-msg">${geoError ? '地図データを読み込めませんでした。時間をおいて再読み込みするか、下の一覧からご覧ください。' : '地図を読み込んでいます…'}</p>`;
+  }
+  let bg = '', fg = '', leaders = '', pins = '', cards = '';
+  const obstacles = [];
+  const projections = {};
+  ['pen', 'bor'].forEach((key) => {
+    const p = L[key];
+    const [x, y, w, h] = p.rect;
+    const proj = d3.geoMercator().fitExtent(p.fit, geo[key]).clipExtent([[x, y], [x + w, y + h]]);
+    projections[key] = proj;
+    const ck = state.mode + key;
+    if (!pathCache[ck]) {
+      const path = d3.geoPath(proj);
+      pathCache[ck] = { land: path(geo[key]), nb: path({ type: 'FeatureCollection', features: geo.neighbors }) };
+    }
+    const pc = pathCache[ck];
+    bg += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="#163A40" stroke="#FFC94A" stroke-opacity=".5" stroke-width="2" stroke-dasharray="${key === 'bor' ? '8 6' : '0'}"/>`;
+    // 波の飾り
+    for (let i = 0; i < 14; i++) {
+      const wx = x + 20 + ((i * 97) % (w - 60)), wy = y + 40 + ((i * 151) % (h - 70));
+      bg += `<path d="M${wx} ${wy} q5 -5 10 0 t10 0" fill="none" stroke="#2F5A61" stroke-width="2" stroke-linecap="round"/>`;
+    }
+    bg += `<path d="${pc.nb}" fill="#22474D" stroke="#2F5A61" stroke-width="1"/>`;
+    bg += `<path d="${pc.land}" fill="#0A1C1F" transform="translate(4 5)"/>`;
+    bg += `<path d="${pc.land}" fill="#F3D9A9" stroke="#2B1D16" stroke-width="2" stroke-linejoin="round"/>`;
+    const t = titleSvg(p.title, x + 12, y + 12, L.fs, true);
+    fg += t.svg; obstacles.push(t.box);
+  });
+  // 国名などのラベル
+  COUNTRY_LABELS.forEach((c) => {
+    const p = L[c.panel];
+    const [x, y, w, h] = p.rect;
+    const [lx, ly] = projections[c.panel]([c.lon, c.lat]);
+    const fs = c.small ? L.fs - 3 : L.fs - 2;
+    const tw = textW(c.t, fs);
+    if (lx - tw / 2 < x + 6 || lx + tw / 2 > x + w - 6 || ly < y + 50 || ly > y + h - 8) return;
+    fg += `<text x="${lx}" y="${ly}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#9FC1C4" letter-spacing="1">${esc(c.t)}</text>`;
+    obstacles.push({ x: lx - tw / 2, y: ly - fs, w: tw, h: fs * 1.3 });
+  });
+  // 場所
+  const items = [];
+  SPOTS_MY.forEach((s) => {
+    const arts = visibleArts(s);
+    if (!arts) return;
+    const [px, py] = projections[s.region]([s.lon, s.lat]);
+    const size = cardSize(s.name, arts, L);
+    const r = L[s.region].rect;
+    items.push({ ...s, px, py, arts, size, w: size.w, h: size.h, bound: { x: r[0], y: r[1], w: r[2], h: r[3] } });
+  });
+  place(items, obstacles);
+  items.forEach((it) => { leaders += leaderSvg(it, '#FFC94A', '#10292D'); pins += pinSvg(it); cards += cardSvg(it, L, false); });
+  return svgWrap(W, H, 'マレーシア全体のイラストマップ', bg + leaders + pins + fg + cards);
+}
+
+/* =========================================================
+   クアラルンプール地図（主要エリアの位置関係だけを簡略化）
+   ========================================================= */
+function linearProj(rect, pad, lon0, lon1, lat0, lat1) {
+  const [x, y, w, h] = rect;
+  const sx = (w - pad * 2) / (lon1 - lon0), sy = (h - pad * 2 - 30) / (lat1 - lat0);
+  // 簡略図なので、枠に合わせて縦横の比率を少しだけ変えてよい（最大1.6倍）
+  const kx = Math.min(sx, sy * 1.6), ky = Math.min(sy, sx * 1.6);
+  const ox = x + (w - (lon1 - lon0) * kx) / 2, oy = y + 30 + (h - 30 - (lat1 - lat0) * ky) / 2;
+  return ([lon, lat]) => [ox + (lon - lon0) * kx, oy + (lat1 - lat) * ky];
+}
+function renderKL() {
+  const L = KL_LAYOUT[state.mode];
+  const [W, H] = L.vb;
+  let bg = '', fg = '', leaders = '', pins = '', cards = '';
+  const obstacles = [];
+  const proj = {
+    core: linearProj(L.core.rect, L.core.pad, 101.595, 101.735, 3.045, 3.205),
+    north: linearProj(L.north.rect, 20, 101.62, 101.75, 3.20, 3.27),
+    south: linearProj(L.south.rect, 30, 101.66, 101.81, 2.90, 3.02),
+  };
+  ['core', 'north', 'south'].forEach((key) => {
+    const [x, y, w, h] = L[key].rect;
+    const core = key === 'core';
+    bg += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${core ? '#F6E3C0' : '#EFE0C2'}" stroke="#2B1D16" stroke-width="2" stroke-dasharray="${core ? '0' : '8 6'}"/>`;
+    const t = titleSvg(L[key].title, x + 12, y + 12, L.fs, false);
+    fg += t.svg; obstacles.push(t.box);
+  });
+  // 市街地の背景：川と公園
+  const pc = proj.core;
+  const line = (pts) => pts.map((p, i) => (i ? 'L' : 'M') + pc(p).map((v) => v.toFixed(1)).join(' ')).join('');
+  const klang = line([[101.735, 3.200], [101.718, 3.172], [101.700, 3.155], [101.696, 3.149], [101.688, 3.135], [101.678, 3.120], [101.655, 3.100], [101.625, 3.075], [101.596, 3.060]]);
+  const gombak = line([[101.690, 3.205], [101.694, 3.180], [101.697, 3.162], [101.696, 3.149]]);
+  const [gx, gy] = pc([101.684, 3.143]);
+  const [lx2, ly2] = pc([101.712, 3.155]);
+  bg += `<ellipse cx="${gx}" cy="${gy}" rx="34" ry="24" fill="#B9D9A0" stroke="#7FAF6A" stroke-width="1.5"/>` +
+    `<ellipse cx="${lx2}" cy="${ly2}" rx="20" ry="14" fill="#B9D9A0" stroke="#7FAF6A" stroke-width="1.5"/>`;
+  [klang, gombak].forEach((d) => { bg += `<path d="${d}" fill="none" stroke="#7BBBC8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#A9D6DE" stroke-width="3" stroke-linecap="round"/>`; });
+  const [rx, ry] = pc([101.622, 3.077]);
+  fg += `<text x="${rx}" y="${ry + 26}" font-size="${L.fs - 3}" fill="#3E7F8C" font-weight="700" text-anchor="middle">クラン川</text>`;
+  obstacles.push({ x: rx - 30, y: ry + 12, w: 60, h: 18 });
+  // 方位
+  const [cx0, cy0, cw] = L.core.rect;
+  const nx = cx0 + cw - 34, ny = cy0 + 30;
+  fg += `<g aria-hidden="true"><circle cx="${nx}" cy="${ny}" r="16" fill="#FFF8EC" stroke="#2B1D16" stroke-width="1.5"/><path d="M${nx} ${ny - 11}l5 12h-10z" fill="#B23A17"/><text x="${nx}" y="${ny + 12}" font-size="9" text-anchor="middle" font-weight="900" fill="#2B1D16">N</text></g>`;
+  obstacles.push({ x: nx - 18, y: ny - 18, w: 36, h: 36 });
+  // 郊外の方向
+  const arrow = (key, txt) => {
+    const [x, y, w, h] = L[key].rect;
+    const ty = y + h - 14;
+    fg += `<text x="${x + w - 12}" y="${ty}" font-size="${L.fs - 3}" text-anchor="end" fill="#6A5A48" font-weight="700">${txt}</text>`;
+    obstacles.push({ x: x + w - 12 - textW(txt, L.fs - 3), y: ty - L.fs, w: textW(txt, L.fs - 3), h: L.fs + 4 });
+  };
+  arrow('north', '市街地の北');
+  arrow('south', '市街地の南・南東');
+
+  const items = [];
+  SPOTS_KL.concat(MALLS_KL).forEach((s) => {
+    const arts = visibleArts(s);
+    if (!arts) return;
+    const [px, py] = proj[s.box]([s.lon, s.lat]);
+    const size = cardSize(s.name, arts, isMall(s) ? { icon: Math.round(L.icon * 0.75), fs: L.fs - 1 } : L);
+    const r = L[s.box].rect;
+    items.push({ ...s, px, py, arts, size, w: size.w, h: size.h, bound: { x: r[0], y: r[1], w: r[2], h: r[3] } });
+  });
+  // スポットを先に、モールはあとから空いた場所へ
+  items.sort((a, b) => (isMall(a) ? 1 : 0) - (isMall(b) ? 1 : 0));
+  place(items, obstacles);
+  items.forEach((it) => {
+    leaders += leaderSvg(it, '#10292D', '#FFF8EC'); pins += pinSvg(it);
+    cards += cardSvg(it, isMall(it) ? { icon: Math.round(L.icon * 0.75), fs: L.fs - 1 } : L, false);
+  });
+  return svgWrap(W, H, 'クアラルンプールのイラストマップ', bg + leaders + pins + fg + cards);
+}
+
+function svgWrap(W, H, label, body) {
+  return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${label}" font-family="Zen Maru Gothic, sans-serif">${body}</svg>`;
+}
+
+/* =========================================================
+   画面の更新
+   ========================================================= */
+const $ = (id) => document.getElementById(id);
+function render() {
+  const box = $('map-box');
+  state.mode = box.clientWidth < 620 ? 'tall' : 'wide';
+  box.classList.toggle('kl', state.map === 'kl');
+  box.setAttribute('aria-labelledby', 'tab-' + state.map);
+  $('map-title').textContent = state.map === 'my' ? 'マレーシア全体' : 'クアラルンプール（KL）とその周辺';
+  $('map-svg-wrap').innerHTML = state.map === 'my' ? renderMY() : renderKL();
+  document.querySelectorAll('.tab').forEach((t) => {
+    const on = t.dataset.map === state.map;
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+  });
+  document.querySelectorAll('.filter').forEach((f) => f.setAttribute('aria-pressed', f.dataset.filter === state.filter));
+  $('back-btn').hidden = state.map !== 'kl';
+  renderList();
+}
+
+function setMap(m, focusTab) {
+  if (state.map === m) return;
+  state.map = m;
+  const url = new URL(location.href);
+  if (m === 'kl') url.searchParams.set('map', 'kl'); else url.searchParams.delete('map');
+  history.replaceState(null, '', url);
+  render();
+  if (focusTab) $('tab-' + m).focus();
+}
+
+function select(id, opener) {
+  const it = findItem(id);
+  if (!it) return;
+  if (it.toKL) { setMap('kl'); $('map-box').scrollIntoView({ block: 'start' }); return; }
+  state.selected = id;
+  document.querySelectorAll('.spot').forEach((g) => g.setAttribute('aria-pressed', g.dataset.id === id));
+  document.querySelectorAll('.pin').forEach((p) => p.classList.toggle('on', p.dataset.pin === id));
+  showDetail(it, opener);
+}
+
+function showDetail(it, opener) {
+  const area = SPOTS_KL.includes(it) || MALLS_KL.includes(it)
+    ? ({ core: 'KL市街', north: '郊外・北', south: '郊外・南' })[it.box] : (it.region === 'bor' ? 'ボルネオ島' : '半島マレーシア');
+  let html = `<h2 id="detail-title">${esc(it.name)}<span class="local" lang="ms">${esc(it.local)}</span></h2><span class="area-tag">${area}</span>`;
+  if (isMall(it)) {
+    html += `<h3 class="mall">ショッピングモール</h3><p class="sight-text">${esc(it.desc)}</p>`;
+  } else {
+    if (state.filter !== 'sight' && it.food.length) {
+      html += '<h3 class="food">食べ物</h3><ul class="food-list">' + it.food.map((f) =>
+        `<li><b>${esc(f.name)}</b><p>${esc(f.desc)}</p>${f.dish ? `<a class="more" href="${FOOD_PAGE}${f.dish}">料理を詳しく見る →</a>` : ''}</li>`).join('') + '</ul>';
+    }
+    if (state.filter !== 'food') html += `<h3 class="sight">名所・風景</h3><p><b>${esc(it.sight.name)}</b></p><p class="sight-text">${esc(it.sight.desc)}</p>`;
+  }
+  html += `<div class="actions"><a class="btn btn-primary ext" href="${gmap(it.q || it.local)}" target="_blank" rel="noopener noreferrer">Googleマップで開く<span class="sr-only">（新しいタブで開きます）</span></a></div>`;
+  $('detail-body').innerHTML = html;
+  const d = $('detail');
+  d.dataset.opener = opener ? opener.dataset.id || '' : '';
+  if (isSheet()) {
+    d.classList.add('open'); $('sheet-backdrop').classList.add('open');
+    $('close-btn').focus();
+  }
+}
+const isSheet = () => matchMedia('(max-width: 999px)').matches;
+function closeSheet() {
+  const d = $('detail');
+  if (!d.classList.contains('open')) return;
+  d.classList.remove('open'); $('sheet-backdrop').classList.remove('open');
+  const g = document.querySelector(`.spot[data-id="${d.dataset.opener}"]`) || document.querySelector(`[data-go="${d.dataset.opener}"]`);
+  if (g) g.focus();
+}
+
+function renderList() {
+  const group = (title, latin, arr, map) => {
+    const rows = arr.map((it) => {
+      if (!visibleArts(it)) return '';
+      let body = '';
+      if (isMall(it)) body = `<p class="row"><b class="mall">モール</b><span>${esc(it.desc)}</span></p>`;
+      else {
+        if (state.filter !== 'sight' && it.food.length) body += `<p class="row"><b class="food">食べ物</b><span>${it.food.map((f) => esc(f.name)).join('、')}</span></p>`;
+        if (state.filter !== 'food') body += `<p class="row"><b class="sight">名所</b><span>${esc(it.sight.name)}</span></p>`;
+      }
+      const tag = it.box && it.box !== 'core' ? `<span class="local" style="color:#4A4239">（${it.box === 'north' ? '郊外・北' : '郊外・南'}）</span>` : '';
+      return `<li class="place"><h4>${esc(it.name)}<span class="local" lang="ms">${esc(it.local)}</span>${tag}</h4>${body}` +
+        `<button type="button" class="btn btn-ghost go" data-go="${it.id}" data-map="${map}">${it.toKL ? 'KLの地図を見る' : '地図で見る'}</button></li>`;
+    }).join('');
+    return `<div class="list-group"><h3>${title}<span class="latin">${latin}</span></h3>` + (rows ? `<ul class="place-list">${rows}</ul>` : '<p class="empty">この絞り込みで表示できる場所はありません。</p>') + '</div>';
+  };
+  $('place-lists').innerHTML = group('マレーシア全体', 'MALAYSIA', SPOTS_MY, 'my') + group('クアラルンプール', 'KUALA LUMPUR', SPOTS_KL, 'kl') +
+    group('KLの主なショッピングモール', 'SHOPPING MALLS', MALLS_KL, 'kl');
+}
+
+/* =========================================================
+   操作
+   ========================================================= */
+$('map-svg-wrap').addEventListener('click', (e) => {
+  const g = e.target.closest('.spot');
+  if (g) select(g.dataset.id, g);
+});
+$('map-svg-wrap').addEventListener('keydown', (e) => {
+  const g = e.target.closest('.spot');
+  if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(g.dataset.id, g); }
+});
+document.querySelector('.tabs').addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (t) setMap(t.dataset.map); });
+document.querySelector('.tabs').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); setMap(state.map === 'my' ? 'kl' : 'my', true); }
+});
+document.querySelector('.filters').addEventListener('click', (e) => {
+  const f = e.target.closest('.filter');
+  if (!f) return;
+  state.filter = f.dataset.filter;
+  render();
+  if (state.selected) { const it = findItem(state.selected); if (it && visibleArts(it)) showDetailQuiet(it); }
+});
+function showDetailQuiet(it) { const wasOpen = $('detail').classList.contains('open'); showDetail(it); if (!wasOpen) { $('detail').classList.remove('open'); $('sheet-backdrop').classList.remove('open'); } }
+$('back-btn').addEventListener('click', () => setMap('my', true));
+$('close-btn').addEventListener('click', closeSheet);
+$('sheet-backdrop').addEventListener('click', closeSheet);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+$('place-lists').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-go]');
+  if (!b) return;
+  const it = findItem(b.dataset.go);
+  if (it.toKL) { setMap('kl'); $('map-box').scrollIntoView({ block: 'start' }); return; }
+  setMap(b.dataset.map);
+  $('map-box').scrollIntoView({ block: 'start' });
+  select(it.id, b);
+});
+let lastMode = null;
+window.addEventListener('resize', () => {
+  const m = $('map-box').clientWidth < 620 ? 'tall' : 'wide';
+  if (m !== lastMode) { lastMode = m; render(); }
+  if (!isSheet()) { $('detail').classList.remove('open'); $('sheet-backdrop').classList.remove('open'); }
+});
+
+/* =========================================================
+   起動
+   ========================================================= */
+$('placeholder-art').innerHTML = ICONS.nasiLemak();
+if (new URLSearchParams(location.search).get('map') === 'kl') state.map = 'kl';
+render();
+lastMode = state.mode;
+
+(async function loadGeo() {
+  try {
+    if (!window.d3 || !window.topojson) throw new Error('library');
+    const topo = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-10m.json');
+    const feats = topojson.feature(topo, topo.objects.countries).features;
+    const my = feats.find((f) => f.id === '458');
+    const polys = my.geometry.type === 'MultiPolygon' ? my.geometry.coordinates : [my.geometry.coordinates];
+    const meanLon = (ring) => ring.reduce((s, p) => s + p[0], 0) / ring.length;
+    const part = (test) => ({ type: 'Feature', geometry: { type: 'MultiPolygon', coordinates: polys.filter((p) => test(meanLon(p[0]))) } });
+    geo = { pen: part((lon) => lon < 106), bor: part((lon) => lon >= 106), neighbors: feats.filter((f) => NEIGHBORS.includes(f.id)) };
+  } catch (err) {
+    geoError = true;
+  }
+  if (state.map === 'my') render();
+})();
+</script>
+</body>
+</html>
