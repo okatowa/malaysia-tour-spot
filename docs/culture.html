@@ -57,7 +57,7 @@ button { font-family: inherit; }
 .brand small { display: block; font-size: 11px; color: #F2D592; font-weight: 700; }
 .home-link { margin-left: auto; color: #F2D592; font-size: 14px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
 .menu { border-top: 1px solid rgba(255, 255, 255, .15); }
-.menu ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 4px 0; overflow-x: auto; scrollbar-width: none; }
+.menu ul { position: relative; display: flex; gap: 4px; list-style: none; margin: 0; padding: 4px 0; overflow-x: auto; scrollbar-width: none; }
 .menu ul::-webkit-scrollbar { display: none; }
 .menu a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: #EDE6D8; text-decoration: none; font-size: 14px; font-weight: 700; white-space: nowrap; border-radius: 999px; }
 .menu a:hover { background: rgba(255, 255, 255, .1); }
@@ -111,7 +111,7 @@ section { padding: 64px 0; }
 .keys b { display: block; font-size: 17px; color: var(--indigo); }
 
 /* ===== 民族と暮らし（タブ） ===== */
-.tablist { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: thin; }
+.tablist { position: relative; display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: thin; }
 .tab { flex: none; min-height: 44px; padding: 0 16px; border-radius: 12px 12px 0 0; border: 2px solid var(--line); border-bottom: 0; background: #fff; color: var(--ink); font-weight: 700; font-size: 14px; cursor: pointer; }
 .tab[aria-selected="true"] { background: var(--indigo); border-color: var(--indigo); color: #fff; }
 .tabpanel { background: #fff; border: 2px solid var(--indigo); border-radius: 0 var(--radius) var(--radius) var(--radius); padding: 22px; }
@@ -622,7 +622,7 @@ function renderPeoplePanel() {
 $('people-tabs').addEventListener('click', (e) => {
   const t = e.target.closest('.tab'); if (!t) return;
   currentPeople = t.dataset.id; renderPeopleTabs(); renderPeoplePanel();
-  $('tab-' + currentPeople).focus();
+  $('tab-' + currentPeople).focus({ preventScroll: true });
 });
 $('people-tabs').addEventListener('keydown', (e) => {
   const keys = { ArrowRight: 1, ArrowLeft: -1, Home: 'first', End: 'last' };
@@ -632,7 +632,7 @@ $('people-tabs').addEventListener('keydown', (e) => {
   const k = keys[e.key];
   const next = k === 'first' ? 0 : k === 'last' ? PEOPLES.length - 1 : (i + k + PEOPLES.length) % PEOPLES.length;
   currentPeople = PEOPLES[next].id; renderPeopleTabs(); renderPeoplePanel();
-  const tab = $('tab-' + currentPeople); tab.focus(); tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  const tab = $('tab-' + currentPeople); tab.focus({ preventScroll: true }); scrollRowTo($('people-tabs'), tab);
 });
 
 function renderHouses() {
@@ -718,6 +718,12 @@ function renderRefs() {
       <a href="${encodeURI(r.url)}" target="_blank" rel="noopener noreferrer" class="ext">${esc(r.title)}${newTab}</a><p>${esc(r.text)}</p></li>`).join('');
 }
 
+// 横スクロールする列の中だけを動かす（ページ全体はスクロールさせない）
+function scrollRowTo(row, el) {
+  const target = el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2;
+  row.scrollLeft = Math.max(0, target);
+}
+
 // 今いるセクションをメニューで示す
 function watchSections() {
   const links = [...document.querySelectorAll('#menu a')];
@@ -727,7 +733,7 @@ function watchSections() {
       if (!en.isIntersecting) return;
       links.forEach((a) => {
         const on = a.getAttribute('href') === '#' + en.target.id;
-        if (on) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+        if (on) { a.setAttribute('aria-current', 'true'); scrollRowTo($('menu'), a); }
         else a.removeAttribute('aria-current');
       });
     });
