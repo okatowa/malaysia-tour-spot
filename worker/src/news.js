@@ -31,7 +31,15 @@ function tag(xml, name) {
 }
 
 const SKIP = /\/(world|sports?|football|cricket|tennis|motorsport|golf)\//i;
+// 動画まとめ・写真まとめなど、見出しだけでは中身が分からないもの
+const SKIP_TITLE = /\[WATCH\]|news in pictures|^News@\d|top headlines/i;
 const SKIP_CAT = /^(world|sports?|football|cricket|tennis|motorsport|golf|badminton)$/i;
+
+// マレー語の見出し（同じ記事の英語版が別にある）は除く
+const MALAY_WORDS = /\b(kata|pada|yang|dan|untuk|dengan|tidak|akan|dari|kepada|bagi|oleh|selepas|berbanding|meninggal|dunia|negara|ketua)\b/gi;
+function isMalay(title) {
+  return (title.match(MALAY_WORDS) || []).length >= 2;
+}
 
 function guessCategory(title, fallback) {
   if (/flight|airline|airport|airasia|malaysia airlines|\brail|\bets\b|ecrl|\bmrt\b|\blrt\b|ktm|ferry|highway|toll|visa|touris|travel|hotel|immigration|bus\b/i.test(title)) return "travel";
@@ -54,7 +62,7 @@ async function fetchFeed(feed) {
       const link = tag(it, "link");
       const category = tag(it, "category");
       const date = Date.parse(tag(it, "pubDate")) || 0;
-      if (!title || !/^https?:\/\//.test(link) || SKIP.test(link) || SKIP_CAT.test(category)) return null;
+      if (!title || !/^https?:\/\//.test(link) || SKIP.test(link) || SKIP_CAT.test(category) || SKIP_TITLE.test(title) || isMalay(title)) return null;
       return { title_en: title, url: link, source: feed.source, published: date ? new Date(date).toISOString() : null, category: guessCategory(title, feed.cat) };
     }).filter(Boolean);
   } catch (e) {
@@ -67,40 +75,45 @@ async function collect() {
   const lists = await Promise.all(FEEDS.map(fetchFeed));
   const seen = new Set();
   return lists.flat()
-    .filter((x) => { const k = x.url.replace(/[?#].*$/, ""); if (seen.has(k)) return false; seen.add(k); return true; })
+    .filter((x) => {
+      // 同じ記事（URL違い・同じ見出し）は1件にまとめる
+      const k = x.url.replace(/[?#].*$/, "");
+      const t = x.title_en.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (seen.has(k) || seen.has(t)) return false;
+      seen.add(k); seen.add(t); return true;
+    })
     .sort((a, b) => (b.published || "").localeCompare(a.published || ""))
     .slice(0, MAX_ITEMS);
 }
 
 // ---------- AI: 日本語訳とカテゴリ分け ----------
-const TRANSLATE_SCHEMA = {
-  type: "object",
-  properties: {
-    items: {
-      type: "array",
-      items: {
-        type: "object",
-        properties: {
-          i: { type: "integer" },
-          ja: { type: "string" },
-          category: { type: "string", enum: [...CATEGORIES, "other"] },
-        },
-        required: ["i", "ja", "category"],
+// 配列のスキーマだと、モデルが空の配列 {"items":[]} を返すことがある。
+// そのため「t0, t1, …」のキーを必須にしたオブジェクトで受け取る。
+function translateSchema(n) {
+  const properties = {};
+  for (let i = 0; i < n; i++) {
+    properties["t" + i] = {
+      type: "object",
+      properties: {
+        ja: { type: "string" },
+        category: { type: "string", enum: [...CATEGORIES, "other"] },
       },
-    },
-  },
-  required: ["items"],
-};
+      required: ["ja", "category"],
+    };
+  }
+  return { type: "object", properties, required: Object.keys(properties) };
+}
 
 const TRANSLATE_PROMPT = `あなたはマレーシアのニュースを日本語に訳す編集者です。
-英語のニュース見出しを、日本のニュースサイトの見出しらしい簡潔で自然な日本語に訳し、カテゴリーを1つ選びます。
+英語（またはマレー語）のニュース見出しを、日本のニュースサイトの見出しらしい簡潔で自然な日本語に訳し、カテゴリーを1つ選びます。
 - 人名・地名はカタカナ（例: Anwar → アンワル首相のように肩書きが明らかなら付ける）。金額の RM はそのまま残す。
 - 見出しにない情報を足さない。誇張しない。
 - category: economy（経済・ビジネス）, society（政治・社会・事件・天気）, travel（旅行・交通・観光・ビザ）, food（グルメ・イベント・暮らし・文化）, other（海外ニュースやスポーツなど、マレーシアの旅行者や在住者に関係が薄いもの）
-- 入力のすべての i について1件ずつ返す。`;
+- 入力の番号 n ごとに、キー tn（例: t0, t1）に ja と category を入れて、すべての番号について返す。`;
 
+// 戻り値: 訳せたものは title_ja つき、"other" は null、訳せなかったものは undefined
 async function translate(env, items) {
-  if (!env.AI || !items.length) return items;
+  if (!env.AI || !items.length) return items.map(() => undefined);
   const list = items.map((x, i) => `${i}: ${x.title_en}`).join("\n");
   try {
     const out = await env.AI.run(env.NEWS_MODEL || NEWS_MODEL, {
@@ -108,27 +121,24 @@ async function translate(env, items) {
         { role: "system", content: TRANSLATE_PROMPT },
         { role: "user", content: `次の見出しを訳してJSONで答えてください。\n${list}` },
       ],
-      response_format: { type: "json_schema", json_schema: TRANSLATE_SCHEMA },
-      max_tokens: 6000,
+      response_format: { type: "json_schema", json_schema: translateSchema(items.length) },
+      max_tokens: 4000,
       temperature: 0.2,
     });
     let data = out && out.response !== undefined ? out.response : out;
     if (typeof data === "string") data = JSON.parse(data.slice(data.indexOf("{"), data.lastIndexOf("}") + 1));
-    const byIndex = new Map();
-    for (const r of (data && data.items) || []) {
-      if (Number.isInteger(r.i) && typeof r.ja === "string" && r.ja.trim()) byIndex.set(r.i, r);
-    }
-    return items
-      .map((x, i) => {
-        const r = byIndex.get(i);
-        if (!r) return x;
-        if (r.category === "other") return null;
-        return { ...x, title_ja: r.ja.trim(), category: CATEGORIES.includes(r.category) ? r.category : x.category };
-      })
-      .filter(Boolean);
+    const result = items.map((x, i) => {
+      const r = data && data["t" + i];
+      if (!r || typeof r.ja !== "string" || !r.ja.trim()) return undefined;
+      if (r.category === "other") return null;
+      return { ...x, title_ja: r.ja.trim(), category: CATEGORIES.includes(r.category) ? r.category : x.category };
+    });
+    const missing = result.filter((r) => r === undefined).length;
+    if (missing) console.error("translate missing", missing, "of", items.length, JSON.stringify(data).slice(0, 300));
+    return result;
   } catch (e) {
     console.error("translate error", e && e.message);
-    return items;
+    return items.map(() => undefined);
   }
 }
 
@@ -153,17 +163,16 @@ export async function updateNews(env) {
     else { items.push(x); todo.push(x); }
   }
 
+  // 訳せなかったものは英語のまま残し、次回の更新でもう一度訳す
   const newlyDropped = [];
   for (let i = 0; i < todo.length; i += CHUNK) {
     const chunk = todo.slice(i, i + CHUNK);
     const done = await translate(env, chunk);
-    const byUrl = new Map(done.map((d) => [d.url, d]));
-    for (const c of chunk) {
-      const d = byUrl.get(c.url);
+    chunk.forEach((c, j) => {
       const idx = items.indexOf(c);
-      if (!d) { items.splice(idx, 1); newlyDropped.push(c.url); }
-      else items[idx] = d;
-    }
+      if (done[j] === null) { items.splice(idx, 1); newlyDropped.push(c.url); }
+      else if (done[j]) items[idx] = done[j];
+    });
   }
 
   const data = {
