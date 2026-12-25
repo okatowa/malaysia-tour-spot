@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マレーシア周遊ルートプランナー</title>
+<meta name="description" content="日数と行きたい州を選ぶだけで、AIがマレーシアの周り方を3案提案します。">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,700;0,800;1,700;1,800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="./">
+      <span id="brand-flower"></span>
+      <span class="brand-name">ジャランジャラン・マレーシア</span>
+    </a>
+    <nav class="site-nav" aria-label="メイン">
+      <a href="./">ホーム</a>
+      <a href="planner.html" aria-current="page">AIルート提案</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="hero-greet latin rise1">Selamat datang!</p>
+      <h1 class="rise2">マレーシアの、どこを、<br>どう巡る？</h1>
+      <p class="hero-lead rise3">13の州と3つの連邦直轄領。屋台の熱気、プラナカンの街並み、ボルネオのジャングル。日数と気になる州を選ぶだけで、移動と季節まで考えた周り方をAIが3案出します。</p>
+    </div>
+    <div class="hero-art" id="hero-art"></div>
+  </div>
+  <svg class="tile-band" aria-hidden="true" height="32"><defs><pattern id="tileA" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#F6CFCB"></rect><path d="M16 2L30 16 16 30 2 16Z" fill="#2E8C8C"></path><path d="M16 8L24 16 16 24 8 16Z" fill="#FFF9F0"></path><circle cx="16" cy="16" r="3.5" fill="#C8243A"></circle><circle cx="0" cy="0" r="5" fill="#F2B33D"></circle><circle cx="32" cy="0" r="5" fill="#F2B33D"></circle><circle cx="0" cy="32" r="5" fill="#F2B33D"></circle><circle cx="32" cy="32" r="5" fill="#F2B33D"></circle></pattern></defs><rect width="100%" height="32" fill="url(#tileA)"></rect></svg>
+</section>
+
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee">
+    <span>Kuala Lumpur ✦ Melaka ✦ George Town ✦ Ipoh ✦ Langkawi ✦ Cameron Highlands ✦ Kota Bharu ✦ Pulau Redang ✦ Johor Bahru ✦ Kota Kinabalu ✦ Kuching ✦ Labuan ✦</span>
+    <span>Kuala Lumpur ✦ Melaka ✦ George Town ✦ Ipoh ✦ Langkawi ✦ Cameron Highlands ✦ Kota Bharu ✦ Pulau Redang ✦ Johor Bahru ✦ Kota Kinabalu ✦ Kuching ✦ Labuan ✦</span>
+  </div>
+</div>
+
+<main class="container page-main">
+  <form id="plan-form" class="panel form-panel" novalidate>
+
+    <section class="step" aria-labelledby="h-days">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true"><span>1</span></span>
+        <h2 id="h-days">日程</h2>
+      </div>
+      <div class="days-row">
+        <div>
+          <label for="nights" class="field-label" style="margin-bottom:6px">泊数（直接入力もできます）</label>
+          <div class="stepper">
+            <button type="button" class="step-btn" id="dec" aria-label="1泊減らす">−</button>
+            <input id="nights" class="num-input" type="number" inputmode="numeric" min="1" max="30" value="6">
+            <button type="button" class="step-btn" id="inc" aria-label="1泊増やす">＋</button>
+            <span class="days-label">泊 <em id="days-out">7日</em></span>
+          </div>
+        </div>
+        <label class="field-label">出発日（未定なら空欄でOK）
+          <input id="start" class="input" type="date">
+        </label>
+        <p class="return-label" id="return-label" aria-live="polite">出発日を入れると帰国日を表示します</p>
+      </div>
+      <div class="presets" id="presets">
+        <span class="label">よく選ばれる日数</span>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="h-air">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true"><span>2</span></span>
+        <h2 id="h-air">入国・出国の空港</h2>
+      </div>
+      <div class="grid-2">
+        <label class="field-label">入国する空港
+          <select id="arrival" class="select"></select>
+        </label>
+        <label class="field-label">出国する空港
+          <select id="departure" class="select"></select>
+        </label>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="h-state">
+      <div class="step-head" style="justify-content:space-between">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true"><span>3</span></span>
+          <h2 id="h-state">行きたい州</h2>
+          <span class="picked-count hint">選択中 <b id="picked-count">0</b> ／ 16</span>
+        </div>
+        <button type="button" class="ghost-btn" id="clear-states">選ばずにAIにおまかせ</button>
+      </div>
+      <p class="hint">13の州と3つの連邦直轄領から選べます。選んだ州を軸に、移動しやすい順番を組み立てます。</p>
+      <p class="warn" id="monsoon-warn" role="status" hidden>出発月が11〜2月です。東海岸（パハン・トレンガヌ・クランタン）はモンスーン期で、多くの島が閉まります。</p>
+      <div id="regions" style="display:flex;flex-direction:column;gap:20px"></div>
+    </section>
+
+    <section class="step" aria-labelledby="h-pur">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true"><span>4</span></span>
+        <h2 id="h-pur">旅の目的 <span class="hint" style="font-weight:400;font-size:13px">（いくつでも）</span></h2>
+      </div>
+      <div class="chips" id="purposes"></div>
+    </section>
+
+    <div class="grid-2-wide">
+      <section class="step" aria-labelledby="h-move">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true"><span>5</span></span>
+          <h2 id="h-move">州をまたぐ移動</h2>
+        </div>
+        <div class="chips" id="moves"></div>
+      </section>
+      <section class="step">
+        <div class="step-head">
+          <span class="step-num" aria-hidden="true"><span>6</span></span>
+          <label for="pace" class="h2" style="font-weight:900;font-size:22px">旅のペース</label>
+        </div>
+        <div>
+          <input id="pace" class="range" type="range" min="1" max="5" value="3">
+          <div class="range-labels"><span><span class="latin">santai</span>（ゆったり）</span><span>詰め込み</span></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="step">
+      <label for="note" class="field-label" style="font-size:15px;color:var(--ink);font-weight:700">ほかに伝えたいこと（任意）
+        <textarea id="note" class="input" rows="3" maxlength="300" style="height:auto;padding:12px 14px;font-size:15px" placeholder="例：子ども連れ／ハラール対応のお店を多めに／ホテルはKLに固定したい"></textarea>
+      </label>
+    </section>
+  </form>
+
+  <aside class="side">
+    <div class="summary">
+      <svg class="tile-band" aria-hidden="true" height="16"><defs><pattern id="tileB" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#F6CFCB"></rect><path d="M8 1L15 8 8 15 1 8Z" fill="#2E8C8C"></path><circle cx="8" cy="8" r="2" fill="#C8243A"></circle></pattern></defs><rect width="100%" height="16" fill="url(#tileB)"></rect></svg>
+      <div class="summary-body">
+        <h2>あなたの旅</h2>
+        <dl>
+          <dt>日程</dt><dd id="sum-days"></dd>
+          <dt>出発</dt><dd id="sum-start"></dd>
+          <dt>空港</dt><dd id="sum-air"></dd>
+          <dt>州</dt><dd id="sum-states"></dd>
+          <dt>目的</dt><dd id="sum-purposes"></dd>
+          <dt>移動</dt><dd id="sum-move"></dd>
+        </dl>
+        <button type="submit" form="plan-form" class="cta">周り方を提案してもらう
+          <svg class="arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </button>
+        <p class="note">条件はあとから変えられます</p>
+      </div>
+    </div>
+
+    <div class="panel examples" id="examples">
+      <h2>迷ったら定番ルートから</h2>
+    </div>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    提案内容はAIによる目安です。移動時間・運行状況・祝祭日は、出発前に公式情報で確認してください。
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/input.js"></script>
+</body>
+</html>

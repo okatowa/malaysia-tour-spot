@@ -6,7 +6,9 @@
 
 ```
 docs/      ウェブサイト本体（GitHub Pages で公開する静的サイト）
-  index.html     条件入力ページ
+  index.html     ホーム（各コンテンツへの入り口）
+  planner.html   AIルート提案の条件入力ページ
+  soon.html      準備中のコンテンツ用ページ（js/sections.js で一覧を管理）
   result.html    ルート提案ページ
   js/config.js   API の URL を書く設定ファイル
 worker/    AIを呼び出す中継API（Cloudflare Workers + Workers AI）
@@ -45,4 +47,4 @@ AI には Cloudflare Workers AI（無料枠: 1日10,000 Neurons）を使いま�
 
 ## ローカルで確認する
 
-`docs/index.html` をブラウザで開けば動きます（API 未設定ならデモ表示）。
+`docs/index.html`（ホーム）をブラウザで開けば動きます（API 未設定ならデモ表示）。

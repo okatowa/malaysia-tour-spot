@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coming soon | ジャランジャラン・マレーシア</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,700;0,800;1,700;1,800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="./">
+      <span id="brand-flower"></span>
+      <span class="brand-name">ジャランジャラン・マレーシア</span>
+    </a>
+    <nav class="site-nav" aria-label="メイン">
+      <a href="./">ホーム</a>
+      <a href="planner.html">AIルート提案</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="soon">
+    <span id="soon-flower"></span>
+    <p class="latin">Coming soon</p>
+    <h1 id="soon-title">準備中</h1>
+    <p id="soon-desc">このページは準備中です。</p>
+    <p id="soon-sub"></p>
+    <a class="cta" href="./">ホームにもどる</a>
+    <a href="planner.html" style="margin-top:8px;font-size:14px">先にAIルート提案を試してみる →</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">© ジャランジャラン・マレーシア</div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/sections.js"></script>
+<script>
+  (function () {
+    document.getElementById('brand-flower').innerHTML = MTS.FLOWER_SVG(30);
+    document.getElementById('soon-flower').innerHTML = MTS.FLOWER_SVG(110, { cls: 'flower' });
+    var id = new URLSearchParams(location.search).get('p');
+    var s = MTS.SECTIONS.find(function (x) { return x.id === id; });
+    if (!s) return;
+    if (s.ready) { location.replace(s.href); return; }
+    document.title = s.title + ' | ジャランジャラン・マレーシア';
+    document.getElementById('soon-title').textContent = s.title;
+    document.getElementById('soon-desc').textContent = s.desc + ' ただいま準備中です。';
+    if (s.sub && s.id === 'map') {
+      document.getElementById('soon-sub').innerHTML = '<a href="soon.html?p=klmap">KLマップ（クアラルンプール）も準備中です →</a>';
+    }
+  })();
+</script>
+</body>
+</html>

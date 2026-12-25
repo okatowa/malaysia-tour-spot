@@ -11,7 +11,7 @@
 
   var cond = null;
   try { cond = JSON.parse(sessionStorage.getItem(COND_KEY) || 'null'); } catch (e) { cond = null; }
-  if (!cond) { location.replace('./'); return; }
+  if (!cond) { location.replace('planner.html'); return; }
 
   var apiUrl = ((window.MTS_CONFIG && MTS_CONFIG.API_URL) || '').replace(/\/+$/, '');
   var current = { plans: [], selected: 0, demo: false };
