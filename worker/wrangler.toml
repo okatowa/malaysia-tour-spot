@@ -13,6 +13,15 @@ ALLOWED_ORIGINS = "https://okatowa.github.io"
 # https://developers.cloudflare.com/workers-ai/features/json-mode/
 AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 
+# ニュース見出しの保存先
+[[kv_namespaces]]
+binding = "NEWS"
+id = "767f8f990d684440aa4275398a724133"
+
+# 30分ごとに現地メディアの見出しを集めて日本語訳する
+[triggers]
+crons = ["*/30 * * * *"]
+
 # 1つのIPアドレスにつき、60秒で5回まで
 [[ratelimits]]
 name = "RATE_LIMITER"

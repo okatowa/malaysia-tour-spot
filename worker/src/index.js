@@ -1,5 +1,7 @@
 // マレーシア周遊ルート提案API（Cloudflare Worker + Workers AI）
 // POST /plan に旅行条件を送ると、AIが周り方を3案返します。
+// GET /news で現地メディアの見出し（日本語訳つき）を返します。
+import { getNews, updateNews } from "./news.js";
 
 // wrangler.toml の AI_MODEL で変更できます（JSON Mode に対応したモデルを選ぶこと）
 const DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
@@ -192,7 +194,7 @@ function corsHeaders(env, origin) {
   const ok = allowed.includes(origin);
   return {
     "Access-Control-Allow-Origin": ok ? origin : allowed[0] || "",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
@@ -223,13 +225,29 @@ async function runModel(env, input) {
 }
 
 export default {
-  async fetch(request, env) {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(updateNews(env).then((d) => console.log("news updated", d && d.items.length)));
+  },
+
+  async fetch(request, env, ctx) {
     const origin = request.headers.get("Origin") || "";
     const cors = corsHeaders(env, origin);
     const url = new URL(request.url);
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (url.pathname === "/health") return json({ ok: true, model: env.AI_MODEL || DEFAULT_MODEL }, 200, cors);
+
+    // 現地メディアの見出し（日本語訳つき）
+    if (url.pathname === "/news" && request.method === "GET") {
+      try {
+        const data = await getNews(env);
+        return json(data, 200, { ...cors, "Cache-Control": "public, max-age=300" });
+      } catch (err) {
+        console.error("news error", err && err.message);
+        return json({ error: "ニュースを取得できませんでした" }, 502, cors);
+      }
+    }
+
     if (url.pathname !== "/plan" || request.method !== "POST") return json({ error: "Not found" }, 404, cors);
 
     // 許可したサイト以外からの呼び出しは断る

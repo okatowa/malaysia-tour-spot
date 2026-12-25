@@ -66,6 +66,7 @@
     </a>
     <nav class="site-nav" aria-label="メイン">
       <a href="./" aria-current="page">ホーム</a>
+      <a href="news.html">ニュース</a>
       <a href="planner.html">AIルート提案</a>
     </nav>
   </div>
@@ -91,7 +92,18 @@
 </div>
 
 <main class="container home-main">
-  <h2>コンテンツ</h2>
+  <section aria-labelledby="h-news" style="display:flex;flex-direction:column;gap:16px">
+    <div class="section-head"><h2 id="h-news">最新ニュース <span class="latin">Berita</span></h2><a href="news.html">ニュースをもっと読む →</a></div>
+    <div class="home-news">
+      <div id="home-articles" style="display:flex;flex-direction:column;gap:16px"></div>
+      <div>
+        <h3 style="margin:0 0 4px;font-size:15px;color:var(--muted)">現地メディアの見出し（日本語訳）</h3>
+        <ul class="headlines compact" id="home-headlines"><li class="empty-note">読み込み中…</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <h2 style="margin-top:24px">コンテンツ</h2>
   <div class="home-grid" id="home-grid"></div>
 </main>
 
@@ -99,8 +111,10 @@
   <div class="container">© ジャランジャラン・マレーシア</div>
 </footer>
 
+<script src="js/config.js"></script>
 <script src="js/data.js"></script>
 <script src="js/sections.js"></script>
+<script src="js/news.js"></script>
 <script>
   (function () {
     document.getElementById('brand-flower').innerHTML = MTS.FLOWER_SVG(30);
@@ -121,6 +135,18 @@
         '</a>';
     }).join('');
     document.getElementById('home-grid').innerHTML = html;
+
+    MTS.loadArticles().then(function (list) {
+      document.getElementById('home-articles').innerHTML = list.length
+        ? list.slice(0, 2).map(function (a, i) { return MTS.articleCardHtml(a, i === 0); }).join('')
+        : '<p class="empty-note">編集部の記事はまだありません。</p>';
+    });
+    MTS.loadHeadlines().then(function (d) {
+      var items = (d.items || []).slice(0, 8);
+      document.getElementById('home-headlines').innerHTML = items.length
+        ? items.map(MTS.headlineHtml).join('')
+        : '<li class="empty-note">ニュースを読み込めませんでした。</li>';
+    });
   })();
 </script>
 </body>

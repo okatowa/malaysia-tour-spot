@@ -2,6 +2,9 @@
 window.MTS = window.MTS || {};
 
 MTS.SECTIONS = [
+  { id: 'news', ready: true, href: 'news.html', title: 'ニュース', ml: 'Berita',
+    desc: '編集部の記事と、現地メディアの最新ニュースを日本語の見出しで。',
+    icon: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"></path><path d="M17 9h3v8a2 2 0 0 1-2 2"></path><path d="M8 9h5M8 13h5M8 16h3"></path>' },
   { id: 'planner', ready: true, href: 'planner.html', title: 'AIルート提案', ml: 'Perancang Laluan',
     desc: '日数と行きたい州を選ぶだけで、移動と季節まで考えた周り方をAIが3案提案します。',
     icon: '<circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"></path>' },

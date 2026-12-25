@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ニュース | ジャランジャラン・マレーシア</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,700;0,800;1,700;1,800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="./">
+      <span id="brand-flower"></span>
+      <span class="brand-name">ジャランジャラン・マレーシア</span>
+    </a>
+    <nav class="site-nav" aria-label="メイン">
+      <a href="./">ホーム</a>
+      <a href="news.html" aria-current="page">ニュース</a>
+      <a href="planner.html">AIルート提案</a>
+    </nav>
+  </div>
+</header>
+<section class="hero compact">
+  <div class="container hero-inner">
+    <p class="hero-greet latin" style="font-size:22px;margin:0 0 4px">Berita Malaysia</p>
+    <h1>マレーシアのニュース</h1>
+    <p class="hero-lead" style="font-size:15px">編集部の記事と、現地メディアの最新ニュースを日本語の見出しでまとめて。</p>
+  </div>
+  <svg class="tile-band" aria-hidden="true" height="24"><defs><pattern id="tileN" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#F6CFCB"></rect><path d="M12 1L23 12 12 23 1 12Z" fill="#2E8C8C"></path><path d="M12 6L18 12 12 18 6 12Z" fill="#FFF9F0"></path><circle cx="12" cy="12" r="2.5" fill="#C8243A"></circle><circle cx="0" cy="0" r="4" fill="#F2B33D"></circle><circle cx="24" cy="0" r="4" fill="#F2B33D"></circle><circle cx="0" cy="24" r="4" fill="#F2B33D"></circle><circle cx="24" cy="24" r="4" fill="#F2B33D"></circle></pattern></defs><rect width="100%" height="24" fill="url(#tileN)"></rect></svg>
+</section>
+
+<main class="container result-main">
+  <div class="cat-tabs" id="cat-tabs" role="group" aria-label="カテゴリーで絞り込む"></div>
+
+  <div class="news-layout">
+    <div class="news-col">
+      <section aria-labelledby="h-articles" style="display:flex;flex-direction:column;gap:16px">
+        <div class="section-head"><h2 id="h-articles">編集部の記事 <span class="latin">Artikel</span></h2></div>
+        <div class="article-grid" id="articles"></div>
+      </section>
+
+      <section aria-labelledby="h-local" style="display:flex;flex-direction:column;gap:8px">
+        <div class="section-head"><h2 id="h-local">現地メディアの最新ニュース <span class="latin">Terkini</span></h2><span class="hint" id="updated" style="font-size:12px"></span></div>
+        <ul class="headlines" id="headlines"><li class="empty-note">読み込み中…</li></ul>
+      </section>
+    </div>
+
+    <aside class="news-side">
+      <div class="side-box">
+        <h3>現地メディアの見出しについて</h3>
+        <p>Malay Mail・Free Malaysia Today・New Straits Times が公開している見出しを集め、AIで日本語に訳しています（約30分ごとに更新）。訳は自動のため不正確な場合があります。見出しを押すと元の記事が開きます。</p>
+      </div>
+      <a class="cta" href="planner.html" style="text-align:center">AIで周遊ルートを考える
+        <svg class="arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">© ジャランジャラン・マレーシア ／ 現地メディアの記事の著作権は各メディアに帰属します。</div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/news.js"></script>
+<script>
+  (function () {
+    document.getElementById('brand-flower').innerHTML = MTS.FLOWER_SVG(30);
+    var current = new URLSearchParams(location.search).get('cat') || 'all';
+    var articles = [], headlines = [];
+
+    var tabs = [['all', 'すべて']].concat(['economy', 'society', 'travel', 'food'].map(function (k) { return [k, MTS.NEWS_CATS[k]]; }));
+    var tabBox = document.getElementById('cat-tabs');
+    tabBox.innerHTML = tabs.map(function (t) {
+      return '<button type="button" class="chip small" data-cat="' + t[0] + '">' + t[1] + '</button>';
+    }).join('');
+    tabBox.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      current = b.dataset.cat;
+      history.replaceState(null, '', current === 'all' ? 'news.html' : 'news.html?cat=' + current);
+      render();
+    });
+
+    function render() {
+      Array.prototype.forEach.call(tabBox.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.cat === current)); });
+      var match = function (x) { return current === 'all' || x.category === current; };
+      var a = articles.filter(match);
+      document.getElementById('articles').innerHTML = a.length
+        ? a.map(function (x, i) { return MTS.articleCardHtml(x, false); }).join('')
+        : '<p class="empty-note">このカテゴリーの記事はまだありません。</p>';
+      var h = headlines.filter(match);
+      document.getElementById('headlines').innerHTML = h.length
+        ? h.map(MTS.headlineHtml).join('')
+        : '<li class="empty-note">表示できるニュースがありません。</li>';
+    }
+
+    MTS.loadArticles().then(function (list) { articles = list; render(); });
+    MTS.loadHeadlines().then(function (d) {
+      headlines = d.items || [];
+      if (d.updated) document.getElementById('updated').textContent = MTS.timeAgo(d.updated) + 'に更新';
+      render();
+    });
+    render();
+  })();
+</script>
+</body>
+</html>
