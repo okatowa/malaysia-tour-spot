@@ -31,7 +31,8 @@
   .hs-slide.on { opacity: 1; transform: scale(1); }
   .hs-ui { position: absolute; z-index: 3; left: 0; right: 0; bottom: 44px; display: flex; align-items: center; gap: 12px; padding: 0 max(24px, calc((100% - 1120px) / 2)); }
   .hs-cap { margin: 0 auto 0 0; color: #fff; font-size: 13px; line-height: 1.4; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
-  .hs-cap small { display: block; font-size: 11px; opacity: .8; }
+  .hs-cap small { display: block; font-size: 11px; opacity: .85; }
+  .hs-cap a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
   .hs-dots { display: flex; gap: 4px; }
   .hs-dots button { width: 24px; height: 24px; border: 0; padding: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
   .hs-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.55); transition: all .2s; }
@@ -117,7 +118,8 @@
   })();
 </script>
 <script src="js/site.js" data-page="home"></script>
-<link rel="preload" as="image" href="img/photos/jetty.webp">
+<link rel="preload" as="image" href="img/hero/petronas.webp" media="(min-width: 760px)">
+<link rel="preload" as="image" href="img/hero/petronas-s.webp" media="(max-width: 759px)">
 
 <section class="hero photo-hero">
   <div class="hero-slides" id="hero-slides"></div>
