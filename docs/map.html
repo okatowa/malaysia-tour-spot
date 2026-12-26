@@ -64,7 +64,8 @@ button { font-family: inherit; }
 
 /* 操作 */
 .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 18px 0 12px; }
-.tabs { display: flex; gap: 0; background: #fff; border: 2px solid var(--night); border-radius: 999px; padding: 3px; }
+.tabs { display: flex; gap: 0; background: #fff; border: 2px solid var(--night); border-radius: 999px; padding: 3px; max-width: 100%; }
+@media (max-width: 479px) { .tabs { width: 100%; } .tabs .tab { flex: 1 1 0; min-width: 0; padding: 0 6px; font-size: 13px; } }
 .tab { white-space: nowrap; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--night); font-weight: 900; font-size: 15px; cursor: pointer; }
 .tab[aria-selected="true"] { background: var(--night); color: #fff; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; }
