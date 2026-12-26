@@ -238,6 +238,9 @@ dialog.detail::backdrop { background: rgba(24, 32, 43, .55); }
 .detail-head h2 { font-size: 22px; color: var(--navy); }
 .detail-close { margin-left: auto; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line); background: #fff; cursor: pointer; display: grid; place-items: center; }
 .detail .ph { margin: 16px 0; }
+.ph.is-art { padding: 0; overflow: hidden; border: 2px solid var(--line); background: #E6F7FB; }
+.ph.is-art::before { content: none; }
+.ph.is-art svg { width: 100%; height: 100%; display: block; }
 .detail dl { margin: 0; display: grid; gap: 0; }
 .detail dl div { display: grid; grid-template-columns: 8em 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
 .detail dt { font-weight: 900; color: var(--navy); font-size: 14px; }
@@ -284,9 +287,7 @@ dialog.detail::backdrop { background: rgba(24, 32, 43, .55); }
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
-      <div class="ph" role="img" aria-label="写真の仮枠：緑の芝生と青空の下、マレーシアの大学キャンパスを歩く学生たち">
-        <span aria-hidden="true">青空と芝生のあるキャンパスで、さまざまな国の学生が歩いている様子（大学名や校章が写り込まないもの）</span>
-      </div>
+      <div class="ph is-art" id="hero-art" role="img" aria-label="イラスト：青空と芝生のキャンパスを歩く学生たち"></div>
     </div>
   </div>
 
@@ -378,7 +379,7 @@ dialog.detail::backdrop { background: rgba(24, 32, 43, .55); }
       <li><a href="index.html">Malaysia Tour Spot ホーム</a></li>
     </ul>
     <p class="disclaimer">このサイトは、各大学とは関係のない紹介サイトです。大学のロゴや校章は使用していません。</p>
-    <p style="margin-top:10px;font-size:12px">写真は準備中です。</p>
+    <p style="margin-top:10px;font-size:12px">イラストはすべてオリジナルのイメージで、実際の校舎とは異なります。</p>
   </div>
 </footer>
 
@@ -390,7 +391,9 @@ dialog.detail::backdrop { background: rgba(24, 32, 43, .55); }
 <!-- 詳細 -->
 <dialog class="detail" id="detail" aria-labelledby="d-title"><div class="detail-inner" id="detail-inner"></div></dialog>
 
+<script src="js/university-art.js"></script>
 <script>
+if (window.UNI_ART) document.getElementById("hero-art").innerHTML = UNI_ART.hero();
 /* =========================================================
    データ：ここを書き換えれば画面に反映されます
    ========================================================= */
@@ -661,7 +664,7 @@ function openDetail(id, opener) {
   $('detail-inner').innerHTML = `<div class="detail-head">${mono(u)}<div><h2 id="d-title">${esc(u.name)}</h2><span class="latin" lang="en" style="font-size:13px;color:#46505E;font-weight:700">${esc(u.en)}</span>
       <div class="uni-meta"><span class="type ${u.type}">${typeLabel(u.type)}</span><span>${esc(u.city)}</span></div></div>
       <button type="button" class="detail-close" id="d-close" aria-label="閉じる"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
-    <div class="ph" role="img" aria-label="写真の仮枠：${esc(u.name)}のキャンパスの風景"><span aria-hidden="true">${esc(u.name)}のキャンパスの風景（大学から使用許可を得た写真、または自分で撮影した外観。校章やロゴが目立たないもの）</span></div>
+    <div class="ph is-art" role="img" aria-label="イラスト：${esc(u.name)}のキャンパスのイメージ">${window.UNI_ART ? UNI_ART.campus(u, UNIVERSITIES.indexOf(u)) : ''}</div>
     <dl>
       <div><dt>特徴</dt><dd>${esc(u.feature)}</dd></div>
       <div><dt>主な分野</dt><dd>${esc(u.tags.join('、'))}</dd></div>

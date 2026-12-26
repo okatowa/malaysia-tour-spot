@@ -66,10 +66,32 @@ MTS.headlineHtml = function (x) {
     '</a></li>';
 };
 
+MTS.NEWS_ART = function (seed) {
+  var bgs = ['#1F7A55', '#1B3A6B', '#B5462A', '#2A7F8F'];
+  var h = 0; String(seed || '').split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) >>> 0; });
+  var bg = bgs[h % bgs.length];
+  return '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">' +
+    '<rect width="320" height="180" fill="' + bg + '"/>' +
+    '<g fill="#fff" opacity=".08"><circle cx="30" cy="30" r="40"/><circle cx="300" cy="160" r="56"/></g>' +
+    '<g transform="translate(92 30) rotate(-4)">' +
+      '<rect x="4" y="6" width="140" height="120" rx="6" fill="#000" opacity=".15"/>' +
+      '<rect width="140" height="120" rx="6" fill="#FFFDF7"/>' +
+      '<rect x="12" y="12" width="70" height="9" rx="3" fill="#18202B"/>' +
+      '<rect x="12" y="28" width="116" height="3" fill="#18202B" opacity=".25"/>' +
+      '<rect x="12" y="38" width="58" height="44" rx="3" fill="#BFE3F5"/>' +
+      '<path d="M12 82 V64 h8 v-10 h6 v28 M30 82 V58 h6 v-8 h3 v8 h6 v24 M50 82 V66 h10 v-6 h6 v22" fill="#6E8FA6"/>' +
+      '<circle cx="60" cy="48" r="5" fill="#FFD36B"/>' +
+      '<g fill="#18202B" opacity=".3"><rect x="78" y="40" width="50" height="4" rx="2"/><rect x="78" y="50" width="44" height="4" rx="2"/><rect x="78" y="60" width="50" height="4" rx="2"/><rect x="78" y="70" width="36" height="4" rx="2"/>' +
+      '<rect x="12" y="92" width="116" height="4" rx="2"/><rect x="12" y="102" width="100" height="4" rx="2"/></g>' +
+    '</g>' +
+    '<g transform="translate(232 42)">' + MTS.FLOWER_SVG(54, { petal: '#F6CFCB', center: '#F2B33D' }).replace('<svg', '<svg x="0" y="0"') + '</g>' +
+  '</svg>';
+};
+
 MTS.articleCardHtml = function (a, big) {
   var img = a.image
     ? '<img class="ac-img" src="' + MTS.esc(a.image) + '" alt="">'
-    : '<div class="ac-img ac-noimg" aria-hidden="true">' + MTS.FLOWER_SVG(big ? 90 : 56, { petal: '#F6CFCB', center: '#F2B33D' }) + '</div>';
+    : '<div class="ac-img ac-noimg" aria-hidden="true">' + MTS.NEWS_ART(a.id) + '</div>';
   return '<a class="article-card' + (big ? ' big' : '') + '" href="article.html?id=' + encodeURIComponent(a.id) + '">' + img +
     '<div class="ac-body">' +
       '<span class="hl-meta">' + MTS.catLabel(a.category) + '<span>' + MTS.esc(MTS.fmtDate(a.date)) + '</span></span>' +
