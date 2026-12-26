@@ -542,7 +542,7 @@ section { padding: 60px 0; }
   // ヒーロー
   $('hero-stats').innerHTML = '<li><b>' + DISHES.length + '</b>品の料理</li><li><b>' + CATS.length + '</b>つのジャンル</li><li><b>' + FEATURES.length + '</b>本の特集</li>';
   $('plates').innerHTML = ['nasi-lemak', 'curry-laksa', 'satay', 'roti-canai', 'cendol', 'teh-tarik', 'char-kway-teow', 'ais-kacang', 'bak-kut-teh', 'kaya-toast', 'nasi-kerabu', 'murtabak'].map(function (id) {
-    var p = window.DISH_PHOTO_OWN && DISH_PHOTO_OWN[id];
+    var p = (id === 'roti-canai' && window.MTS_PHOTO) ? 'roti-canai' : null;
     return '<span>' + (p ? MTS_PHOTO.img(p, { sizes: '92px' }) : (window.WM && WM.has('d-' + id)) ? WM.img('d-' + id, '写真：' + byId[id].ja, { eager: true }) : art(byId[id].art, byId[id].ja)) + '</span>';
   }).join('');
 
