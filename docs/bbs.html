@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>掲示板 | ジャランジャラン・マレーシア</title>
+<meta name="description" content="マレーシア旅行の相談、グルメ情報、生活・留学の話題を、旅行者どうしで共有できる掲示板。">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,700;0,800;1,700;1,800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  [hidden] { display: none !important; }
+  .bbs-main { padding-top: 28px; padding-bottom: 56px; }
+  .bbs-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+  @media (max-width: 900px) { .bbs-layout { grid-template-columns: 1fr; } .bbs-side { order: 2; } }
+  .bbs-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .bbs-side { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 16px; }
+  @media (max-width: 900px) { .bbs-side { position: static; } }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .search { display: flex; gap: 6px; flex: 1 1 240px; max-width: 360px; }
+  .search input { flex: 1; min-width: 0; }
+  .search .btn { min-height: 46px; }
+  .field input, .field select, .field textarea, .search input, .key-row input {
+    font: inherit; font-size: 16px; color: var(--ink); background: #fff;
+    border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; width: 100%;
+  }
+  .field textarea { min-height: 150px; resize: vertical; line-height: 1.7; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
+    outline: 3px solid var(--turmeric); outline-offset: 2px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;
+    padding: 0 18px; border-radius: 999px; border: 2px solid var(--green); background: #fff;
+    color: var(--green); font-weight: 700; font-size: 15px; cursor: pointer; text-decoration: none; white-space: nowrap;
+  }
+  .btn:hover { background: var(--paper); color: var(--green); }
+  .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary:hover { background: var(--red-dark); border-color: var(--red-dark); color: #fff; }
+  .btn.small { min-height: 34px; padding: 0 12px; font-size: 13px; border-width: 1.5px; }
+  .btn:disabled { opacity: .55; cursor: wait; }
+  .linkbtn { background: none; border: 0; padding: 4px 2px; color: var(--muted); font-size: 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .linkbtn:hover { color: var(--red); }
+
+  /* 一覧 */
+  .threads { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .threads li + li { border-top: 1px solid var(--line); }
+  .thread-row { display: block; padding: 14px 18px; text-decoration: none; color: var(--ink); }
+  .thread-row:hover { background: #FFFDF8; color: var(--ink); }
+  .thread-row:hover .t-title { color: var(--red); }
+  .t-top { display: flex; gap: 8px; align-items: baseline; }
+  .t-title { font-weight: 900; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+  .t-count { margin-left: auto; flex: none; font-family: var(--latin); font-weight: 800; font-size: 13px; color: var(--teal-text); background: #E6F2F1; border-radius: 999px; padding: 1px 10px; }
+  .t-ex { margin: 4px 0 0; font-size: 13px; color: var(--muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+  .t-meta { margin-top: 6px; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .badge { display: inline-block; flex: none; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 1px 7px; color: #fff; background: var(--teal); white-space: nowrap; }
+  .badge.travel { background: #2E6FA8; } .badge.food { background: #C8243A; } .badge.life { background: #0B7A4B; } .badge.chat { background: #8A5A12; }
+  .pager { display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+
+  /* スレッド */
+  .back { font-size: 14px; font-weight: 700; text-decoration: none; }
+  .thread-head h2 { margin: 6px 0 0; font-weight: 900; font-size: clamp(20px, 3vw, 26px); line-height: 1.45; overflow-wrap: anywhere; }
+  .thread-head p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .posts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .post { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; scroll-margin-top: 16px; }
+  .post.first { border-color: var(--green); border-width: 2px; }
+  .post:target, .post.flash { box-shadow: 0 0 0 3px var(--turmeric); }
+  .p-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 12px; color: var(--muted); }
+  .p-no { font-family: var(--latin); font-weight: 800; font-size: 15px; color: var(--green); text-decoration: none; }
+  .p-name { font-weight: 700; color: var(--teal-text); font-size: 13px; overflow-wrap: anywhere; }
+  .p-uid { font-family: ui-monospace, Consolas, monospace; }
+  .p-body { margin: 8px 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.8; }
+  .p-body .anchor { color: var(--teal-text); font-weight: 700; }
+  .p-gone { margin: 8px 0 4px; color: var(--muted); font-size: 14px; font-style: italic; }
+  .p-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+  .key-row { display: flex; gap: 6px; margin-top: 6px; justify-content: flex-end; }
+  .key-row input { max-width: 200px; padding: 6px 10px; font-size: 14px; }
+
+  /* フォーム */
+  .form-box { background: #fff; border: 2px solid var(--green); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .form-box h3 { margin: 0; font-weight: 900; font-size: 18px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-weight: 700; font-size: 14px; }
+  .field small { color: var(--muted); font-size: 12px; }
+  .req { color: var(--red); font-size: 12px; margin-left: 4px; }
+  .form-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .counter { font-size: 12px; color: var(--muted); font-family: var(--latin); }
+  .counter.over { color: var(--red); font-weight: 800; }
+  .msg { margin: 0; padding: 10px 14px; border-radius: 12px; font-size: 14px; }
+  .msg.err { background: var(--warn-bg); color: var(--warn-ink); }
+  .msg.ok { background: #E3F3EA; color: #0B5A35; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .rules { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  .admin-box { border: 2px dashed var(--red); }
+  .admin-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .admin-list li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+  .admin-list .rep { color: var(--red); font-weight: 800; }
+  .admin-list .body { margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .admin-list .ops { display: flex; flex-wrap: wrap; gap: 6px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="./">
+      <span id="brand-flower"></span>
+      <span class="brand-name">ジャランジャラン・マレーシア</span>
+    </a>
+    <nav class="site-nav" aria-label="メイン">
+      <a href="./">ホーム</a>
+      <a href="news.html">ニュース</a>
+      <a href="bbs.html" aria-current="page">掲示板</a>
+      <a href="planner.html">AIルート提案</a>
+    </nav>
+  </div>
+</header>
+<section class="hero compact">
+  <div class="container hero-inner">
+    <p class="hero-greet latin" style="font-size:22px;margin:0 0 4px">Papan Kenyataan</p>
+    <h1>旅人の掲示板</h1>
+    <p class="hero-lead" style="font-size:15px">旅の相談、おいしかったお店、現地での暮らしのこと。マレーシアが好きな人どうしで気軽に情報交換を。</p>
+  </div>
+  <svg class="tile-band" aria-hidden="true" height="24"><defs><pattern id="tileB" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#F6CFCB"></rect><path d="M12 1L23 12 12 23 1 12Z" fill="#2E8C8C"></path><path d="M12 6L18 12 12 18 6 12Z" fill="#FFF9F0"></path><circle cx="12" cy="12" r="2.5" fill="#C8243A"></circle><circle cx="0" cy="0" r="4" fill="#F2B33D"></circle><circle cx="24" cy="0" r="4" fill="#F2B33D"></circle><circle cx="0" cy="24" r="4" fill="#F2B33D"></circle><circle cx="24" cy="24" r="4" fill="#F2B33D"></circle></pattern></defs><rect width="100%" height="24" fill="url(#tileB)"></rect></svg>
+</section>
+
+<main class="container bbs-main">
+  <div class="bbs-layout">
+    <div class="bbs-col">
+
+      <!-- 管理者パネル（?admin のときだけ） -->
+      <section class="form-box admin-box" id="admin" hidden aria-labelledby="h-admin">
+        <h3 id="h-admin">管理者メニュー</h3>
+        <form class="key-row" id="admin-login" style="justify-content:flex-start">
+          <label class="visually-hidden" for="admin-key">管理者キー</label>
+          <input id="admin-key" type="password" autocomplete="current-password" placeholder="管理者キー" style="max-width:260px">
+          <button class="btn small" type="submit">ログイン</button>
+        </form>
+        <p class="msg err" id="admin-msg" role="alert" hidden></p>
+        <div id="admin-body" hidden>
+          <div class="form-foot"><span class="hint" style="font-size:13px">通報のある書き込みが先頭に出ます。</span>
+            <span><button class="btn small" type="button" id="admin-reload">再読み込み</button> <button class="btn small" type="button" id="admin-logout">ログアウト</button></span></div>
+          <ul class="admin-list" id="admin-list"></ul>
+        </div>
+      </section>
+
+      <!-- 一覧 -->
+      <section id="view-list" class="bbs-col" aria-labelledby="h-list">
+        <div class="section-head"><h2 id="h-list">スレッド一覧 <span class="latin">Topik</span></h2><span class="hint" id="total" style="font-size:12px"></span></div>
+        <div class="cat-tabs" id="cat-tabs" role="group" aria-label="カテゴリーで絞り込む"></div>
+        <div class="toolbar">
+          <form class="search" id="search" role="search">
+            <label class="visually-hidden" for="q">スレッドを検索</label>
+            <input id="q" type="search" placeholder="キーワードで検索" maxlength="50">
+            <button class="btn small" type="submit">検索</button>
+          </form>
+          <button class="btn primary" type="button" id="open-new">＋ スレッドを立てる</button>
+        </div>
+
+        <form class="form-box" id="new-form" hidden novalidate aria-labelledby="h-new">
+          <h3 id="h-new">新しいスレッド</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="n-cat">カテゴリー<span class="req">必須</span></label>
+              <select id="n-cat" name="cat" required></select>
+            </div>
+            <div class="field">
+              <label for="n-name">名前</label>
+              <input id="n-name" name="name" maxlength="20" placeholder="名無しの旅人" autocomplete="nickname">
+            </div>
+          </div>
+          <div class="field">
+            <label for="n-title">タイトル<span class="req">必須</span></label>
+            <input id="n-title" name="title" maxlength="60" required placeholder="例: ペナンで朝ごはんのおすすめは？">
+          </div>
+          <div class="field">
+            <label for="n-body">本文<span class="req">必須</span></label>
+            <textarea id="n-body" name="body" maxlength="2000" required></textarea>
+          </div>
+          <div class="field" style="max-width:280px">
+            <label for="n-key">削除キー</label>
+            <input id="n-key" name="delkey" maxlength="32" autocomplete="off" placeholder="4〜32文字（任意）">
+            <small>入れておくと、あとで自分の書き込みを消せます。</small>
+          </div>
+          <div class="hp" aria-hidden="true"><label>ウェブサイト<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="msg err" role="alert" hidden></p>
+          <div class="form-foot">
+            <span class="counter" data-for="n-body">0 / 2000</span>
+            <span><button class="btn" type="button" data-close>やめる</button> <button class="btn primary" type="submit">スレッドを立てる</button></span>
+          </div>
+        </form>
+
+        <ul class="threads" id="threads"><li class="empty-note" style="border:0">読み込み中…</li></ul>
+        <nav class="pager" id="pager" aria-label="ページ"></nav>
+      </section>
+
+      <!-- スレッド -->
+      <section id="view-thread" class="bbs-col" hidden aria-live="polite">
+        <a class="back" href="bbs.html" id="back">← スレッド一覧へ</a>
+        <div class="thread-head" id="thread-head"></div>
+        <ol class="posts" id="posts"></ol>
+
+        <form class="form-box" id="reply-form" novalidate aria-labelledby="h-reply">
+          <h3 id="h-reply">返信する</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="r-name">名前</label>
+              <input id="r-name" name="name" maxlength="20" placeholder="名無しの旅人" autocomplete="nickname">
+            </div>
+            <div class="field">
+              <label for="r-key">削除キー</label>
+              <input id="r-key" name="delkey" maxlength="32" autocomplete="off" placeholder="4〜32文字（任意）">
+            </div>
+          </div>
+          <div class="field">
+            <label for="r-body">本文<span class="req">必須</span></label>
+            <textarea id="r-body" name="body" maxlength="2000" required placeholder="「>>1」と書くと、その番号の書き込みへのリンクになります。"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true"><label>ウェブサイト<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="msg err" role="alert" hidden></p>
+          <div class="form-foot">
+            <span class="counter" data-for="r-body">0 / 2000</span>
+            <button class="btn primary" type="submit">書き込む</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <aside class="bbs-side">
+      <div class="side-box">
+        <h3>書き込みのルール</h3>
+        <ul class="rules">
+          <li>メールアドレス・電話番号・住所など、個人が分かる情報は書かないでください。</li>
+          <li>人を傷つける書き込み、宣伝、同じ内容の連投は禁止です。</li>
+          <li>料金や営業時間などは変わることがあります。最新の情報は公式サイトで確かめてください。</li>
+          <li>ルールに反する書き込みは、予告なく削除することがあります。気になる書き込みは「通報」から知らせてください。</li>
+        </ul>
+      </div>
+      <div class="side-box">
+        <h3>使い方</h3>
+        <ul class="rules">
+          <li>名前は空欄でもOK（「名無しの旅人」になります）。</li>
+          <li>名前の横の ID は、同じ日に同じ人が書いたかの目安です（日付が変わると変わります）。</li>
+          <li>削除キーを入れておくと、自分の書き込みをあとで消せます。</li>
+          <li>書き込みは1分に3回までです。</li>
+        </ul>
+      </div>
+      <a class="cta" href="planner.html" style="text-align:center">AIで周遊ルートを考える
+        <svg class="arw" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">© ジャランジャラン・マレーシア ／ 掲示板の書き込みの内容は、それぞれの投稿者によるものです。</div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var API = (window.MTS_CONFIG && MTS_CONFIG.API_URL || '').replace(/\/$/, '');
+  var CATS = { travel: '旅行の相談', food: 'グルメ', life: '生活・留学', chat: '雑談' };
+  var $ = function (id) { return document.getElementById(id); };
+  var flower = $('brand-flower');
+  if (window.MTS && MTS.FLOWER_SVG) flower.innerHTML = MTS.FLOWER_SVG(30);
+
+  var state = { cat: 'all', q: '', page: 1, thread: null };
+  var store = {
+    get: function (k) { try { return localStorage.getItem('bbs-' + k) || ''; } catch (e) { return ''; } },
+    set: function (k, v) { try { localStorage.setItem('bbs-' + k, v); } catch (e) {} }
+  };
+
+  // ---------- 表示の部品 ----------
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDate(ms) {
+    var d = new Date(ms);
+    return d.getFullYear() + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function ago(ms) {
+    var m = Math.floor((Date.now() - ms) / 60000);
+    if (m < 1) return 'たった今';
+    if (m < 60) return m + '分前';
+    if (m < 1440) return Math.floor(m / 60) + '時間前';
+    if (m < 43200) return Math.floor(m / 1440) + '日前';
+    return fmtDate(ms).slice(0, 10);
+  }
+  // 本文: 文字はすべてエスケープしてから、URL と >>番号 だけをリンクにする
+  function bodyHtml(text) {
+    return esc(text)
+      .replace(/https?:\/\/(?:(?!&lt;|&gt;|&quot;|&#39;)[^\s<>"'）」、。])+/g, function (u) {
+        return '<a href="' + u + '" target="_blank" rel="noopener noreferrer nofollow ugc">' + u + '</a>';
+      })
+      .replace(/&gt;&gt;(\d{1,4})/g, function (m, n) {
+        return '<a class="anchor" href="#p' + n + '" data-jump="' + n + '">&gt;&gt;' + n + '</a>';
+      });
+  }
+  function badge(cat) { return '<span class="badge ' + esc(cat) + '">' + esc(CATS[cat] || cat) + '</span>'; }
+
+  function api(path, body) {
+    var opt = body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {};
+    return fetch(API + path, opt).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok) throw new Error(d.error || '通信に失敗しました（' + r.status + '）');
+        return d;
+      });
+    }, function () { throw new Error('通信に失敗しました。電波の良いところでもう一度お試しください。'); });
+  }
+
+  function showMsg(form, text) {
+    var m = form.querySelector('.msg');
+    m.textContent = text || '';
+    m.hidden = !text;
+  }
+
+  // ---------- 一覧 ----------
+  var tabBox = $('cat-tabs');
+  tabBox.innerHTML = [['all', 'すべて']].concat(Object.keys(CATS).map(function (k) { return [k, CATS[k]]; })).map(function (t) {
+    return '<button type="button" class="chip small" data-cat="' + t[0] + '">' + t[1] + '</button>';
+  }).join('');
+  tabBox.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    go({ cat: b.dataset.cat, q: state.q, page: 1 });
+  });
+  $('search').addEventListener('submit', function (e) {
+    e.preventDefault();
+    go({ cat: state.cat, q: $('q').value.trim(), page: 1 });
+  });
+
+  function listUrl(s) {
+    var p = new URLSearchParams();
+    if (s.cat && s.cat !== 'all') p.set('cat', s.cat);
+    if (s.q) p.set('q', s.q);
+    if (s.page > 1) p.set('page', s.page);
+    if (isAdmin) p.set('admin', '');
+    var qs = p.toString().replace(/admin=(&|$)/, 'admin$1');
+    return 'bbs.html' + (qs ? '?' + qs : '');
+  }
+  function threadUrl(id) { return 'bbs.html?t=' + id + (isAdmin ? '&admin' : ''); }
+
+  function loadList() {
+    Array.prototype.forEach.call(tabBox.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat)); });
+    $('q').value = state.q;
+    var p = new URLSearchParams({ page: state.page });
+    if (state.cat !== 'all') p.set('cat', state.cat);
+    if (state.q) p.set('q', state.q);
+    var box = $('threads');
+    box.setAttribute('aria-busy', 'true');
+    return api('/bbs/threads?' + p).then(function (d) {
+      $('total').textContent = d.total ? d.total + '件' + (state.q ? '（「' + state.q + '」で検索）' : '') : '';
+      box.innerHTML = d.threads.length ? d.threads.map(function (t) {
+        return '<li><a class="thread-row" href="' + threadUrl(t.id) + '" data-thread="' + t.id + '">' +
+          '<div class="t-top">' + badge(t.cat) + '<span class="t-title">' + esc(t.title) + '</span>' +
+          '<span class="t-count" title="返信の数">' + t.replies + '</span></div>' +
+          (t.excerpt ? '<p class="t-ex">' + esc(t.excerpt) + '</p>' : '') +
+          '<div class="t-meta"><span>' + esc(t.name || '') + '</span><span>最終更新 ' + ago(t.bumped) + '</span><span>作成 ' + fmtDate(t.created) + '</span></div>' +
+          '</a></li>';
+      }).join('') : '<li class="empty-note" style="border:0;border-radius:0">' +
+        (state.q ? '見つかりませんでした。別のキーワードでお試しください。' : 'まだスレッドがありません。最初のスレッドを立ててみませんか？') + '</li>';
+      var pages = Math.max(1, Math.ceil(d.total / d.per));
+      $('pager').innerHTML = pages > 1
+        ? (state.page > 1 ? '<a class="btn small" href="' + listUrl({ cat: state.cat, q: state.q, page: state.page - 1 }) + '" data-page="' + (state.page - 1) + '">← 前へ</a>' : '') +
+          '<span>' + state.page + ' / ' + pages + '</span>' +
+          (state.page < pages ? '<a class="btn small" href="' + listUrl({ cat: state.cat, q: state.q, page: state.page + 1 }) + '" data-page="' + (state.page + 1) + '">次へ →</a>' : '')
+        : '';
+    }).catch(function (err) {
+      box.innerHTML = '<li class="empty-note" style="border:0;border-radius:0">' + esc(err.message) + '</li>';
+    }).then(function () { box.removeAttribute('aria-busy'); });
+  }
+  $('pager').addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-page]'); if (!a) return;
+    e.preventDefault();
+    go({ cat: state.cat, q: state.q, page: +a.dataset.page });
+    $('view-list').scrollIntoView({ block: 'start' });
+  });
+  $('threads').addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-thread]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    go({ thread: +a.dataset.thread });
+    window.scrollTo(0, 0);
+  });
+
+  // ---------- 新しいスレッド ----------
+  var newForm = $('new-form');
+  $('n-cat').innerHTML = '<option value="">選んでください</option>' + Object.keys(CATS).map(function (k) {
+    return '<option value="' + k + '">' + CATS[k] + '</option>';
+  }).join('');
+  $('open-new').addEventListener('click', function () {
+    newForm.hidden = false;
+    newForm.dataset.opened = Date.now();
+    if (state.cat !== 'all') $('n-cat').value = state.cat;
+    $('open-new').hidden = true;
+    $('n-title').focus();
+  });
+  newForm.querySelector('[data-close]').addEventListener('click', function () {
+    newForm.hidden = true; $('open-new').hidden = false; showMsg(newForm, '');
+  });
+
+  // ---------- スレッド ----------
+  function loadThread(id, focusNo) {
+    $('thread-head').innerHTML = '<p>読み込み中…</p>';
+    $('posts').innerHTML = '';
+    return api('/bbs/threads/' + id).then(function (d) {
+      var t = d.thread;
+      state.thread = t;
+      document.title = t.title + ' | 掲示板 | ジャランジャラン・マレーシア';
+      $('thread-head').innerHTML = badge(t.cat) + '<h2>' + esc(t.title) + '</h2>' +
+        '<p>' + (t.replies) + '件の返信 ・ 作成 ' + fmtDate(t.created) + '</p>';
+      $('posts').innerHTML = d.posts.map(postHtml).join('');
+      var full = d.posts.length >= d.max;
+      $('reply-form').hidden = full;
+      if (full) $('posts').insertAdjacentHTML('afterend', '<p class="empty-note" id="full-note">このスレッドは書き込みの上限に達しました。続きは新しいスレッドでどうぞ。</p>');
+      var target = focusNo || (location.hash.match(/^#p(\d+)$/) || [])[1];
+      if (target) jumpTo(+target);
+    }).catch(function (err) {
+      state.thread = null;
+      $('thread-head').innerHTML = '<p class="empty-note">' + esc(err.message) + '</p>';
+      $('reply-form').hidden = true;
+    });
+  }
+  var GONE = { 1: 'この書き込みは投稿者により削除されました。', 2: 'この書き込みは管理者により削除されました。', 3: 'この書き込みは通報が多いため、確認中です。' };
+  function postHtml(p) {
+    var head = '<div class="p-head"><a class="p-no" href="#p' + p.no + '">' + p.no + '</a>' +
+      (p.state === 0 ? '<span class="p-name">' + esc(p.name) + '</span>' : '') +
+      '<span>' + fmtDate(p.created) + '</span><span class="p-uid">ID:' + esc(p.uid) + '</span></div>';
+    if (p.state !== 0) return '<li class="post" id="p' + p.no + '">' + head + '<p class="p-gone">' + GONE[p.state] + '</p></li>';
+    return '<li class="post' + (p.no === 1 ? ' first' : '') + '" id="p' + p.no + '">' + head +
+      '<div class="p-body">' + bodyHtml(p.body) + '</div>' +
+      '<div class="p-actions">' +
+        '<button type="button" class="linkbtn" data-act="quote" data-no="' + p.no + '">返信</button>' +
+        (p.deletable ? '<button type="button" class="linkbtn" data-act="delete" data-no="' + p.no + '">削除</button>' : '') +
+        '<button type="button" class="linkbtn" data-act="report" data-no="' + p.no + '">通報</button>' +
+        (isAdmin && adminKey ? '<button type="button" class="linkbtn" data-act="admin-remove" data-no="' + p.no + '" style="color:var(--red)">管理者削除</button>' : '') +
+      '</div></li>';
+  }
+  function jumpTo(no) {
+    var el = $('p' + no); if (!el) return;
+    el.scrollIntoView({ block: 'center' });
+    el.classList.add('flash');
+    setTimeout(function () { el.classList.remove('flash'); }, 1600);
+  }
+
+  $('posts').addEventListener('click', function (e) {
+    var j = e.target.closest('[data-jump]');
+    if (j) { e.preventDefault(); jumpTo(+j.dataset.jump); return; }
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var no = +b.dataset.no, li = b.closest('.post');
+    var t = state.thread; if (!t) return;
+    if (b.dataset.act === 'quote') {
+      var ta = $('r-body');
+      ta.value = (ta.value && !/\n$/.test(ta.value) ? ta.value + '\n' : ta.value) + '>>' + no + '\n';
+      ta.dispatchEvent(new Event('input'));
+      ta.focus();
+      ta.setSelectionRange(ta.value.length, ta.value.length);
+    } else if (b.dataset.act === 'delete') {
+      if (li.querySelector('.key-row')) return;
+      li.insertAdjacentHTML('beforeend',
+        '<form class="key-row"><label class="visually-hidden" for="dk' + no + '">削除キー</label>' +
+        '<input id="dk' + no + '" type="password" autocomplete="off" placeholder="削除キー" maxlength="32" value="' + esc(store.get('key')) + '">' +
+        '<button class="btn small" type="submit">削除する</button></form><p class="msg err" role="alert" hidden></p>');
+      var f = li.querySelector('.key-row');
+      f.querySelector('input').focus();
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var btn = f.querySelector('button'); btn.disabled = true;
+        api('/bbs/delete', { thread: t.id, no: no, delkey: f.querySelector('input').value })
+          .then(function () { return loadThread(t.id, no); })
+          .catch(function (err) { var m = li.querySelector('.msg'); m.textContent = err.message; m.hidden = false; btn.disabled = false; });
+      });
+    } else if (b.dataset.act === 'report') {
+      if (!confirm(no + '番の書き込みを通報しますか？\n（ルールに反する書き込みを管理者に知らせます）')) return;
+      b.disabled = true;
+      api('/bbs/report', { thread: t.id, no: no })
+        .then(function () { b.textContent = '通報しました'; })
+        .catch(function (err) { alert(err.message); b.disabled = false; });
+    } else if (b.dataset.act === 'admin-remove') {
+      if (!confirm(no + '番を管理者として削除しますか？')) return;
+      adminApi({ action: 'remove', thread: t.id, no: no }).then(function () { loadThread(t.id, no); }, function (err) { alert(err.message); });
+    }
+  });
+
+  // ---------- 送信（新規・返信 共通） ----------
+  function setupForm(form, bodyId, onSubmit) {
+    var ta = $(bodyId), counter = form.querySelector('.counter');
+    ta.addEventListener('input', function () {
+      counter.textContent = ta.value.length + ' / 2000';
+      counter.classList.toggle('over', ta.value.length > 2000);
+    });
+    form.addEventListener('focusin', function () { if (!form.dataset.opened) form.dataset.opened = Date.now(); });
+    // 前回の名前・削除キーを入れておく
+    form.elements.name.value = store.get('name');
+    form.elements.delkey.value = store.get('key');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var el = form.elements;
+      var data = {
+        name: el.name.value.trim(), body: el.body.value, delkey: el.delkey.value.trim(),
+        website: el.website.value, elapsed: Date.now() - (+form.dataset.opened || Date.now())
+      };
+      if (el.title) data.title = el.title.value.trim();
+      if (el.cat) data.cat = el.cat.value;
+      var err = !data.body.trim() ? '本文を入力してください。'
+        : (el.title && !data.title) ? 'タイトルを入力してください。'
+        : (el.cat && !data.cat) ? 'カテゴリーを選んでください。'
+        : data.body.length > 2000 ? '本文は2000文字までです。'
+        : (data.delkey && data.delkey.length < 4) ? '削除キーは4文字以上にしてください。' : '';
+      if (err) { showMsg(form, err); return; }
+      showMsg(form, '');
+      var btn = form.querySelector('button[type=submit]');
+      btn.disabled = true;
+      onSubmit(data).then(function () {
+        store.set('name', data.name); store.set('key', data.delkey);
+        el.body.value = ''; if (el.title) el.title.value = '';
+        ta.dispatchEvent(new Event('input'));
+        delete form.dataset.opened;
+      }).catch(function (e2) { showMsg(form, e2.message); })
+        .then(function () { btn.disabled = false; });
+    });
+  }
+  setupForm(newForm, 'n-body', function (data) {
+    return api('/bbs/threads', data).then(function (d) {
+      newForm.hidden = true; $('open-new').hidden = false;
+      go({ thread: d.id });
+      window.scrollTo(0, 0);
+    });
+  });
+  setupForm($('reply-form'), 'r-body', function (data) {
+    var id = state.thread && state.thread.id;
+    return api('/bbs/threads/' + id + '/posts', data).then(function (d) { return loadThread(id, d.no); });
+  });
+
+  // ---------- 画面の切り替え ----------
+  function go(s) {
+    history.pushState(null, '', s.thread ? threadUrl(s.thread) : listUrl(s));
+    route();
+  }
+  function route() {
+    var p = new URLSearchParams(location.search);
+    var t = parseInt(p.get('t'), 10);
+    var old = $('full-note'); if (old) old.remove();
+    $('view-list').hidden = !!t;
+    $('view-thread').hidden = !t;
+    if (t) {
+      $('back').href = listUrl(state);
+      $('reply-form').hidden = false;
+      loadThread(t);
+    } else {
+      document.title = '掲示板 | ジャランジャラン・マレーシア';
+      state.cat = CATS[p.get('cat')] ? p.get('cat') : 'all';
+      state.q = (p.get('q') || '').slice(0, 50);
+      state.page = Math.max(1, parseInt(p.get('page'), 10) || 1);
+      loadList();
+    }
+  }
+  $('back').addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); go(state); window.scrollTo(0, 0);
+  });
+  window.addEventListener('popstate', route);
+
+  // ---------- 管理者 ----------
+  var isAdmin = new URLSearchParams(location.search).has('admin');
+  var adminKey = '';
+  try { adminKey = sessionStorage.getItem('bbs-admin') || ''; } catch (e) {}
+  function adminApi(body) { body.key = adminKey; return api('/bbs/admin', body); }
+  function adminMsg(t) { $('admin-msg').textContent = t || ''; $('admin-msg').hidden = !t; }
+  function loadAdmin() {
+    return adminApi({ action: 'recent' }).then(function (d) {
+      $('admin-login').hidden = true; $('admin-body').hidden = false; adminMsg('');
+      var S = ['表示中', '投稿者が削除', '管理者が削除'];
+      $('admin-list').innerHTML = d.posts.map(function (p) {
+        return '<li><div><a href="' + threadUrl(p.thread_id) + '#p' + p.no + '">' + esc(p.title) + ' ＃' + p.no + '</a>' +
+          (p.hidden ? ' <b>［スレッド非表示中］</b>' : '') + '</div>' +
+          '<div class="hint" style="font-size:12px">' + esc(p.name) + ' ・ ID:' + esc(p.uid) + ' ・ ' + fmtDate(p.created) + ' ・ ' + S[p.state] +
+          (p.reports ? ' ・ <span class="rep">通報 ' + p.reports + '件</span>' : '') + '</div>' +
+          '<div class="body">' + esc(p.body) + '</div><div class="ops">' +
+          (p.state === 0 ? '<button class="btn small" data-a="remove" data-t="' + p.thread_id + '" data-n="' + p.no + '">削除</button>' : '') +
+          (p.state !== 0 || p.reports ? '<button class="btn small" data-a="restore" data-t="' + p.thread_id + '" data-n="' + p.no + '">' + (p.state ? '復元' : '通報を取り消す') + '</button>' : '') +
+          (p.no === 1 ? '<button class="btn small" data-a="' + (p.hidden ? 'show-thread' : 'hide-thread') + '" data-t="' + p.thread_id + '">' + (p.hidden ? 'スレッドを再表示' : 'スレッドごと非表示') + '</button>' : '') +
+          '</div></li>';
+      }).join('') || '<li>書き込みはまだありません。</li>';
+    }).catch(function (err) {
+      adminKey = ''; try { sessionStorage.removeItem('bbs-admin'); } catch (e) {}
+      $('admin-login').hidden = false; $('admin-body').hidden = true; adminMsg(err.message);
+    });
+  }
+  if (isAdmin) {
+    $('admin').hidden = false;
+    $('admin-login').addEventListener('submit', function (e) {
+      e.preventDefault();
+      adminKey = $('admin-key').value.trim();
+      loadAdmin().then(function () {
+        if (adminKey) { try { sessionStorage.setItem('bbs-admin', adminKey); } catch (e2) {} route(); }
+      });
+    });
+    $('admin-reload').addEventListener('click', loadAdmin);
+    $('admin-logout').addEventListener('click', function () {
+      adminKey = ''; try { sessionStorage.removeItem('bbs-admin'); } catch (e) {}
+      $('admin-login').hidden = false; $('admin-body').hidden = true; $('admin-key').value = ''; route();
+    });
+    $('admin-list').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-a]'); if (!b) return;
+      b.disabled = true;
+      adminApi({ action: b.dataset.a, thread: +b.dataset.t, no: +b.dataset.n || 0 })
+        .then(function () { loadAdmin(); route(); }, function (err) { alert(err.message); b.disabled = false; });
+    });
+    if (adminKey) loadAdmin();
+  }
+
+  route();
+})();
+</script>
+</body>
+</html>

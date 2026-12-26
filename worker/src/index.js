@@ -1,7 +1,9 @@
 // マレーシア周遊ルート提案API（Cloudflare Worker + Workers AI）
 // POST /plan に旅行条件を送ると、AIが周り方を3案返します。
 // GET /news で現地メディアの見出し（日本語訳つき）を返します。
+// /bbs/... は掲示板（bbs.js）。
 import { getNews, updateNews } from "./news.js";
+import { handleBbs } from "./bbs.js";
 
 // wrangler.toml の AI_MODEL で変更できます（JSON Mode に対応したモデルを選ぶこと）
 const DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
@@ -247,6 +249,10 @@ export default {
         return json({ error: "ニュースを取得できませんでした" }, 502, cors);
       }
     }
+
+    // 掲示板
+    const bbs = await handleBbs(request, env, url, cors, json);
+    if (bbs) return bbs;
 
     if (url.pathname !== "/plan" || request.method !== "POST") return json({ error: "Not found" }, 404, cors);
 

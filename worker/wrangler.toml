@@ -30,3 +30,18 @@ namespace_id = "1001"
   [ratelimits.simple]
   limit = 5
   period = 60
+
+# 掲示板の保存先（D1 無料枠: 1日 読み取り500万行・書き込み10万行・容量5GB）
+[[d1_databases]]
+binding = "BBS"
+database_name = "malaysia-bbs"
+database_id = "40a89cb1-b910-4d5f-9114-82b3188cda29"
+
+# 掲示板への書き込みは、1つのIPアドレスにつき60秒で3回まで
+[[ratelimits]]
+name = "BBS_LIMITER"
+namespace_id = "1002"
+
+  [ratelimits.simple]
+  limit = 3
+  period = 60

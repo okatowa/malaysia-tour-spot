@@ -14,7 +14,7 @@ MTS.SECTIONS = [
   { id: 'map', ready: true, href: 'map.html', title: 'マレーシア全体地図', ml: 'Peta Malaysia',
     desc: '名物料理と名所をイラストで。全体地図とKLマップを切り替えて探せます。', sub: ['KLマップ'],
     icon: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path>' },
-  { id: 'board', title: '掲示板', ml: 'Papan Kenyataan',
+  { id: 'board', ready: true, href: 'bbs.html', title: '掲示板', ml: 'Papan Kenyataan',
     desc: '旅の質問や現地の最新情報を、旅行者どうしで共有できる場所。',
     icon: '<path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8M8 12h5"></path>' },
   { id: 'culture', ready: true, href: 'culture.html', title: '文化紹介', ml: 'Budaya',
