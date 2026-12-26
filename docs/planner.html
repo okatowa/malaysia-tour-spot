@@ -3,35 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>マレーシア周遊ルートプランナー</title>
+<title>AIルート提案 | ジャランジャラン・マレーシア</title>
 <meta name="description" content="日数と行きたい州を選ぶだけで、AIがマレーシアの周り方を3案提案します。">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,700;0,800;1,700;1,800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
-<header class="site-header">
-  <div class="container">
-    <a class="brand" href="./">
-      <span id="brand-flower"></span>
-      <span class="brand-name">ジャランジャラン・マレーシア</span>
-    </a>
-    <nav class="site-nav" aria-label="メイン">
-      <a href="./">ホーム</a>
-      <a href="news.html">ニュース</a>
-      <a href="planner.html" aria-current="page">AIルート提案</a>
-    </nav>
-  </div>
-</header>
+<script src="js/site.js" data-page="planner" data-note="AIの提案は目安です。移動時間・運行状況・祝祭日は、出発前に公式情報で確認してください。"></script>
 
 <section class="hero">
   <div class="container hero-inner">
     <div class="hero-text">
       <p class="hero-greet latin rise1">Selamat datang!</p>
-      <h1 class="rise2">マレーシアの、どこを、<br>どう巡る？</h1>
+      <h1 class="rise2">マレーシアの<br>どこを、どう巡る？</h1>
       <p class="hero-lead rise3">13の州と3つの連邦直轄領。屋台の熱気、プラナカンの街並み、ボルネオのジャングル。日数と気になる州を選ぶだけで、移動と季節まで考えた周り方をAIが3案出します。</p>
     </div>
     <div class="hero-art" id="hero-art"></div>
@@ -164,11 +153,6 @@
   </aside>
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    提案内容はAIによる目安です。移動時間・運行状況・祝祭日は、出発前に公式情報で確認してください。
-  </div>
-</footer>
 
 <script src="js/data.js"></script>
 <script src="js/input.js"></script>

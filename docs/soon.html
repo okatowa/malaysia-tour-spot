@@ -9,22 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,700;0,800;1,700;1,800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
-<header class="site-header">
-  <div class="container">
-    <a class="brand" href="./">
-      <span id="brand-flower"></span>
-      <span class="brand-name">ジャランジャラン・マレーシア</span>
-    </a>
-    <nav class="site-nav" aria-label="メイン">
-      <a href="./">ホーム</a>
-      <a href="news.html">ニュース</a>
-      <a href="planner.html">AIルート提案</a>
-    </nav>
-  </div>
-</header>
+<script src="js/site.js" data-page="home"></script>
 
 <main class="container">
   <div class="soon">
@@ -38,15 +27,12 @@
   </div>
 </main>
 
-<footer class="site-footer">
-  <div class="container">© ジャランジャラン・マレーシア</div>
-</footer>
 
 <script src="js/data.js"></script>
 <script src="js/sections.js"></script>
 <script>
   (function () {
-    document.getElementById('brand-flower').innerHTML = MTS.FLOWER_SVG(30);
+    // （ロゴはサイト共通のバーに移動）
     document.getElementById('soon-flower').innerHTML = MTS.FLOWER_SVG(110, { cls: 'flower' });
     var id = new URLSearchParams(location.search).get('p');
     var s = MTS.SECTIONS.find(function (x) { return x.id === id; });

@@ -3,13 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ジャランジャラン・マレーシア</title>
+<title>ジャランジャラン・マレーシア | マレーシアの旅・食・文化・留学ガイド</title>
 <meta name="description" content="マレーシアを旅する人のためのサイト。AIによる周遊ルート提案、食べ物、地図、文化、大学の紹介。">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,700;0,800;1,700;1,800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  /* ホームだけの見た目 */
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
+  .hc-main { display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 24px; border-radius: 999px; background: var(--turmeric); color: var(--ink); font-weight: 900; text-decoration: none; box-shadow: 0 5px 0 #B9861F; transition: transform .15s ease, box-shadow .15s ease; }
+  .hc-main:hover { color: var(--ink); transform: translateY(-2px); box-shadow: 0 7px 0 #B9861F; }
+  .hc-sub { color: var(--paper); font-weight: 700; font-size: 15px; }
+  .hc-sub:hover { color: var(--turmeric); }
+  .find { display: flex; flex-direction: column; gap: 8px; }
+  .groups { display: grid; gap: 28px; }
+  @media (min-width: 900px) { .groups { grid-template-columns: 1fr 1fr; gap: 28px 32px; } }
+  .group-title { margin: 0 0 10px; font-size: 18px; font-weight: 900; display: flex; align-items: baseline; gap: 8px; }
+  .group-title .latin { font-size: 13px; color: var(--teal-text); font-weight: 700; }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .card { --c: var(--green); display: grid; grid-template-columns: 48px 1fr auto; gap: 14px; align-items: center; height: 100%;
+    padding: 14px 16px; border-radius: 18px; background: #fff; border: 2px solid var(--line); color: var(--ink); text-decoration: none;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+  .card:hover { color: var(--ink); border-color: var(--c); transform: translateY(-2px); box-shadow: 0 5px 0 var(--line); }
+  .card .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: var(--c); }
+  .card .tx { display: flex; flex-direction: column; min-width: 0; }
+  .card b { font-size: 17px; font-weight: 900; line-height: 1.4; }
+  .card b em { font-style: normal; font-size: 11px; font-weight: 700; margin-left: 8px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); vertical-align: 2px; }
+  .card .ml { font-size: 12px; color: var(--teal-text); font-weight: 700; }
+  .card .ds { margin-top: 2px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .card .arw { font-weight: 900; color: var(--c); font-size: 18px; transition: transform .15s ease; }
+  .card:hover .arw { transform: translateX(3px); }
+  .card.featured { background: var(--green); border-color: var(--green); color: var(--paper); }
+  .card.featured:hover { color: var(--paper); box-shadow: 0 5px 0 var(--red); }
+  .card.featured .ic { background: var(--red); }
+  .card.featured .ml { color: var(--turmeric); }
+  .card.featured .ds { color: var(--sand); }
+  .card.featured .arw { color: var(--turmeric); }
+  .card.is-soon { background: transparent; border-style: dashed; text-align: left; }
+  .card.is-soon .ic { background: var(--sand); color: var(--muted); }
+  .home-main { gap: 48px; }
+</style>
 </head>
 <body>
 
@@ -58,26 +94,18 @@
     setTimeout(close, 2600);
   })();
 </script>
-<header class="site-header">
-  <div class="container">
-    <a class="brand" href="./">
-      <span id="brand-flower"></span>
-      <span class="brand-name">ジャランジャラン・マレーシア</span>
-    </a>
-    <nav class="site-nav" aria-label="メイン">
-      <a href="./" aria-current="page">ホーム</a>
-      <a href="news.html">ニュース</a>
-      <a href="planner.html">AIルート提案</a>
-    </nav>
-  </div>
-</header>
+<script src="js/site.js" data-page="home"></script>
 
 <section class="hero">
   <div class="container hero-inner">
     <div class="hero-text">
       <p class="hero-greet latin rise1">Selamat datang!</p>
       <h1 class="rise2">マレーシアを、<br>もっと身近に。</h1>
-      <p class="hero-lead rise3">旅のルートづくりから、屋台ごはん、多民族の文化、留学まで。マレーシアを旅する人・学ぶ人のための情報をまとめています。</p>
+      <p class="hero-lead rise3">旅のルートづくり、屋台ごはん、多民族の文化、留学まで。マレーシアを旅する人・学ぶ人のための情報をまとめています。</p>
+      <div class="hero-cta rise3">
+        <a class="hc-main" href="planner.html">AIで旅のルートを作る <span aria-hidden="true">→</span></a>
+        <a class="hc-sub" href="#find">目的からさがす</a>
+      </div>
     </div>
     <div class="hero-art" id="hero-art"></div>
   </div>
@@ -92,6 +120,11 @@
 </div>
 
 <main class="container home-main">
+  <section id="find" class="find" aria-labelledby="h-find">
+    <div class="section-head"><h2 id="h-find">目的からさがす <span class="latin">Cari</span></h2></div>
+    <div id="home-groups" class="groups"></div>
+  </section>
+
   <section aria-labelledby="h-news" style="display:flex;flex-direction:column;gap:16px">
     <div class="section-head"><h2 id="h-news">最新ニュース <span class="latin">Berita</span></h2><a href="news.html">ニュースをもっと読む →</a></div>
     <div class="home-news">
@@ -102,14 +135,7 @@
       </div>
     </div>
   </section>
-
-  <h2 style="margin-top:24px">コンテンツ</h2>
-  <div class="home-grid" id="home-grid"></div>
 </main>
-
-<footer class="site-footer">
-  <div class="container">© ジャランジャラン・マレーシア</div>
-</footer>
 
 <script src="js/config.js"></script>
 <script src="js/data.js"></script>
@@ -117,24 +143,23 @@
 <script src="js/news.js"></script>
 <script>
   (function () {
-    document.getElementById('brand-flower').innerHTML = MTS.FLOWER_SVG(30);
     document.getElementById('hero-art').innerHTML =
       MTS.FLOWER_SVG(250, { cls: 'flower-big spin', center: '#8E1428' }) +
       MTS.FLOWER_SVG(96, { cls: 'flower-small spinr', petal: '#F6CFCB', center: '#C8243A' });
 
-    var html = MTS.SECTIONS.filter(function (s) { return !s.hidden; }).map(function (s, i) {
-      var href = s.ready ? s.href : 'soon.html?p=' + s.id;
-      var sub = s.sub ? '<div class="sub-links">' + s.sub.map(function (t) { return '<span>' + t + '</span>'; }).join(' ') + '</div>' : '';
-      return '<a class="home-card' + (s.ready ? ' live' : '') + '" href="' + href + '" style="animation-delay:' + (0.05 * i) + 's">' +
-        '<span class="badge">' + (s.ready ? 'NEW' : 'Coming soon') + '</span>' +
-        '<span class="icon">' + MTS.ICON(s.icon) + '</span>' +
-        '<h3>' + s.title + '</h3>' +
-        '<span class="ml">' + s.ml + '</span>' +
-        '<p>' + s.desc + '</p>' +
-        (s.ready ? '<span class="go">はじめる →</span>' : sub) +
-        '</a>';
+    // 目的ごとのカード
+    var list = MTS.SECTIONS.filter(function (s) { return !s.hidden; });
+    document.getElementById('home-groups').innerHTML = MTS.GROUPS.map(function (g) {
+      var items = list.filter(function (s) { return s.group === g.id; });
+      return '<div class="group"><h3 class="group-title">' + g.title + '<span class="latin">' + g.ml + '</span></h3><ul class="cards">' +
+        items.map(function (s) {
+          var href = s.ready ? s.href : 'soon.html?p=' + s.id;
+          return '<li' + (s.featured ? ' class="wide"' : '') + '><a class="card' + (s.featured ? ' featured' : '') + (s.ready ? '' : ' is-soon') + '" href="' + href + '" style="--c:' + s.color + '">' +
+            '<span class="ic">' + MTS.ICON(s.icon, 24) + '</span>' +
+            '<span class="tx"><b>' + s.title + (s.ready ? '' : '<em>準備中</em>') + '</b><span class="ml latin">' + s.ml + '</span><span class="ds">' + s.desc + '</span></span>' +
+            '<span class="arw" aria-hidden="true">→</span></a></li>';
+        }).join('') + '</ul></div>';
     }).join('');
-    document.getElementById('home-grid').innerHTML = html;
 
     MTS.loadArticles().then(function (list) {
       document.getElementById('home-articles').innerHTML = list.length

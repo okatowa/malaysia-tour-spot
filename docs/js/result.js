@@ -7,7 +7,6 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var main = $('result-main');
-  $('brand-flower').innerHTML = MTS.FLOWER_SVG(30);
 
   var cond = null;
   try { cond = JSON.parse(sessionStorage.getItem(COND_KEY) || 'null'); } catch (e) { cond = null; }

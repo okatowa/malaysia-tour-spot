@@ -9,22 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,700;0,800;1,700;1,800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
-<header class="site-header">
-  <div class="container">
-    <a class="brand" href="./">
-      <span id="brand-flower"></span>
-      <span class="brand-name">ジャランジャラン・マレーシア</span>
-    </a>
-    <nav class="site-nav" aria-label="メイン">
-      <a href="./">ホーム</a>
-      <a href="news.html" aria-current="page">ニュース</a>
-      <a href="planner.html">AIルート提案</a>
-    </nav>
-  </div>
-</header>
+<script src="js/site.js" data-page="news" data-note="現地メディアの記事の著作権は各メディアに帰属します。"></script>
 <section class="hero compact">
   <div class="container hero-inner">
     <p class="hero-greet latin" style="font-size:22px;margin:0 0 4px">Berita Malaysia</p>
@@ -61,16 +50,13 @@
   </div>
 </main>
 
-<footer class="site-footer">
-  <div class="container">© ジャランジャラン・マレーシア ／ 現地メディアの記事の著作権は各メディアに帰属します。</div>
-</footer>
 
 <script src="js/config.js"></script>
 <script src="js/data.js"></script>
 <script src="js/news.js"></script>
 <script>
   (function () {
-    document.getElementById('brand-flower').innerHTML = MTS.FLOWER_SVG(30);
+    // （ロゴはサイト共通のバーに移動）
     var current = new URLSearchParams(location.search).get('cat') || 'all';
     var articles = [], headlines = [];
 

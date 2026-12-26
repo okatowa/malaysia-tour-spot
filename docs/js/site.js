@@ -1,0 +1,108 @@
+// サイト共通の枠：上のバー、スマホ下部のメニュー、全ページ一覧のメニュー、フッター
+// 使い方: <body> の直後に <script src="js/site.js" data-page="food"></script>
+//   data-page … いまのページ（PAGES の id）
+//   data-note … フッターに出す、そのページ用の注記（任意）
+(function () {
+  'use strict';
+  var me = document.currentScript;
+  var current = (me && me.getAttribute('data-page')) || '';
+  var note = (me && me.getAttribute('data-note')) || '';
+
+  var I = {
+    home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+    planner: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/>',
+    map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+    food: '<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"/>',
+    dishes: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/>',
+    chains: '<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M10 20v-6h4v6"/>',
+    news: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 16h3"/>',
+    culture: '<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/>',
+    university: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
+    bbs: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
+  };
+  function svg(k) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + '</svg>';
+  }
+  var FLOWER = '<svg viewBox="0 0 200 200" aria-hidden="true">' +
+    [0, 72, 144, 216, 288].map(function (r) { return '<ellipse cx="100" cy="52" rx="36" ry="50" fill="#C8243A" transform="rotate(' + r + ' 100 100)"/>'; }).join('') +
+    '<circle cx="100" cy="100" r="22" fill="#F2B33D"/></svg>';
+
+  // ページ一覧（メニューとフッターの並び）
+  var GROUPS = [
+    { ja: '旅を計画する', items: [
+      { id: 'planner', href: 'planner.html', ja: 'AIルート提案', sub: '日数と州を選ぶと、周り方を3案', color: '#C8243A' },
+      { id: 'map', href: 'map.html', ja: '食べ歩きイラストマップ', sub: '全国とクアラルンプールの名物', color: '#2E8C8C' }
+    ] },
+    { ja: '食べる', items: [
+      { id: 'food', href: 'food.html', ja: '食べ物紹介', sub: 'マカン・マカン：定番10品と屋台の楽しみ方', color: '#B23A17' },
+      { id: 'dishes', href: 'dishes.html', ja: '料理図鑑', sub: '50品と、ラクサ食べ比べなどの特集', color: '#D9822B' },
+      { id: 'chains', href: 'chains.html', ja: 'チェーン店ガイド', sub: 'カフェ、コンビニ、スーパーの早見表', color: '#8A5A12' }
+    ] },
+    { ja: '知る', items: [
+      { id: 'news', href: 'news.html', ja: 'ニュース', sub: '現地メディアの見出しを日本語で', color: '#0B4D3B' },
+      { id: 'culture', href: 'culture.html', ja: '文化紹介', sub: 'ブダヤ手帖：民族、祭り、マナー', color: '#1E3557' },
+      { id: 'university', href: 'university.html', ja: '大学紹介', sub: 'キャンパス・マレーシア：20校をくらべる', color: '#1B3A6B' }
+    ] },
+    { ja: '話す', items: [
+      { id: 'bbs', href: 'bbs.html', ja: '掲示板', sub: '旅の相談や情報交換', color: '#6B4FA0' }
+    ] }
+  ];
+  // 料理図鑑とチェーン店は「食べ物」の仲間として扱う
+  var SECTION = { dishes: 'food', chains: 'food' }[current] || current;
+  function cur(id) { return id === current || (id === SECTION && id !== 'home') ? ' aria-current="page"' : ''; }
+
+  // 上のバー（PCは主なページを並べ、狭い画面は「メニュー」ボタン）
+  var TOP = [['planner', 'AIルート提案'], ['map', '地図'], ['food', '食べ物'], ['news', 'ニュース'], ['culture', '文化'], ['university', '大学'], ['bbs', '掲示板']];
+  var bar = '<div class="gx-bar"><div class="gx-bar-in">' +
+    '<a class="gx-brand" href="index.html"' + (current === 'home' ? ' aria-current="page"' : '') + '>' + FLOWER + '<span>ジャランジャラン・マレーシア</span></a>' +
+    '<nav class="gx-links" aria-label="サイト">' + TOP.map(function (t) {
+      return '<a href="' + t[0] + '.html"' + cur(t[0]) + '>' + t[1] + '</a>';
+    }).join('') + '</nav>' +
+    '<button type="button" class="gx-menu-btn" data-gx-open aria-haspopup="dialog">' + svg('menu').replace('<svg', '<svg width="18" height="18"') + 'メニュー</button>' +
+    '</div></div>';
+
+  // スマホ下部のメニュー
+  var TABS = [['home', 'index.html', 'ホーム'], ['planner', 'planner.html', 'AIルート'], ['food', 'food.html', '食べ物'], ['map', 'map.html', '地図']];
+  var tabs = '<nav class="gx-tabs" aria-label="よく使うページ">' + TABS.map(function (t) {
+    return '<a href="' + t[1] + '"' + (t[0] === SECTION ? ' aria-current="page"' : '') + '>' + svg(t[0]) + '<span>' + t[2] + '</span></a>';
+  }).join('') + '<button type="button" data-gx-open aria-haspopup="dialog">' + svg('menu') + '<span>メニュー</span></button></nav>';
+
+  var drawer = '<dialog class="gx-drawer" id="gx-drawer" aria-label="サイトのメニュー"><div class="gx-drawer-head"><b>メニュー</b><button type="button" class="gx-close" data-gx-close>閉じる</button></div>' +
+    '<div class="gx-groups"><div class="gx-group"><ul><li><a href="index.html"' + (current === 'home' ? ' aria-current="page"' : '') + '><span class="ic" style="background:#0B4D3B">' + svg('home') + '</span><span><b>ホーム</b><small>ジャランジャラン・マレーシア</small></span></a></li></ul></div>' +
+    GROUPS.map(function (g) {
+      return '<div class="gx-group"><h3>' + g.ja + '</h3><ul>' + g.items.map(function (it) {
+        return '<li><a href="' + it.href + '"' + (it.id === current ? ' aria-current="page"' : '') + '><span class="ic" style="background:' + it.color + '">' + svg(it.id) + '</span><span><b>' + it.ja + '</b><small>' + it.sub + '</small></span></a></li>';
+      }).join('') + '</ul></div>';
+    }).join('') + '</div></dialog>';
+
+  var foot = '<footer class="gx-foot"><div class="gx-foot-in"><div>' +
+    '<a class="gx-brand" href="index.html">' + FLOWER + '<span>ジャランジャラン・マレーシア</span></a>' +
+    '<p>マレーシアを旅する人・学ぶ人のための情報サイト。</p>' +
+    (note ? '<p class="gx-note">' + note + '</p>' : '') + '</div>' +
+    '<div class="gx-foot-cols">' + GROUPS.map(function (g) {
+      return '<div><h3>' + g.ja + '</h3><ul>' + g.items.map(function (it) { return '<li><a href="' + it.href + '">' + it.ja + '</a></li>'; }).join('') + '</ul></div>';
+    }).join('') + '</div>' +
+    '<p class="gx-copy">© ジャランジャラン・マレーシア ／ 掲載内容は変わることがあります。お出かけ前に公式の情報もご確認ください。</p>' +
+    '</div></footer>';
+
+  // バーは読み込んだ位置（body の先頭）にすぐ出す。ほかはページの最後に足す
+  if (me) me.insertAdjacentHTML('beforebegin', bar);
+  function finish() {
+    document.body.insertAdjacentHTML('beforeend', foot + tabs + drawer);
+    var dlg = document.getElementById('gx-drawer');
+    var opener = null;
+    document.addEventListener('click', function (e) {
+      var o = e.target.closest('[data-gx-open]');
+      if (o) {
+        opener = o;
+        if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+        return;
+      }
+      if (e.target.closest('[data-gx-close]') || e.target === dlg) dlg.close ? dlg.close() : dlg.removeAttribute('open');
+    });
+    dlg.addEventListener('close', function () { if (opener) opener.focus(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', finish);
+  else finish();
+})();

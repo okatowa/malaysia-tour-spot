@@ -43,7 +43,6 @@
   var $ = function (id) { return document.getElementById(id); };
 
   // ---------- 装飾 ----------
-  $('brand-flower').innerHTML = MTS.FLOWER_SVG(30);
   $('hero-art').innerHTML =
     MTS.FLOWER_SVG(250, { cls: 'flower-big spin', center: '#8E1428' }) +
     MTS.FLOWER_SVG(96, { cls: 'flower-small spinr', petal: '#F6CFCB', center: '#C8243A' });
