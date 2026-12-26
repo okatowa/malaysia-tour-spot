@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マカン図鑑｜マレーシア料理50品と特集｜マカン・マカン</title>
+<meta name="description" content="ナシレマ、ラクサ、バクテー、チェンドル。マレーシアの料理50品を、ご飯もの・麺・肉と魚介・野菜とスープ・パンと軽食・デザートと飲み物に分けて紹介。ラクサの食べ比べやママッ食堂の楽しみ方などの特集も。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="マカン・マカン">
+<meta property="og:title" content="マカン図鑑｜マレーシア料理50品と特集">
+<meta property="og:description" content="マレーシアの料理50品を、地域・ルーツ・食材の注意点つきで。ラクサ食べ比べなどの特集も。">
+<meta property="og:url" content="https://okatowa.github.io/malaysia-tour-spot/dishes.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="theme-color" content="#10292D">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night: #10292D; --night-2: #183A3F;
+  --sambal: #E4572E; --sambal-dark: #B23A17;
+  --coconut: #FFF5E4; --coconut-2: #F8E7C9;
+  --lamp: #FFC94A; --pandan: #2F7D4F;
+  --ink: #1E1A16; --ink-soft: #4A4239; --line: #E3CFAB;
+  --radius: 18px;
+  --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", sans-serif;
+  --latin: "Nunito", "Zen Maru Gothic", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; font-family: var(--font); font-weight: 500; color: var(--ink); background: var(--coconut); line-height: 1.8; font-size: 16px; -webkit-text-size-adjust: 100%; }
+a { color: var(--sambal-dark); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--sambal-dark); outline-offset: 3px; border-radius: 6px; }
+.site-header :focus-visible, .hero :focus-visible, .dark :focus-visible { outline-color: var(--lamp); }
+h1, h2, h3, h4 { line-height: 1.35; margin: 0; font-weight: 900; }
+p { margin: 0; }
+.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+.latin { font-family: var(--latin); letter-spacing: .04em; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--lamp); color: var(--night); padding: 10px 16px; border-radius: 10px; font-weight: 700; }
+.skip:focus { top: 12px; }
+
+/* ヘッダー */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(16, 41, 45, .96); backdrop-filter: blur(6px); color: #fff; border-bottom: 1px solid rgba(255, 201, 74, .25); }
+.site-header .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 900; flex: none; }
+.brand-mark { width: 34px; height: 34px; flex: none; }
+.brand span { line-height: 1.2; white-space: nowrap; }
+.brand small { display: block; font-size: 11px; color: var(--lamp); font-weight: 700; line-height: 1.2; }
+.nav { margin-left: auto; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: #F4EBDD; text-decoration: none; font-size: 14px; padding: 8px 10px; border-radius: 999px; white-space: nowrap; }
+.nav a:hover { background: rgba(255, 255, 255, .1); }
+.nav a[aria-current="page"] { color: var(--lamp); font-weight: 700; }
+@media (max-width: 719px) { .nav .hide-sp { display: none; } }
+
+/* ファーストビュー */
+.hero { color: #fff; padding: 44px 0 52px; background: radial-gradient(ellipse 60% 60% at 85% 10%, rgba(255, 201, 74, .18), transparent 70%), radial-gradient(ellipse 50% 50% at 0% 100%, rgba(228, 87, 46, .25), transparent 70%), var(--night); }
+.crumb { font-size: 13px; color: #D9CDB9; }
+.crumb a { color: var(--lamp); }
+.hero h1 { font-size: clamp(36px, 9vw, 68px); margin: 14px 0 6px; text-wrap: balance; }
+.hero h1 .latin { display: block; font-size: .34em; color: var(--lamp); letter-spacing: .3em; margin-bottom: 6px; }
+.hero .lead { color: #E6DCCB; max-width: 40em; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding: 0; list-style: none; }
+.hero-stats li { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 201, 74, .35); border-radius: 14px; padding: 8px 14px; font-size: 13px; color: #F4EBDD; }
+.hero-stats b { font-family: var(--latin); font-size: 22px; color: var(--lamp); margin-right: 4px; }
+.plates { display: flex; gap: 10px; margin-top: 28px; overflow: hidden; }
+.plates span { flex: none; width: 92px; border-radius: 14px; overflow: hidden; line-height: 0; border: 2px solid rgba(255, 201, 74, .3); }
+.plates svg { width: 100%; height: auto; display: block; }
+
+section { padding: 60px 0; }
+.sec-head { margin-bottom: 24px; }
+.sec-no { display: inline-block; font-family: var(--latin); font-weight: 900; font-size: 13px; letter-spacing: .18em; color: var(--sambal-dark); border: 2px solid currentColor; border-radius: 6px; padding: 0 8px; }
+.sec-head h2 { font-size: clamp(26px, 6vw, 38px); margin-top: 10px; }
+.sec-head p { color: var(--ink-soft); margin-top: 8px; max-width: 42em; }
+.dark { background: var(--night); color: #F4EBDD; }
+.dark .sec-no { color: var(--lamp); }
+.dark .sec-head p { color: #D9CDB9; }
+
+/* 特集 */
+.feature-nav { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); padding: 0; margin: 0 0 32px; list-style: none; }
+.feature-nav a { display: flex; gap: 12px; align-items: center; height: 100%; text-decoration: none; color: #fff; background: var(--night-2); border: 1px solid rgba(255, 201, 74, .25); border-radius: 16px; padding: 12px 14px; font-weight: 700; line-height: 1.5; transition: transform .15s ease, border-color .15s ease; }
+.feature-nav a:hover { transform: translateY(-2px); border-color: var(--lamp); }
+.feature-nav .no { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--lamp); color: var(--night); font-family: var(--latin); font-weight: 900; }
+.feature { background: var(--night-2); border: 1px solid rgba(255, 201, 74, .2); border-radius: 22px; padding: clamp(18px, 4vw, 32px); scroll-margin-top: 76px; }
+.feature + .feature { margin-top: 24px; }
+.feature .kicker { font-family: var(--latin); font-weight: 900; font-size: 12px; letter-spacing: .2em; color: var(--lamp); }
+.feature h3 { font-size: clamp(22px, 4.6vw, 30px); color: #fff; margin-top: 6px; text-wrap: balance; }
+.feature .intro { margin-top: 10px; color: #E6DCCB; max-width: 44em; }
+.feature-body { display: grid; gap: 24px; margin-top: 22px; }
+@media (min-width: 900px) { .feature-body.split { grid-template-columns: 300px 1fr; align-items: start; } }
+.feature .art { max-width: 280px; border-radius: 16px; overflow: hidden; line-height: 0; border: 2px solid rgba(255, 201, 74, .3); }
+.feature .art svg { width: 100%; height: auto; display: block; }
+.parts { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.parts li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; background: rgba(255, 255, 255, .05); border-radius: 12px; padding: 10px 12px; }
+.parts .dot { width: 22px; height: 22px; border-radius: 50%; margin-top: 3px; border: 2px solid rgba(255, 255, 255, .5); }
+.parts b { color: #fff; display: block; }
+.parts span { font-size: 14px; color: #D9CDB9; }
+.cmp-scroll { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
+.cmp { width: 100%; min-width: 640px; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.cmp thead th { color: var(--lamp); font-size: 15px; }
+.cmp thead th small { display: block; font-family: var(--latin); color: #D9CDB9; font-size: 12px; font-weight: 700; }
+.cmp tbody th { color: #fff; white-space: nowrap; font-size: 13px; }
+.cmp td { color: #E6DCCB; }
+.tips { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); padding: 0; margin: 0; list-style: none; }
+.tips li { background: rgba(255, 255, 255, .05); border-radius: 14px; padding: 12px 14px; border-left: 4px solid var(--lamp); }
+.tips b { color: #fff; display: block; }
+.tips .ml { font-family: var(--latin); font-weight: 800; color: var(--lamp); }
+.tips span { font-size: 14px; color: #D9CDB9; display: block; }
+.two { display: grid; gap: 16px; }
+@media (min-width: 720px) { .two { grid-template-columns: 1fr 1fr; } }
+.two > div { background: rgba(255, 255, 255, .05); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.two h4 { color: #fff; font-size: 19px; }
+.two h4 small { display: block; font-size: 13px; color: var(--lamp); font-family: var(--latin); letter-spacing: .06em; }
+.two p { font-size: 15px; color: #E6DCCB; }
+.related { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; font-size: 13px; color: #D9CDB9; }
+.related button { font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--lamp); background: transparent; border: 1px solid var(--lamp); border-radius: 999px; padding: 3px 12px; }
+.related button:hover { background: rgba(255, 201, 74, .15); }
+.note-line { margin-top: 14px; font-size: 13px; color: #B9AD99; }
+
+/* 図鑑 */
+.tools { display: grid; gap: 12px; margin-bottom: 18px; }
+.search { position: relative; max-width: 420px; }
+.search input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px 12px 44px; border-radius: 999px; border: 2px solid var(--night); background: #fff; color: var(--ink); }
+.search svg { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); }
+.filter-row { display: flex; gap: 8px; align-items: center; overflow-x: auto; padding: 2px 2px 8px; margin: 0 -2px; scrollbar-width: thin; }
+.filter-row .lbl { flex: none; font-size: 13px; font-weight: 700; color: var(--ink-soft); margin-right: 2px; }
+.filter { flex: none; font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; padding: 7px 14px; border-radius: 999px; border: 2px solid var(--night); background: #fff; color: var(--night); }
+.filter[aria-pressed="true"] { background: var(--night); color: #fff; }
+.filter.sub { border-color: var(--line); font-size: 13px; padding: 5px 12px; }
+.filter.sub[aria-pressed="true"] { background: var(--sambal-dark); border-color: var(--sambal-dark); color: #fff; }
+.filter .n { font-family: var(--latin); font-size: 12px; margin-left: 4px; opacity: .8; }
+.result-note { font-size: 14px; color: var(--ink-soft); margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.result-note button { font: inherit; font-size: 13px; background: none; border: 0; color: var(--sambal-dark); text-decoration: underline; cursor: pointer; padding: 0; }
+.group + .group { margin-top: 36px; }
+.group-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; border-bottom: 3px solid var(--night); padding-bottom: 6px; }
+.group-head h3 { font-size: 22px; }
+.group-head .latin { font-size: 13px; color: var(--sambal-dark); font-weight: 800; letter-spacing: .12em; }
+.group-head .cnt { margin-left: auto; font-family: var(--latin); font-weight: 800; font-size: 13px; color: var(--ink-soft); }
+.grid { display: grid; gap: 14px; grid-template-columns: 1fr; padding: 0; margin: 0; list-style: none; }
+@media (min-width: 600px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 980px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.card { background: #fff; border: 2px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 104px 1fr; animation: pop .3s ease both; scroll-margin-top: 90px; }
+.card.flash { box-shadow: 0 0 0 4px var(--lamp); }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.card .pic { line-height: 0; border-right: 2px solid var(--line); background: var(--coconut-2); }
+.card .pic svg { width: 100%; height: 100%; display: block; }
+.card .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.card h4 { font-size: 17px; line-height: 1.4; }
+.card h4 .ml { display: block; font-family: var(--latin); font-size: 13px; color: var(--sambal-dark); font-weight: 800; letter-spacing: .02em; }
+.card .desc { font-size: 14px; color: var(--ink-soft); line-height: 1.65; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 2px; }
+.tag { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--coconut); border: 1px solid var(--line); color: var(--ink-soft); white-space: nowrap; }
+.tag.origin { background: #E6F0EA; border-color: #BFD8C8; color: #1F5E3B; }
+.tag.warn { background: #FDEDE6; border-color: #F3C3AE; color: #8A2D10; white-space: normal; }
+.tag.feat { background: var(--night); border-color: var(--night); color: var(--lamp); cursor: pointer; font-family: inherit; }
+.empty { padding: 28px; text-align: center; background: #fff; border: 2px dashed var(--line); border-radius: 16px; color: var(--ink-soft); }
+.legend { font-size: 13px; color: var(--ink-soft); margin-top: 18px; display: grid; gap: 4px; }
+
+/* 次のページ */
+.next-grid { display: grid; gap: 16px; }
+@media (min-width: 720px) { .next-grid { grid-template-columns: 1fr 1fr; } }
+.next-card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 18px 20px; transition: transform .15s ease, border-color .15s ease; }
+.next-card:hover { transform: translateY(-2px); border-color: var(--sambal-dark); }
+.next-card .k { font-family: var(--latin); font-weight: 900; font-size: 12px; letter-spacing: .16em; color: var(--sambal-dark); }
+.next-card b { font-size: 20px; }
+.next-card span { font-size: 14px; color: var(--ink-soft); }
+
+.site-footer { background: var(--night); color: #D9CDB9; padding: 36px 0 28px; font-size: 14px; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 14px; padding: 0; list-style: none; }
+.foot-nav a { color: #F4EBDD; }
+.site-footer .copy { font-size: 12px; color: #B9AD99; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="food.html" aria-label="マカン・マカン トップへ">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#B23A17"/>
+        <path d="M8 21h24a12 12 0 0 1-24 0z" fill="#FFF5E4"/>
+        <path d="M14 15c0-2 1.5-2.5 1.5-4.5M20 15c0-2 1.5-2.5 1.5-4.5M26 15c0-2 1.5-2.5 1.5-4.5" stroke="#FFC94A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span>マカン・マカン<small class="latin">MAKAN MAKAN</small></span>
+    </a>
+    <nav class="nav" aria-label="メニュー">
+      <a href="#features">特集</a>
+      <a href="#zukan">図鑑</a>
+      <a href="chains.html">チェーン店</a>
+      <a href="food.html" class="hide-sp">食べ物トップ</a>
+      <a href="index.html" class="hide-sp" style="color:var(--lamp)">ホームへ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <p class="crumb"><a href="food.html">マカン・マカン</a> ／ マカン図鑑</p>
+      <h1><span class="latin">ENSIKLOPEDIA MAKANAN</span>マカン図鑑</h1>
+      <p class="lead">屋台の定番から、地方でしか出会えない名物まで。マレーシアの料理50品を6つのジャンルに分けて紹介します。ラクサの食べ比べやママッ食堂の楽しみ方など、もう一歩深い特集もどうぞ。</p>
+      <ul class="hero-stats" id="hero-stats"></ul>
+      <div class="plates" id="plates" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- 特集 -->
+  <section id="features" class="dark" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">01 / FEATURES</span>
+        <h2 id="features-title">特集：もう一歩深く</h2>
+        <p>名前は知っていても、中身までは知らない。そんな料理を、分解したり食べ比べたりしてみました。</p>
+      </div>
+      <ul class="feature-nav" id="feature-nav"></ul>
+      <div id="feature-list"></div>
+    </div>
+  </section>
+
+  <!-- 図鑑 -->
+  <section id="zukan" aria-labelledby="zukan-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02 / ZUKAN</span>
+        <h2 id="zukan-title">料理図鑑 50品</h2>
+        <p>ジャンル・ルーツ・地域で絞り込めます。料理名（日本語・現地語）や食材でも探せます。</p>
+      </div>
+      <div class="tools">
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#10292D" stroke-width="2.5" fill="none"/><path d="M16.5 16.5L21 21" stroke="#10292D" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <label class="sr-only" for="q">料理を検索</label>
+          <input id="q" type="search" placeholder="例: ラクサ、ココナッツ、Penang" autocomplete="off">
+        </div>
+        <div class="filter-row" role="group" aria-label="ジャンルで絞り込む" id="f-cat"></div>
+        <div class="filter-row" role="group" aria-label="ルーツで絞り込む" id="f-origin"><span class="lbl">ルーツ</span></div>
+        <div class="filter-row" role="group" aria-label="地域で絞り込む" id="f-region"><span class="lbl">地域</span></div>
+      </div>
+      <p class="result-note" id="result-note" aria-live="polite"></p>
+      <div id="groups"></div>
+      <div class="legend">
+        <p>※ ルーツは代表的なものです。今では民族を問わず、多くの人に食べられています。</p>
+        <p>※「豚肉を使うことが多い」は一般的な傾向です。ハラール（イスラム教の戒律に沿った）店では、鶏肉などに替えたものが出ます。食事に制限がある方は、店でたずねてください。</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--coconut-2);" aria-labelledby="next-title">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">03 / NEXT</span><h2 id="next-title">あわせて読む</h2></div>
+      <div class="next-grid">
+        <a class="next-card" href="chains.html"><span class="k">CHAIN STORES</span><b>チェーン店ガイド</b><span>コピティアム、ドリンク、コンビニ、スーパー。街でよく見かけるお店の早見表。</span></a>
+        <a class="next-card" href="map.html"><span class="k">ILLUSTRATED MAP</span><b>食べ歩きイラストマップ</b><span>どの街で何を食べる？ 全国とクアラルンプールの名物を地図で。</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="foot-nav">
+      <li><a href="food.html">マカン・マカン（食べ物トップ）</a></li>
+      <li><a href="dishes.html">マカン図鑑</a></li>
+      <li><a href="chains.html">チェーン店ガイド</a></li>
+      <li><a href="map.html">食べ歩きイラストマップ</a></li>
+      <li><a href="index.html">ホーム</a></li>
+    </ul>
+    <p class="copy">料理の内容や味つけは、店や地域によって異なります。イラストはイメージです。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- データ ----------
+  var CATS = [
+    { id: 'rice', ja: 'ご飯もの', ml: 'NASI' },
+    { id: 'noodle', ja: '麺類', ml: 'MEE' },
+    { id: 'main', ja: '肉・魚介料理', ml: 'LAUK' },
+    { id: 'veg', ja: '野菜・サラダ・スープ', ml: 'SAYUR & SUP' },
+    { id: 'snack', ja: 'パン・軽食', ml: 'ROTI & KUIH' },
+    { id: 'sweet', ja: 'デザート・飲み物', ml: 'PENCUCI MULUT' }
+  ];
+  var ORIGINS = ['マレー系', '中華系', 'インド系', 'ニョニャ', 'ボルネオ', 'ミックス'];
+  var REGIONS = ['全国', 'ペナン', 'クランタン', '東海岸', 'マラッカ', 'ジョホール', 'セランゴール', 'サラワク', 'サバ'];
+  var PORK = '豚肉を使うことが多い';
+
+  // art: イラストの種類と色 [種類, 主な色, 副の色, 具の色...]
+  var DISHES = [
+    // ご飯もの
+    { id: 'nasi-lemak', cat: 'rice', ja: 'ナシレマ', ml: 'Nasi Lemak', d: 'ココナッツミルクで炊いたご飯。国民食', o: 'マレー系', r: ['全国'], f: 'lemak', art: ['leaf', '#FFFDF6', '#D7442A', '#F5C542', '#8A5A2B', '#7FB069'] },
+    { id: 'nasi-goreng-kampung', cat: 'rice', ja: 'ナシゴレン・カンプン', ml: 'Nasi Goreng Kampung', d: '小魚入りの田舎風炒飯', o: 'マレー系', r: ['全国'], art: ['plate', '#C9873A', '#7A4A1C', '#5E8C3A', '#F5C542'] },
+    { id: 'nasi-kandar', cat: 'rice', ja: 'ナシカンダー', ml: 'Nasi Kandar', d: 'ペナン発祥、カレーをかけるインド系ムスリム料理', o: 'インド系', r: ['ペナン'], f: 'mamak', art: ['plate', '#E3A23B', '#B5521B', '#7A3B1A', '#F5C542'] },
+    { id: 'nasi-kerabu', cat: 'rice', ja: 'ナシクラブ', ml: 'Nasi Kerabu', d: '青いハーブご飯。クランタン州名物', o: 'マレー系', r: ['クランタン'], art: ['plate', '#5D7FC9', '#7FB069', '#E9D8A6', '#C9873A'] },
+    { id: 'nasi-dagang', cat: 'rice', ja: 'ナシダガン', ml: 'Nasi Dagang', d: '魚カレーを添える東海岸のご飯', o: 'マレー系', r: ['東海岸'], art: ['plate', '#EADCC0', '#C96A2B', '#8A5A2B', '#F5C542'] },
+    { id: 'nasi-ayam', cat: 'rice', ja: 'ナシアヤム', ml: 'Nasi Ayam', d: '海南式チキンライス', o: '中華系', r: ['全国'], art: ['plate', '#F3E3B5', '#F6E7CF', '#7FB069', '#D7442A'] },
+    { id: 'nasi-biryani', cat: 'rice', ja: 'ナシビリヤニ', ml: 'Nasi Biryani', d: 'スパイス炊き込みご飯', o: 'インド系', r: ['全国'], art: ['plate', '#E8B64A', '#B5521B', '#F6E7CF', '#7FB069'] },
+    { id: 'nasi-ulam', cat: 'rice', ja: 'ナシウラム', ml: 'Nasi Ulam', d: '刻みハーブの混ぜご飯', o: 'マレー系', r: ['全国'], art: ['plate', '#DDE8C4', '#4E8C3A', '#7FB069', '#C9873A'] },
+    { id: 'claypot-chicken-rice', cat: 'rice', ja: 'クレイポットチキンライス', ml: 'Claypot Chicken Rice', d: '鶏肉の土鍋ご飯', o: '中華系', r: ['全国'], w: '腊腸（中華ソーセージ）に豚肉を使うことが多い', art: ['pot', '#8E4A2B', '#F3E3B5', '#7A3B1A', '#5E8C3A'] },
+    { id: 'banana-leaf-rice', cat: 'rice', ja: 'バナナリーフライス', ml: 'Banana Leaf Rice', d: 'バナナの葉に盛る南インド式定食', o: 'インド系', r: ['全国'], art: ['leaf', '#FFFDF6', '#E3A23B', '#B5521B', '#7FB069', '#F5C542'] },
+    // 麺類
+    { id: 'curry-laksa', cat: 'noodle', ja: 'カレーラクサ', ml: 'Curry Laksa', d: 'ココナッツカレー麺', o: 'ニョニャ', r: ['全国'], f: 'laksa', art: ['bowl', '#E8913A', '#F5D78E', '#D7442A', '#F6E7CF'] },
+    { id: 'asam-laksa', cat: 'noodle', ja: 'アッサムラクサ', ml: 'Asam Laksa', d: '魚だしの酸っぱい麺。ペナン名物', o: 'ニョニャ', r: ['ペナン'], f: 'laksa', art: ['bowl', '#B8562E', '#F3E3B5', '#7FB069', '#F5C542'] },
+    { id: 'sarawak-laksa', cat: 'noodle', ja: 'サラワクラクサ', ml: 'Sarawak Laksa', d: 'エビだしとスパイスの麺', o: 'ボルネオ', r: ['サラワク'], f: 'laksa', art: ['bowl', '#C96A2B', '#F6E7CF', '#E8845A', '#F5C542'] },
+    { id: 'char-kway-teow', cat: 'noodle', ja: 'チャークイティオ', ml: 'Char Kway Teow', d: '平たい米麺の強火炒め', o: '中華系', r: ['ペナン', '全国'], w: '豚の脂（ラード）を使う店が多い', art: ['wok', '#8A5A2B', '#E8C9A0', '#E8845A', '#5E8C3A'] },
+    { id: 'hokkien-mee', cat: 'noodle', ja: 'ホッケンミー', ml: 'Hokkien Mee', d: 'KLでは黒醤油の炒め麺、ペナンではエビ汁麺', o: '中華系', r: ['全国', 'ペナン'], w: PORK, f: 'hokkien', art: ['wok', '#3B2A1E', '#5A4030', '#E8845A', '#5E8C3A'] },
+    { id: 'mee-goreng-mamak', cat: 'noodle', ja: 'ミーゴレンママッ', ml: 'Mee Goreng Mamak', d: 'インド系ムスリム風焼きそば', o: 'インド系', r: ['全国'], f: 'mamak', art: ['wok', '#D96A2B', '#F5C542', '#7FB069', '#F6E7CF'] },
+    { id: 'wantan-mee', cat: 'noodle', ja: 'ワンタンミー', ml: 'Wantan Mee', d: 'ワンタンと叉焼の麺', o: '中華系', r: ['全国'], w: '叉焼に豚肉を使う', art: ['wok', '#C9A15A', '#B5342A', '#F6E7CF', '#5E8C3A'] },
+    { id: 'pan-mee', cat: 'noodle', ja: 'パンミー', ml: 'Pan Mee', d: '手打ち小麦麺', o: '中華系', r: ['全国'], w: PORK, art: ['bowl', '#E9D9B0', '#F3E3B5', '#5E8C3A', '#8A5A2B'] },
+    { id: 'mee-rebus', cat: 'noodle', ja: 'ミールブス', ml: 'Mee Rebus', d: '芋でとろみをつけたソースの麺', o: 'マレー系', r: ['全国'], art: ['bowl', '#B87A2E', '#F5C542', '#7FB069', '#F6E7CF'] },
+    { id: 'mee-siam', cat: 'noodle', ja: 'ミーシアム', ml: 'Mee Siam', d: '甘酸っぱい味のビーフン', o: 'ミックス', r: ['全国'], art: ['wok', '#E07A4A', '#F6E7CF', '#7FB069', '#F5C542'] },
+    { id: 'kolo-mee', cat: 'noodle', ja: 'コロミー', ml: 'Kolo Mee', d: 'サラワク州の汁なし麺', o: '中華系', r: ['サラワク'], w: '叉焼やひき肉に豚肉を使うことが多い', f: 'borneo', art: ['wok', '#E9D29A', '#B5342A', '#5E8C3A', '#F6E7CF'] },
+    // 肉・魚介
+    { id: 'satay', cat: 'main', ja: 'サテ', ml: 'Satay', d: 'ピーナッツソースで食べる串焼き', o: 'マレー系', r: ['全国'], art: ['skewer', '#9A5220', '#C98A3A', '#7FB069'] },
+    { id: 'rendang', cat: 'main', ja: 'ルンダン', ml: 'Rendang', d: '肉のスパイス煮込み', o: 'マレー系', r: ['全国'], art: ['curry', '#5A2E1A', '#7A3B1A', '#B5521B'] },
+    { id: 'ayam-goreng-berempah', cat: 'main', ja: 'アヤムゴレン・ブルンパ', ml: 'Ayam Goreng Berempah', d: 'スパイスフライドチキン', o: 'マレー系', r: ['全国'], art: ['chicken', '#B86A24', '#E0A050', '#7FB069'] },
+    { id: 'ayam-masak-merah', cat: 'main', ja: 'アヤムマサメラ', ml: 'Ayam Masak Merah', d: '鶏肉の赤いチリトマト煮', o: 'マレー系', r: ['全国'], art: ['curry', '#C2321F', '#E0563A', '#F6E7CF'] },
+    { id: 'ayam-pongteh', cat: 'main', ja: 'アヤムポンテ', ml: 'Ayam Pongteh', d: '鶏肉の豆味噌煮。ニョニャ料理', o: 'ニョニャ', r: ['マラッカ'], art: ['curry', '#6B4024', '#A0703A', '#E9D29A'] },
+    { id: 'ikan-bakar', cat: 'main', ja: 'イカンバカール', ml: 'Ikan Bakar', d: '焼き魚', o: 'マレー系', r: ['全国'], art: ['fish', '#B5521B', '#3E7D4A', '#F5C542'] },
+    { id: 'asam-pedas', cat: 'main', ja: 'アッサムペダス', ml: 'Asam Pedas', d: '魚の酸っぱ辛い煮込み', o: 'マレー系', r: ['マラッカ', 'ジョホール'], art: ['curry', '#C9462A', '#E8845A', '#7FB069'] },
+    { id: 'fish-head-curry', cat: 'main', ja: 'フィッシュヘッドカレー', ml: 'Fish Head Curry', d: '魚の頭のカレー', o: 'インド系', r: ['全国'], art: ['curry', '#D9822B', '#C0C8CC', '#7FB069'] },
+    { id: 'sambal-udang', cat: 'main', ja: 'サンバルウダン', ml: 'Sambal Udang', d: 'エビのチリペースト炒め', o: 'マレー系', r: ['全国'], art: ['curry', '#B8281C', '#F08A5D', '#7FB069'] },
+    { id: 'otak-otak', cat: 'main', ja: 'オタオタ', ml: 'Otak-Otak', d: '魚のすり身のスパイス蒸し・焼き', o: 'ニョニャ', r: ['ジョホール', 'マラッカ'], art: ['parcel', '#4E8C3A', '#E8845A'] },
+    { id: 'bak-kut-teh', cat: 'main', ja: 'バクテー', ml: 'Bak Kut Teh', d: '豚スペアリブの漢方風煮込み', o: '中華系', r: ['セランゴール', '全国'], w: '豚肉の料理', art: ['pot', '#4A3020', '#6B4A30', '#A0703A', '#5E8C3A'] },
+    // 野菜・スープ
+    { id: 'kangkung-belacan', cat: 'veg', ja: 'カンクンブラチャン', ml: 'Kangkung Belacan', d: '空心菜の発酵エビペースト炒め', o: 'ミックス', r: ['全国'], art: ['greens', '#3E7D3A', '#C9462A'] },
+    { id: 'rojak', cat: 'veg', ja: 'ロジャ', ml: 'Rojak', d: '果物と野菜の甘辛い和え物', o: 'ミックス', r: ['全国', 'ペナン'], art: ['salad', '#3B2A1E', '#F5C542', '#7FB069', '#E8845A'] },
+    { id: 'gado-gado', cat: 'veg', ja: 'ガドガド', ml: 'Gado-Gado', d: 'ピーナッツソースの温野菜サラダ。インドネシア由来', o: 'マレー系', r: ['全国'], art: ['salad', '#C98A3A', '#7FB069', '#F6E7CF', '#F5C542'] },
+    { id: 'yong-tau-foo', cat: 'veg', ja: 'ヨンタオフー', ml: 'Yong Tau Foo', d: 'すり身を詰めた豆腐や野菜', o: '中華系', r: ['全国'], art: ['bowl', '#E9D9B0', '#F3E3B5', '#7FB069', '#C9873A'] },
+    { id: 'soto-ayam', cat: 'veg', ja: 'ソトアヤム', ml: 'Soto Ayam', d: '鶏のスパイススープ', o: 'マレー系', r: ['全国'], art: ['bowl', '#E8C25A', '#F6E7CF', '#7FB069', '#F5C542'] },
+    { id: 'hinava', cat: 'veg', ja: 'ヒナバ', ml: 'Hinava', d: '生魚の柑橘和え。サバ州の先住民料理', o: 'ボルネオ', r: ['サバ'], f: 'borneo', art: ['salad', '#F3E6D8', '#E8845A', '#7FB069', '#D7442A'] },
+    // パン・軽食
+    { id: 'roti-canai', cat: 'snack', ja: 'ロティチャナイ', ml: 'Roti Canai', d: 'カレーにつける薄焼きパン', o: 'インド系', r: ['全国'], f: 'mamak', art: ['roti', '#E9C27A', '#D9822B'] },
+    { id: 'murtabak', cat: 'snack', ja: 'ムルタバ', ml: 'Murtabak', d: '肉と卵を包んだお焼き', o: 'インド系', r: ['全国'], f: 'mamak', art: ['murtabak', '#D9A04A', '#8A5A2B'] },
+    { id: 'tosai', cat: 'snack', ja: 'トーセイ', ml: 'Tosai', d: '米と豆の発酵クレープ', o: 'インド系', r: ['全国'], f: 'mamak', art: ['tosai', '#E6B25A', '#F6E7CF', '#D9822B'] },
+    { id: 'kaya-toast', cat: 'snack', ja: 'カヤトースト', ml: 'Kaya Toast', d: 'ココナッツジャムのトースト', o: '中華系', r: ['全国'], art: ['toast', '#D9A04A', '#7FA84A', '#FFF3C9'] },
+    { id: 'karipap', cat: 'snack', ja: 'カリーパフ', ml: 'Karipap', d: 'カレー味の揚げパイ', o: 'マレー系', r: ['全国'], art: ['puff', '#D9A04A', '#B5521B'] },
+    { id: 'popiah', cat: 'snack', ja: 'ポピア', ml: 'Popiah', d: '生春巻き', o: 'ニョニャ', r: ['全国'], art: ['roll', '#F3E6CC', '#7FB069', '#B5521B'] },
+    { id: 'lemang', cat: 'snack', ja: 'ルマン', ml: 'Lemang', d: '竹筒で炊くもち米。断食明けの祝祭料理', o: 'マレー系', r: ['全国'], art: ['lemang', '#6E8B3D', '#FFFDF6'] },
+    // デザート・飲み物
+    { id: 'cendol', cat: 'sweet', ja: 'チェンドル', ml: 'Cendol', d: '緑のゼリーとココナッツミルクのかき氷', o: 'ミックス', r: ['全国'], art: ['glass', '#F3EEE2', '#5BA34A', '#6B3E1E'] },
+    { id: 'ais-kacang', cat: 'sweet', ja: 'アイスカチャン', ml: 'Ais Kacang', d: '豆やゼリーをのせたかき氷', o: 'ミックス', r: ['全国'], art: ['shaved', '#F6F1EA', '#E05A7A', '#5BA34A', '#F5C542'] },
+    { id: 'onde-onde', cat: 'sweet', ja: 'オンデオンデ', ml: 'Onde-Onde', d: '黒糖入りの緑の団子', o: 'ミックス', r: ['全国'], art: ['balls', '#5BA34A', '#FFFDF6'] },
+    { id: 'apam-balik', cat: 'sweet', ja: 'アパムバリッ', ml: 'Apam Balik', d: 'ピーナッツとコーンのパンケーキ', o: 'ミックス', r: ['全国'], art: ['pancake', '#D9A04A', '#F5C542', '#8A5A2B'] },
+    { id: 'teh-tarik', cat: 'sweet', ja: 'テタリック', ml: 'Teh Tarik', d: '泡立てた甘いミルクティー', o: 'インド系', r: ['全国'], f: 'mamak', art: ['cup', '#C98A4A', '#FFF3DE'] }
+  ];
+
+  // ---------- 特集 ----------
+  var FEATURES = [
+    {
+      id: 'lemak', kicker: 'FEATURE 01', title: 'ナシレマを分解してみる',
+      intro: 'マレーシアの朝ごはんといえば、まずナシレマ。お皿の上の小さな脇役たちには、それぞれ役割があります。',
+      art: 'nasi-lemak',
+      parts: [
+        ['#FFFDF6', 'ココナッツライス', 'ココナッツミルクで炊いたご飯。パンダンの葉を入れて香りづけすることもあります。'],
+        ['#D7442A', 'サンバル', '唐辛子をベースにした甘辛いソース。味の決め手で、店ごとに辛さも甘さも違います。'],
+        ['#8A5A2B', 'イカンビリス（小魚）とピーナッツ', 'カリッと揚げた小魚と炒ったピーナッツ。食感と塩気を足します。'],
+        ['#F5C542', '卵', 'ゆで卵や目玉焼き。半分に切ったゆで卵がよくのっています。'],
+        ['#7FB069', 'キュウリ', 'サンバルの辛さをやわらげる、さっぱり役。']
+      ],
+      body: '<div class="two"><div><h4>包んで持ち帰る<small>NASI LEMAK BUNGKUS</small></h4><p>バナナの葉や紙で三角に包んだ、小さな持ち帰り用もあります。朝の屋台やコンビニでも見かけます。</p></div><div><h4>おかずを足して豪華に<small>TAMBAH LAUK</small></h4><p>フライドチキン（アヤムゴレン）や、肉の煮込み（ルンダン）を足すと、しっかりした一食になります。</p></div></div>',
+      related: ['nasi-lemak', 'ayam-goreng-berempah', 'rendang']
+    },
+    {
+      id: 'laksa', kicker: 'FEATURE 02', title: 'ラクサ三兄弟を食べ比べ',
+      intro: '「ラクサ」と一口にいっても、スープの土台がまったく違います。同じ名前の、別々の料理と考えると分かりやすいです。',
+      table: {
+        cols: [['カレーラクサ', 'Curry Laksa', 'curry-laksa'], ['アッサムラクサ', 'Asam Laksa', 'asam-laksa'], ['サラワクラクサ', 'Sarawak Laksa', 'sarawak-laksa']],
+        rows: [
+          ['スープ', ['ココナッツミルクとカレーのこってりスープ', '魚でとった酸っぱくて辛いスープ。タマリンド（アッサム）の酸味が特徴', 'サンバルのペーストにココナッツミルクを合わせた、エビの香りのスープ']],
+          ['味の印象', ['まろやか・コク', '酸味・辛さ・魚の香り', 'スパイスとエビのうま味']],
+          ['よくある具', ['揚げ豆腐、もやし、エビなど', 'ミント、パイナップル、玉ねぎ、ほぐした魚など', 'エビ、細く裂いた鶏肉、薄焼き卵など。ライムを搾って']],
+          ['どこで', ['全国。クアラルンプールでも定番', 'ペナンの名物', 'サラワク州（クチンなど）の名物']]
+        ]
+      },
+      note: '※ 具や味つけは店によって異なります。',
+      related: ['curry-laksa', 'asam-laksa', 'sarawak-laksa']
+    },
+    {
+      id: 'mamak', kicker: 'FEATURE 03', title: 'ママッ食堂の楽しみ方',
+      intro: '「ママッ」は、インド系ムスリムの人たちが営む食堂のこと。夜遅くまで開いている店が多く、食事にも夜食にも、テレビでサッカーを見ながらお茶をするのにも使われる、街の社交場です。',
+      tips: [
+        ['ロティチャナイを頼むなら', 'Roti kosong', '「コソン」は何も入れないプレーンのこと。卵入りなら「ロティ・テロー（Roti telur）」。'],
+        ['甘さを控えたいとき', 'Kurang manis', '「クラン・マニス」で甘さ控えめ。マレーシアのお茶やコーヒーはかなり甘めです。'],
+        ['冷たい飲み物は', 'Teh ais', '「テ・アイス」でアイスミルクティー。「アイス（ais）」は氷のことです。'],
+        ['ご飯ものなら', 'Nasi kandar', 'ご飯にカレーと好きなおかずを選んでのせてもらう方式。カレーを何種類か混ぜてかけてもらうこともできます。']
+      ],
+      note: '※ マレー語の読み方はおおよそのカタカナです。',
+      related: ['roti-canai', 'teh-tarik', 'mee-goreng-mamak', 'murtabak', 'nasi-kandar', 'tosai']
+    },
+    {
+      id: 'hokkien', kicker: 'FEATURE 04', title: '同じ名前で、ぜんぜん違う「ホッケンミー」',
+      intro: 'クアラルンプールとペナンで「ホッケンミー」を頼むと、まったく別の料理が出てきます。旅先で戸惑わないように覚えておきましょう。',
+      body: '<div class="two"><div><h4>クアラルンプールのホッケンミー<small>KL HOKKIEN MEE</small></h4><p>太い黄色い麺を黒醤油で炒めた、黒くてつやのある焼きそば。こってりした味で、夜の屋台の定番です。</p></div><div><h4>ペナンのホッケンミー<small>PENANG HOKKIEN MEE</small></h4><p>エビのだしがきいた、赤くてピリ辛のスープ麺。クアラルンプールでは「プロウンミー（Prawn Mee）」と呼ばれることが多い料理です。</p></div></div>',
+      note: '※ どちらも豚肉や豚の脂を使う店が多い料理です。',
+      related: ['hokkien-mee', 'char-kway-teow', 'wantan-mee']
+    },
+    {
+      id: 'borneo', kicker: 'FEATURE 05', title: 'ボルネオ島でしか出会えない味',
+      intro: '南シナ海をはさんだボルネオ島のサラワク州とサバ州には、半島ではあまり見かけない料理があります。クチンやコタキナバルを訪ねたら、ぜひ現地で。',
+      body: '<div class="two"><div><h4>サラワク州<small>SARAWAK</small></h4><p>朝ごはんの定番は、エビの香りのサラワクラクサと、汁なしのちぢれ麺コロミー。どちらもクチンの食堂でよく食べられています。</p></div><div><h4>サバ州<small>SABAH</small></h4><p>先住民カダザンドゥスンの料理ヒナバは、生の魚を柑橘の果汁であえた一品。さっぱりとした味わいです。</p></div></div>',
+      related: ['sarawak-laksa', 'kolo-mee', 'hinava']
+    }
+  ];
+
+  // ---------- イラスト（オリジナルSVG） ----------
+  function art(a, label) {
+    var k = a[0], c1 = a[1], c2 = a[2], c3 = a[3] || '#7FB069', c4 = a[4] || '#F5C542', c5 = a[5] || '#E8845A';
+    var bg = '<rect width="120" height="120" fill="#F8E7C9"/><circle cx="60" cy="62" r="50" fill="#FFF5E4"/>';
+    var plate = '<ellipse cx="60" cy="72" rx="46" ry="22" fill="#fff" stroke="#E3CFAB" stroke-width="2"/><ellipse cx="60" cy="70" rx="36" ry="15" fill="#FBF6EC"/>';
+    var s = '';
+    switch (k) {
+      case 'plate':
+        s = plate + '<path d="M36 70c0-16 12-26 24-26s24 10 24 26z" fill="' + c1 + '"/>' +
+          '<circle cx="48" cy="58" r="3" fill="' + c2 + '"/><circle cx="64" cy="52" r="2.6" fill="' + c3 + '"/><circle cx="70" cy="62" r="3" fill="' + c4 + '"/><circle cx="56" cy="64" r="2.4" fill="' + c2 + '"/>' +
+          '<ellipse cx="86" cy="74" rx="9" ry="5" fill="' + c2 + '"/>'; break;
+      case 'leaf':
+        s = '<path d="M12 74c10-22 40-34 70-30s34 18 26 30-34 22-62 18S6 88 12 74z" fill="#3E8C47"/><path d="M18 76c30-10 60-14 86-6" stroke="#2C6B36" stroke-width="1.6" fill="none"/>' +
+          '<path d="M42 72c0-12 8-20 18-20s18 8 18 20z" fill="' + c1 + '"/>' +
+          '<circle cx="84" cy="66" r="7" fill="' + c2 + '"/><ellipse cx="30" cy="74" rx="7" ry="4" fill="' + c3 + '"/><circle cx="64" cy="80" r="5" fill="' + c4 + '"/><circle cx="64" cy="80" r="2.4" fill="#F5C542"/><path d="M80 80l10-2" stroke="' + (c5 || c3) + '" stroke-width="5" stroke-linecap="round"/>'; break;
+      case 'bowl':
+        s = '<path d="M20 58h80c0 22-18 38-40 38S20 80 20 58z" fill="#fff" stroke="#E3CFAB" stroke-width="2"/><path d="M24 64h72" stroke="#B23A17" stroke-width="3" opacity=".5"/>' +
+          '<ellipse cx="60" cy="58" rx="40" ry="11" fill="' + c1 + '"/>' +
+          '<path d="M34 58c6-4 10 4 16 0s10 4 16 0 10 4 16 0" stroke="' + c2 + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+          '<circle cx="44" cy="54" r="4" fill="' + c3 + '"/><circle cx="76" cy="55" r="4" fill="' + c4 + '"/><circle cx="62" cy="52" r="3" fill="#7FB069"/>' +
+          '<path d="M48 40c-4-6 4-8 0-14M60 38c-4-6 4-8 0-14M72 40c-4-6 4-8 0-14" stroke="#C9B89A" stroke-width="2.4" fill="none" stroke-linecap="round"/>'; break;
+      case 'wok':
+        s = plate + '<path d="M34 70c4-8 10-4 14-10s10-2 14-8 12 0 16 6 8 6 8 12z" fill="' + c1 + '"/>' +
+          '<path d="M38 66c6-4 10 2 16-2s10 2 16-2 8 2 12 0" stroke="' + c2 + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+          '<ellipse cx="50" cy="60" rx="5" ry="3" fill="' + c3 + '"/><circle cx="68" cy="58" r="2.6" fill="' + c4 + '"/><circle cx="74" cy="66" r="2.4" fill="' + c4 + '"/>'; break;
+      case 'pot':
+        s = '<ellipse cx="60" cy="96" rx="40" ry="6" fill="#E3CFAB"/><path d="M24 54h72v20c0 14-16 22-36 22S24 88 24 74z" fill="' + c1 + '"/><path d="M18 56h84" stroke="' + c1 + '" stroke-width="6" stroke-linecap="round"/>' +
+          '<ellipse cx="60" cy="54" rx="34" ry="9" fill="' + c2 + '"/><circle cx="48" cy="52" r="4" fill="' + c3 + '"/><circle cx="66" cy="51" r="4.5" fill="' + (a[4] || c3) + '"/><circle cx="74" cy="55" r="2.6" fill="#7FB069"/>' +
+          '<path d="M50 38c-4-6 4-8 0-14M62 36c-4-6 4-8 0-14M74 38c-4-6 4-8 0-14" stroke="#C9B89A" stroke-width="2.4" fill="none" stroke-linecap="round"/>'; break;
+      case 'curry':
+        s = '<ellipse cx="60" cy="76" rx="40" ry="18" fill="#fff" stroke="#E3CFAB" stroke-width="2"/><ellipse cx="60" cy="72" rx="32" ry="12" fill="' + c1 + '"/>' +
+          '<ellipse cx="50" cy="70" rx="8" ry="5" fill="' + c2 + '"/><ellipse cx="68" cy="73" rx="7" ry="4.5" fill="' + c2 + '"/><circle cx="60" cy="66" r="2.6" fill="' + c3 + '"/><circle cx="74" cy="66" r="2" fill="' + c3 + '"/>'; break;
+      case 'skewer':
+        s = plate + '<g transform="rotate(-14 60 64)">' + [0, 1, 2].map(function (i) {
+          var y = 54 + i * 9;
+          return '<path d="M22 ' + y + 'h70" stroke="#C9A96E" stroke-width="2" stroke-linecap="round"/><rect x="38" y="' + (y - 4) + '" width="30" height="8" rx="4" fill="' + c1 + '"/><rect x="42" y="' + (y - 3) + '" width="6" height="6" rx="2" fill="' + c2 + '"/>';
+        }).join('') + '</g><ellipse cx="88" cy="80" rx="10" ry="5" fill="#B5733A"/><circle cx="32" cy="80" r="4" fill="' + c3 + '"/>'; break;
+      case 'chicken':
+        s = plate + '<path d="M40 70c-4-12 6-22 18-20s20 10 16 20-30 10-34 0z" fill="' + c1 + '"/><path d="M70 62l12-8" stroke="#F3E3B5" stroke-width="5" stroke-linecap="round"/>' +
+          '<circle cx="50" cy="62" r="2" fill="' + c2 + '"/><circle cx="58" cy="58" r="1.8" fill="' + c2 + '"/><circle cx="62" cy="66" r="2" fill="' + c2 + '"/><path d="M80 74c4-4 8-2 8 2" stroke="' + c3 + '" stroke-width="4" fill="none" stroke-linecap="round"/>'; break;
+      case 'fish':
+        s = plate + '<path d="M32 68c10-12 30-12 44 0-14 12-34 12-44 0z" fill="' + c1 + '"/><path d="M76 68l12-8v16z" fill="' + c1 + '"/><circle cx="40" cy="66" r="2" fill="#fff"/>' +
+          '<path d="M48 62v12M56 61v14M64 62v12" stroke="#7A3B1A" stroke-width="1.6"/><path d="M28 80c10 4 20 4 30 0" stroke="' + c2 + '" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="84" cy="82" r="4" fill="' + c3 + '"/>'; break;
+      case 'parcel':
+        s = plate + [0, 1, 2].map(function (i) {
+          var x = 34 + i * 18;
+          return '<rect x="' + x + '" y="' + (56 + i * 2) + '" width="14" height="22" rx="3" fill="' + c1 + '" transform="rotate(' + (i * 8 - 8) + ' ' + (x + 7) + ' 67)"/><path d="M' + (x + 2) + ' ' + (62 + i * 2) + 'h10" stroke="' + c2 + '" stroke-width="2"/>';
+        }).join(''); break;
+      case 'greens':
+        s = plate + '<path d="M34 70c6-14 14-4 18-14s12 4 16-6 14 8 18 4c2 6-2 14-8 16-14 4-38 6-44 0z" fill="' + c1 + '"/>' +
+          '<path d="M40 66c8-6 16 0 24-6s14 2 20-2" stroke="#2C5E2A" stroke-width="2" fill="none"/><circle cx="52" cy="60" r="2.4" fill="' + c2 + '"/><circle cx="70" cy="62" r="2.4" fill="' + c2 + '"/>'; break;
+      case 'salad':
+        s = plate + '<rect x="40" y="58" width="10" height="8" rx="2" fill="' + c3 + '" transform="rotate(-12 45 62)"/><rect x="56" y="54" width="10" height="8" rx="2" fill="' + c4 + '"/><rect x="66" y="62" width="10" height="8" rx="2" fill="' + c5 + '" transform="rotate(10 71 66)"/><rect x="48" y="66" width="10" height="7" rx="2" fill="' + c4 + '"/>' +
+          '<path d="M38 72c8-4 16 2 24-2s14 2 20-2" stroke="' + c2 + '" stroke-width="0" fill="none"/><path d="M36 70c10 6 34 6 46 0" stroke="' + c1 + '" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85"/>'; break;
+      case 'roti':
+        s = plate + '<path d="M30 70c4-14 22-20 36-16s22 10 18 18-20 10-34 8-22-2-20-10z" fill="' + c1 + '"/><path d="M38 66c10-6 24-8 36-2M40 72c10-4 22-4 32 0" stroke="#C99A4A" stroke-width="2" fill="none"/>' +
+          '<ellipse cx="88" cy="58" rx="12" ry="7" fill="#fff" stroke="#E3CFAB" stroke-width="2"/><ellipse cx="88" cy="57" rx="9" ry="4.5" fill="' + c2 + '"/>'; break;
+      case 'murtabak':
+        s = plate + [0, 1, 2, 3].map(function (i) {
+          return '<rect x="' + (32 + i * 14) + '" y="58" width="13" height="16" rx="2" fill="' + c1 + '"/><rect x="' + (34 + i * 14) + '" y="64" width="9" height="5" fill="' + c2 + '"/>';
+        }).join('') + '<ellipse cx="90" cy="80" rx="8" ry="4" fill="#C9462A"/>'; break;
+      case 'tosai':
+        s = '<rect x="10" y="50" width="100" height="44" rx="10" fill="#3E8C47"/><path d="M16 74l84-12" stroke="' + c1 + '" stroke-width="16" stroke-linecap="round"/>' +
+          '<circle cx="30" cy="86" r="6" fill="' + c2 + '"/><circle cx="48" cy="88" r="6" fill="' + c3 + '"/><circle cx="66" cy="87" r="6" fill="#7FB069"/>'; break;
+      case 'toast':
+        s = plate + '<rect x="34" y="50" width="30" height="24" rx="4" fill="' + c1 + '"/><rect x="58" y="56" width="30" height="24" rx="4" fill="' + c1 + '"/><rect x="38" y="58" width="22" height="6" fill="' + c2 + '"/><rect x="62" y="64" width="22" height="6" fill="' + c2 + '"/><rect x="38" y="64" width="22" height="3" fill="' + c3 + '"/><rect x="62" y="70" width="22" height="3" fill="' + c3 + '"/>' +
+          '<circle cx="28" cy="80" r="6" fill="#fff" stroke="#E3CFAB"/><circle cx="28" cy="80" r="3" fill="#F5C542"/>'; break;
+      case 'puff':
+        s = plate + [0, 1, 2].map(function (i) {
+          var x = 38 + i * 16;
+          return '<path d="M' + (x - 10) + ' ' + (70 - i % 2 * 4) + 'a12 12 0 0 1 24 0z" fill="' + c1 + '"/><path d="M' + (x - 9) + ' ' + (70 - i % 2 * 4) + 'q3-3 5 0t5 0 5 0 5 0" stroke="' + c2 + '" stroke-width="1.6" fill="none"/>';
+        }).join(''); break;
+      case 'roll':
+        s = plate + [0, 1, 2].map(function (i) {
+          var x = 36 + i * 17;
+          return '<rect x="' + x + '" y="56" width="14" height="20" rx="5" fill="' + c1 + '"/><circle cx="' + (x + 7) + '" cy="60" r="3" fill="' + c2 + '"/><circle cx="' + (x + 7) + '" cy="66" r="2" fill="' + c3 + '"/>';
+        }).join(''); break;
+      case 'lemang':
+        s = '<ellipse cx="60" cy="90" rx="44" ry="6" fill="#E3CFAB"/>' + [0, 1].map(function (i) {
+          var y = 58 + i * 16;
+          return '<rect x="20" y="' + y + '" width="80" height="13" rx="6" fill="' + c1 + '"/><path d="M40 ' + y + 'v13M70 ' + y + 'v13" stroke="#4E6B2A" stroke-width="2"/><ellipse cx="100" cy="' + (y + 6.5) + '" rx="4" ry="6.5" fill="' + c2 + '"/>';
+        }).join(''); break;
+      case 'glass':
+        s = '<path d="M38 36h44l-6 58H44z" fill="#fff" stroke="#C9B89A" stroke-width="2"/><path d="M41 62h38l-3 32H44z" fill="' + c1 + '"/>' +
+          [0, 1, 2, 3, 4].map(function (i) { return '<path d="M' + (46 + i * 6) + ' ' + (70 + i % 2 * 8) + 'q3 4 6 0" stroke="' + c2 + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>'; }).join('') +
+          '<path d="M40 50h40l-1 12H41z" fill="#E6E0D4"/><path d="M40 48c6-6 34-6 40 0" fill="' + c3 + '"/>'; break;
+      case 'shaved':
+        s = '<ellipse cx="60" cy="92" rx="34" ry="7" fill="#fff" stroke="#E3CFAB" stroke-width="2"/><path d="M30 88c0-30 14-50 30-50s30 20 30 50z" fill="' + c1 + '"/>' +
+          '<path d="M34 70c10-8 20 4 30-6s16 4 22 0" stroke="' + c2 + '" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/><path d="M40 56c8-6 16 2 24-4" stroke="' + c4 + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+          '<circle cx="46" cy="80" r="4" fill="' + c3 + '"/><circle cx="72" cy="82" r="4" fill="#8A3B2A"/><circle cx="60" cy="40" r="5" fill="#C2321F"/>'; break;
+      case 'balls':
+        s = plate + [[44, 62], [60, 58], [76, 62], [52, 70], [68, 70]].map(function (p) {
+          return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="8" fill="' + c1 + '"/>' + [0, 1, 2].map(function (j) { return '<circle cx="' + (p[0] - 3 + j * 3) + '" cy="' + (p[1] - 4 + j % 2 * 3) + '" r="1.2" fill="' + c2 + '"/>'; }).join('');
+        }).join(''); break;
+      case 'pancake':
+        s = plate + '<path d="M30 72a30 18 0 0 1 60 0z" fill="' + c1 + '"/><path d="M34 70h52" stroke="#B5733A" stroke-width="2"/>' +
+          [36, 44, 52, 60, 68, 76].map(function (x, i) { return '<circle cx="' + (x + 4) + '" cy="' + (66 - i % 2 * 4) + '" r="2" fill="' + (i % 2 ? c3 : c2) + '"/>'; }).join(''); break;
+      case 'cup':
+        s = '<ellipse cx="60" cy="94" rx="34" ry="6" fill="#E3CFAB"/><path d="M38 50h40l-4 42H42z" fill="#fff" stroke="#C9B89A" stroke-width="2"/><path d="M40 62h36l-2.6 30H42.6z" fill="' + c1 + '"/>' +
+          '<path d="M39 52h38v10H40z" fill="' + c2 + '"/><path d="M78 60c10 0 10 18 0 18" stroke="#C9B89A" stroke-width="3" fill="none"/>' +
+          '<path d="M44 20c0 10 4 20 12 28" stroke="' + c1 + '" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>'; break;
+    }
+    return '<svg viewBox="0 0 120 120" role="img" aria-label="' + label + 'のイラスト（イメージ）">' + bg + s + '</svg>';
+  }
+
+  // ---------- 描画 ----------
+  var $ = function (id) { return document.getElementById(id); };
+  var byId = {};
+  DISHES.forEach(function (d) { byId[d.id] = d; });
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  // ヒーロー
+  $('hero-stats').innerHTML = '<li><b>' + DISHES.length + '</b>品の料理</li><li><b>' + CATS.length + '</b>つのジャンル</li><li><b>' + FEATURES.length + '</b>本の特集</li>';
+  $('plates').innerHTML = ['nasi-lemak', 'curry-laksa', 'satay', 'roti-canai', 'cendol', 'teh-tarik', 'char-kway-teow', 'ais-kacang', 'bak-kut-teh', 'kaya-toast', 'nasi-kerabu', 'murtabak'].map(function (id) {
+    return '<span>' + art(byId[id].art, byId[id].ja) + '</span>';
+  }).join('');
+
+  // 特集
+  $('feature-nav').innerHTML = FEATURES.map(function (f, i) {
+    return '<li><a href="#f-' + f.id + '"><span class="no">' + (i + 1) + '</span>' + esc(f.title) + '</a></li>';
+  }).join('');
+  $('feature-list').innerHTML = FEATURES.map(function (f) {
+    var inner = '';
+    if (f.parts) {
+      inner = '<div class="feature-body split"><div class="art">' + art(byId[f.art].art, byId[f.art].ja) + '</div><ul class="parts">' +
+        f.parts.map(function (p) { return '<li><span class="dot" style="background:' + p[0] + '"></span><div><b>' + p[1] + '</b><span>' + p[2] + '</span></div></li>'; }).join('') +
+        '</ul></div>' + (f.body ? '<div class="feature-body">' + f.body + '</div>' : '');
+    } else if (f.table) {
+      inner = '<div class="feature-body"><div class="cmp-scroll"><table class="cmp"><caption class="sr-only">' + esc(f.title) + '</caption><thead><tr><th scope="col"><span class="sr-only">項目</span></th>' +
+        f.table.cols.map(function (c) { return '<th scope="col">' + c[0] + '<small>' + c[1] + '</small></th>'; }).join('') + '</tr></thead><tbody>' +
+        f.table.rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th>' + r[1].map(function (v) { return '<td>' + v + '</td>'; }).join('') + '</tr>'; }).join('') +
+        '</tbody></table></div></div>';
+    } else if (f.tips) {
+      inner = '<div class="feature-body"><ul class="tips">' + f.tips.map(function (t) { return '<li><b>' + t[0] + '</b><span class="ml">' + t[1] + '</span><span>' + t[2] + '</span></li>'; }).join('') + '</ul></div>';
+    } else {
+      inner = '<div class="feature-body">' + f.body + '</div>';
+    }
+    return '<article class="feature" id="f-' + f.id + '" aria-labelledby="ft-' + f.id + '"><p class="kicker">' + f.kicker + '</p><h3 id="ft-' + f.id + '">' + esc(f.title) + '</h3><p class="intro">' + f.intro + '</p>' + inner +
+      (f.note ? '<p class="note-line">' + f.note + '</p>' : '') +
+      '<div class="related"><span>図鑑で見る：</span>' + f.related.map(function (id) { return '<button type="button" data-goto="' + id + '">' + byId[id].ja + '</button>'; }).join('') + '</div></article>';
+  }).join('');
+
+  // 図鑑の絞り込み
+  var state = { cat: 'all', origin: null, region: null, q: '' };
+  function count(fn) { return DISHES.filter(fn).length; }
+  $('f-cat').innerHTML = [{ id: 'all', ja: 'すべて' }].concat(CATS).map(function (c) {
+    var n = c.id === 'all' ? DISHES.length : count(function (d) { return d.cat === c.id; });
+    return '<button type="button" class="filter" data-k="cat" data-v="' + c.id + '">' + c.ja + '<span class="n">' + n + '</span></button>';
+  }).join('');
+  $('f-origin').insertAdjacentHTML('beforeend', ORIGINS.map(function (o) {
+    return '<button type="button" class="filter sub" data-k="origin" data-v="' + o + '">' + o + '</button>';
+  }).join(''));
+  $('f-region').insertAdjacentHTML('beforeend', REGIONS.filter(function (r) { return r !== '全国'; }).map(function (r) {
+    return '<button type="button" class="filter sub" data-k="region" data-v="' + r + '">' + r + '</button>';
+  }).join(''));
+
+  document.querySelector('.tools').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-k]'); if (!b) return;
+    var k = b.dataset.k, v = b.dataset.v;
+    if (k === 'cat') state.cat = v;
+    else state[k] = state[k] === v ? null : v;
+    render();
+  });
+  $('q').addEventListener('input', function () { state.q = this.value.trim(); render(); });
+
+  function norm(s) { return String(s).toLowerCase().normalize('NFKC').replace(/[\s・\-]/g, ''); }
+  function match(d) {
+    if (state.cat !== 'all' && d.cat !== state.cat) return false;
+    if (state.origin && d.o !== state.origin) return false;
+    if (state.region && d.r.indexOf(state.region) < 0) return false;
+    if (state.q) {
+      var hay = norm([d.ja, d.ml, d.d, d.o, d.r.join(' '), d.w || ''].join(' '));
+      return norm(state.q).split(/\s+/).every(function (t) { return hay.indexOf(t) >= 0; });
+    }
+    return true;
+  }
+
+  function cardHtml(d) {
+    var feat = d.f ? FEATURES.filter(function (f) { return f.id === d.f; })[0] : null;
+    return '<li class="card" id="d-' + d.id + '"><div class="pic">' + art(d.art, d.ja) + '</div><div class="body">' +
+      '<h4>' + d.ja + '<span class="ml" lang="ms">' + d.ml + '</span></h4><p class="desc">' + d.d + '</p><div class="tags">' +
+      '<span class="tag origin">' + d.o + '</span>' +
+      d.r.map(function (r) { return '<span class="tag">' + r + '</span>'; }).join('') +
+      (d.w ? '<span class="tag warn">' + d.w + '</span>' : '') +
+      (feat ? '<a class="tag feat" href="#f-' + feat.id + '">特集を読む</a>' : '') +
+      '</div></div></li>';
+  }
+
+  function render() {
+    Array.prototype.forEach.call(document.querySelectorAll('.tools button[data-k]'), function (b) {
+      b.setAttribute('aria-pressed', String(state[b.dataset.k] === b.dataset.v));
+    });
+    var list = DISHES.filter(match);
+    var cond = [];
+    if (state.origin) cond.push('ルーツ：' + state.origin);
+    if (state.region) cond.push('地域：' + state.region);
+    if (state.q) cond.push('「' + state.q + '」');
+    $('result-note').innerHTML = '<span>' + list.length + '品を表示中' + (cond.length ? '（' + esc(cond.join('、')) + '）' : '') + '</span>' +
+      (cond.length || state.cat !== 'all' ? '<button type="button" id="reset">条件をクリア</button>' : '');
+    var r = $('reset');
+    if (r) r.addEventListener('click', function () { state = { cat: 'all', origin: null, region: null, q: '' }; $('q').value = ''; render(); });
+    if (!list.length) { $('groups').innerHTML = '<p class="empty">条件に合う料理が見つかりませんでした。条件を減らしてみてください。</p>'; return; }
+    $('groups').innerHTML = CATS.map(function (c) {
+      var items = list.filter(function (d) { return d.cat === c.id; });
+      if (!items.length) return '';
+      return '<div class="group"><div class="group-head"><h3>' + c.ja + '</h3><span class="latin">' + c.ml + '</span><span class="cnt">' + items.length + '品</span></div><ul class="grid">' + items.map(cardHtml).join('') + '</ul></div>';
+    }).join('');
+  }
+  render();
+
+  // 特集 → 図鑑のカードへ
+  $('feature-list').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-goto]'); if (!b) return;
+    var id = b.dataset.goto;
+    if (!match(byId[id])) { state = { cat: 'all', origin: null, region: null, q: '' }; $('q').value = ''; render(); }
+    var el = $('d-' + id); if (!el) return;
+    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    el.classList.add('flash');
+    setTimeout(function () { el.classList.remove('flash'); }, 1800);
+  });
+})();
+</script>
+</body>
+</html>
