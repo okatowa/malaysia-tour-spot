@@ -91,7 +91,10 @@ MTS.NEWS_ART = function (seed) {
 MTS.articleCardHtml = function (a, big) {
   var img = a.image
     ? '<img class="ac-img" src="' + MTS.esc(a.image) + '" alt="">'
-    : '<div class="ac-img ac-noimg" aria-hidden="true">' + MTS.NEWS_ART(a.id) + '</div>';
+    : (window.WM && WM.has('n-news'))
+      // 画像のない記事は街の写真（カード全体がリンクなので、出典は文字だけで表示）
+      ? '<div class="ac-img ac-noimg wm">' + WM.img('n-news', '') + '<span class="wm-credit">' + WM.credit('n-news').replace(/<[^>]+>/g, '') + '</span></div>'
+      : '<div class="ac-img ac-noimg" aria-hidden="true">' + MTS.NEWS_ART(a.id) + '</div>';
   return '<a class="article-card' + (big ? ' big' : '') + '" href="article.html?id=' + encodeURIComponent(a.id) + '">' + img +
     '<div class="ac-body">' +
       '<span class="hl-meta">' + MTS.catLabel(a.category) + '<span>' + MTS.esc(MTS.fmtDate(a.date)) + '</span></span>' +
