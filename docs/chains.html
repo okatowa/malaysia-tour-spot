@@ -60,8 +60,10 @@ p { margin: 0; }
 .hero h1 { font-size: clamp(34px, 8.5vw, 64px); margin: 14px 0 6px; text-wrap: balance; }
 .hero h1 .latin { display: block; font-size: .34em; color: var(--lamp); letter-spacing: .3em; margin-bottom: 6px; }
 .hero .lead { color: #E6DCCB; max-width: 40em; }
-.street { margin-top: 26px; line-height: 0; }
-.street svg { width: 100%; height: auto; max-height: 150px; }
+.street { margin: 26px 0 0; position: relative; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255, 201, 74, .3); }
+.street img { display: block; width: 100%; height: 220px; object-fit: cover; object-position: center 60%; }
+.street figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 16px 10px 5px; font-size: 11px; color: #fff; text-align: right; background: linear-gradient(transparent, rgba(0, 0, 0, .6)); }
+@media (max-width: 600px) { .street img { height: 160px; } }
 
 section { padding: 56px 0; }
 .sec-head { margin-bottom: 22px; }
@@ -162,7 +164,7 @@ section { padding: 56px 0; }
       <p class="crumb"><a href="food.html">マカン・マカン</a> ／ チェーン店ガイド</p>
       <h1><span class="latin">KEDAI RANTAIAN</span>チェーン店ガイド</h1>
       <p class="lead">屋台もいいけれど、早朝や深夜、ちょっと休みたいときに頼れるのがチェーン店。マレーシアの街でよく見かけるカフェ、レストラン、ドリンク、コンビニ、スーパーを、ひと目で分かる早見表にしました。</p>
-      <div class="street" id="street" aria-hidden="true"></div>
+      <figure class="street"><img src="img/photos/kl-street-s.webp" srcset="img/photos/kl-street-s.webp 640w, img/photos/kl-street.webp 1600w" sizes="(max-width: 1100px) 100vw, 1040px" width="1600" height="768" alt="クアラルンプールのブキッ・ビンタン。店やビルが並ぶ繁華街の交差点"><figcaption>クアラルンプール、ブキッ・ビンタン ／ 撮影：サイト運営者</figcaption></figure>
     </div>
   </div>
 
@@ -322,21 +324,6 @@ section { padding: 56px 0; }
   GROUPS.forEach(function (g) { gById[g.id] = g; });
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
-  // ヒーローの街並み（オリジナルイラスト）
-  (function () {
-    var colors = ['#B23A17', '#2F7D4F', '#1F6B7A', '#7A4A1C', '#5A4FA0', '#8A5A12', '#C9462A', '#2F7D4F'];
-    var s = '<svg viewBox="0 0 1000 150" preserveAspectRatio="xMidYMax meet"><rect y="140" width="1000" height="10" fill="#0B1F22"/>';
-    for (var i = 0; i < 8; i++) {
-      var x = 10 + i * 124, h = 92 + (i % 3) * 14, y = 140 - h, c = colors[i];
-      s += '<rect x="' + x + '" y="' + y + '" width="112" height="' + h + '" rx="6" fill="#F4EBDD"/>' +
-        '<path d="M' + (x - 4) + ' ' + (y + 30) + 'h120l-6 16H' + (x + 2) + 'z" fill="' + c + '"/>' +
-        [0, 1, 2, 3, 4].map(function (j) { return '<path d="M' + (x - 2 + j * 24) + ' ' + (y + 46) + 'q12 10 24 0" fill="' + (j % 2 ? c : '#fff') + '"/>'; }).join('') +
-        '<rect x="' + (x + 12) + '" y="' + (y + 8) + '" width="88" height="18" rx="4" fill="' + c + '"/>' +
-        '<rect x="' + (x + 12) + '" y="' + (y + 62) + '" width="40" height="' + (h - 62) + '" rx="3" fill="#183A3F"/>' +
-        '<rect x="' + (x + 60) + '" y="' + (y + 62) + '" width="40" height="30" rx="3" fill="#FFC94A" opacity=".85"/>';
-    }
-    $('street').innerHTML = s + '</svg>';
-  })();
 
   // こんなときは
   $('use-list').innerHTML = USES.map(function (u) {

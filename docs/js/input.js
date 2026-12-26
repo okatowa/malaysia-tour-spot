@@ -43,9 +43,10 @@
   var $ = function (id) { return document.getElementById(id); };
 
   // ---------- 装飾 ----------
+  $('hero-art').className = 'hero-art hero-photo';
   $('hero-art').innerHTML =
-    MTS.FLOWER_SVG(250, { cls: 'flower-big spin', center: '#8E1428' }) +
-    MTS.FLOWER_SVG(96, { cls: 'flower-small spinr', petal: '#F6CFCB', center: '#C8243A' });
+    '<img src="img/photos/bay-view-s.webp" srcset="img/photos/bay-view-s.webp 640w, img/photos/bay-view.webp 1600w" sizes="(max-width: 760px) 100vw, 420px" width="1600" height="1200" alt="高台から見た住宅街と、海にかかる長い橋">' +
+    '<span class="hero-photo-credit">撮影：サイト運営者</span>';
 
   // ---------- 1. 日程 ----------
   var nightsInput = $('nights');
