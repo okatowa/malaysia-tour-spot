@@ -91,6 +91,16 @@ button { font-family: inherit; }
 .hero .ph::before { color: #F2D592; }
 .ph.is-art { padding: 0; background: var(--cloth-2); border: 2px solid var(--line); overflow: hidden; }
 .ph.is-art::before { display: none; }
+.ph.is-photo { margin: 0; padding: 0; position: relative; overflow: hidden; border: 2px solid var(--line); background: var(--cloth-2); }
+.ph.is-photo::before { display: none; }
+.ph.is-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph.is-photo figcaption { position: absolute; right: 8px; bottom: 8px; font-size: 11px; line-height: 1; padding: 5px 8px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; }
+.card .ph.is-photo { border: 0; border-bottom: 2px solid var(--line); }
+.manner-photo { margin: 22px 0 0; display: grid; gap: 14px; align-items: center; background: #fff; border: 2px solid var(--line); border-radius: var(--radius); padding: 14px; }
+.manner-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; border-radius: 12px; display: block; }
+.manner-photo figcaption { font-size: 15px; line-height: 1.8; }
+.manner-photo small { display: block; margin-top: 6px; font-size: 12px; color: var(--ink-soft); }
+@media (min-width: 820px) { .manner-photo { grid-template-columns: 1fr 1.3fr; padding: 18px; } }
 .ph.is-art svg { width: 100%; height: 100%; display: block; }
 .hero .ph.is-art { border-color: rgba(242, 213, 146, .5); }
 .card .ph.is-art { border: 0; border-bottom: 2px solid var(--line); }
@@ -338,6 +348,7 @@ dialog.big::backdrop { background: rgba(30, 53, 87, .7); }
       <h3 class="manners-title">知っておきたいマナー</h3>
       <p class="note">考え方は人や場面によって違います。迷ったら、まわりの人に合わせると安心です。</p>
       <ul class="manners" id="manners"></ul>
+      <figure class="manner-photo"><img src="img/photos/mosque-white-s.webp" srcset="img/photos/mosque-white-s.webp 480w, img/photos/mosque-white.webp 1600w" sizes="(max-width: 760px) 100vw, 520px" alt="2本の高いミナレットが立つ白いモスク" width="1600" height="1579" loading="lazy" decoding="async"><figcaption>モスクは祈りの場所です。見学するときは、服装のマナーを確かめてから訪ねましょう。<small>撮影：サイト運営者</small></figcaption></figure>
     </div>
   </section>
 
@@ -379,7 +390,7 @@ dialog.big::backdrop { background: rgba(30, 53, 87, .7); }
       <li><a href="index.html">Malaysia Tour Spot ホーム</a></li>
     </ul>
     <p>文化や習慣は、地域・家庭・個人によって異なります。ここで紹介するのは一般的な例です。</p>
-    <p style="margin-top:10px;font-size:12px;color:#C9C2B3">模様はこのサイトのオリジナルです。イラストはすべてオリジナルのイメージです。</p>
+    <p style="margin-top:10px;font-size:12px;color:#C9C2B3">模様はこのサイトのオリジナルです。イラストはすべてオリジナルのイメージです。写真はサイト運営者が撮影したものです。</p>
   </div>
 </footer>
 
@@ -393,6 +404,7 @@ dialog.big::backdrop { background: rgba(30, 53, 87, .7); }
 </dialog>
 
 <script src="js/culture-art.js"></script>
+<script src="js/photos.js"></script>
 <script>
 /* =========================================================
    データ：ここに追加・編集すれば画面に反映されます
@@ -597,7 +609,11 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const newTab = '<span class="sr-only">（新しいタブで開きます）</span>';
 // イラスト（js/culture-art.js）。見つからないときは説明文の枠を出す
 const cleanAlt = (t) => String(t).replace(/（[^）]*(許可|マネキン|外観のみ)[^）]*）/g, "");
-const ph = (text, key) => (window.CULTURE_ART && CULTURE_ART[key])
+// 運営者の写真がある枠は写真を優先（js/photos.js）
+const PHOTO_FOR = { "p-chinese": "lantern-street", h1: "shophouse-corner", food: "roti-canai" };
+const photoFig = (key) => `<figure class="ph is-photo">${MTS_PHOTO.img(PHOTO_FOR[key])}<figcaption>${MTS_PHOTO.CREDIT}</figcaption></figure>`;
+const hasPhoto = (key) => window.MTS_PHOTO && MTS_PHOTO.has(PHOTO_FOR[key]);
+const ph = (text, key) => hasPhoto(key) ? photoFig(key) : (window.CULTURE_ART && CULTURE_ART[key])
   ? `<div class="ph is-art" role="img" aria-label="イラスト：${esc(cleanAlt(text))}">${CULTURE_ART[key]}</div>`
   : `<div class="ph" role="img" aria-label="${esc(cleanAlt(text))}"><span aria-hidden="true">${esc(cleanAlt(text))}</span></div>`;
 
@@ -749,7 +765,7 @@ function watchSections() {
 renderPeopleTabs(); renderPeoplePanel(); renderHouses();
 renderFestFilters(); renderFestivals();
 renderGallery(); renderPhrases(); renderManners(); renderRefs();
-document.querySelectorAll("[data-art]").forEach((el) => { if (window.CULTURE_ART && CULTURE_ART[el.dataset.art]) el.innerHTML = CULTURE_ART[el.dataset.art]; });
+document.querySelectorAll("[data-art]").forEach((el) => { if (hasPhoto(el.dataset.art)) { el.outerHTML = photoFig(el.dataset.art); return; } if (window.CULTURE_ART && CULTURE_ART[el.dataset.art]) el.innerHTML = CULTURE_ART[el.dataset.art]; });
 watchSections();
 </script>
 </body>

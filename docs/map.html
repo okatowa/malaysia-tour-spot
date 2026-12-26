@@ -104,6 +104,9 @@ button { font-family: inherit; }
 .detail .placeholder { color: var(--ink-soft); font-size: 15px; }
 .detail .placeholder svg { display: block; margin: 0 auto 12px; }
 .detail h2 { font-size: 24px; }
+.spot-photo { margin: 12px 0 4px; position: relative; }
+.spot-photo img { width: 100%; height: auto; border-radius: 12px; display: block; }
+.spot-photo figcaption { position: absolute; right: 8px; bottom: 8px; font-size: 11px; line-height: 1; padding: 5px 8px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; }
 .detail h2 .local { display: block; font-family: var(--latin); font-size: 14px; color: var(--sambal-dark); font-weight: 800; }
 .detail .area-tag { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; color: #fff; background: var(--night); padding: 2px 10px; border-radius: 999px; }
 .detail h3 { font-size: 15px; margin: 18px 0 8px; display: flex; align-items: center; gap: 8px; color: var(--night); }
@@ -250,6 +253,7 @@ button { font-family: inherit; }
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="js/photos.js"></script>
 <script>
 /* =========================================================
    データ：ここに追加・編集すれば地図と一覧に反映されます
@@ -856,10 +860,13 @@ function select(id, opener) {
   showDetail(it, opener);
 }
 
+// 運営者が現地で撮った写真（js/photos.js）
+const SPOT_PHOTO = { ipoh: "ipoh-station", bukitbintang: "kl-street", penang: "shophouse-corner" };
 function showDetail(it, opener) {
   const area = SPOTS_KL.includes(it) || MALLS_KL.includes(it)
     ? ({ core: 'KL市街', north: '郊外・北', south: '郊外・南' })[it.box] : (it.region === 'bor' ? 'ボルネオ島' : '半島マレーシア');
   let html = `<h2 id="detail-title">${esc(it.name)}<span class="local" lang="ms">${esc(it.local)}</span></h2><span class="area-tag">${area}</span>`;
+  if (SPOT_PHOTO[it.id] && window.MTS_PHOTO) html += `<figure class="spot-photo">${MTS_PHOTO.img(SPOT_PHOTO[it.id], { sizes: "(max-width: 999px) 100vw, 380px" })}<figcaption>${MTS_PHOTO.CREDIT}</figcaption></figure>`;
   if (isMall(it)) {
     html += `<h3 class="mall">ショッピングモール</h3><p class="sight-text">${esc(it.desc)}</p>`;
   } else {

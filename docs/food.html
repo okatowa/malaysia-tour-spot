@@ -178,6 +178,9 @@ section { padding: 64px 0; }
 .dish:hover { transform: translateY(-3px); box-shadow: 0 10px 0 rgba(16, 41, 45, .08); }
 @keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .dish .art { border-radius: 0; border-bottom: 2px solid var(--line); }
+.art.photo { margin: 0; position: relative; aspect-ratio: 4 / 3; }
+.art.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art.photo figcaption { position: absolute; right: 8px; bottom: 8px; font-size: 11px; line-height: 1; padding: 5px 8px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; }
 .dish-body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .dish-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .cat-tag { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; color: #fff; }
@@ -532,6 +535,7 @@ section { padding: 64px 0; }
   </div>
 </footer>
 
+<script src="js/photos.js"></script>
 <script>
 /* =========================================================
    データ：ここに追加・編集すれば画面に反映されます
@@ -966,6 +970,9 @@ const ART = {
   },
 };
 
+// 運営者の写真がある料理は写真で（js/photos.js）
+const DISH_PHOTO = { "roti-canai": "roti-canai" };
+
 function artSvg(key) {
   const a = ART[key];
   if (!a) return '';
@@ -1000,7 +1007,7 @@ function dishHtml(d, index) {
     ? '<div class="compare">' + d.compare.map((c) => '<div><b>' + esc(c.title) + '</b>' + esc(c.text) + '</div>').join('') + '</div>'
     : '';
   return '<li class="dish" id="dish-' + esc(d.id) + '" style="animation-delay:' + (index * 50) + 'ms">' +
-    '<div class="art">' + artSvg(d.id) + '</div>' +
+    (DISH_PHOTO[d.id] && window.MTS_PHOTO ? '<figure class="art photo">' + MTS_PHOTO.img(DISH_PHOTO[d.id]) + '<figcaption>' + MTS_PHOTO.CREDIT + '</figcaption></figure>' : '<div class="art">' + artSvg(d.id) + '</div>') +
     '<div class="dish-body">' +
       '<div class="dish-top"><span class="cat-tag cat-' + esc(d.category) + '">' + esc(catLabel(d.category)) + '</span></div>' +
       '<h3>' + esc(d.name) + '<span class="local" lang="ms">' + esc(d.local) + '</span></h3>' +
