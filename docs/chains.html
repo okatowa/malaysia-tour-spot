@@ -104,8 +104,12 @@ section { padding: 56px 0; }
 @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
 .shop { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; animation: pop .3s ease both; }
 @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.shop-top { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center; }
+.shop-top { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
 .mono { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-family: var(--latin); font-weight: 900; font-size: 20px; color: #fff; position: relative; }
+.mono.has-logo { flex: none; width: 88px; background: #fff !important; border: 2px solid var(--line); overflow: hidden; padding: 4px 6px; }
+.mono.has-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.logo-src { margin: 6px 0 0; font-size: 11px; color: #7a6a58; }
+.logo-src a { color: inherit; }
 .mono svg { position: absolute; right: -6px; bottom: -6px; width: 24px; height: 24px; background: #fff; border-radius: 50%; padding: 3px; border: 2px solid var(--line); }
 .shop h4 { font-size: 17px; line-height: 1.4; overflow-wrap: anywhere; }
 .shop h4 .en { display: block; font-family: var(--latin); font-size: 13px; font-weight: 800; color: var(--sambal-dark); letter-spacing: .02em; }
@@ -363,14 +367,29 @@ section { padding: 56px 0; }
   }
   function initial(en) { return en.replace(/^the\s+/i, '').replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '?'; }
 
+  var LOGO = {"7-Eleven":["711","https://commons.wikimedia.org/wiki/File:7-eleven_logo.svg","Wikipedia"],"OldTown White Coffee":["oldtown","https://en.wikipedia.org/wiki/File:OldTown_White_Coffee.png","Wikipedia"],"ZUS Coffee":["zus","https://en.wikipedia.org/wiki/File:Zus_Coffee_2025_logo.png","Wikipedia"],"The Chicken Rice Shop":["chickenrice","https://en.wikipedia.org/wiki/File:The_Chicken_Rice_Shop_logo.svg","Wikipedia"],"Sushi King":["sushiking","https://en.wikipedia.org/wiki/File:Sushi_King_logo,_Jan_2025.png","Wikipedia"],"Marrybrown":["marrybrown","https://en.wikipedia.org/wiki/File:Marrybrown_Logo.png","Wikipedia"],"Sushiro":["sushiro","https://commons.wikimedia.org/wiki/File:Sushiro_logo_2026.svg","Wikipedia"],"A&W":["aw","https://commons.wikimedia.org/wiki/File:All_American_Food_Logo.svg","Wikipedia"],"Jollibee":["jollibee","https://en.wikipedia.org/wiki/File:Jollibee_2011_logo.svg","Wikipedia"],"KFC":["kfc","https://commons.wikimedia.org/wiki/File:KFC_2026_(wordmark).svg","Wikipedia"],"Rotiboy":["rotiboy","https://commons.wikimedia.org/wiki/File:Rotiboy_logo.png","Wikipedia"],"llaollao":["llaollao","https://commons.wikimedia.org/wiki/File:Llaollao.svg","Wikipedia"],"Tealive":["tealive","https://commons.wikimedia.org/wiki/File:Tealive-logo.svg","Wikipedia"],"Boost Juice":["boost","https://en.wikipedia.org/wiki/File:Boost_Juice_logo.svg","Wikipedia"],"The Coffee Bean & Tea Leaf":["coffeebean","https://en.wikipedia.org/wiki/File:Coffee_Bean_%26_Tea_Leaf_logo.svg","Wikipedia"],"Mixue":["mixue","https://en.wikipedia.org/wiki/File:Mixue_Ice_Cream_%26_Tea_logo.svg","Wikipedia"],"99 Speedmart":["99speedmart","https://commons.wikimedia.org/wiki/File:99LogoM.jpg","Wikipedia"],"KK Super Mart":["kk","https://commons.wikimedia.org/wiki/File:KK_Group_logo.png","Wikipedia"],"myNEWS":["mynews","https://commons.wikimedia.org/wiki/File:MyNEWS_logo.jpg","Wikipedia"],"FamilyMart":["familymart","https://commons.wikimedia.org/wiki/File:FamilyMart_Logo_(2016-).svg","Wikipedia"],"CU":["cu","https://commons.wikimedia.org/wiki/File:CU_BI_(2017).svg","Wikipedia"],"Circle K":["circlek","https://commons.wikimedia.org/wiki/File:Circle_K_logo_2015.svg","Wikipedia"],"Econsave":["econsave","https://commons.wikimedia.org/wiki/File:Econsavelogo.png","Wikipedia"],"Jaya Grocer":["jaya","https://en.wikipedia.org/wiki/File:Jaya_Grocer_logo.png","Wikipedia"],"Saizeriya":["saizeriya","https://commons.wikimedia.org/wiki/File:%E3%82%B5%E3%82%A4%E3%82%BC%E3%83%AA%E3%83%A4%E3%83%AD%E3%82%B4.png","Wikipedia（日本語版）"],"Yayoi":["yayoi","https://commons.wikimedia.org/wiki/File:Yayoiken_Logo.svg","Wikipedia（日本語版）"],"Sukiya":["sukiya","https://commons.wikimedia.org/wiki/File:%E3%81%99%E3%81%8D%E5%AE%B6.png","Wikipedia（日本語版）"],"AEON":["aeon","https://commons.wikimedia.org/wiki/File:AeonLogo.svg","Wikipedia（日本語版）"],"emart24":["emart24","https://commons.wikimedia.org/wiki/File:Emart_24_logo.svg","Wikipedia（韓国語版）"]};
+  // ロゴ：[ファイル名, 出典ページ, 出典]（各社の商標です）
+  function logoHtml(s, g) {
+    var l = LOGO[s.en];
+    if (!l) return '<span class="mono" style="background:' + g.color + '" aria-hidden="true">' + esc(initial(s.en)) + icon(s.g, g.color, 18) + '</span>';
+    return '<span class="mono has-logo"><img src="img/chains/' + l[0] + '.webp" alt="' + esc(s.en) + 'のロゴ" width="44" height="44" loading="lazy" decoding="async"></span>';
+  }
+  function logoSrc(s) {
+    var l = LOGO[s.en];
+    if (!l) return '';
+    var from = /commons\.wikimedia/.test(l[1]) ? 'Wikimedia Commons' : l[2];
+    return '<p class="logo-src">ロゴ：出典 <a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(from) + '</a>（各社の商標です）</p>';
+  }
+
   function shopHtml(s) {
     var g = gById[s.g];
     var map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.en + ' Malaysia');
-    return '<li class="shop"><div class="shop-top"><span class="mono" style="background:' + g.color + '" aria-hidden="true">' + esc(initial(s.en)) + icon(s.g, g.color, 18) + '</span>' +
+    return '<li class="shop"><div class="shop-top">' + logoHtml(s, g) +
       '<div><h4>' + esc(s.ja) + '<span class="en" lang="en">' + esc(s.en) + '</span></h4></div></div>' +
       '<div class="badges">' + (s.o === MY ? '<span class="badge my">★ マレーシア発</span>' : s.o ? '<span class="badge">' + esc(s.o) + '発</span>' : '') + '</div>' +
       '<p class="desc">' + esc(s.d) + '</p>' +
       (s.stat ? '<p class="stat"><b>数字で見る</b>　' + esc(s.stat[0]) + '<small>出典：' + esc(s.stat[1]) + '</small></p>' : '') +
+      logoSrc(s) +
       '<a class="map" href="' + map + '" target="_blank" rel="noopener noreferrer">Googleマップで店舗を探す<span class="sr-only">（新しいタブで開きます）</span>' +
       '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z" fill="currentColor"/></svg></a></li>';
   }
