@@ -93,6 +93,9 @@ button { font-family: inherit; }
 .ph.is-art::before { display: none; }
 .ph.is-photo { margin: 0; padding: 0; position: relative; overflow: hidden; border: 2px solid var(--line); background: var(--cloth-2); }
 .ph.is-photo::before { display: none; }
+.ph.is-wm { margin: 0; padding: 0; border: 2px solid var(--line); background: var(--cloth-2); }
+.ph.is-wm::before { display: none; }
+.card .ph.is-wm { border: 0; border-bottom: 2px solid var(--line); }
 .ph.is-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .ph.is-photo figcaption { position: absolute; right: 8px; bottom: 8px; font-size: 11px; line-height: 1; padding: 5px 8px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; }
 .card .ph.is-photo { border: 0; border-bottom: 2px solid var(--line); }
@@ -390,7 +393,7 @@ dialog.big::backdrop { background: rgba(30, 53, 87, .7); }
       <li><a href="index.html">Malaysia Tour Spot ホーム</a></li>
     </ul>
     <p>文化や習慣は、地域・家庭・個人によって異なります。ここで紹介するのは一般的な例です。</p>
-    <p style="margin-top:10px;font-size:12px;color:#C9C2B3">模様はこのサイトのオリジナルです。イラストはすべてオリジナルのイメージです。写真はサイト運営者が撮影したものです。</p>
+    <p style="margin-top:10px;font-size:12px;color:#C9C2B3">模様はこのサイトのオリジナルです。写真の出典（撮影者・ライセンス）は各写真に記載しています。イラストはこのサイトのオリジナルです。</p>
   </div>
 </footer>
 
@@ -405,6 +408,7 @@ dialog.big::backdrop { background: rgba(30, 53, 87, .7); }
 
 <script src="js/culture-art.js"></script>
 <script src="js/photos.js"></script>
+<script src="js/wm-photos.js"></script>
 <script>
 /* =========================================================
    データ：ここに追加・編集すれば画面に反映されます
@@ -613,7 +617,11 @@ const cleanAlt = (t) => String(t).replace(/（[^）]*(許可|マネキン|外観
 const PHOTO_FOR = { "p-chinese": "lantern-street", h1: "shophouse-corner", food: "roti-canai" };
 const photoFig = (key) => `<figure class="ph is-photo">${MTS_PHOTO.img(PHOTO_FOR[key])}<figcaption>${MTS_PHOTO.CREDIT}</figcaption></figure>`;
 const hasPhoto = (key) => window.MTS_PHOTO && MTS_PHOTO.has(PHOTO_FOR[key]);
-const ph = (text, key) => hasPhoto(key) ? photoFig(key) : (window.CULTURE_ART && CULTURE_ART[key])
+// Wikimedia Commons などの写真（js/wm-photos.js）。出典は写真の上に表示
+const wmKey = (key) => ({ hero: 'c-hero', about: 'c-about', food: 'c-food' })[key] || (key.startsWith('g-') ? 'g-' + key.slice(2).toLowerCase().replace(/\s+/g, '-') : key);
+const hasWm = (key) => window.WM && WM.has(wmKey(key));
+const wmFig = (key, alt) => WM.fig(wmKey(key), '写真：' + alt, 'ph is-wm', { eager: key === 'hero' });
+const ph = (text, key) => hasPhoto(key) ? photoFig(key) : hasWm(key) ? wmFig(key, cleanAlt(text)) : (window.CULTURE_ART && CULTURE_ART[key])
   ? `<div class="ph is-art" role="img" aria-label="イラスト：${esc(cleanAlt(text))}">${CULTURE_ART[key]}</div>`
   : `<div class="ph" role="img" aria-label="${esc(cleanAlt(text))}"><span aria-hidden="true">${esc(cleanAlt(text))}</span></div>`;
 
@@ -765,7 +773,7 @@ function watchSections() {
 renderPeopleTabs(); renderPeoplePanel(); renderHouses();
 renderFestFilters(); renderFestivals();
 renderGallery(); renderPhrases(); renderManners(); renderRefs();
-document.querySelectorAll("[data-art]").forEach((el) => { if (hasPhoto(el.dataset.art)) { el.outerHTML = photoFig(el.dataset.art); return; } if (window.CULTURE_ART && CULTURE_ART[el.dataset.art]) el.innerHTML = CULTURE_ART[el.dataset.art]; });
+document.querySelectorAll("[data-art]").forEach((el) => { if (hasPhoto(el.dataset.art)) { el.outerHTML = photoFig(el.dataset.art); return; } if (hasWm(el.dataset.art)) { el.outerHTML = wmFig(el.dataset.art, (el.getAttribute('aria-label') || '').replace(/^イラスト：/, '')); return; } if (window.CULTURE_ART && CULTURE_ART[el.dataset.art]) el.innerHTML = CULTURE_ART[el.dataset.art]; });
 watchSections();
 </script>
 </body>

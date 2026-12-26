@@ -105,6 +105,8 @@ button { font-family: inherit; }
 .detail .placeholder svg { display: block; margin: 0 auto 12px; }
 .detail h2 { font-size: 24px; }
 .spot-photo { margin: 12px 0 4px; position: relative; }
+.spot-wm { margin: 12px 0 4px; border-radius: 12px; aspect-ratio: 4 / 3; }
+.spot-wm.food { aspect-ratio: 16 / 9; margin-top: 8px; }
 .spot-photo img { width: 100%; height: auto; border-radius: 12px; display: block; }
 .spot-photo figcaption { position: absolute; right: 8px; bottom: 8px; font-size: 11px; line-height: 1; padding: 5px 8px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; }
 .detail h2 .local { display: block; font-family: var(--latin); font-size: 14px; color: var(--sambal-dark); font-weight: 800; }
@@ -254,6 +256,7 @@ button { font-family: inherit; }
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <script src="js/photos.js"></script>
+<script src="js/wm-photos.js"></script>
 <script>
 /* =========================================================
    データ：ここに追加・編集すれば地図と一覧に反映されます
@@ -575,8 +578,25 @@ function visibleArts(x) {
   return arts.length ? arts : null;
 }
 
+// 地図のアイコンと詳細を写真に（js/wm-photos.js、出典は詳細欄に表示）
+const ART2WM = {
+  mango: 'mf-mango', laksaKedah: 'mf-laksaKedah', assamLaksa: 'd-asam-laksa', taugeAyam: 'mf-taugeAyam', teaScone: 'mf-teaScone',
+  nasiLemak: 'd-nasi-lemak', bakKutTeh: 'd-bak-kut-teh', chickenRiceBall: 'mf-chickenRiceBall', laksaJohor: 'mf-laksaJohor',
+  nasiKerabu: 'd-nasi-kerabu', keropokLekor: 'mf-keropokLekor', sarawakLaksa: 'd-sarawak-laksa', fishGrill: 'mf-fishGrill',
+  seafood: 'mf-seafood', foodCourt: 'mf-foodCourt', chickenWings: 'mf-chickenWings', hokkienMee: 'd-hokkien-mee',
+  bananaLeaf: 'd-banana-leaf-rice', tehTarik: 'd-teh-tarik', dosa: 'mf-dosa', satay: 'd-satay',
+  borderTrain: 'm-perlis', paddy: 'm-kedah', shophouse: 'm-penang', limestoneCave: 'm-ipoh', teaHills: 'm-cameron',
+  twinTowers: 'm-kl', port: 'm-klang', redSquare: 'm-melaka', bridge: 'm-jb', market: 'm-kotabharu', turtle: 'm-terengganu',
+  catStatue: 'm-kuching', island: 'm-labuan', kinabalu: 'm-kk', lanternStreet: 'm-bukitbintang', centralMarket: 'm-chinatown',
+  stiltHouse: 'm-kampungbaru', littleIndia: 'm-brickfields', sultanBuilding: 'm-merdeka', condos: 'm-montkiara', pjCity: 'm-pj',
+  batuStairs: 'm-batucaves', satayStreet: 'm-kajang', pinkMosque: 'm-putrajaya'
+};
+const wmFor = (key) => window.WM && ART2WM[key] && WM.has(ART2WM[key]) ? ART2WM[key] : null;
+if (!document.getElementById('mk-clip')) document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="mk-clip" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath></svg>');
 function iconSvg(key, size, x, y, kind) {
   const tint = kind === 'food' ? '#FFE2A8' : kind === 'mall' ? '#FFF5E4' : '#CFEADF';
+  const wk = wmFor(key);
+  if (wk) return `<g transform="translate(${x} ${y}) scale(${size / 48})">` + C(24, 24, 23.5, tint) + `<image href="${WM.data[wk].f}" x="3" y="3" width="42" height="42" preserveAspectRatio="xMidYMid slice" clip-path="url(#mk-clip)"/></g>`;
   return `<g transform="translate(${x} ${y}) scale(${size / 48})">` + C(24, 24, 23.5, tint) + ICONS[key]() + '</g>';
 }
 
@@ -867,6 +887,8 @@ function showDetail(it, opener) {
     ? ({ core: 'KL市街', north: '郊外・北', south: '郊外・南' })[it.box] : (it.region === 'bor' ? 'ボルネオ島' : '半島マレーシア');
   let html = `<h2 id="detail-title">${esc(it.name)}<span class="local" lang="ms">${esc(it.local)}</span></h2><span class="area-tag">${area}</span>`;
   if (SPOT_PHOTO[it.id] && window.MTS_PHOTO) html += `<figure class="spot-photo">${MTS_PHOTO.img(SPOT_PHOTO[it.id], { sizes: "(max-width: 999px) 100vw, 380px" })}<figcaption>${MTS_PHOTO.CREDIT}</figcaption></figure>`;
+  else if (it.art && wmFor(it.art.sight)) html += WM.fig(wmFor(it.art.sight), '写真：' + it.sight.name, 'spot-wm');
+  if (it.art && it.art.food && wmFor(it.art.food) && state.filter !== 'sight') html += WM.fig(wmFor(it.art.food), '写真：' + it.food[0].name, 'spot-wm food');
   if (isMall(it)) {
     html += `<h3 class="mall">ショッピングモール</h3><p class="sight-text">${esc(it.desc)}</p>`;
   } else {

@@ -70,6 +70,11 @@ p { margin: 0; }
 .plates { display: flex; gap: 10px; margin-top: 28px; overflow: hidden; }
 .plates span { flex: none; width: 92px; border-radius: 14px; overflow: hidden; line-height: 0; border: 2px solid rgba(255, 201, 74, .3); }
 .plates svg { width: 100%; height: auto; display: block; }
+.plates img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.card .pic .wm { height: 100%; }
+.card .pic.is-photo { position: relative; }
+.card .pic .own { position: absolute; right: 4px; bottom: 4px; font-size: 10px; line-height: 1; padding: 4px 6px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; }
+.feature-body .art.is-photo .wm { aspect-ratio: 4 / 3; border-radius: 14px; }
 
 section { padding: 60px 0; }
 .sec-head { margin-bottom: 24px; }
@@ -286,6 +291,7 @@ section { padding: 60px 0; }
 </footer>
 
 <script src="js/photos.js"></script>
+<script src="js/wm-photos.js"></script>
 <script>
 (function () {
   'use strict';
@@ -536,7 +542,8 @@ section { padding: 60px 0; }
   // ヒーロー
   $('hero-stats').innerHTML = '<li><b>' + DISHES.length + '</b>品の料理</li><li><b>' + CATS.length + '</b>つのジャンル</li><li><b>' + FEATURES.length + '</b>本の特集</li>';
   $('plates').innerHTML = ['nasi-lemak', 'curry-laksa', 'satay', 'roti-canai', 'cendol', 'teh-tarik', 'char-kway-teow', 'ais-kacang', 'bak-kut-teh', 'kaya-toast', 'nasi-kerabu', 'murtabak'].map(function (id) {
-    return '<span>' + art(byId[id].art, byId[id].ja) + '</span>';
+    var p = window.DISH_PHOTO_OWN && DISH_PHOTO_OWN[id];
+    return '<span>' + (p ? MTS_PHOTO.img(p, { sizes: '92px' }) : (window.WM && WM.has('d-' + id)) ? WM.img('d-' + id, '写真：' + byId[id].ja, { eager: true }) : art(byId[id].art, byId[id].ja)) + '</span>';
   }).join('');
 
   // 特集
@@ -546,7 +553,7 @@ section { padding: 60px 0; }
   $('feature-list').innerHTML = FEATURES.map(function (f) {
     var inner = '';
     if (f.parts) {
-      inner = '<div class="feature-body split"><div class="art">' + art(byId[f.art].art, byId[f.art].ja) + '</div><ul class="parts">' +
+      inner = '<div class="feature-body split"><div class="art' + (window.WM && WM.has('d-' + f.art) ? ' is-photo' : '') + '">' + (window.WM && WM.has('d-' + f.art) ? WM.fig('d-' + f.art, '写真：' + byId[f.art].ja) : art(byId[f.art].art, byId[f.art].ja)) + '</div><ul class="parts">' +
         f.parts.map(function (p) { return '<li><span class="dot" style="background:' + p[0] + '"></span><div><b>' + p[1] + '</b><span>' + p[2] + '</span></div></li>'; }).join('') +
         '</ul></div>' + (f.body ? '<div class="feature-body">' + f.body + '</div>' : '');
     } else if (f.table) {
@@ -602,9 +609,11 @@ section { padding: 60px 0; }
 
   // 運営者の写真がある料理は写真で（js/photos.js）
   var DISH_PHOTO = window.MTS_PHOTO ? { "roti-canai": "roti-canai" } : {};
+  // Wikimedia Commons などの写真（js/wm-photos.js）。出典は写真の上に表示
+  function wmHas(id) { return !!(window.WM && WM.has('d-' + id)); }
   function cardHtml(d) {
     var feat = d.f ? FEATURES.filter(function (f) { return f.id === d.f; })[0] : null;
-    return '<li class="card" id="d-' + d.id + '"><div class="pic' + (DISH_PHOTO[d.id] ? ' is-photo' : '') + '">' + (DISH_PHOTO[d.id] ? MTS_PHOTO.img(DISH_PHOTO[d.id], { sizes: '160px' }) : art(d.art, d.ja)) + '</div><div class="body">' +
+    return '<li class="card" id="d-' + d.id + '"><div class="pic' + (DISH_PHOTO[d.id] || wmHas(d.id) ? ' is-photo' : '') + '">' + (DISH_PHOTO[d.id] ? MTS_PHOTO.img(DISH_PHOTO[d.id], { sizes: '160px' }) + '<span class="own">撮影：運営者</span>' : wmHas(d.id) ? WM.fig('d-' + d.id, '写真：' + d.ja) : art(d.art, d.ja)) + '</div><div class="body">' +
       '<h4>' + d.ja + '<span class="ml" lang="ms">' + d.ml + '</span></h4><p class="desc">' + d.d + '</p><div class="tags">' +
       '<span class="tag origin">' + d.o + '</span>' +
       d.r.map(function (r) { return '<span class="tag">' + r + '</span>'; }).join('') +

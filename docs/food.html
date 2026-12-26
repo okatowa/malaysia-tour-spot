@@ -536,6 +536,7 @@ section { padding: 64px 0; }
 </footer>
 
 <script src="js/photos.js"></script>
+<script src="js/wm-photos.js"></script>
 <script>
 /* =========================================================
    データ：ここに追加・編集すれば画面に反映されます
@@ -973,8 +974,17 @@ const ART = {
 // 運営者の写真がある料理は写真で（js/photos.js）
 const DISH_PHOTO = { "roti-canai": "roti-canai" };
 
+// 写真（js/wm-photos.js）があれば写真と出典を出す。なければイラスト
+const WM_KEY = { hero: 'f-hero', about: 'c-food', PENANG: 'r-penang', 'KUALA LUMPUR': 'r-kuala-lumpur', MELAKA: 'r-melaka', SARAWAK: 'r-sarawak' };
+const WM_ALT = { hero: 'マレーシアの料理', about: '屋台の料理', PENANG: 'ペナンの街並み', 'KUALA LUMPUR': 'クアラルンプールの屋台街', MELAKA: 'マラッカの街並み', SARAWAK: 'クチンの街並み' };
 function artSvg(key) {
   const a = ART[key];
+  const wk = WM_KEY[key] || ('d-' + key);
+  if (window.WM && WM.has(wk)) {
+    const d = DISHES.find((x) => x.id === key);
+    const v = a ? a.vb.split(' ') : [0, 0, 4, 3];
+    return WM.fig(wk, '写真：' + (WM_ALT[key] || (d ? d.name : key)), '', { eager: key === 'hero' }).replace('<figure class="wm ', '<figure style="aspect-ratio:' + v[2] + ' / ' + v[3] + '" class="wm ');
+  }
   if (!a) return '';
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + a.vb + '" role="img" aria-label="イラスト：' + esc(a.alt) + '">' + a.draw() + '</svg>';
 }
