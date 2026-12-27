@@ -51,6 +51,14 @@ p { margin: 0; }
 .hero-photo img { display: block; width: 100%; height: 240px; object-fit: cover; object-position: center 55%; }
 .hero-photo figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 16px 10px 5px; font-size: 11px; text-align: right; background: linear-gradient(transparent, rgba(0, 0, 0, .6)); }
 @media (max-width: 600px) { .hero-photo img { height: 170px; } }
+@media (min-width: 900px) {
+  .hero { padding: 36px 0 40px; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 440px; column-gap: 40px; align-items: start; }
+  .hero .wrap > * { grid-column: 1; }
+  .hero .asof { justify-self: start; }
+  .hero .wrap > .hero-photo { grid-column: 2; grid-row: 1 / span 4; margin: 0; align-self: center; }
+  .hero-photo img { height: 260px; }
+}
 
 /* 目次（上に固定） */
 .toc { position: sticky; top: 56px; z-index: 20; background: rgba(251, 247, 239, .96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
@@ -87,7 +95,7 @@ section:nth-of-type(even) { background: var(--paper-2); }
 .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 10px; }
 .steps li { counter-increment: s; position: relative; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px 12px 56px; }
 .steps li::before { content: counter(s); position: absolute; left: 14px; top: 12px; width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff; font-family: var(--latin); font-weight: 900; display: grid; place-items: center; }
-.steps b { display: block; }
+.steps li > b:first-child { display: block; }
 
 /* 表 → スマホではカード */
 .tbl { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; border: 2px solid var(--line); }
@@ -137,6 +145,46 @@ section:nth-of-type(even) { background: var(--paper-2); }
 .next-card .k { font-family: var(--latin); font-weight: 900; font-size: 12px; letter-spacing: .16em; color: var(--red-dark); }
 .next-card b { font-size: 18px; }
 .next-card span { font-size: 14px; color: var(--ink-soft); }
+/* 読みやすさ：要点・早見表・進み具合 */
+.card p, .card li, .steps li { font-size: 15.5px; line-height: 1.85; }
+.card b, .steps li b, .sec-head p b { background: linear-gradient(transparent 62%, rgba(242, 179, 61, .38) 62%); }
+.steps li > b:first-child, .card h3 b { background: none; }
+.sec-head h2 { display: flex; align-items: center; gap: 12px; }
+.sec-ic { flex: none; width: 46px; height: 46px; border-radius: 14px; background: var(--sea); color: #fff; display: grid; place-items: center; }
+.sec-ic svg { width: 26px; height: 26px; }
+.key { margin: 16px 0 0; padding: 14px 16px 14px 16px; background: #fff; border: 2px solid var(--gold); border-radius: 14px; max-width: 44em; }
+.key > p { font-size: 13px; font-weight: 900; color: #8A5A00; letter-spacing: .08em; margin-bottom: 6px; }
+.key ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.key li { position: relative; padding-left: 28px; font-weight: 700; line-height: 1.6; }
+.key li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat; }
+
+.quick { padding: 32px 0 8px; background: var(--paper) !important; }
+.quick h2 { font-size: clamp(20px, 5vw, 26px); margin-bottom: 4px; }
+.quick .sub { color: var(--ink-soft); font-size: 14px; margin-bottom: 14px; }
+.when { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 820px) { .when { grid-template-columns: repeat(3, 1fr); } }
+.when > li { background: #fff; border: 2px solid var(--line); border-radius: 16px; overflow: hidden; }
+.when h3 { display: flex; align-items: baseline; gap: 8px; font-size: 17px; padding: 10px 16px; color: #fff; background: var(--sea); }
+.when h3 small { font-size: 12px; font-weight: 700; opacity: .85; }
+.when > li:nth-child(2) h3 { background: var(--red-dark); }
+.when > li:nth-child(3) h3 { background: var(--green); }
+.when ul { list-style: none; margin: 0; padding: 6px 0; }
+.when li li a { display: block; position: relative; padding: 9px 36px 9px 16px; text-decoration: none; color: var(--ink); font-weight: 700; line-height: 1.5; }
+.when li li a:hover { background: var(--paper); }
+.when li li a::after { content: "›"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); font-size: 22px; line-height: 1; }
+.when li li + li a { border-top: 1px dashed var(--line); }
+.when li li small { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-soft); }
+
+.toc-bar { height: 3px; background: transparent; }
+.toc-bar i { display: block; height: 100%; width: 0; background: var(--red); }
+.totop { position: fixed; right: 16px; bottom: calc(var(--gx-tab-h, 0px) + 16px); z-index: 60; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--sea); color: #fff; box-shadow: 0 4px 14px rgba(15, 59, 92, .3); cursor: pointer; display: grid; place-items: center; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s; }
+.totop.show { opacity: 1; transform: none; pointer-events: auto; }
+
+@media (max-width: 640px) {
+  .tbl td:first-child { color: var(--sea); padding-top: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+  .tbl td[data-h]::before { font-size: 12px; color: var(--red-dark); margin-bottom: 1px; }
+  .tbl td[data-h] + td[data-h] { margin-top: 6px; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
@@ -167,15 +215,51 @@ section:nth-of-type(even) { background: var(--paper-2); }
       <li><a href="#checklist">持ち物チェック</a></li>
       <li><a href="flights.html">直行便一覧 →</a></li>
     </ol>
+    <div class="toc-bar" aria-hidden="true"><i id="read-bar"></i></div>
   </nav>
+
+  <section class="quick" aria-labelledby="quick-t">
+    <div class="wrap">
+      <h2 id="quick-t">いつ、なにをする？ 早見表</h2>
+      <p class="sub">押すと、くわしい説明に移動します。</p>
+      <ol class="when">
+        <li>
+          <h3>出発の1か月前まで <small>日本で</small></h3>
+          <ul>
+            <li><a href="#entry">パスポートの期限を確認<small>残り6か月以上あると安心</small></a></li>
+            <li><a href="#misc">海外旅行保険に入る<small>カード付帯なら条件も確認</small></a></li>
+            <li><a href="#sim">eSIMを選ぶ／空港で買うか決める</a></li>
+            <li><a href="#apps">Grab・WhatsAppなどを入れて登録</a></li>
+          </ul>
+        </li>
+        <li>
+          <h3>到着の3日前から</h3>
+          <ul>
+            <li><a href="#entry">MDAC（入国カード）を登録<small>無料・1人ずつ・公式サイトで</small></a></li>
+            <li><a href="#entry">2027年1月以降は健康申告と旅程も<small>MyNIISeアプリかNIISeのサイトで</small></a></li>
+            <li><a href="#checklist">持ち物を最終チェック</a></li>
+          </ul>
+        </li>
+        <li>
+          <h3>着いたら <small>空港で</small></h3>
+          <ul>
+            <li><a href="#sim">SIMを買う・eSIMをオンに<small>SIMの購入はパスポートが必要</small></a></li>
+            <li><a href="#transit">市内へは KLIAエクスプレスかGrab</a></li>
+            <li><a href="#money">現金を少し用意<small>屋台・トイレ用に小さいお札と小銭</small></a></li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
 
   <!-- 01 入国 -->
   <section id="entry" aria-labelledby="entry-t">
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-no">01 / IMIGRESEN</span>
-        <h2 id="entry-t">入国・ビザ</h2>
+        <h2 id="entry-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span>入国・ビザ</h2>
         <p>日本のパスポートなら、観光でのビザは不要です。ただし、オンラインの入国カードは毎回必要です。</p>
+        <div class="key"><p>ポイント</p><ul><li>観光なら90日までビザ不要</li><li>MDAC（入国カード）は到着3日前から。無料で1人ずつ</li><li>手数料を取る偽サイトに注意</li></ul></div>
       </div>
       <div class="cards">
         <div class="card">
@@ -221,8 +305,9 @@ section:nth-of-type(even) { background: var(--paper-2); }
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-no">02 / WANG</span>
-        <h2 id="money-t">お金と支払い</h2>
+        <h2 id="money-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg></span>お金と支払い</h2>
         <p>通貨はリンギット（RM、MYR）。1リンギット＝100セン。モールやチェーン店はカード、屋台や市場は現金、と考えておくと安心です。</p>
+        <div class="key"><p>ポイント</p><ul><li>カードはVisa・Mastercardが安心</li><li>屋台・夜市は現金。小さいお札と小銭を</li><li>チップは不要。サービス料・観光税がかかることも</li></ul></div>
       </div>
       <table class="tbl">
         <thead><tr><th>場面</th><th>使えるもの</th><th>メモ</th></tr></thead>
@@ -264,8 +349,9 @@ section:nth-of-type(even) { background: var(--paper-2); }
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-no">03 / INTERNET</span>
-        <h2 id="sim-t">SIMカード・eSIM・Wi-Fi</h2>
+        <h2 id="sim-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M2 9a14.5 14.5 0 0 1 20 0"/></svg></span>SIMカード・eSIM・Wi-Fi</h2>
         <p>Grabも地図もネットが前提。着いたその場でつながるようにしておきましょう。</p>
+        <div class="key"><p>ポイント</p><ul><li>空港でSIMを買う（パスポート必要）か、日本でeSIM</li><li>連絡はWhatsAppが定番</li></ul></div>
       </div>
       <div class="cards">
         <div class="card">
@@ -297,8 +383,9 @@ section:nth-of-type(even) { background: var(--paper-2); }
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-no">04 / GRAB</span>
-        <h2 id="grab-t">Grab（配車アプリ）の使い方</h2>
+        <h2 id="grab-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16v-5l2-5h10l2 5v5M3 16h18M7 19v-3M17 19v-3"/></svg></span>Grab（配車アプリ）の使い方</h2>
         <p>マレーシアの移動は、Grabがあればほぼ困りません。料金は乗る前に決まり、行き先もアプリで伝わるので、言葉の心配もいりません。</p>
+        <div class="key"><p>ポイント</p><ul><li>料金は乗る前に決まる。値段交渉はいらない</li><li>乗る前にナンバーと運転手の顔写真を確認</li><li>雨の日と夕方は高く、つかまりにくい</li></ul></div>
       </div>
       <ol class="steps">
         <li><b>日本でアプリを入れて登録</b>日本の電話番号でSMS認証ができます。支払い用のクレジットカードも登録しておくと、降りるときの支払いがいりません。</li>
@@ -334,8 +421,9 @@ section:nth-of-type(even) { background: var(--paper-2); }
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-no">05 / PENGANGKUTAN</span>
-        <h2 id="transit-t">電車・バス・空港アクセス</h2>
+        <h2 id="transit-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 20l2-4M16 20l-2-4"/></svg></span>電車・バス・空港アクセス</h2>
         <p>クアラルンプール周辺は電車網が充実。ICカードの「Touch 'n Go カード」を1枚持っておくのがおすすめです。</p>
+        <div class="key"><p>ポイント</p><ul><li>電車・バスは「Touch 'n Go カード」が1枚あれば楽</li><li>改札でクレジットカードのタッチはまだ使えない（2026年時点）</li><li>KLIAエクスプレスは2027年1月1日から片道RM65</li></ul></div>
       </div>
       <div class="cards">
         <div class="card">
@@ -381,8 +469,9 @@ section:nth-of-type(even) { background: var(--paper-2); }
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-no">06 / APLIKASI</span>
-        <h2 id="apps-t">入れておきたいアプリ</h2>
+        <h2 id="apps-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>入れておきたいアプリ</h2>
         <p>日本にいるうちにダウンロードと登録を済ませておくと、着いてからが楽です。</p>
+        <div class="key"><p>ポイント</p><ul><li>必須はGrab・Googleマップ・WhatsApp・MyNIISe</li><li>日本にいるうちに入れて登録まで済ませる</li></ul></div>
       </div>
       <ul class="apps">
         <li><span class="tag must">必須</span><b>Grab</b><span>配車と料理の宅配。マレーシアの移動はまずこれ。</span></li>
@@ -405,7 +494,8 @@ section:nth-of-type(even) { background: var(--paper-2); }
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-no">07 / LAIN-LAIN</span>
-        <h2 id="misc-t">知っておくと安心なこと</h2>
+        <h2 id="misc-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span>知っておくと安心なこと</h2>
+        <div class="key"><p>ポイント</p><ul><li>プラグはBFタイプ・240V。変換プラグが必要</li><li>水道水は飲まない。冷房対策に羽織るもの</li><li>緊急は999（携帯からは112も可）</li></ul></div>
       </div>
       <div class="cards">
         <div class="card">
@@ -438,7 +528,7 @@ section:nth-of-type(even) { background: var(--paper-2); }
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-no">08 / CHECKLIST</span>
-        <h2 id="check-t">出発前チェックリスト</h2>
+        <h2 id="check-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 4.5M3.5 12l1.5 1.5 2.5-3M3.5 18l1.5 1.5 2.5-3"/></svg></span>出発前チェックリスト</h2>
         <p>チェックした内容はこのブラウザに保存されます。</p>
       </div>
       <div class="check-bar"><div class="meter" aria-hidden="true"><i id="meter"></i></div><span id="check-count" aria-live="polite">0 / 0</span><button type="button" id="check-reset">リセット</button></div>
@@ -529,8 +619,26 @@ section:nth-of-type(even) { background: var(--paper-2); }
         });
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
-    links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+    links.forEach(function (a) { var h = a.getAttribute('href'); if (h.charAt(0) !== '#') return; var s = document.querySelector(h); if (s) io.observe(s); });
   }
+
+  // 読み進み具合のバーと「上へ戻る」ボタン
+  var bar = document.getElementById('read-bar');
+  var top = document.createElement('button');
+  top.type = 'button'; top.className = 'totop'; top.setAttribute('aria-label', 'ページの先頭へ戻る');
+  top.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+  top.addEventListener('click', function () { window.scrollTo({ top: 0 }); var m = document.getElementById('main'); if (m) { m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); } });
+  document.body.appendChild(top);
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var d = document.documentElement, max = d.scrollHeight - innerHeight;
+    var y = window.pageYOffset;
+    if (bar) bar.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + '%';
+    top.classList.toggle('show', y > 900);
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
 })();
 </script>
 </body>
