@@ -27,7 +27,7 @@ MTS.SECTIONS = [
     desc: 'ナシレマ、ラクサ、ロティチャナイ。まず覚えたい定番10品と、屋台での注文のしかた。',
     icon: '<path d="M4 11h16a8 8 0 0 1-16 0z"></path><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"></path>' },
   { id: 'dishes', group: 'eat', ready: true, href: 'dishes.html', title: '料理図鑑', ml: 'Ensiklopedia', color: '#D9822B',
-    desc: '料理50品を地域やルーツで探せる図鑑。ラクサの食べ比べなど、5本の特集も。',
+    desc: '料理53品を地域やルーツで探せる図鑑。ラクサの食べ比べなど、5本の特集も。',
     icon: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h11"></path><path d="M9 8h6"></path>' },
   { id: 'chains', group: 'eat', ready: true, href: 'chains.html', title: 'チェーン店ガイド', ml: 'Kedai Rantaian', color: '#8A5A12',
     desc: 'コピティアム、ドリンク、コンビニ、スーパー。街でよく見るお店の早見表。',

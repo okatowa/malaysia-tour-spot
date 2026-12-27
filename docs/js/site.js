@@ -43,7 +43,7 @@
     ] },
     { ja: '食べる・買う', items: [
       { id: 'food', href: 'food.html', ja: '食べ物紹介', sub: 'マカン・マカン：定番10品と屋台の楽しみ方', color: '#B23A17' },
-      { id: 'dishes', href: 'dishes.html', ja: '料理図鑑', sub: '50品と、ラクサ食べ比べなどの特集', color: '#D9822B' },
+      { id: 'dishes', href: 'dishes.html', ja: '料理図鑑', sub: '53品と、ラクサ食べ比べなどの特集', color: '#D9822B' },
       { id: 'chains', href: 'chains.html', ja: 'チェーン店ガイド', sub: 'カフェ、コンビニ、スーパーの早見表', color: '#8A5A12' },
       { id: 'malls', href: 'malls/index.html', ja: 'ショッピングモール100', sub: 'エリアや特徴から探せる', color: '#1F6FB2' }
     ] },

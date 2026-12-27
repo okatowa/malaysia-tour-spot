@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>料理図鑑：マレーシア料理50品と特集 | ジャランジャラン・マレーシア</title>
-<meta name="description" content="ナシレマ、ラクサ、バクテー、チェンドル。マレーシアの料理50品を、ご飯もの・麺・肉と魚介・野菜とスープ・パンと軽食・デザートと飲み物に分けて紹介。ラクサの食べ比べやママッ食堂の楽しみ方などの特集も。">
+<title>料理図鑑：マレーシア料理53品と特集 | ジャランジャラン・マレーシア</title>
+<meta name="description" content="ナシレマ、ラクサ、バクテー、チェンドル。マレーシアの料理53品を、ご飯もの・麺・肉と魚介・野菜とスープ・パンと軽食・デザートと飲み物に分けて紹介。ラクサの食べ比べやママッ食堂の楽しみ方などの特集も。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="マカン・マカン">
-<meta property="og:title" content="料理図鑑｜マレーシア料理50品と特集">
-<meta property="og:description" content="マレーシアの料理50品を、地域・ルーツ・食材の注意点つきで。ラクサ食べ比べなどの特集も。">
+<meta property="og:title" content="料理図鑑｜マレーシア料理53品と特集">
+<meta property="og:description" content="マレーシアの料理53品を、地域・ルーツ・食材の注意点つきで。ラクサ食べ比べなどの特集も。">
 <meta property="og:url" content="https://okatowa.github.io/malaysia-tour-spot/dishes.html">
 <meta property="og:locale" content="ja_JP">
 <meta name="theme-color" content="#10292D">
@@ -134,6 +134,26 @@ section { padding: 60px 0; }
 .related button { font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--lamp); background: transparent; border: 1px solid var(--lamp); border-radius: 999px; padding: 3px 12px; }
 .related button:hover { background: rgba(255, 201, 74, .15); }
 .note-line { margin-top: 14px; font-size: 13px; color: #B9AD99; }
+/* 特集の開け閉め */
+.feature > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+.feature > summary::-webkit-details-marker { display: none; }
+.feature > summary .sum { flex: 1; min-width: 0; }
+.feature > summary .kicker { display: block; }
+.feature .chev { flex: none; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 201, 74, .15); border: 1px solid rgba(255, 201, 74, .5); display: grid; place-items: center; transition: transform .2s; }
+.feature .chev::before { content: ""; width: 9px; height: 9px; border-right: 2.5px solid var(--lamp); border-bottom: 2.5px solid var(--lamp); transform: translateY(-2px) rotate(45deg); }
+.feature[open] > summary .chev { transform: rotate(180deg); }
+.feature > summary:hover .chev { background: rgba(255, 201, 74, .3); }
+.more-h { color: #fff; font-size: 18px; margin-top: 4px; }
+@media (min-width: 900px) { .two.three { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 719px) {
+  .feature-nav { display: none; }
+  .feature { padding: 14px 16px; border-radius: 18px; }
+  .feature + .feature { margin-top: 10px; }
+  .feature h3 { font-size: 18px; }
+  .feature .kicker { font-size: 11px; }
+  .feature[open] > summary { margin-bottom: 4px; }
+  #features { padding-bottom: 40px; }
+}
 
 /* 図鑑 */
 .tools { display: grid; gap: 12px; margin-bottom: 18px; }
@@ -167,6 +187,22 @@ section { padding: 60px 0; }
 .card .pic .wm-credit, .card .pic .own { display: none; }
 .card .pic-credit { font-size: 10.5px; line-height: 1.45; color: #8a7a68; margin-top: 2px; word-break: break-word; }
 .card .pic-credit a { color: inherit; }
+/* スマホ：2列の図鑑カード（写真が上、名前と説明が下） */
+@media (max-width: 599px) {
+  .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { grid-template-columns: 1fr; grid-template-rows: auto 1fr; border-radius: 14px; }
+  .card .pic { border-right: 0; border-bottom: 2px solid var(--line); aspect-ratio: 4 / 3; overflow: hidden; }
+  .card .pic svg { height: 100%; }
+  .card .body { padding: 8px 10px 10px; gap: 4px; }
+  .card h4 { font-size: 15px; line-height: 1.35; }
+  .card h4 .ml { font-size: 11.5px; }
+  .card .desc { font-size: 12.5px; line-height: 1.55; }
+  .tags { gap: 3px; }
+  .tag { font-size: 10px; padding: 0 6px; }
+  .tag.warn { font-size: 10px; line-height: 1.4; padding: 2px 6px; border-radius: 8px; }
+  .card .pic-credit { font-size: 9.5px; line-height: 1.4; }
+  .group-head h3 { font-size: 20px; }
+}
 .feat-photo { margin: 0 0 16px; display: grid; gap: 12px; align-items: center; }
 .feat-photo img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; display: block; }
 .feat-photo figcaption { font-size: 14px; line-height: 1.7; }
@@ -232,7 +268,7 @@ section { padding: 60px 0; }
     <div class="wrap">
       <p class="crumb"><a href="food.html">マカン・マカン</a> ／ 料理図鑑</p>
       <h1><span class="latin">ENSIKLOPEDIA MAKANAN</span>料理図鑑</h1>
-      <p class="lead">屋台の定番から、地方でしか出会えない名物まで。マレーシアの料理50品を6つのジャンルに分けて紹介します。ラクサの食べ比べやママッ食堂の楽しみ方など、もう一歩深い特集もどうぞ。</p>
+      <p class="lead">屋台の定番から、地方でしか出会えない名物まで。マレーシアの料理53品を6つのジャンルに分けて紹介します。ラクサの食べ比べやママッ食堂の楽しみ方など、もう一歩深い特集もどうぞ。</p>
       <ul class="hero-stats" id="hero-stats"></ul>
       <div class="plates" id="plates" aria-hidden="true"></div>
     </div>
@@ -256,7 +292,7 @@ section { padding: 60px 0; }
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-no">02 / ZUKAN</span>
-        <h2 id="zukan-title">料理図鑑 50品</h2>
+        <h2 id="zukan-title">料理図鑑 53品</h2>
         <p>ジャンル・ルーツ・地域で絞り込めます。料理名（日本語・現地語）や食材でも探せます。</p>
       </div>
       <div class="tools">
@@ -318,7 +354,7 @@ section { padding: 60px 0; }
     { id: 'sweet', ja: 'デザート・飲み物', ml: 'PENCUCI MULUT' }
   ];
   var ORIGINS = ['マレー系', '中華系', 'インド系', 'ニョニャ', 'ボルネオ', 'ミックス'];
-  var REGIONS = ['全国', 'ペナン', 'クランタン', '東海岸', 'マラッカ', 'ジョホール', 'セランゴール', 'サラワク', 'サバ'];
+  var REGIONS = ['全国', 'ペナン', 'クダ', 'クランタン', '東海岸', 'マラッカ', 'ジョホール', 'セランゴール', 'サラワク', 'サバ'];
   var PORK = '豚肉を使うことが多い';
 
   // art: イラストの種類と色 [種類, 主な色, 副の色, 具の色...]
@@ -338,6 +374,9 @@ section { padding: 60px 0; }
     { id: 'curry-laksa', cat: 'noodle', ja: 'カレーラクサ', ml: 'Curry Laksa', d: 'ココナッツカレー麺', o: 'ニョニャ', r: ['全国'], f: 'laksa', art: ['bowl', '#E8913A', '#F5D78E', '#D7442A', '#F6E7CF'] },
     { id: 'asam-laksa', cat: 'noodle', ja: 'アッサムラクサ', ml: 'Asam Laksa', d: '魚だしの酸っぱい麺。ペナン名物', o: 'ニョニャ', r: ['ペナン'], f: 'laksa', art: ['bowl', '#B8562E', '#F3E3B5', '#7FB069', '#F5C542'] },
     { id: 'sarawak-laksa', cat: 'noodle', ja: 'サラワクラクサ', ml: 'Sarawak Laksa', d: 'エビだしとスパイスの麺', o: 'ボルネオ', r: ['サラワク'], f: 'laksa', art: ['bowl', '#C96A2B', '#F6E7CF', '#E8845A', '#F5C542'] },
+    { id: 'laksa-johor', cat: 'noodle', ja: 'ラクサ・ジョホール', ml: 'Laksa Johor', d: 'スパゲッティで食べる、魚とココナッツの濃いスープのラクサ', o: 'マレー系', r: ['ジョホール'], f: 'laksa', w2: 'mf-laksaJohor', art: ['plate', '#C98A4A', '#F3E3B5', '#7FB069', '#F5C542'] },
+    { id: 'laksa-kedah', cat: 'noodle', ja: 'ラクサ・クダ', ml: 'Laksa Kedah', d: '魚でとった酸味のあるスープに、太めの米麺。クダ州の名物', o: 'マレー系', r: ['クダ'], f: 'laksa', w2: 'mf-laksaKedah', art: ['bowl', '#A9522B', '#F3E3B5', '#7FB069', '#F5C542'] },
+    { id: 'laksam', cat: 'noodle', ja: 'ラクサム', ml: 'Laksam', d: '幅の広い米の麺を巻いたものに、魚とココナッツの白いスープ', o: 'マレー系', r: ['クランタン', '東海岸'], f: 'laksa', art: ['bowl', '#F1E6CF', '#E6D7B8', '#7FB069', '#D7442A'] },
     { id: 'char-kway-teow', cat: 'noodle', ja: 'チャークイティオ', ml: 'Char Kway Teow', d: '平たい米麺の強火炒め', o: '中華系', r: ['ペナン', '全国'], w: '豚の脂（ラード）を使う店が多い', art: ['wok', '#8A5A2B', '#E8C9A0', '#E8845A', '#5E8C3A'] },
     { id: 'hokkien-mee', cat: 'noodle', ja: 'ホッケンミー', ml: 'Hokkien Mee', d: 'KLでは黒醤油の炒め麺、ペナンではエビ汁麺', o: '中華系', r: ['全国', 'ペナン'], w: PORK, f: 'hokkien', art: ['wok', '#3B2A1E', '#5A4030', '#E8845A', '#5E8C3A'] },
     { id: 'mee-goreng-mamak', cat: 'noodle', ja: 'ミーゴレンママッ', ml: 'Mee Goreng Mamak', d: 'インド系ムスリム風焼きそば', o: 'インド系', r: ['全国'], f: 'mamak', art: ['wok', '#D96A2B', '#F5C542', '#7FB069', '#F6E7CF'] },
@@ -398,8 +437,8 @@ section { padding: 60px 0; }
       related: ['nasi-lemak', 'ayam-goreng-berempah', 'rendang']
     },
     {
-      id: 'laksa', kicker: 'FEATURE 02', title: 'ラクサ三兄弟を食べ比べ',
-      intro: '「ラクサ」と一口にいっても、スープの土台がまったく違います。同じ名前の、別々の料理と考えると分かりやすいです。',
+      id: 'laksa', kicker: 'FEATURE 02', title: 'ラクサを食べ比べ：三大ラクサと地方の味',
+      intro: '「ラクサ」と一口にいっても、スープの土台がまったく違います。同じ名前の、別々の料理と考えると分かりやすいです。まずはよく知られた3つを比べ、そのあと地方ごとのラクサを紹介します。',
       table: {
         cols: [['カレーラクサ', 'Curry Laksa', 'curry-laksa'], ['アッサムラクサ', 'Asam Laksa', 'asam-laksa'], ['サラワクラクサ', 'Sarawak Laksa', 'sarawak-laksa']],
         rows: [
@@ -409,8 +448,13 @@ section { padding: 60px 0; }
           ['どこで', ['全国。クアラルンプールでも定番', 'ペナンの名物', 'サラワク州（クチンなど）の名物']]
         ]
       },
-      note: '※ 具や味つけは店によって異なります。',
-      related: ['curry-laksa', 'asam-laksa', 'sarawak-laksa']
+      more: '<h4 class="more-h">ほかにもある、地方のラクサ</h4><div class="two three">' +
+        '<div><h4>ラクサ・ジョホール<small>LAKSA JOHOR ・ ジョホール州</small></h4><p>麺はなんとスパゲッティ。魚とココナッツで作るこっくりとしたスープをかけ、刻んだ生野菜やハーブを添えます。</p></div>' +
+        '<div><h4>ラクサ・クダ<small>LAKSA KEDAH ・ クダ州</small></h4><p>魚でとった酸味のあるスープに、太めの米麺。アッサムラクサに近い、さっぱりした系統です。</p></div>' +
+        '<div><h4>ラクサム<small>LAKSAM ・ クランタン州・トレンガヌ州</small></h4><p>幅の広い米の麺をくるくる巻いて切ったものに、魚とココナッツの白いスープ。東海岸の朝ごはんの定番です。</p></div>' +
+        '</div>',
+      note: '※ 具や味つけは店や地域によって異なります。',
+      related: ['curry-laksa', 'asam-laksa', 'sarawak-laksa', 'laksa-johor', 'laksa-kedah', 'laksam']
     },
     {
       id: 'mamak', kicker: 'FEATURE 03', title: 'ママッ食堂の楽しみ方',
@@ -558,7 +602,8 @@ section { padding: 60px 0; }
     return '<span>' + (p ? MTS_PHOTO.img(p, { sizes: '92px' }) : (window.WM && WM.has('d-' + id)) ? WM.img('d-' + id, '写真：' + byId[id].ja, { eager: true }) : art(byId[id].art, byId[id].ja)) + '</span>';
   }).join('');
 
-  // 特集
+  // 特集（PCは開いた状態、スマホは見出しだけ）
+  var WIDE = matchMedia('(min-width: 720px)').matches;
   $('feature-nav').innerHTML = FEATURES.map(function (f, i) {
     return '<li><a href="#f-' + f.id + '"><span class="no">' + (i + 1) + '</span>' + esc(f.title) + '</a></li>';
   }).join('');
@@ -582,9 +627,10 @@ section { padding: 60px 0; }
     } else {
       inner = '<div class="feature-body">' + f.body + '</div>';
     }
-    return '<article class="feature" id="f-' + f.id + '" aria-labelledby="ft-' + f.id + '"><p class="kicker">' + f.kicker + '</p><h3 id="ft-' + f.id + '">' + esc(f.title) + '</h3><p class="intro">' + f.intro + '</p>' + inner +
+    return '<details class="feature" id="f-' + f.id + '"' + (WIDE ? ' open' : '') + '><summary><span class="sum"><span class="kicker">' + f.kicker + '</span><h3 id="ft-' + f.id + '">' + esc(f.title) + '</h3></span><span class="chev" aria-hidden="true"></span></summary><p class="intro">' + f.intro + '</p>' + inner +
+      (f.more ? '<div class="feature-body">' + f.more + '</div>' : '') +
       (f.note ? '<p class="note-line">' + f.note + '</p>' : '') +
-      '<div class="related"><span>図鑑で見る：</span>' + f.related.map(function (id) { return '<button type="button" data-goto="' + id + '">' + byId[id].ja + '</button>'; }).join('') + '</div></article>';
+      '<div class="related"><span>図鑑で見る：</span>' + f.related.map(function (id) { return '<button type="button" data-goto="' + id + '">' + byId[id].ja + '</button>'; }).join('') + '</div></details>';
   }).join('');
 
   // 図鑑の絞り込み
@@ -625,16 +671,17 @@ section { padding: 60px 0; }
   // 運営者の写真がある料理は写真で（js/photos.js）
   var DISH_PHOTO = window.MTS_PHOTO ? { "roti-canai": "roti-canai" } : {};
   // Wikimedia Commons などの写真（js/wm-photos.js）。出典は写真の上に表示
-  function wmHas(id) { return !!(window.WM && WM.has('d-' + id)); }
+  function wmKey(id) { var d = byId[id]; return d && d.w2 ? d.w2 : 'd-' + id; }
+  function wmHas(id) { return !!(window.WM && WM.has(wmKey(id))); }
   function cardHtml(d) {
     var feat = d.f ? FEATURES.filter(function (f) { return f.id === d.f; })[0] : null;
-    return '<li class="card" id="d-' + d.id + '"><div class="pic' + (DISH_PHOTO[d.id] || wmHas(d.id) ? ' is-photo' : '') + '">' + (DISH_PHOTO[d.id] ? MTS_PHOTO.img(DISH_PHOTO[d.id], { sizes: '160px' }) + '<span class="own">撮影：運営者</span>' : wmHas(d.id) ? WM.fig('d-' + d.id, '写真：' + d.ja) : art(d.art, d.ja)) + '</div><div class="body">' +
+    return '<li class="card" id="d-' + d.id + '"><div class="pic' + (DISH_PHOTO[d.id] || wmHas(d.id) ? ' is-photo' : '') + '">' + (DISH_PHOTO[d.id] ? MTS_PHOTO.img(DISH_PHOTO[d.id], { sizes: '160px' }) + '<span class="own">撮影：運営者</span>' : wmHas(d.id) ? WM.fig(wmKey(d.id), '写真：' + d.ja) : art(d.art, d.ja)) + '</div><div class="body">' +
       '<h4>' + d.ja + '<span class="ml" lang="ms">' + d.ml + '</span></h4><p class="desc">' + d.d + '</p><div class="tags">' +
       '<span class="tag origin">' + d.o + '</span>' +
       d.r.map(function (r) { return '<span class="tag">' + r + '</span>'; }).join('') +
       (d.w ? '<span class="tag warn">' + d.w + '</span>' : '') +
       (feat ? '<a class="tag feat" href="#f-' + feat.id + '">特集を読む</a>' : '') +
-      '</div>' + (DISH_PHOTO[d.id] ? '<p class="pic-credit">' + MTS_PHOTO.CREDIT + '</p>' : wmHas(d.id) ? '<p class="pic-credit">' + WM.credit('d-' + d.id) + '</p>' : '') + '</div></li>';
+      '</div>' + (DISH_PHOTO[d.id] ? '<p class="pic-credit">' + MTS_PHOTO.CREDIT + '</p>' : wmHas(d.id) ? '<p class="pic-credit">' + WM.credit(wmKey(d.id)) + '</p>' : '') + '</div></li>';
   }
 
   function render() {
@@ -658,6 +705,14 @@ section { padding: 60px 0; }
     }).join('');
   }
   render();
+
+  // 特集へのリンク（目次・「特集を読む」）は、閉じていれば開いてから移動
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#f-"]'); if (!a) return;
+    var t = document.getElementById(a.getAttribute('href').slice(1));
+    if (t && t.tagName === 'DETAILS') t.open = true;
+  });
+  if (/^#f-/.test(location.hash)) { var ft = document.getElementById(location.hash.slice(1)); if (ft) { ft.open = true; ft.scrollIntoView(); } }
 
   // 特集 → 図鑑のカードへ
   $('feature-list').addEventListener('click', function (e) {
