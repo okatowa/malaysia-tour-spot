@@ -58,6 +58,32 @@
     return '<button type="button" class="tag-btn" data-tag="' + esc(t) + '" aria-pressed="false">' + esc(t) + '</button>';
   }).join('');
 
+  // ── 州のタイル地図（位置はおおまかな並び）──
+  var TILE = {
+    'Kedah': [2, 1], 'Kelantan': [3, 1], 'Terengganu': [4, 1],
+    'Penang': [1, 2], 'Perak': [2, 2], 'Pahang': [3, 2, 2, 2],
+    'Selangor': [1, 3], 'Kuala Lumpur': [2, 3],
+    'Putrajaya': [1, 4], 'Negeri Sembilan': [2, 4], 'Johor': [3, 4, 2, 2],
+    'Melaka': [2, 5],
+    'Sabah': [7, 2], 'Sarawak': [6, 3, 1, 2]
+  };
+  var SHORT = { 'Selangor': 'セラン\nゴール', 'Kuala Lumpur': 'KL', 'Negeri Sembilan': 'ヌグリ', 'Terengganu': 'トレンガヌ', 'Putrajaya': 'プトラ' };
+  $('tm-grid').innerHTML = '<span class="tm-sea" aria-hidden="true"></span><span class="tm-label" aria-hidden="true">ボルネオ島</span>' +
+    Object.keys(TILE).map(function (k) {
+      var p = TILE[k], s = STATES[k];
+      var n = MALLS.filter(function (m) { return m.state === k; }).length;
+      return '<button type="button" class="tm" data-state="' + esc(k) + '" aria-pressed="false" aria-label="' + esc(s.ja) + '（' + n + '件）" style="--c:' + s.color +
+        ';grid-column:' + p[0] + ' / span ' + (p[2] || 1) + ';grid-row:' + p[1] + ' / span ' + (p[3] || 1) + '"><span>' + esc(SHORT[k] || s.ja) + '</span><b>' + n + '</b></button>';
+    }).join('');
+  function syncTiles() {
+    [].forEach.call(document.querySelectorAll('.tm'), function (b) {
+      var k = b.getAttribute('data-state'), g = STATES[k].group;
+      var on = state.group === 'other' ? state.st === k : (state.group !== 'all' && g === state.group);
+      b.setAttribute('aria-pressed', on);
+      b.classList.toggle('dim', state.group !== 'all' && !on);
+    });
+  }
+
   // ── 絞り込み ──
   function matches(m) {
     var s = stateOf(m);
@@ -92,6 +118,7 @@
 
   function render() {
     var list = MALLS.filter(matches);
+    syncTiles();
     $('grid').innerHTML = list.map(card).join('');
     $('empty').hidden = list.length > 0;
     var label = { all: 'すべて', kl: 'KL', sel: 'セランゴール', other: 'その他の州' }[state.group];
@@ -127,6 +154,13 @@
   });
 
   $('state').addEventListener('change', function () { state.st = this.value; render(); });
+  $('tm-grid').addEventListener('click', function (e) {
+    var b = e.target.closest('.tm'); if (!b) return;
+    var k = b.getAttribute('data-state'), g = STATES[k].group;
+    if (b.getAttribute('aria-pressed') === 'true') { selectTab(tabs[0], false); return; } // もう一度押すと解除
+    selectTab(document.querySelector('.tab[data-group="' + g + '"]'), false);
+    if (g === 'other') { state.st = k; $('state').value = k; render(); }
+  });
   $('q').addEventListener('input', function () { state.q = this.value.trim(); render(); });
   $('tag-list').addEventListener('click', function (e) {
     var b = e.target.closest('.tag-btn'); if (!b) return;

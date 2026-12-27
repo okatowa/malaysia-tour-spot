@@ -61,6 +61,26 @@ p { margin: 0; }
 .reset { font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; padding: 8px 16px; min-height: 40px; border-radius: 999px; border: 2px solid var(--ink-soft); background: #fff; color: var(--ink); }
 .reset:hover { background: #EEF2F7; }
 
+/* 州のタイル地図 */
+.tilemap { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px 14px; }
+.tilemap summary { font-weight: 700; cursor: pointer; padding: 4px 0; min-height: 32px; }
+.tilemap .hint { margin: 2px 0 10px; }
+.tm-grid { display: grid; grid-template-columns: repeat(4, 1fr) .5fr repeat(2, 1fr); grid-template-rows: repeat(5, 46px); gap: 4px; max-width: 640px; }
+.tm-sea { grid-column: 5; grid-row: 1 / 6; }
+.tm-label { grid-column: 6 / 8; grid-row: 1; align-self: end; font-size: 11px; color: var(--ink-soft); text-align: center; }
+.tm-label.pen { grid-column: 1 / 5; grid-row: 6; align-self: start; }
+.tm { font: inherit; cursor: pointer; border: 2px solid transparent; border-radius: 8px; background: var(--c); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; padding: 2px; min-width: 0; text-align: center; }
+.tm span { font-size: 12px; font-weight: 700; white-space: pre-line; }
+.tm b { font-size: 15px; }
+.tm:hover { filter: brightness(1.1); }
+.tm[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 3px var(--focus); }
+.tm.dim { opacity: .45; }
+@media (max-width: 479px) {
+  .tm-grid { grid-template-columns: repeat(4, 1fr) .25fr repeat(2, 1fr); grid-template-rows: repeat(5, 42px); gap: 3px; }
+  .tm span { font-size: 9.5px; white-space: pre; letter-spacing: -.02em; }
+  .tm b { font-size: 13px; }
+}
+
 /* 結果 */
 .results { padding: 8px 0 48px; }
 .results:focus { outline: none; }

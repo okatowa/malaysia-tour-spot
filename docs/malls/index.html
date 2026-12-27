@@ -29,6 +29,12 @@
 
   <section class="controls" aria-label="モールの絞り込み">
     <div class="wrap">
+      <details class="tilemap" open>
+        <summary>州の地図から探す</summary>
+        <p class="hint">州を押すと、その州のモールに絞り込みます。位置関係はおおまかなイメージです。</p>
+        <div class="tm-grid" id="tm-grid" role="group" aria-label="州の地図"></div>
+      </details>
+
       <div class="tabs" role="tablist" aria-label="エリア">
         <button type="button" role="tab" class="tab" id="tab-all" data-group="all" aria-selected="true" aria-controls="results">すべて</button>
         <button type="button" role="tab" class="tab" id="tab-kl" data-group="kl" aria-selected="false" aria-controls="results" tabindex="-1">KL</button>
