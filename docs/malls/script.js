@@ -110,7 +110,7 @@
       '<p class="place"><span class="state">' + esc(s.ja) + '</span>' + (m.area ? '<span class="area">' + esc(m.area) + '</span>' : '') + '</p>';
     if (m.description) html += '<p class="desc">' + esc(m.description) + '</p>';
     if (m.tags && m.tags.length) html += '<ul class="tags" aria-label="特徴">' + m.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
-    html += '<div class="links"><button type="button" class="show-map" data-show="' + esc(m.id) + '" aria-controls="map-panel">' + ICON_PIN + 'この画面で地図</button><a class="map" href="' + esc(mapUrl(m)) + '" target="_blank" rel="noopener noreferrer">' + ICON_PIN + 'Googleマップで見る<span class="sr">（新しいタブ）</span></a>';
+    html += '<div class="links"><button type="button" class="show-map" data-show="' + esc(m.id) + '" aria-controls="map-panel">' + ICON_PIN + 'この画面で地図</button><a class="map" href="' + esc(mapUrl(m)) + '" target="_blank" rel="noopener noreferrer">' + ICON_PIN + 'Googleマップ<span class="sr">で見る（新しいタブ）</span></a>';
     if (m.officialUrl) html += '<a class="official" href="' + esc(m.officialUrl) + '" target="_blank" rel="noopener noreferrer">公式サイト</a>';
     html += '</div></li>';
     return html;
@@ -227,6 +227,9 @@
   }
   $('reset').addEventListener('click', reset);
   $('reset2').addEventListener('click', function () { reset(); $('q').focus(); });
+
+  // スマホでは州の地図を最初は閉じておく（一覧をすぐ見られるように）
+  if (window.matchMedia && window.matchMedia('(max-width: 899px)').matches) document.querySelector('.tilemap').removeAttribute('open');
 
   render();
 })();

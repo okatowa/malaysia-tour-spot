@@ -5,64 +5,85 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>マレーシアのショッピングモール100 | ジャランジャラン・マレーシア</title>
 <meta name="description" content="クアラルンプール、セランゴール、ジョホール、ペナンなど、マレーシアのショッピングモール100か所をエリアや特徴から探して、Googleマップですぐ確認できます。">
-<meta name="theme-color" content="#1F6FB2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ジャランジャラン・マレーシア">
+<meta property="og:title" content="マレーシアのショッピングモール100">
+<meta property="og:description" content="エリアや特徴からモールを探して、Googleマップですぐ場所を確認。">
+<meta property="og:url" content="https://okatowa.github.io/malaysia-tour-spot/malls/index.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="theme-color" content="#0B4D3B">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#results">検索結果へスキップ</a>
+<script src="../js/site.js" data-page="malls" data-root="../" data-note="営業時間・店舗の入れ替わりは各モールの公式サイトでご確認ください。"></script>
 
-<header class="top">
-  <div class="wrap top-in">
-    <a class="home" href="../index.html">← ジャランジャラン・マレーシア</a>
-  </div>
-</header>
-
-<main>
-  <section class="hero">
+<main id="main">
+  <div class="hero">
     <div class="wrap">
-      <p class="eyebrow">PUSAT BELI-BELAH</p>
-      <h1>マレーシアの<wbr>ショッピングモール100</h1>
-      <p class="lead">行きたいモールをエリアや特徴から探して、Googleマップですぐ場所を確かめられます。旅行・出張・移住の下調べにどうぞ。</p>
+      <p class="crumb"><a href="../index.html">ホーム</a> ／ <a href="../food.html">食べ物</a> ／ ショッピングモール100</p>
+      <h1><span class="latin">PUSAT BELI-BELAH</span>マレーシアの<wbr>ショッピングモール100</h1>
+      <p class="lead">行きたいモールをエリアや特徴から探して、その場で地図を確かめられます。旅行・出張・移住の下調べにどうぞ。</p>
+      <ul class="facts" aria-label="このページについて">
+        <li><b>100</b>か所</li>
+        <li><b>14</b>の州・連邦直轄領</li>
+        <li>お気に入りはこの端末に保存</li>
+      </ul>
     </div>
-  </section>
+    <svg class="hero-bag" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 40h76l-6 66H28z" fill="#FFC94A"/><path d="M42 40V32a18 18 0 0 1 36 0v8" fill="none" stroke="#FFF5E4" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="54" r="5" fill="#0B4D3B"/><circle cx="76" cy="54" r="5" fill="#0B4D3B"/></svg>
+  </div>
 
   <section class="controls" aria-label="モールの絞り込み">
     <div class="wrap">
-      <details class="tilemap" open>
-        <summary>州の地図から探す</summary>
-        <p class="hint">州を押すと、その州のモールに絞り込みます。位置関係はおおまかなイメージです。</p>
-        <div class="tm-grid" id="tm-grid" role="group" aria-label="州の地図"></div>
-      </details>
+      <div class="panel">
+        <div class="search-col">
+          <div class="field search">
+            <label for="q">キーワードで探す</label>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <input type="search" id="q" placeholder="例：ブキッ・ビンタン、IKEA、Sunway" autocomplete="off" aria-describedby="q-hint">
+            </div>
+            <p class="hint" id="q-hint">日本語名・英語名・地区・特徴から探します。</p>
+          </div>
 
-      <div class="tabs" role="tablist" aria-label="エリア">
-        <button type="button" role="tab" class="tab" id="tab-all" data-group="all" aria-selected="true" aria-controls="results">すべて</button>
-        <button type="button" role="tab" class="tab" id="tab-kl" data-group="kl" aria-selected="false" aria-controls="results" tabindex="-1">KL</button>
-        <button type="button" role="tab" class="tab" id="tab-sel" data-group="sel" aria-selected="false" aria-controls="results" tabindex="-1">セランゴール</button>
-        <button type="button" role="tab" class="tab" id="tab-other" data-group="other" aria-selected="false" aria-controls="results" tabindex="-1">その他の州</button>
-      </div>
+          <div class="field">
+            <span class="label" id="area-label">エリア</span>
+            <div class="tabs" role="tablist" aria-labelledby="area-label">
+              <button type="button" role="tab" class="tab" id="tab-all" data-group="all" aria-selected="true" aria-controls="results">すべて</button>
+              <button type="button" role="tab" class="tab" id="tab-kl" data-group="kl" aria-selected="false" aria-controls="results" tabindex="-1">KL</button>
+              <button type="button" role="tab" class="tab" id="tab-sel" data-group="sel" aria-selected="false" aria-controls="results" tabindex="-1">セランゴール</button>
+              <button type="button" role="tab" class="tab" id="tab-other" data-group="other" aria-selected="false" aria-controls="results" tabindex="-1">その他の州</button>
+            </div>
+          </div>
 
-      <div class="field state-field" id="state-field" hidden>
-        <label for="state">州で絞り込む</label>
-        <select id="state">
-          <option value="">その他の州すべて</option>
-        </select>
-      </div>
+          <div class="field state-field" id="state-field" hidden>
+            <label for="state">州で絞り込む</label>
+            <select id="state">
+              <option value="">その他の州すべて</option>
+            </select>
+          </div>
 
-      <div class="field">
-        <label for="q">キーワード</label>
-        <input type="search" id="q" placeholder="例：ブキッ・ビンタン、IKEA、Sunway" autocomplete="off">
-        <p class="hint">日本語名・英語名・地区・特徴から探します（大文字と小文字は区別しません）。</p>
-      </div>
+          <fieldset class="field tags-field">
+            <legend>特徴<small>（複数選ぶと、すべてに当てはまるモール）</small></legend>
+            <div class="tag-list" id="tag-list"></div>
+          </fieldset>
 
-      <fieldset class="field tags-field">
-        <legend>特徴で絞り込む（複数選ぶと、すべてに当てはまるモール）</legend>
-        <div class="tag-list" id="tag-list"></div>
-      </fieldset>
+          <div class="row-actions">
+            <label class="fav-only"><input type="checkbox" id="fav-only"> お気に入りだけ表示</label>
+            <button type="button" class="reset" id="reset">条件をリセット</button>
+          </div>
+        </div>
 
-      <div class="row-actions">
-        <label class="fav-only"><input type="checkbox" id="fav-only"> お気に入りだけ表示</label>
-        <button type="button" class="reset" id="reset">条件をリセット</button>
+        <details class="tilemap" open>
+          <summary>州の地図から探す</summary>
+          <p class="hint">州を押すと、その州のモールに絞り込みます。もう一度押すと解除。位置関係はおおまかなイメージです。</p>
+          <div class="tm-grid" id="tm-grid" role="group" aria-label="州の地図"></div>
+        </details>
       </div>
     </div>
   </section>
@@ -84,23 +105,28 @@
           <button type="button" class="map-close" id="map-close" aria-label="地図を閉じる">閉じる</button>
         </div>
         <div class="map-body" id="map-body">
-          <p class="map-empty">カードの「この画面で地図」を押すと、ここにモールの場所が表示されます。</p>
+          <div class="map-empty">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s-14-12-14-22a14 14 0 0 1 28 0c0 10-14 22-14 22z" fill="#E4572E"/><circle cx="24" cy="22" r="5.5" fill="#FFF5E4"/></svg>
+            <p>カードの「この画面で地図」を押すと、ここにモールの場所が出ます。</p>
+          </div>
         </div>
         <p class="map-foot" id="map-foot" hidden><a id="map-open" href="#" target="_blank" rel="noopener noreferrer">Googleマップで大きく開く<span class="sr">（新しいタブ）</span></a></p>
       </aside>
     </div>
   </section>
-</main>
 
-<footer class="foot">
-  <div class="wrap">
-    <p><strong>最新情報は各モールの公式サイトでご確認ください。</strong></p>
-    <p>営業時間・住所・店舗数などは掲載していません。地図のリンクは、モールの英語名と州名で Google マップを検索します。</p>
-    <p>掲載しているモールの名前は、それぞれの運営会社のものです。このページは各社とは関係がありません。</p>
-    <p>あわせて読む：<a href="../chains.html">チェーン店ガイド</a> ／ <a href="../handbook.html">旅のハンドブック</a> ／ <a href="../flights.html">日本⇔マレーシア直行便一覧</a></p>
-    <p><a href="../index.html">ジャランジャラン・マレーシア トップへ</a></p>
-  </div>
-</footer>
+  <section class="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 id="about-title">このページについて</h2>
+      <ul>
+        <li>営業時間・住所・店舗数は載せていません。最新の情報は各モールの公式サイトでご確認ください。</li>
+        <li>地図は、モールの英語名と州名で Google マップを検索して表示します。</li>
+        <li>モールの名前は、それぞれの運営会社のものです。このページは各社とは関係がありません。</li>
+      </ul>
+      <p class="also">あわせて読む：<a href="../chains.html">チェーン店ガイド</a> ／ <a href="../map.html">イラストマップ（KLの主なモールも）</a> ／ <a href="../handbook.html">旅のハンドブック</a></p>
+    </div>
+  </section>
+</main>
 
 <script src="malls.js"></script>
 <script src="script.js"></script>

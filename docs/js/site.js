@@ -2,11 +2,15 @@
 // 使い方: <body> の直後に <script src="js/site.js" data-page="food"></script>
 //   data-page … いまのページ（PAGES の id）
 //   data-note … フッターに出す、そのページ用の注記（任意）
+//   data-root … サブフォルダのページから使うときの、サイトの一番上への道（例: "../"）
 (function () {
   'use strict';
   var me = document.currentScript;
   var current = (me && me.getAttribute('data-page')) || '';
   var note = (me && me.getAttribute('data-note')) || '';
+  var root = (me && me.getAttribute('data-root')) || '';
+  // サブフォルダのページでは、サイト内のリンクの前に root を付ける
+  function fix(html) { return root ? html.replace(/href="(?![a-z]+:|#|\/)/g, 'href="' + root) : html; }
 
   var I = {
     home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
@@ -57,7 +61,7 @@
     ] }
   ];
   // 料理図鑑とチェーン店は「食べ物」の仲間として扱う
-  var SECTION = { dishes: 'food', chains: 'food', flights: 'handbook' }[current] || current;
+  var SECTION = { dishes: 'food', chains: 'food', malls: 'food', flights: 'handbook' }[current] || current;
   function cur(id) { return id === current || (id === SECTION && id !== 'home') ? ' aria-current="page"' : ''; }
 
   // 上のバー（PCは主なページを並べ、狭い画面は「メニュー」ボタン）
@@ -95,9 +99,9 @@
     '</div></footer>';
 
   // バーは読み込んだ位置（body の先頭）にすぐ出す。ほかはページの最後に足す
-  if (me) me.insertAdjacentHTML('beforebegin', bar);
+  if (me) me.insertAdjacentHTML('beforebegin', fix(bar));
   function finish() {
-    document.body.insertAdjacentHTML('beforeend', foot + tabs + drawer);
+    document.body.insertAdjacentHTML('beforeend', fix(foot + tabs + drawer));
     var dlg = document.getElementById('gx-drawer');
     var opener = null;
     document.addEventListener('click', function (e) {

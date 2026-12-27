@@ -12,7 +12,7 @@ window.MALL_STATES = {
   'Johor':           { ja: 'ジョホール',       group: 'other', color: '#0E7C66' },
   'Penang':          { ja: 'ペナン',           group: 'other', color: '#7A4FB5' },
   'Perak':           { ja: 'ペラ',             group: 'other', color: '#B35C00' },
-  'Kedah':           { ja: 'ケダ',             group: 'other', color: '#4F7A1F' },
+  'Kedah':           { ja: 'クダ',             group: 'other', color: '#4F7A1F' },
   'Melaka':          { ja: 'マラッカ',         group: 'other', color: '#A3324F' },
   'Negeri Sembilan': { ja: 'ヌグリ・スンビラン', group: 'other', color: '#8A6A00' },
   'Pahang':          { ja: 'パハン',           group: 'other', color: '#1C7F8F' },
@@ -49,7 +49,7 @@ window.MALLS = [
   { id: 'kl-bsc', nameJa: 'バンサー・ショッピングセンター', nameEn: 'Bangsar Shopping Centre', state: 'Kuala Lumpur', area: 'バンサー（Bangsar）', description: '住宅街バンサーのモール', tags: [], officialUrl: '', verified: false },
   { id: 'kl-pavilionbj', nameJa: 'パビリオン・ブキッ・ジャリル', nameEn: 'Pavilion Bukit Jalil', state: 'Kuala Lumpur', area: 'ブキッ・ジャリル（Bukit Jalil）', description: 'KL南部ブキッ・ジャリルの大型モール', tags: [], officialUrl: '', verified: false },
   { id: 'kl-publika', nameJa: 'パブリカ', nameEn: 'Publika', state: 'Kuala Lumpur', area: 'ソラリス・ドゥタマス（Solaris Dutamas）', description: 'アートの展示やイベントが多いモール', tags: [], officialUrl: '', verified: false },
-  { id: 'kl-1montkiara', nameJa: 'ワン・モンキアラ', nameEn: '1 Mont Kiara', state: 'Kuala Lumpur', area: 'モンキアラ（Mont Kiara）', description: '外国人が多く住むモンキアラ地区のモール', tags: [], officialUrl: '', verified: false },
+  { id: 'kl-1montkiara', nameJa: 'ワン・モントキアラ', nameEn: '1 Mont Kiara', state: 'Kuala Lumpur', area: 'モントキアラ（Mont Kiara）', description: '外国人が多く住むモントキアラ地区のモール', tags: [], officialUrl: '', verified: false },
   { id: 'kl-paviliondh', nameJa: 'パビリオン・ダマンサラ・ハイツ', nameEn: 'Pavilion Damansara Heights', state: 'Kuala Lumpur', area: 'ダマンサラ・ハイツ（Damansara Heights）', description: 'ダマンサラ・ハイツの比較的新しいモール', tags: [], officialUrl: '', verified: false },
   { id: 'kl-mytown', nameJa: 'マイタウン', nameEn: 'MyTOWN', state: 'Kuala Lumpur', area: 'チェラス（Cheras）', description: 'イケア（IKEA）に隣接するモール', tags: [], officialUrl: '', verified: false },
   { id: 'kl-sunwayvelocity', nameJa: 'サンウェイ・ベロシティ・モール', nameEn: 'Sunway Velocity Mall', state: 'Kuala Lumpur', area: 'チェラス（Cheras）', description: 'チェラス地区の大型モール', tags: [], officialUrl: '', verified: false },
@@ -108,8 +108,8 @@ window.MALLS = [
   { id: 'pr-aeonkinta', nameJa: 'イオン キンタ・シティ', nameEn: 'AEON Kinta City', state: 'Perak', area: 'イポー（Ipoh）', description: 'イポー市内のイオンのモール', tags: [], officialUrl: '', verified: false },
   { id: 'pr-aeonmanjung', nameJa: 'イオン スリ・マンジュン', nameEn: 'AEON Seri Manjung', state: 'Perak', area: 'スリ・マンジュン（Seri Manjung）', description: 'ペラ州西部のイオンのモール', tags: [], officialUrl: '', verified: false },
 
-  // ── ケダ 3 ──
-  { id: 'kd-amancentral', nameJa: 'アマン・セントラル', nameEn: 'Aman Central', state: 'Kedah', area: 'アロースター（Alor Setar）', description: 'ケダ州の州都アロースターのモール', tags: [], officialUrl: '', verified: false },
+  // ── クダ 3 ──
+  { id: 'kd-amancentral', nameJa: 'アマン・セントラル', nameEn: 'Aman Central', state: 'Kedah', area: 'アロースター（Alor Setar）', description: 'クダ州の州都アロースターのモール', tags: [], officialUrl: '', verified: false },
   { id: 'kd-alorsetarmall', nameJa: 'アロースター・モール', nameEn: 'Alor Setar Mall', state: 'Kedah', area: 'アロースター（Alor Setar）', description: '州都アロースターのモール', tags: [], officialUrl: '', verified: false },
   { id: 'kd-langkawifair', nameJa: 'ランカウイ・フェア', nameEn: 'Langkawi Fair', state: 'Kedah', area: 'ランカウイ島 クア（Kuah）', description: '免税の島ランカウイ、クアの町のモール', tags: [], officialUrl: '', verified: false },
 
