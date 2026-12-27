@@ -570,9 +570,9 @@
           '<div class="hint" style="font-size:12px">' + esc(p.name) + ' ・ ID:' + esc(p.uid) + ' ・ ' + fmtDate(p.created) + ' ・ ' + S[p.state] +
           (p.reports ? ' ・ <span class="rep">通報 ' + p.reports + '件</span>' : '') + '</div>' +
           '<div class="body">' + esc(p.body) + '</div><div class="ops">' +
-          (p.state === 0 ? '<button class="btn small" data-a="remove" data-t="' + p.thread_id + '" data-n="' + p.no + '">削除</button>' : '') +
-          (p.state !== 0 || p.reports ? '<button class="btn small" data-a="restore" data-t="' + p.thread_id + '" data-n="' + p.no + '">' + (p.state ? '復元' : '通報を取り消す') + '</button>' : '') +
-          (p.no === 1 ? '<button class="btn small" data-a="' + (p.hidden ? 'show-thread' : 'hide-thread') + '" data-t="' + p.thread_id + '">' + (p.hidden ? 'スレッドを再表示' : 'スレッドごと非表示') + '</button>' : '') +
+          (p.state === 0 ? '<button type="button" class="btn small" data-a="remove" data-t="' + p.thread_id + '" data-n="' + p.no + '">削除</button>' : '') +
+          (p.state !== 0 || p.reports ? '<button type="button" class="btn small" data-a="restore" data-t="' + p.thread_id + '" data-n="' + p.no + '">' + (p.state ? '復元' : '通報を取り消す') + '</button>' : '') +
+          (p.no === 1 ? '<button type="button" class="btn small" data-a="' + (p.hidden ? 'show-thread' : 'hide-thread') + '" data-t="' + p.thread_id + '">' + (p.hidden ? 'スレッドを再表示' : 'スレッドごと非表示') + '</button>' : '') +
           '</div></li>';
       }).join('') || '<li>書き込みはまだありません。</li>';
     }).catch(function (err) {
