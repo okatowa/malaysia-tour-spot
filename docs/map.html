@@ -101,6 +101,19 @@ button { font-family: inherit; }
 .spot[aria-pressed="true"] .card-bg { stroke: var(--sambal-dark); stroke-width: 4; }
 .spot[aria-pressed="true"] .label-bg { fill: var(--sambal-dark); }
 .pin.on { r: 9; }
+.num-pin { cursor: pointer; }
+.num-pin:hover .num-bg, .num-pin[aria-pressed="true"] .num-bg { fill: var(--sambal-dark); r: 13; }
+.num-pin:focus-visible .focus-ring { stroke: var(--lamp); stroke-width: 3; }
+.map-more { padding: 10px 6px 0; color: #E6DCCB; }
+.map-box.kl .map-more { color: var(--ink); }
+.map-more > p { font-size: 13px; font-weight: 700; margin: 0 0 6px; }
+.map-more ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.map-more button { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 700; padding: 5px 12px 5px 5px; border-radius: 999px; border: 1.5px solid #FFF5E4; background: #10292D; color: #fff; cursor: pointer; }
+.map-more button[aria-pressed="true"], .map-more button:hover { background: var(--sambal-dark); }
+.map-more button { text-align: left; }
+@media (max-width: 619px) { .map-more ol { display: grid; } .map-more button { width: 100%; flex-wrap: wrap; row-gap: 0; } .map-more small { flex-basis: 100%; padding-left: 28px; } }
+.map-more .n { flex-shrink: 0; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #E4572E; font-size: 12px; }
+.map-more small { font-weight: 400; opacity: .85; font-size: 12px; }
 
 /* 詳細パネル */
 .detail { background: #fff; border: 2px solid var(--line); border-radius: var(--radius); padding: 20px; position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow: auto; }
@@ -737,8 +750,8 @@ function iconSvg(key, size, x, y, kind) {
   return `<g transform="translate(${x} ${y}) scale(${size / 48})">` + C(24, 24, 23.5, tint) + ICONS[key]() + '</g>';
 }
 
-// 重ならない位置を探して置く
-function place(items, obstacles) {
+// 重ならない位置を探して置く。maxR を渡すと、点からそれ以上離れた所には置かず box を null にする（番号で示す）
+function place(items, obstacles, maxR) {
   const placed = [];
   const hit = (a, b, m) => a.x < b.x + b.w + m && a.x + a.w + m > b.x && a.y < b.y + b.h + m && a.y + a.h + m > b.y;
   const radii = [0, 44, 60, 76, 92, 110, 130, 150, 172, 196, 222, 250, 280, 320, 360];
@@ -746,6 +759,7 @@ function place(items, obstacles) {
   items.forEach((it) => {
     let best = null;
     for (const r of radii) {
+      if (maxR && r > maxR) break;
       for (let k = 0; k < 16; k++) {
         const a = (k / 16) * Math.PI * 2 + (it.pref || 0);
         const cx = it.px + Math.cos(a) * r, cy = it.py + Math.sin(a) * r;
@@ -760,6 +774,7 @@ function place(items, obstacles) {
       }
       if (best) break;
     }
+    if (!best && maxR) { it.box = null; return; }
     if (!best) best = leastOverlap(it, placed);
     it.box = best;
     placed.push(best);
@@ -828,6 +843,35 @@ function leaderSvg(it, color, under) {
   const qx = Math.max(b.x + 8, Math.min(px, b.x + b.w - 8)), qy = Math.max(b.y + 8, Math.min(py, b.y + b.h - 8));
   return `<line x1="${px}" y1="${py}" x2="${qx}" y2="${qy}" stroke="${under}" stroke-width="4.5" stroke-linecap="round"/>` +
     `<line x1="${px}" y1="${py}" x2="${qx}" y2="${qy}" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/>`;
+}
+// 近くに絵を置けなかった場所：番号つきのピン
+const numPinSvg = (it, n) => `<g class="spot num-pin" data-id="${it.id}" role="button" tabindex="0" aria-pressed="${state.selected === it.id}" aria-label="${esc(n + '. ' + describe(it))}">` +
+  `<circle class="focus-ring" cx="${it.px}" cy="${it.py}" r="16" fill="transparent"/>` +
+  `<circle class="num-bg" cx="${it.px}" cy="${it.py}" r="11" fill="#E4572E" stroke="#FFF5E4" stroke-width="2.5"/>` +
+  `<text x="${it.px}" y="${it.py + 4.5}" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">${n}</text></g>`;
+// 番号ピンの一覧（地図の下）
+function moreList(items) {
+  const more = items.filter((it) => !it.box).sort((a, b) => a.num - b.num);
+  if (!more.length) return '';
+  return '<div class="map-more"><p>地図の番号</p><ol>' + more.map((it) =>
+    `<li><button type="button" class="spot" data-id="${it.id}"><span class="n">${it.num}</span>${esc(it.name)}<small>${esc(state.filter === 'food' ? (it.food || []).map((f) => f.name).join('・') : isMall(it) ? 'ショッピングモール' : (it.sight || {}).name || '')}</small></button></li>`).join('') + '</ol></div>';
+}
+// 混み合っている場所から先に置く（近くに置ける場所を優先して確保する）
+function crowdSort(items, R) {
+  const c = (it) => items.filter((o) => o !== it && Math.hypot(o.px - it.px, o.py - it.py) < R).length;
+  items.forEach((it) => { it._c = c(it); });
+  items.sort((a, b) => b._c - a._c);
+}
+// 置いた結果を描く（番号は地図の北から順に）
+function drawPlaced(items, L, lead, under, cardL) {
+  let leaders = '', pins = '', cards = '', nums = '';
+  items.filter((it) => !it.box).sort((a, b) => a.py - b.py || a.px - b.px).forEach((it, i) => { it.num = i + 1; });
+  items.forEach((it) => {
+    if (!it.box) { nums += numPinSvg(it, it.num); return; }
+    leaders += leaderSvg(it, lead, under); pins += pinSvg(it);
+    cards += cardSvg(it, cardL ? cardL(it) : L, false);
+  });
+  return { leaders, pins, cards: cards + nums };
 }
 const pinSvg = (it) => `<circle class="pin${state.selected === it.id ? ' on' : ''}" data-pin="${it.id}" cx="${it.px}" cy="${it.py}" r="6" fill="#E4572E" stroke="#FFF5E4" stroke-width="2.5"/>`;
 
@@ -900,9 +944,10 @@ function renderMY() {
     const r = railLayer(lines, RAIL_MY, (reg) => projections[reg], (s) => { const q = L[s.region].rect; return { x: q[0], y: q[1], w: q[2], h: q[3] }; }, obstacles, L.fs - 1, true, { pen: L.pen.rect, bor: L.bor.rect });
     return svgWrap(W, H, 'マレーシア全体の鉄道の地図', bg + r.bg + fg + r.fg) + railLegend(Object.keys(RAIL_LINES));
   }
-  place(items, obstacles);
-  items.forEach((it) => { leaders += leaderSvg(it, '#FFC94A', '#10292D'); pins += pinSvg(it); cards += cardSvg(it, L, false); });
-  return svgWrap(W, H, 'マレーシア全体のイラストマップ', bg + leaders + pins + fg + cards);
+  crowdSort(items, L.icon * 2.5);
+  place(items, obstacles, Math.round(L.icon * 2.6));
+  const d = drawPlaced(items, L, '#FFC94A', '#10292D');
+  return svgWrap(W, H, 'マレーシア全体のイラストマップ', bg + d.leaders + d.pins + fg + d.cards) + moreList(items);
 }
 
 /* =========================================================
@@ -979,13 +1024,11 @@ function renderKL() {
     items.push({ ...s, px, py, arts, size, w: size.w, h: size.h, bound: { x: r[0], y: r[1], w: r[2], h: r[3] } });
   });
   // スポットを先に、モールはあとから空いた場所へ
+  crowdSort(items, L.icon * 2.5);
   items.sort((a, b) => (isMall(a) ? 1 : 0) - (isMall(b) ? 1 : 0));
-  place(items, obstacles);
-  items.forEach((it) => {
-    leaders += leaderSvg(it, '#10292D', '#FFF8EC'); pins += pinSvg(it);
-    cards += cardSvg(it, isMall(it) ? { icon: Math.round(L.icon * 0.75), fs: L.fs - 1 } : L, false);
-  });
-  return svgWrap(W, H, 'クアラルンプールのイラストマップ', bg + leaders + pins + fg + cards);
+  place(items, obstacles, Math.round(L.icon * 2.6));
+  const d = drawPlaced(items, L, '#10292D', '#FFF8EC', (it) => isMall(it) ? { icon: Math.round(L.icon * 0.75), fs: L.fs - 1 } : L);
+  return svgWrap(W, H, 'クアラルンプールのイラストマップ', bg + d.leaders + d.pins + fg + d.cards) + moreList(items);
 }
 
 function svgWrap(W, H, label, body) {

@@ -56,8 +56,35 @@ MTS.catLabel = function (id) {
   return '<span class="news-cat cat-' + MTS.esc(id) + '">' + MTS.esc(MTS.NEWS_CATS[id] || 'ニュース') + '</span>';
 };
 
+// 機械翻訳でよく崩れる地名・肩書きを表示のときに直す
+MTS.FIX_JA = [
+  [/テレグガヌ|テレンガヌ|トレンガヌー/g, 'トレンガヌ'],
+  [/ケランタン/g, 'クランタン'],
+  [/セランゴル(?!ー)/g, 'セランゴール'],
+  [/スルターン/g, 'スルタン'],
+  [/フル・ドゥン(?!グ)/g, 'フル・ドゥングン'],
+  [/ドゥンゴン/g, 'ドゥングン'],
+  [/マーシン/g, 'メルシン'],
+  [/チェラティング/g, 'チェラティン'],
+  [/コタサス/g, 'コタSAS'],
+  [/ケダー?州/g, 'クダ州'],
+  [/ペルリス/g, 'プルリス'],
+  [/MB(?=[ァ-ヶー・])/g, '州首相'],
+  [/ハジジー?首長/g, 'サバ州首相ハジジ']
+];
+MTS.fixJa = function (ja, en) {
+  var s = String(ja || '');
+  MTS.FIX_JA.forEach(function (r) { s = s.replace(r[0], r[1]); });
+  // 原文が州首相（MB / Menteri Besar / Chief Minister）の話なのに「首相」となっているもの
+  if (/\bMB\b|Menteri Besar|Ketua Menteri|Chief Minister/i.test(en || '') && !/州首相/.test(s)) {
+    s = s.replace(/新しい首相/g, '新しい州首相').replace(/(新)?首相(候補|人事|の任命|を任命)/g, function (m, a, b) { return (a || '') + '州首相' + b; });
+    s = s.replace(/首長/g, '州首相');
+  }
+  return s;
+};
+
 MTS.headlineHtml = function (x) {
-  var ja = x.title_ja || x.title_en;
+  var ja = x.title_ja ? MTS.fixJa(x.title_ja, x.title_en) : x.title_en;
   return '<li class="headline">' +
     '<a href="' + MTS.esc(x.url) + '" target="_blank" rel="noopener">' +
       '<span class="hl-meta">' + MTS.catLabel(x.category) + '<span>' + MTS.esc(x.source) + '</span><span>' + MTS.esc(MTS.timeAgo(x.published)) + '</span></span>' +
