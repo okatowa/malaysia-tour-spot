@@ -125,7 +125,7 @@ section { padding: 56px 0; }
 .notes { margin-top: 28px; font-size: 13px; color: var(--ink-soft); display: grid; gap: 4px; }
 
 .next-grid { display: grid; gap: 16px; }
-@media (min-width: 720px) { .next-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 720px) { .next-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
 .next-card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 18px 20px; transition: transform .15s ease, border-color .15s ease; }
 .next-card:hover { transform: translateY(-2px); border-color: var(--sambal-dark); }
 .next-card .k { font-family: var(--latin); font-weight: 900; font-size: 12px; letter-spacing: .16em; color: var(--sambal-dark); }
@@ -214,6 +214,7 @@ section { padding: 56px 0; }
       <div class="sec-head"><span class="sec-no">03 / NEXT</span><h2 id="next-title">あわせて読む</h2></div>
       <div class="next-grid">
         <a class="next-card" href="dishes.html"><span class="k">ENSIKLOPEDIA</span><b>料理図鑑（料理50品）</b><span>ナシレマからテタリックまで。ラクサ食べ比べなどの特集も。</span></a>
+        <a class="next-card" href="malls/index.html"><span class="k">PUSAT BELI-BELAH</span><b>ショッピングモール100</b><span>チェーン店が集まるモールを、エリアや特徴から探せます。</span></a>
         <a class="next-card" href="map.html"><span class="k">ILLUSTRATED MAP</span><b>食べ歩きイラストマップ</b><span>全国とクアラルンプールの名物とモールを、地図で。</span></a>
       </div>
     </div>
