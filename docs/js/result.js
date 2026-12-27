@@ -122,14 +122,15 @@
   }
 
   function stopHtml(s, i) {
+    var ph = window.MTS_ROUTE ? MTS_ROUTE.photo(s) : '';
     return '<li class="tl-item tl-stay" style="animation-delay:' + (i * 0.1 + 0.05) + 's">' +
       '<div class="stay-mark"><div><span>' + esc(s.nights) + '泊</span></div></div>' +
-      '<div class="stay-card">' +
+      '<div class="stay-card' + (ph ? ' has-photo' : '') + '">' + ph + '<div class="stay-text">' +
       '<p class="meta">' + esc(s.days) + ' ・ <span class="latin">' + esc(s.city_latin) + '</span>' + (s.state ? ' ・ ' + esc(s.state) : '') + '</p>' +
       '<h3>' + esc(s.city) + '</h3>' +
       '<p class="desc">' + esc(s.description) + '</p>' +
       (s.tags && s.tags.length ? '<div class="tags">' + s.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
-      '</div></li>';
+      '</div></div></li>';
   }
 
   function timelineHtml(plan) {
