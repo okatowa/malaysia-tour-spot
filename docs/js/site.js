@@ -11,6 +11,7 @@
   var I = {
     home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
     planner: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/>',
+    flights: '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
     handbook: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a2 2 0 0 0-2 2"/><path d="M14 9h6v9h-6"/>',
     map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
     food: '<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"/>',
@@ -34,6 +35,7 @@
     { ja: '旅を計画する', items: [
       { id: 'planner', href: 'planner.html', ja: 'AIルート提案', sub: '日数と州を選ぶと、周り方を3案', color: '#C8243A' },
       { id: 'handbook', href: 'handbook.html', ja: '旅のハンドブック', sub: '入国・お金・SIM・Grab・交通', color: '#0F3B5C' },
+      { id: 'flights', href: 'flights.html', ja: '直行便一覧', sub: '日本⇔マレーシアの時刻と曜日', color: '#164B73' },
       { id: 'map', href: 'map.html', ja: '食べ歩きイラストマップ', sub: '全国とクアラルンプールの名物', color: '#2E8C8C' }
     ] },
     { ja: '食べる', items: [
@@ -51,7 +53,7 @@
     ] }
   ];
   // 料理図鑑とチェーン店は「食べ物」の仲間として扱う
-  var SECTION = { dishes: 'food', chains: 'food' }[current] || current;
+  var SECTION = { dishes: 'food', chains: 'food', flights: 'handbook' }[current] || current;
   function cur(id) { return id === current || (id === SECTION && id !== 'home') ? ' aria-current="page"' : ''; }
 
   // 上のバー（PCは主なページを並べ、狭い画面は「メニュー」ボタン）

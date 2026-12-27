@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本⇔マレーシア直行便一覧：時刻・曜日・航空会社 | ジャランジャラン・マレーシア</title>
+<meta name="description" content="成田・羽田・関西・福岡・新千歳とクアラルンプールを結ぶ直行便を一覧に。航空会社、便名、出発・到着時刻、運航曜日を確認して、スカイチケットやスカイスキャナーで航空券を探せます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ジャランジャラン・マレーシア">
+<meta property="og:title" content="日本⇔マレーシア直行便一覧">
+<meta property="og:description" content="直行便の時刻と曜日を一覧で。日付を選ぶと、その日に飛ぶ便と航空券の検索リンクが分かります。">
+<meta property="og:url" content="https://okatowa.github.io/malaysia-tour-spot/flights.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="theme-color" content="#0F3B5C">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+:root {
+  --sea: #0F3B5C; --red: #C8243A; --red-dark: #9E1A2D;
+  --paper: #FBF7EF; --paper-2: #F1E9DA; --gold: #F2B33D; --green: #2F7D4F;
+  --ink: #1E1A16; --ink-soft: #4A4239; --line: #E2D5BE;
+  --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", sans-serif;
+  --latin: "Nunito", "Zen Maru Gothic", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: var(--font); font-weight: 500; color: var(--ink); background: var(--paper); line-height: 1.75; font-size: 16px; -webkit-text-size-adjust: 100%; }
+a { color: var(--red-dark); text-underline-offset: 3px; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--red-dark); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { line-height: 1.35; margin: 0; font-weight: 900; }
+p { margin: 0; }
+.wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+.latin { font-family: var(--latin); letter-spacing: .04em; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--gold); color: var(--sea); padding: 10px 16px; border-radius: 10px; font-weight: 700; }
+.skip:focus { top: 12px; }
+
+.hero { color: #fff; padding: 40px 0 40px; background: radial-gradient(ellipse 60% 70% at 95% 0%, rgba(242, 179, 61, .22), transparent 70%), var(--sea); overflow: hidden; position: relative; }
+.crumb { font-size: 13px; color: #CFE0EC; }
+.crumb a { color: var(--gold); }
+.hero h1 { font-size: clamp(30px, 7.5vw, 54px); margin: 12px 0 8px; word-break: keep-all; overflow-wrap: anywhere; }
+.hero h1 .latin { display: block; font-size: .34em; color: var(--gold); letter-spacing: .3em; margin-bottom: 6px; }
+.hero .lead { color: #E3EDF4; max-width: 40em; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding: 0; list-style: none; }
+.facts li { font-size: 13px; background: rgba(255, 255, 255, .12); border-radius: 999px; padding: 3px 12px; }
+.facts b { color: var(--gold); }
+.plane { position: absolute; right: -20px; bottom: -30px; width: 220px; opacity: .12; }
+
+section { padding: 36px 0 52px; }
+.panel { background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row > .lbl { font-size: 13px; font-weight: 900; color: var(--ink-soft); min-width: 5.5em; }
+.seg { display: inline-flex; border: 2px solid var(--sea); border-radius: 999px; overflow: hidden; }
+.seg button { font: inherit; font-weight: 700; font-size: 14px; border: 0; background: #fff; color: var(--sea); padding: 6px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--sea); color: #fff; }
+.chip { font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; padding: 4px 12px; border-radius: 999px; border: 2px solid var(--line); background: #fff; color: var(--ink); }
+.chip[aria-pressed="true"] { border-color: var(--sea); background: var(--sea); color: #fff; }
+.chip .n { font-family: var(--latin); font-size: 11px; opacity: .75; margin-left: 3px; }
+.date input { font: inherit; font-size: 16px; padding: 5px 10px; border: 2px solid var(--sea); border-radius: 10px; color: var(--ink); background: #fff; }
+.toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.toggle input { width: 20px; height: 20px; accent-color: var(--sea); }
+.note { font-size: 13px; color: var(--ink-soft); }
+.result { margin: 18px 0 10px; font-weight: 700; }
+
+.list { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+@media (min-width: 860px) { .list { grid-template-columns: 1fr 1fr; } }
+.fl { background: #fff; border: 2px solid var(--line); border-left: 8px solid var(--c, var(--sea)); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.fl-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.fl-top .al { font-weight: 900; font-size: 15px; }
+.fl-top .no { font-family: var(--latin); font-weight: 900; font-size: 14px; color: var(--c, var(--sea)); }
+.tag { font-size: 11px; font-weight: 900; border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+.tag.lcc { background: #FFF1C9; color: #6B4A00; border: 1px solid #E8C35A; }
+.tag.chk { background: #FFE3E6; color: var(--red-dark); border: 1px solid #F0A8B1; }
+.times { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.pt b { display: block; font-family: var(--latin); font-size: 28px; font-weight: 900; line-height: 1.1; }
+.pt b.txt { font-family: var(--font); font-size: 20px; }
+.pt b sup { font-size: 12px; color: var(--red-dark); margin-left: 2px; }
+.pt span { font-size: 12.5px; color: var(--ink-soft); white-space: nowrap; }
+.pt.r { text-align: right; }
+.mid { text-align: center; font-size: 12px; color: var(--ink-soft); min-width: 84px; }
+.mid i { display: block; height: 2px; background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 10px); margin: 11px 0 9px; position: relative; }
+.mid i::after { content: "✈"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -55%); font-style: normal; font-size: 14px; color: var(--c, var(--sea)); background: #fff; padding: 0 3px; }
+.days { display: flex; gap: 3px; flex-wrap: wrap; align-items: center; }
+.days span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--paper-2); color: #A89A86; }
+.days span.on { background: var(--sea); color: #fff; }
+.days small { font-size: 12px; color: var(--ink-soft); margin-left: 6px; }
+.daytxt { font-size: 13px; font-weight: 700; }
+.meta { font-size: 12.5px; color: var(--ink-soft); display: grid; gap: 2px; }
+.meta .warn { color: var(--red-dark); }
+.links { display: flex; flex-wrap: wrap; gap: 6px; }
+.links a { font-size: 13px; font-weight: 700; text-decoration: none; border-radius: 999px; padding: 4px 12px; border: 2px solid var(--sea); color: var(--sea); }
+.links a.main { background: var(--sea); color: #fff; }
+.links a:hover { background: var(--paper-2); color: var(--sea); }
+.links a.main:hover { background: #164B73; color: #fff; }
+.empty { padding: 28px; text-align: center; background: #fff; border: 2px dashed var(--line); border-radius: 16px; color: var(--ink-soft); }
+
+.box { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px; margin-top: 18px; }
+.box h2 { font-size: 18px; margin-bottom: 8px; }
+.box ul { margin: 0; padding-left: 1.2em; font-size: 14px; }
+.box li + li { margin-top: 4px; }
+.src { font-size: 13px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<script src="js/site.js" data-page="flights" data-note="時刻・運航日は変わることがあります。予約の前に航空会社の公式サイトでご確認ください。"></script>
+
+<main id="main">
+  <div class="hero">
+    <svg class="plane" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">ホーム</a> ／ <a href="handbook.html">旅のハンドブック</a> ／ 直行便一覧</p>
+      <h1><span class="latin">PENERBANGAN TERUS</span>日本⇔マレーシア<wbr> 直行便一覧</h1>
+      <p class="lead">日本の空港とクアラルンプールを乗り継ぎなしで結ぶ便を、時刻と曜日で一覧にしました。日付を選ぶと、その日に飛ぶ便と航空券の検索リンクが分かります。</p>
+      <ul class="facts">
+        <li>所要時間 <b>約6.5〜8時間</b></li>
+        <li>時差 <b>マレーシアは日本の1時間遅れ</b></li>
+        <li id="upd">情報の確認日 —</li>
+      </ul>
+    </div>
+  </div>
+
+  <section aria-label="直行便の一覧">
+    <div class="wrap">
+      <div class="panel" role="group" aria-label="便の絞り込み">
+        <div class="row"><span class="lbl">方向</span>
+          <div class="seg" id="dir"><button type="button" data-v="out" aria-pressed="true">日本 → マレーシア</button><button type="button" data-v="in" aria-pressed="false">マレーシア → 日本</button></div>
+        </div>
+        <div class="row"><span class="lbl">日本の空港</span><div class="row" id="apt"></div></div>
+        <div class="row"><span class="lbl">航空会社</span><div class="row" id="air"></div></div>
+        <div class="row date"><label class="lbl" for="date">出発日</label><input type="date" id="date">
+          <label class="toggle"><input type="checkbox" id="only-day" checked> この日に飛ぶ便だけ</label>
+          <label class="toggle"><input type="checkbox" id="only-lcc"> LCCだけ</label>
+        </div>
+        <p class="note">時刻はすべて<b>現地時刻</b>です。<sup style="color:var(--red-dark)">+1</sup> は翌日着。日付は検索リンク（スカイスキャナー・Google フライト）にも入ります。</p>
+      </div>
+
+      <p class="result" id="result" aria-live="polite"></p>
+      <ul class="list" id="list"></ul>
+
+      <div class="box">
+        <h2>航空券の探し方</h2>
+        <ul>
+          <li><b>スカイチケット</b>：空港の組み合わせごとのページを開きます。日付と人数はリンク先で選んでください。</li>
+          <li><b>スカイスキャナー</b>・<b>Google フライト</b>：上で選んだ出発日を入れて検索します。複数の予約サイトの料金をくらべられます。</li>
+          <li><b>公式サイト</b>：航空会社から直接買うと、変更や欠航のときの手続きが分かりやすくなります。</li>
+          <li>「要確認」の付いた便は、情報源によって時刻や曜日が食い違っていたものです。予約の前に、必ず航空会社の公式サイトで確かめてください。</li>
+          <li>このページのリンクは広告ではありません。料金はリンク先のサイトで確認してください。</li>
+        </ul>
+      </div>
+
+      <div class="box src">
+        <h2>出典</h2>
+        <p>このページの時刻・曜日は、下の情報をもとにサイト運営者がまとめたものです。航空会社の都合で変わることがあります。</p>
+        <ul id="sources"></ul>
+        <p style="margin-top:8px">乗り継ぎ便（経由便）は、このページには載せていません。マレーシアに着いてからのことは<a href="handbook.html">旅のハンドブック</a>へ。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/flights-data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.FLIGHTS;
+  var AP = D.AIRPORTS, AL = D.AIRLINES;
+  var WD = ['日', '月', '火', '水', '木', '金', '土'];
+  var st = { dir: 'out', apt: 'all', air: 'all' };
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  $('upd').innerHTML = '情報の確認日 <b>' + D.UPDATED.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1年$2月$3日') + '</b>';
+  $('sources').innerHTML = D.SOURCES.map(function (s, i) {
+    return '<li>[' + (i + 1) + '] <a href="' + esc(s.u) + '" target="_blank" rel="noopener">' + esc(s.t) + '</a></li>';
+  }).join('');
+
+  // 日付（初期値は今日から2週間後）
+  var d0 = new Date(); d0.setDate(d0.getDate() + 14);
+  function ymd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  $('date').value = ymd(d0);
+  function selDate() { var v = $('date').value; if (!v) return null; var p = v.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
+
+  function mins(t) { var m = /^(\d{1,2}):(\d{2})$/.exec(t || ''); return m ? (+m[1]) * 60 + (+m[2]) : null; }
+  function sortKey(f) { var m = mins(f.dep); if (m != null) return m; var h = /^(\d{1,2})時台/.exec(f.dep || ''); return h ? (+h[1]) * 60 + 30 : 9999; }
+  function dur(f) {
+    var a = mins(f.dep), b = mins(f.arr);
+    if (a == null || b == null) return '';
+    var m = (b + (f.plus ? 1440 : 0) - AP[f.to].tz * 60) - (a - AP[f.from].tz * 60);
+    if (m <= 0) m += 1440;
+    return Math.floor(m / 60) + '時間' + (m % 60 ? (m % 60) + '分' : '');
+  }
+  function jpApt(f) { return f.dir === 'out' ? f.from : f.to; }
+  function flies(f, d) {
+    if (!d) return true;
+    if (f.days === 'daily') return true;
+    if (Array.isArray(f.days)) {
+      if (f.days.indexOf(d.getDay()) >= 0) return true;
+      // 期間限定で火曜を追加（12/15〜1/26）
+      if (f.extra && d.getDay() === 2) { var m = d.getMonth() + 1, day = d.getDate(); return (m === 12 && day >= 15) || (m === 1 && day <= 26); }
+      return false;
+    }
+    return true; // 曜日不明の便は表示しておく
+  }
+
+  function links(f, d) {
+    var a = f.from.toLowerCase(), b = f.to.toLowerCase();
+    var yy = d ? String(d.getFullYear()).slice(2) + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) : '';
+    var jp = AP[jpApt(f)];
+    var sky = 'https://skyticket.jp/';
+    if (f.dir === 'out' && jp.sky) sky += jp.sky + '-kuala_lumpur_intl_sepang/';
+    else if (f.dir === 'in' && jp.skyIn) sky += jp.skyIn + '/';
+    var q = 'Flights from ' + f.from + ' to ' + f.to + (d ? ' on ' + ymd(d) : '');
+    return '<div class="links">' +
+      '<a class="main" href="' + sky + '" target="_blank" rel="noopener">スカイチケットで探す</a>' +
+      '<a href="https://www.skyscanner.jp/transport/flights/' + a + '/' + b + '/' + yy + (yy ? '/' : '') + '" target="_blank" rel="noopener">スカイスキャナー</a>' +
+      '<a href="https://www.google.com/travel/flights?hl=ja&q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">Google フライト</a>' +
+      '<a href="' + esc(AL[f.al].url) + '" target="_blank" rel="noopener">公式サイト</a></div>';
+  }
+
+  function card(f, d) {
+    var al = AL[f.al], A = AP[f.from], B = AP[f.to];
+    var depOk = mins(f.dep) != null, arrOk = mins(f.arr) != null;
+    var days;
+    if (f.days === 'daily') days = '<div class="days">' + WD.map(function (w) { return '<span class="on">' + w + '</span>'; }).join('') + '<small>毎日</small></div>';
+    else if (Array.isArray(f.days)) days = '<div class="days">' + WD.map(function (w, i) { return '<span' + (f.days.indexOf(i) >= 0 ? ' class="on"' : '') + '>' + w + '</span>'; }).join('') + '<small>週' + f.days.length + '便</small></div>';
+    else days = '<p class="daytxt">運航日：' + esc(f.days) + '</p>';
+    var meta = [];
+    if (f.extra) meta.push('＋ ' + esc(f.extra));
+    if (f.period) meta.push('運航期間：' + esc(f.period));
+    if (f.check) meta.push('<span class="warn">要確認：' + esc(f.check) + '</span>');
+    meta.push('出典 ' + f.src.map(function (i) { return '[' + (i + 1) + ']'; }).join(''));
+    return '<li class="fl" style="--c:' + al.color + '">' +
+      '<div class="fl-top"><span class="al">' + esc(al.ja) + '</span><span class="no">' + esc(f.no) + '</span>' +
+      (al.lcc ? '<span class="tag lcc">LCC</span>' : '') + (f.check ? '<span class="tag chk">要確認</span>' : '') + '</div>' +
+      '<div class="times">' +
+        '<div class="pt"><b' + (depOk ? '' : ' class="txt"') + '>' + esc(f.dep || '—') + '</b><span>' + esc(A.ja) + (f.from !== 'KUL' ? '（' + f.from + '）' : '') + '</span></div>' +
+        '<div class="mid">' + (dur(f) || '所要時間 —') + '<i></i>直行便</div>' +
+        '<div class="pt r"><b' + (arrOk ? '' : ' class="txt"') + '>' + esc(f.arr || '—') + (f.plus ? '<sup>+1</sup>' : '') + '</b><span>' + esc(B.ja) + (f.to !== 'KUL' ? '（' + f.to + '）' : '') + '</span></div>' +
+      '</div>' + days +
+      '<div class="meta">' + meta.map(function (m) { return '<span>' + m + '</span>'; }).join('') + '</div>' +
+      links(f, d) + '</li>';
+  }
+
+  function chips(box, key, items) {
+    box.innerHTML = items.map(function (it) {
+      return '<button type="button" class="chip" data-v="' + it[0] + '" aria-pressed="' + (st[key] === it[0]) + '">' + esc(it[1]) + '<span class="n">' + it[2] + '</span></button>';
+    }).join('');
+  }
+
+  function render() {
+    var d = $('only-day').checked ? selDate() : null;
+    var dLink = selDate();
+    var lcc = $('only-lcc').checked;
+    var base = D.LIST.filter(function (f) { return f.dir === st.dir; });
+    // 絞り込みボタン（件数つき）
+    var apts = ['NRT', 'HND', 'KIX', 'FUK', 'CTS'].filter(function (k) { return base.some(function (f) { return jpApt(f) === k; }); });
+    chips($('apt'), 'apt', [['all', 'すべて', base.length]].concat(apts.map(function (k) {
+      return [k, AP[k].ja, base.filter(function (f) { return jpApt(f) === k; }).length];
+    })));
+    var als = Object.keys(AL).filter(function (k) { return base.some(function (f) { return f.al === k; }); });
+    chips($('air'), 'air', [['all', 'すべて', base.length]].concat(als.map(function (k) {
+      return [k, AL[k].ja, base.filter(function (f) { return f.al === k; }).length];
+    })));
+
+    var list = base.filter(function (f) {
+      return (st.apt === 'all' || jpApt(f) === st.apt) && (st.air === 'all' || f.al === st.air) &&
+        (!lcc || AL[f.al].lcc) && flies(f, d);
+    }).sort(function (a, b) { return sortKey(a) - sortKey(b); });
+
+    var head = st.dir === 'out' ? '日本 → マレーシア' : 'マレーシア → 日本';
+    $('result').textContent = head + '：' + list.length + '便' + (d ? '（' + (d.getMonth() + 1) + '月' + d.getDate() + '日・' + WD[d.getDay()] + '曜日に出発）' : '');
+    $('list').innerHTML = list.length ? list.map(function (f) { return card(f, dLink); }).join('') :
+      '<li class="empty">条件に合う直行便がありません。日付や空港を変えてみてください。</li>';
+  }
+
+  $('dir').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    st.dir = b.getAttribute('data-v'); st.apt = 'all'; st.air = 'all';
+    [].forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', x === b); });
+    render();
+  });
+  $('apt').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { st.apt = b.getAttribute('data-v'); render(); } });
+  $('air').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { st.air = b.getAttribute('data-v'); render(); } });
+  ['date', 'only-day', 'only-lcc'].forEach(function (id) { $(id).addEventListener('change', render); });
+  render();
+})();
+</script>
+</body>
+</html>
