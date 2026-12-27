@@ -155,7 +155,7 @@
     <div class="home-news">
       <div id="home-articles" style="display:flex;flex-direction:column;gap:16px"></div>
       <div>
-        <h3 style="margin:0 0 4px;font-size:15px;color:var(--muted)">現地メディアの見出し（日本語訳）</h3>
+        <h3 style="margin:0 0 4px;font-size:15px;color:var(--muted)">旅行・グルメ・天気や洪水の見出し（現地メディア・日本語訳）</h3>
         <ul class="headlines compact" id="home-headlines"><li class="empty-note">読み込み中…</li></ul>
       </div>
     </div>
@@ -171,7 +171,7 @@
   (function () {
 
     // 目的ごとのカード
-    var list = MTS.SECTIONS.filter(function (s) { return !s.hidden; });
+    var list = MTS.SECTIONS.filter(function (s) { return !s.hidden && s.ready; }); // 準備中のページはまだ出さない
     document.getElementById('home-groups').innerHTML = MTS.GROUPS.map(function (g) {
       var items = list.filter(function (s) { return s.group === g.id; });
       return '<div class="group"><h3 class="group-title">' + g.title + '<span class="latin">' + g.ml + '</span></h3><ul class="cards">' +
@@ -187,13 +187,19 @@
     MTS.loadArticles().then(function (list) {
       document.getElementById('home-articles').innerHTML = list.length
         ? list.slice(0, 2).map(function (a, i) { return MTS.articleCardHtml(a, i === 0); }).join('')
-        : '<p class="empty-note">編集部の記事はまだありません。</p>';
+        : '';
+      if (!list.length) document.getElementById('home-articles').hidden = true;
     });
     MTS.loadHeadlines().then(function (d) {
-      var items = (d.items || []).slice(0, 8);
+      // トップは旅行・交通、グルメ・イベント、洪水・天気などの安全情報を優先し、事件や政治は「ニュース」ページで
+      var all = d.items || [];
+      var SAFETY = /flood|banjir|storm|ribut|landslide|tanah runtuh|haze|jerebu|weather|cuaca|evacuat|pemindahan|road clos|jalan ditutup|disrupt|gangguan|delay|tsunami|earthquake|gempa|heatwave|MetMalaysia|warning|amaran/i;
+      var GRIM = /body|bodies|dead|death|killed|die[sd]?\b|mayat|maut|meninggal|drown|lemas/i;
+      var pick = all.filter(function (x) { return (x.category === 'travel' || x.category === 'food' || SAFETY.test(x.title_en || '')) && !GRIM.test(x.title_en || ''); });
+      var items = pick.slice(0, 8);
       document.getElementById('home-headlines').innerHTML = items.length
         ? items.map(MTS.headlineHtml).join('')
-        : '<li class="empty-note">ニュースを読み込めませんでした。</li>';
+        : '<li class="empty-note">' + (all.length ? 'いま旅行に関わる見出しはありません。<a href="news.html">ほかのニュースを見る →</a>' : 'ニュースを読み込めませんでした。') + '</li>';
     });
   })();
 </script>

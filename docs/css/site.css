@@ -96,3 +96,12 @@
 
 @media (prefers-reduced-motion: reduce) { .gx-drawer[open] { animation: none; } }
 @media print { .gx-bar, .gx-tabs, .gx-drawer, .gx-foot { display: none !important; } }
+
+/* 各ページの「このページについて」（共通フッターの上に置く、明るい色の注記欄） */
+.page-notes { padding: 28px 0 36px; font-family: var(--gx-font); font-size: 13.5px; line-height: 1.75; color: var(--gx-muted); background: transparent; border-top: 2px dashed var(--gx-line); }
+.page-notes .wrap { display: grid; gap: 8px; }
+.page-notes p { margin: 0; }
+.page-notes .copy { font-size: 12px; }
+.page-notes .foot-nav { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.page-notes .foot-nav a { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; border: 1.5px solid var(--gx-line); color: var(--gx-ink); text-decoration: none; font-weight: 700; font-size: 13px; }
+.page-notes .foot-nav a:hover { border-color: var(--gx-green); }

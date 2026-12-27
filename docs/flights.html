@@ -125,7 +125,7 @@ section { padding: 36px 0 52px; }
       <h1><span class="latin">PENERBANGAN TERUS</span>日本⇔マレーシア<wbr> 直行便一覧</h1>
       <p class="lead">日本の空港とクアラルンプールを乗り継ぎなしで結ぶ便を、時刻と曜日で一覧にしました。日付を選ぶと、その日に飛ぶ便と航空券の検索リンクが分かります。</p>
       <ul class="facts">
-        <li>所要時間 <b>約6.5〜8時間</b></li>
+        <li>所要時間 <b id="dur-range">約6〜9時間</b></li>
         <li>時差 <b>マレーシアは日本の1時間遅れ</b></li>
         <li id="upd">情報の確認日 —</li>
       </ul>
@@ -219,7 +219,7 @@ section { padding: 36px 0 52px; }
       if (f.extra && d.getDay() === 2) { var m = d.getMonth() + 1, day = d.getDate(); return (m === 12 && day >= 15) || (m === 1 && day <= 26); }
       return false;
     }
-    return true; // 曜日不明の便は表示しておく
+    return false; // 運航する曜日が分からない便は、日付で絞るときは出さない（下に件数を案内）
   }
 
   function links(f, d) {
@@ -292,7 +292,12 @@ section { padding: 36px 0 52px; }
     if (st.conf !== 'all') list = list.filter(function (f) { return st.conf === 'ok' ? !f.check : !!f.check; });
 
     var head = st.dir === 'out' ? '日本 → マレーシア' : 'マレーシア → 日本';
-    $('result').textContent = head + '：' + list.length + '便' + (d ? '（' + (d.getMonth() + 1) + '月' + d.getDate() + '日・' + WD[d.getDay()] + '曜日に出発）' : '');
+    // 曜日が分からず外した便の数
+    var nUnknown = d ? base.filter(function (f) {
+      return (st.apt === 'all' || jpApt(f) === st.apt) && (st.air === 'all' || f.al === st.air) && (!lcc || AL[f.al].lcc) && f.days !== 'daily' && !Array.isArray(f.days);
+    }).length : 0;
+    $('result').textContent = head + '：' + list.length + '便' + (d ? '（' + (d.getMonth() + 1) + '月' + d.getDate() + '日・' + WD[d.getDay()] + '曜日に出発）' : '') +
+      (nUnknown ? '。運航する曜日が分からない' + nUnknown + '便は除いています（「この日に飛ぶ便だけ」を外すと表示）' : '');
     $('list').innerHTML = list.length ? list.map(function (f) { return card(f, dLink); }).join('') :
       '<li class="empty">条件に合う直行便がありません。日付や空港を変えてみてください。</li>';
   }
@@ -311,6 +316,13 @@ section { padding: 36px 0 52px; }
   });
   $('apt').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { st.apt = b.getAttribute('data-v'); render(); } });
   $('air').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { st.air = b.getAttribute('data-v'); render(); } });
+  // 見出しの所要時間は、時刻の分かる便から計算する
+  (function () {
+    var ms = D.LIST.map(function (f) { var a = mins(f.dep), b = mins(f.arr); if (a == null || b == null) return null; var m = (b + (f.plus ? 1440 : 0) - AP[f.to].tz * 60) - (a - AP[f.from].tz * 60); return m <= 0 ? m + 1440 : m; }).filter(function (m) { return m; });
+    if (!ms.length) return;
+    var h = function (m) { return Math.floor(m / 60) + '時間' + (m % 60 ? (m % 60) + '分' : ''); };
+    $('dur-range').textContent = h(Math.min.apply(null, ms)) + '〜' + h(Math.max.apply(null, ms));
+  })();
   ['date', 'only-day', 'only-lcc'].forEach(function (id) { $(id).addEventListener('change', render); });
   render();
 })();

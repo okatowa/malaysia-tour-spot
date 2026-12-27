@@ -3,8 +3,8 @@ window.MTS = window.MTS || {};
 
 MTS.REGIONS = [
   { id: 'north', name: '半島北部', ml: 'Utara', note: '', states: [
-    { id: 'perlis', name: 'ペルリス', ml: 'Perlis', hl: '田園風景と洞窟、タイ国境の町' },
-    { id: 'kedah', name: 'ケダ', ml: 'Kedah', hl: 'ランカウイ島、一面の水田' },
+    { id: 'perlis', name: 'プルリス', ml: 'Perlis', hl: '田園風景と洞窟、タイ国境の町' },
+    { id: 'kedah', name: 'クダ', ml: 'Kedah', hl: 'ランカウイ島、一面の水田' },
     { id: 'penang', name: 'ペナン', ml: 'Pulau Pinang', hl: 'ジョージタウン、屋台グルメ' },
     { id: 'perak', name: 'ペラ', ml: 'Perak', hl: 'イポー旧市街、パンコール島' }
   ]},

@@ -221,18 +221,17 @@ section { padding: 56px 0; }
   </section>
 </main>
 
-<footer class="site-footer">
+<aside class="page-notes" aria-label="このページについて">
   <div class="wrap">
     <ul class="foot-nav">
       <li><a href="food.html">マカン・マカン（食べ物トップ）</a></li>
       <li><a href="dishes.html">料理図鑑</a></li>
-      <li><a href="chains.html">チェーン店ガイド</a></li>
+      <li><a href="malls/index.html">ショッピングモール100</a></li>
       <li><a href="map.html?layer=food">イラストマップ（グルメ）</a></li>
-      <li><a href="index.html">ホーム</a></li>
     </ul>
-    <p class="copy">イラストはイメージで、各社のロゴではありません。</p>
+    <p class="copy">ロゴと写真の出典は各カードに記載しています。ロゴのないお店のイラストはイメージで、各社のロゴではありません。</p>
   </div>
-</footer>
+</aside>
 
 <script>
 (function () {
@@ -287,7 +286,7 @@ section { padding: 56px 0; }
     { g: 'sweet', ja: 'ロティボーイ', en: 'Rotiboy', o: MY, d: 'パン' },
     { g: 'sweet', ja: 'ラオラオ', en: 'llaollao', o: 'スペイン', d: 'フローズンヨーグルト' },
 
-    { g: 'drink', ja: 'ティーライブ', en: 'Tealive', o: MY, d: 'タピオカミルクティー', stat: ['約830店の最大級チェーン', 'LinkedIn'] },
+    { g: 'drink', ja: 'ティーライブ', en: 'Tealive', o: MY, d: 'タピオカミルクティー' },
     { g: 'drink', ja: 'ブーストジュース', en: 'Boost Juice', o: 'オーストラリア', d: 'スムージー' },
     { g: 'drink', ja: 'コーヒービーン', en: 'The Coffee Bean & Tea Leaf', o: '米国', d: '米国発祥のコーヒーと紅茶のカフェ', stat: ['2026年12月19日に国内250店へ', 'insiderph'] },
     { g: 'drink', ja: 'ミーシュー（蜜雪冰城）', en: 'Mixue', o: '中国', d: 'ソフトクリームとティードリンクを手頃な価格で' },
@@ -298,7 +297,7 @@ section { padding: 56px 0; }
 
     { g: 'conv', ja: '99スピードマート', en: '99 Speedmart', o: MY, d: '安さが売りの住宅街型ミニマート', stat: ['2026年6月末で3,151店', 'The Star'] },
     { g: 'conv', ja: 'セブンイレブン', en: '7-Eleven', d: '軽食に力を入れたカフェ型店舗も展開', stat: ['2026年9月末で2,799店', 'Business Today'] },
-    { g: 'conv', ja: 'KKスーパーマート', en: 'KK Super Mart', o: MY, d: '「KK Mart」とも。大半が24時間営業', stat: ['約1,000店', 'LinkedIn'] },
+    { g: 'conv', ja: 'KKスーパーマート', en: 'KK Super Mart', o: MY, d: '「KK Mart」とも。大半が24時間営業' },
     { g: 'conv', ja: 'マイニュース', en: 'myNEWS', o: MY, d: '駅や都市部に多い' },
     { g: 'conv', ja: 'ファミリーマート', en: 'FamilyMart', o: '日本', d: 'おでんやソフトクリームが人気' },
     { g: 'conv', ja: 'CU', en: 'CU', o: '韓国', d: 'トッポッキなどの韓国軽食', stat: ['現地の運営はマイニュースの会社', 'アジア経済（asiae）'] },
@@ -389,7 +388,7 @@ section { padding: 56px 0; }
       '<div><h4>' + esc(s.ja) + '<span class="en" lang="en">' + esc(s.en) + '</span></h4></div></div>' +
       '<div class="badges">' + (s.o === MY ? '<span class="badge my">★ マレーシア発</span>' : s.o ? '<span class="badge">' + esc(s.o) + '発</span>' : '') + '</div>' +
       '<p class="desc">' + esc(s.d) + '</p>' +
-      (s.stat ? '<p class="stat"><b>数字で見る</b>　' + esc(s.stat[0]) + '<small>出典：' + esc(s.stat[1]) + '</small></p>' : '') +
+      (s.stat ? '<p class="stat"><b>' + (/\d/.test(s.stat[0]) ? '数字で見る' : 'ひとこと') + '</b>　' + esc(s.stat[0]) + '<small>出典：' + esc(s.stat[1]) + '</small></p>' : '') +
       logoSrc(s) +
       '<a class="map" href="' + map + '" target="_blank" rel="noopener noreferrer">Googleマップで店舗を探す<span class="sr-only">（新しいタブで開きます）</span>' +
       '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z" fill="currentColor"/></svg></a></li>';

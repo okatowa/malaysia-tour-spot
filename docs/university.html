@@ -378,18 +378,16 @@ dialog.detail::backdrop { background: rgba(24, 32, 43, .55); }
   </section>
 </main>
 
-<footer class="site-footer">
+<aside class="page-notes" aria-label="このページについて">
   <div class="wrap">
-    <p style="font-weight:900;color:#fff;font-size:17px">キャンパス・マレーシア</p>
     <ul class="foot-nav">
       <li><a href="#basics">基礎知識</a></li><li><a href="#list">大学一覧</a></li><li><a href="#compare">比較表</a></li>
       <li><a href="#areas">エリア別</a></li><li><a href="#checklist">チェックリスト</a></li><li><a href="#faq">よくある質問</a></li>
-      <li><a href="index.html">Malaysia Tour Spot ホーム</a></li>
     </ul>
-    <p class="disclaimer">このサイトは、各大学とは関係のない紹介サイトです。大学のロゴや校章は使用していません。</p>
-    <p style="margin-top:10px;font-size:12px">イラストはすべてオリジナルのイメージで、実際の校舎とは異なります。</p>
+    <p>このサイトは、各大学とは関係のない紹介サイトです。学費・入学条件などは、必ず各大学の公式サイトで確認してください。</p>
+    <p class="copy">大学のロゴとキャンパスの写真は、出典（撮影者・ライセンス）を各写真に記載しています。ロゴは各大学のものです。写真のない大学のイラストはイメージで、実際の校舎とは異なります。</p>
   </div>
-</footer>
+</aside>
 
 <!-- 比較トレイ -->
 <div class="cmp-tray" id="cmp-tray" aria-live="polite">
@@ -425,7 +423,7 @@ const TYPES = [
 const AREAS = [
   { id: 'kl', label: 'クアラルンプール', text: '首都の都市部。交通の便がよく、生活に必要なものがそろいます。' },
   { id: 'selangor', label: 'セランゴール州', text: 'KLを囲む州。郊外の大学町や、商業施設の多い街があります。' },
-  { id: 'north', label: '北部（ペナン・ケダ・ペラ）', text: '島の街や、自然の多い地域。落ち着いた環境で学べます。' },
+  { id: 'north', label: '北部（ペナン・クダ・ペラ）', text: '島の街や、自然の多い地域。落ち着いた環境で学べます。' },
   { id: 'south', label: '南部（ジョホール・マラッカ）', text: 'シンガポールに近いジョホールや、歴史ある街マラッカ。' },
   { id: 'borneo', label: 'ボルネオ（サバ・サラワク）', text: '海や熱帯の森が近く、自然を生かした学びがあります。' },
 ];
@@ -466,10 +464,10 @@ const UNIVERSITIES = [
     qsText: '158位', qs: 158, url: 'utm.my', tags: ['工学', '建築', 'コンピューター'],
     feature: '技術者の育成に強い工科系の大学です。ジョホールバルにあり、工学や建築、コンピューターなど、ものづくりと技術の分野を幅広く学べます。',
     fit: 'エンジニアや建築家としての道を考えている人', place: 'ジョホールバル近郊の広いキャンパスで、シンガポールにも近い地域です。' },
-  { id: 'uum', type: 'public', name: 'マレーシア北部大学', kana: 'まれーしあほくぶ', en: 'Universiti Utara Malaysia', abbr: 'UUM', city: 'ケダ州シントク', areas: ['north'],
+  { id: 'uum', type: 'public', name: 'マレーシア北部大学', kana: 'まれーしあほくぶ', en: 'Universiti Utara Malaysia', abbr: 'UUM', city: 'クダ州シントク', areas: ['north'],
     qsText: '540位', qs: 540, url: 'uum.edu.my', tags: ['経営', '会計', '公共政策'],
-    feature: '経営分野に特化して発展してきた大学です。ケダ州の自然に囲まれた落ち着いた環境で、経営や会計、公共政策を集中して学べます。',
-    fit: '経営や行政を、静かな環境で集中して学びたい人', place: 'ケダ州の自然に囲まれた立地で、学びに集中しやすい環境です。' },
+    feature: '経営分野に特化して発展してきた大学です。クダ州の自然に囲まれた落ち着いた環境で、経営や会計、公共政策を集中して学べます。',
+    fit: '経営や行政を、静かな環境で集中して学びたい人', place: 'クダ州の自然に囲まれた立地で、学びに集中しやすい環境です。' },
   { id: 'uitm', type: 'public', name: 'マラ工科大学', kana: 'まらこうか', en: 'Universiti Teknologi MARA', abbr: 'UiTM', city: 'セランゴール州シャーアラム', areas: ['selangor'],
     qsText: '549位', qs: 549, url: 'uitm.edu.my', tags: ['会計', 'デザイン', '応用科学'],
     feature: '全国に拠点を持つ大規模な大学です。会計やデザイン、応用科学など幅広い分野があります。留学生の入学条件は公式サイトで確認が必要です。',
