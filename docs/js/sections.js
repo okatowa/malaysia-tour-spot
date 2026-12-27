@@ -20,8 +20,8 @@ MTS.SECTIONS = [
   { id: 'flights', group: 'prep', ready: true, href: 'flights.html', title: '直行便一覧', ml: 'Penerbangan', color: '#164B73',
     desc: '成田・羽田・関西・福岡・新千歳とクアラルンプールを結ぶ直行便。時刻と曜日、航空券の検索リンク。',
     icon: '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"></path>' },
-  { id: 'map', group: 'plan', ready: true, href: 'map.html', title: '食べ歩きイラストマップ', ml: 'Peta', color: '#2E8C8C',
-    desc: 'どの街で何を食べる？ 全国とクアラルンプールの名物・名所を、イラストの地図で。',
+  { id: 'map', group: 'plan', ready: true, href: 'map.html', title: 'イラストマップ', ml: 'Peta', color: '#2E8C8C',
+    desc: '観光地・グルメ・鉄道の3つの地図を切り替えて、全国とクアラルンプールを絵で探せます。',
     icon: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path>' },
   { id: 'food', group: 'eat', ready: true, href: 'food.html', title: '食べ物紹介', ml: 'Makan Makan', color: '#B23A17',
     desc: 'ナシレマ、ラクサ、ロティチャナイ。まず覚えたい定番10品と、屋台での注文のしかた。',
@@ -51,7 +51,7 @@ MTS.SECTIONS = [
     desc: '運営者が書く、旅のコラムや現地レポート。',
     icon: '<path d="M5 3h10l4 4v14H5z"></path><path d="M14 3v5h5M8 12h8M8 16h6"></path>' },
   { id: 'klmap', hidden: true, ready: true, href: 'map.html?map=kl', title: 'KLマップ', ml: 'Peta Kuala Lumpur',
-    desc: 'クアラルンプールの見どころ、駅、屋台街をまとめた地図。',
+    desc: 'クアラルンプールの観光地と屋台街を、イラストの地図で。',
     icon: '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle>' }
 ];
 

@@ -35,7 +35,7 @@
   var GROUPS = [
     { ja: '旅を計画する', items: [
       { id: 'planner', href: 'planner.html', ja: 'AIルート提案', sub: '日数と州を選ぶと、周り方を3案', color: '#C8243A' },
-      { id: 'map', href: 'map.html', ja: '食べ歩きイラストマップ', sub: '全国とクアラルンプールの名物', color: '#2E8C8C' }
+      { id: 'map', href: 'map.html', ja: 'イラストマップ', sub: '観光地・グルメ・鉄道を地図で', color: '#2E8C8C' }
     ] },
     { ja: '旅の準備', items: [
       { id: 'handbook', href: 'handbook.html', ja: '旅のハンドブック', sub: '入国・お金・SIM・Grab・交通', color: '#0F3B5C' },

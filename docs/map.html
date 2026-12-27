@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>食べ歩きイラストマップ | ジャランジャラン・マレーシア</title>
-<meta name="description" content="マレーシア全体とクアラルンプールの食べ歩きイラストマップ。どこで何が食べられるか、名所と一緒に絵で探せます。">
+<title>イラストマップ（観光地・グルメ・鉄道） | ジャランジャラン・マレーシア</title>
+<meta name="description" content="マレーシア全体とクアラルンプールのイラストマップ。観光地・グルメ・鉄道の3つの地図を切り替えて、行きたい場所を絵で探せます。">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="マカン・マカン">
-<meta property="og:title" content="食べ歩きイラストマップ｜マカン・マカン">
-<meta property="og:description" content="マレーシア全体とKLの食べ歩きイラストマップ。名物料理と名所を絵で探せます。">
+<meta property="og:site_name" content="ジャランジャラン・マレーシア">
+<meta property="og:title" content="イラストマップ（観光地・グルメ・鉄道）｜ジャランジャラン・マレーシア">
+<meta property="og:description" content="マレーシア全体とKLのイラストマップ。観光地・グルメ・鉄道を切り替えて絵で探せます。">
 <meta property="og:url" content="https://okatowa.github.io/malaysia-tour-spot/map.html">
 <meta property="og:locale" content="ja_JP">
 <meta name="theme-color" content="#10292D">
@@ -76,6 +76,7 @@ button { font-family: inherit; }
 .filter .dot.sight { background: #CFEADF; }
 .back-btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--night); background: var(--lamp); color: var(--night); font-weight: 900; font-size: 15px; cursor: pointer; }
 .back-btn[hidden] { display: none; }
+.map-src { font-size: 12px; color: #6B5A4C; padding: 8px 0 28px; }
 
 /* 地図と詳細 */
 .map-layout { display: grid; gap: 20px; align-items: start; padding-bottom: 40px; }
@@ -170,29 +171,13 @@ button { font-family: inherit; }
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
 <script src="js/site.js" data-page="map"></script>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="food.html" aria-label="マカン・マカン 食べ物紹介ページへ">
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="19" fill="#B23A17"/>
-        <path d="M8 21h24a12 12 0 0 1-24 0z" fill="#FFF5E4"/>
-        <path d="M14 15c0-2 1.5-2.5 1.5-4.5M20 15c0-2 1.5-2.5 1.5-4.5M26 15c0-2 1.5-2.5 1.5-4.5" stroke="#FFC94A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-      </svg>
-      <span>マカン・マカン<small class="latin">MAKAN MAKAN</small></span>
-    </a>
-    <nav class="nav" aria-label="サイト内メニュー">
-      <a href="food.html" class="hide-sp">料理一覧</a>
-      <a href="map.html" aria-current="page">地図</a>
-    </nav>
-  </div>
-</header>
 
 <main id="main">
   <div class="page-head">
     <div class="wrap">
-      <p class="kicker"><b>PETA</b>食べ歩きイラストマップ</p>
-      <h1>食べ歩きイラストマップ</h1>
-      <p>どこで何が食べられるかを、絵で探せる地図です。気になる場所を押してみてください。</p>
+      <p class="kicker"><b>PETA</b>観光地・グルメ</p>
+      <h1>イラストマップ</h1>
+      <p>「観光地」「グルメ」の地図を切り替えて、マレーシア全体とクアラルンプールを絵で探せます。気になる場所を押してみてください。</p>
     </div>
   </div>
 
@@ -202,10 +187,9 @@ button { font-family: inherit; }
         <button type="button" class="tab" role="tab" id="tab-my" aria-controls="map-box" data-map="my">マレーシア全体</button>
         <button type="button" class="tab" role="tab" id="tab-kl" aria-controls="map-box" data-map="kl">クアラルンプール（KL）</button>
       </div>
-      <div class="filters" role="group" aria-label="表示する内容の絞り込み">
-        <button type="button" class="filter" data-filter="all">すべて</button>
-        <button type="button" class="filter" data-filter="food"><span class="dot food" aria-hidden="true"></span>食べ物</button>
-        <button type="button" class="filter" data-filter="sight"><span class="dot sight" aria-hidden="true"></span>名所</button>
+      <div class="filters" role="group" aria-label="地図の種類">
+        <button type="button" class="filter" data-filter="sight"><span class="dot sight" aria-hidden="true"></span>観光地</button>
+        <button type="button" class="filter" data-filter="food"><span class="dot food" aria-hidden="true"></span>グルメ</button>
       </div>
       <button type="button" class="back-btn" id="back-btn" hidden>← 全体地図に戻る</button>
     </div>
@@ -225,7 +209,7 @@ button { font-family: inherit; }
           <div class="placeholder">
             <svg width="88" height="88" viewBox="0 0 48 48" aria-hidden="true" id="placeholder-art"></svg>
             <h2 id="detail-title" style="font-size:18px;text-align:center">場所を選んでください</h2>
-            <p style="text-align:center;margin-top:6px">地図の絵を押すと、名物料理と名所の説明がここに出ます。</p>
+            <p style="text-align:center;margin-top:6px" id="placeholder-text">地図の絵を押すと、その場所の説明がここに出ます。</p>
           </div>
         </div>
       </aside>
@@ -236,23 +220,13 @@ button { font-family: inherit; }
   <section class="list-section" aria-labelledby="list-title">
     <div class="wrap">
       <h2 id="list-title">場所の一覧</h2>
-      <p class="lead">地図と同じ内容を、場所ごとにまとめています。絞り込みはここにも反映されます。</p>
+      <p class="lead">地図と同じ内容を、場所ごとにまとめています。上で選んだ地図の種類が、ここにも反映されます。</p>
       <div id="place-lists"></div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <p><b style="color:#fff">マカン・マカン</b>　マレーシア料理の食べ歩き帖</p>
-    <ul class="foot-nav">
-      <li><a href="food.html">料理一覧</a></li>
-      <li><a href="map.html">食べ歩きイラストマップ</a></li>
-      <li><a href="index.html">Malaysia Tour Spot ホーム</a></li>
-    </ul>
-    <p style="font-size:13px">地図の形は Natural Earth のデータ（world-atlas）をもとにしています。イラストはこのサイトのオリジナルです。</p>
-  </div>
-</footer>
+<p class="wrap map-src">地図の形は Natural Earth のデータ（world-atlas）をもとにしています。イラストはこのサイトのオリジナルです。</p>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
@@ -405,7 +379,7 @@ const SPOTS_KL = [
     art: { food: null, sight: 'pinkMosque' } },
 ];
 
-// 主なショッピングモール（KL地図に表示。絞り込みでは「名所」に含めます）
+// 主なショッピングモール（KLの「観光地」の地図に表示します）
 const MALLS_KL = [
   { id: 'pavilion-kl', name: 'パビリオンKL', local: 'Pavilion Kuala Lumpur', box: 'core', lat: 3.149, lon: 101.713, desc: 'ブキッ・ビンタンの中心にある大型ショッピングモールです。' },
   { id: 'midvalley', name: 'ミッドバレー', local: 'Mid Valley Megamall', box: 'core', lat: 3.118, lon: 101.677, desc: 'KL市街の南にある大型ショッピングモールです。' },
@@ -559,7 +533,9 @@ const COUNTRY_LABELS = [
 /* =========================================================
    状態と共通処理
    ========================================================= */
-const state = { map: 'my', filter: 'all', selected: null, mode: 'wide' };
+const LAYERS = ['sight', 'food'];
+const LAYER_NAME = { sight: '観光地', food: 'グルメ' };
+const state = { map: 'my', filter: 'sight', selected: null, mode: 'wide' };
 let geo = null;          // { pen, bor, neighbors } 読み込み後に入る
 let geoError = false;
 const pathCache = {};
@@ -570,13 +546,12 @@ const allItems = () => SPOTS_MY.concat(SPOTS_KL, MALLS_KL);
 const findItem = (id) => allItems().find((x) => x.id === id);
 const isMall = (x) => !x.art;
 
-// 絞り込み後に見せるアイコン
+// 選んでいる地図（観光地／グルメ）で見せるアイコン
 function visibleArts(x) {
-  if (isMall(x)) return state.filter === 'food' ? null : ['mall'];
-  const arts = [];
-  if (state.filter !== 'sight' && x.art.food) arts.push(x.art.food);
-  if (state.filter !== 'food' && x.art.sight) arts.push(x.art.sight);
-  return arts.length ? arts : null;
+  if (isMall(x)) return state.filter === 'sight' ? ['mall'] : null;
+  if (state.filter === 'food') return x.art.food ? [x.art.food] : null;
+  if (state.filter === 'sight') return x.art.sight ? [x.art.sight] : null;
+  return null;
 }
 
 // 地図のアイコンと詳細を写真に（js/wm-photos.js、出典は詳細欄に表示）
@@ -679,8 +654,8 @@ function cardSvg(it, L, dark) {
 function describe(it) {
   if (isMall(it)) return it.name + '（ショッピングモール）。詳しく見る';
   const parts = [];
-  if (state.filter !== 'sight' && it.food.length) parts.push('食べ物：' + it.food.map((f) => f.name).join('、'));
-  if (state.filter !== 'food') parts.push('名所：' + it.sight.name);
+  if (state.filter === 'food' && it.food.length) parts.push('グルメ：' + it.food.map((f) => f.name).join('、'));
+  if (state.filter === 'sight') parts.push('観光地：' + it.sight.name);
   return it.name + '。' + parts.join('。') + (it.toKL ? '。押すとKLの地図に切り替わります' : '。詳しく見る');
 }
 
@@ -888,16 +863,16 @@ function showDetail(it, opener) {
     ? ({ core: 'KL市街', north: '郊外・北', south: '郊外・南' })[it.box] : (it.region === 'bor' ? 'ボルネオ島' : '半島マレーシア');
   let html = `<h2 id="detail-title">${esc(it.name)}<span class="local" lang="ms">${esc(it.local)}</span></h2><span class="area-tag">${area}</span>`;
   if (SPOT_PHOTO[it.id] && window.MTS_PHOTO) html += `<figure class="spot-photo">${MTS_PHOTO.img(SPOT_PHOTO[it.id], { sizes: "(max-width: 999px) 100vw, 380px" })}<figcaption>${MTS_PHOTO.CREDIT}</figcaption></figure>`;
-  else if (it.art && wmFor(it.art.sight)) html += WM.fig(wmFor(it.art.sight), '写真：' + it.sight.name, 'spot-wm');
-  if (it.art && it.art.food && wmFor(it.art.food) && state.filter !== 'sight') html += WM.fig(wmFor(it.art.food), '写真：' + it.food[0].name, 'spot-wm food');
+  else if (it.art && wmFor(it.art.sight) && state.filter === 'sight') html += WM.fig(wmFor(it.art.sight), '写真：' + it.sight.name, 'spot-wm');
+  if (it.art && it.art.food && wmFor(it.art.food) && state.filter === 'food') html += WM.fig(wmFor(it.art.food), '写真：' + it.food[0].name, 'spot-wm food');
   if (isMall(it)) {
     html += `<h3 class="mall">ショッピングモール</h3><p class="sight-text">${esc(it.desc)}</p>`;
   } else {
-    if (state.filter !== 'sight' && it.food.length) {
-      html += '<h3 class="food">食べ物</h3><ul class="food-list">' + it.food.map((f) =>
+    if (state.filter === 'food' && it.food.length) {
+      html += '<h3 class="food">グルメ</h3><ul class="food-list">' + it.food.map((f) =>
         `<li><b>${esc(f.name)}</b><p>${esc(f.desc)}</p>${f.dish ? `<a class="more" href="${FOOD_PAGE}${f.dish}">料理を詳しく見る →</a>` : ''}</li>`).join('') + '</ul>';
     }
-    if (state.filter !== 'food') html += `<h3 class="sight">名所・風景</h3><p><b>${esc(it.sight.name)}</b></p><p class="sight-text">${esc(it.sight.desc)}</p>`;
+    if (state.filter === 'sight') html += `<h3 class="sight">観光地</h3><p><b>${esc(it.sight.name)}</b></p><p class="sight-text">${esc(it.sight.desc)}</p>`;
   }
   html += `<div class="actions"><a class="btn btn-primary ext" href="${gmap(it.q || it.local)}" target="_blank" rel="noopener noreferrer">Googleマップで開く<span class="sr-only">（新しいタブで開きます）</span></a></div>`;
   $('detail-body').innerHTML = html;
@@ -924,14 +899,14 @@ function renderList() {
       let body = '';
       if (isMall(it)) body = `<p class="row"><b class="mall">モール</b><span>${esc(it.desc)}</span></p>`;
       else {
-        if (state.filter !== 'sight' && it.food.length) body += `<p class="row"><b class="food">食べ物</b><span>${it.food.map((f) => esc(f.name)).join('、')}</span></p>`;
-        if (state.filter !== 'food') body += `<p class="row"><b class="sight">名所</b><span>${esc(it.sight.name)}</span></p>`;
+        if (state.filter === 'food' && it.food.length) body += `<p class="row"><b class="food">グルメ</b><span>${it.food.map((f) => esc(f.name)).join('、')}</span></p>`;
+        if (state.filter === 'sight') body += `<p class="row"><b class="sight">観光地</b><span>${esc(it.sight.name)}</span></p>`;
       }
       const tag = it.box && it.box !== 'core' ? `<span class="local" style="color:#4A4239">（${it.box === 'north' ? '郊外・北' : '郊外・南'}）</span>` : '';
       return `<li class="place"><h4>${esc(it.name)}<span class="local" lang="ms">${esc(it.local)}</span>${tag}</h4>${body}` +
         `<button type="button" class="btn btn-ghost go" data-go="${it.id}" data-map="${map}">${it.toKL ? 'KLの地図を見る' : '地図で見る'}</button></li>`;
     }).join('');
-    return `<div class="list-group"><h3>${title}<span class="latin">${latin}</span></h3>` + (rows ? `<ul class="place-list">${rows}</ul>` : '<p class="empty">この絞り込みで表示できる場所はありません。</p>') + '</div>';
+    return `<div class="list-group"><h3>${title}<span class="latin">${latin}</span></h3>` + (rows ? `<ul class="place-list">${rows}</ul>` : `<p class="empty">「${LAYER_NAME[state.filter]}」の地図に出る場所はありません。</p>`) + '</div>';
   };
   $('place-lists').innerHTML = group('マレーシア全体', 'MALAYSIA', SPOTS_MY, 'my') + group('クアラルンプール', 'KUALA LUMPUR', SPOTS_KL, 'kl') +
     group('KLの主なショッピングモール', 'SHOPPING MALLS', MALLS_KL, 'kl');
@@ -956,8 +931,15 @@ document.querySelector('.filters').addEventListener('click', (e) => {
   const f = e.target.closest('.filter');
   if (!f) return;
   state.filter = f.dataset.filter;
+  const url = new URL(location.href);
+  if (state.filter === 'sight') url.searchParams.delete('layer'); else url.searchParams.set('layer', state.filter);
+  history.replaceState(null, '', url);
   render();
-  if (state.selected) { const it = findItem(state.selected); if (it && visibleArts(it)) showDetailQuiet(it); }
+  if (state.selected) {
+    const it = findItem(state.selected);
+    if (it && visibleArts(it)) showDetailQuiet(it);
+    else { state.selected = null; $('detail-body').innerHTML = PLACEHOLDER; }
+  }
 });
 function showDetailQuiet(it) { const wasOpen = $('detail').classList.contains('open'); showDetail(it); if (!wasOpen) { $('detail').classList.remove('open'); $('sheet-backdrop').classList.remove('open'); } }
 $('back-btn').addEventListener('click', () => setMap('my', true));
@@ -984,7 +966,9 @@ window.addEventListener('resize', () => {
    起動
    ========================================================= */
 $('placeholder-art').innerHTML = ICONS.nasiLemak();
+const PLACEHOLDER = $('detail-body').innerHTML;
 if (new URLSearchParams(location.search).get('map') === 'kl') state.map = 'kl';
+if (LAYERS.includes(new URLSearchParams(location.search).get('layer'))) state.filter = new URLSearchParams(location.search).get('layer');
 render();
 lastMode = state.mode;
 
