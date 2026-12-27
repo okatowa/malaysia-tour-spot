@@ -72,6 +72,8 @@ MTS.FIX_JA = [
   [/MB(?=[ァ-ヶー・])/g, '州首相'],
   [/ハジジー?首長/g, 'サバ州首相ハジジ']
 ];
+// 訳に出てくる州名が原文にない（地名の取り違え）ときは英語の見出しを出す
+MTS.PLACE_CHECK = [[/クランタン/, /Kelantan/i], [/クダ/, /Kedah/i], [/トレンガヌ/, /Terengganu/i], [/プルリス/, /Perlis/i], [/ペナン/, /Penang|Pinang/i], [/パハン/, /Pahang/i], [/ジョホール/, /Johor/i], [/セランゴール/, /Selangor/i], [/サラワク/, /Sarawak/i], [/マラッカ/, /Melaka|Malacca/i], [/ヌグリ/, /Negeri|Sembilan/i]];
 MTS.fixJa = function (ja, en) {
   var s = String(ja || '');
   MTS.FIX_JA.forEach(function (r) { s = s.replace(r[0], r[1]); });
@@ -80,16 +82,19 @@ MTS.fixJa = function (ja, en) {
     s = s.replace(/新しい首相/g, '新しい州首相').replace(/(新)?首相(候補|人事|の任命|を任命)/g, function (m, a, b) { return (a || '') + '州首相' + b; });
     s = s.replace(/首長/g, '州首相');
   }
+  // Menteri（大臣）を州首相と訳したもの
+  if (/\bMenteri\b(?!\s+Besar)/i.test(en || '') && !/Menteri Besar|\bMB\b|Chief Minister/i.test(en || '')) s = s.replace(/州首相/g, '大臣');
+  if (MTS.PLACE_CHECK.some(function (p) { return p[0].test(s) && !p[1].test(en || ''); })) return '';
   return s;
 };
 
 MTS.headlineHtml = function (x) {
-  var ja = x.title_ja ? MTS.fixJa(x.title_ja, x.title_en) : x.title_en;
+  var ja = (x.title_ja && MTS.fixJa(x.title_ja, x.title_en)) || x.title_en;
   return '<li class="headline">' +
     '<a href="' + MTS.esc(x.url) + '" target="_blank" rel="noopener">' +
       '<span class="hl-meta">' + MTS.catLabel(x.category) + '<span>' + MTS.esc(x.source) + '</span><span>' + MTS.esc(MTS.timeAgo(x.published)) + '</span></span>' +
       '<span class="hl-title">' + MTS.esc(ja) + '</span>' +
-      (x.title_ja ? '<span class="hl-en">' + MTS.esc(x.title_en) + '</span>' : '') +
+      (ja !== x.title_en ? '<span class="hl-en">' + MTS.esc(x.title_en) + '</span>' : '') +
     '</a></li>';
 };
 

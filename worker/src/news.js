@@ -108,10 +108,14 @@ const TRANSLATE_PROMPT = `あなたはマレーシアのニュースを日本語
 英語（またはマレー語）のニュース見出しを、日本のニュースサイトの見出しらしい簡潔で自然な日本語に訳し、カテゴリーを1つ選びます。
 - 人名・地名はカタカナ（例: Anwar → アンワル首相のように肩書きが明らかなら付ける）。金額の RM はそのまま残す。
 - 見出しにない情報を足さない。誇張しない。
-- 肩書きの訳語（必ず守る）: MB / Menteri Besar → 州首相（「新しいMB」は「新しい州首相」。国の首相と混同しない）、Chief Minister / Ketua Menteri / Premier（サバ・サラワク・ペナン・マラッカ）→ 州首相、PM / Perdana Menteri → 首相、Agong / King / YDPA → 国王、Sultan → スルタン、Exco → 州政府の閣僚、Adun / state assemblyman → 州議会議員、MP → 国会議員、GE16 / PRU16 → 第16回総選挙。
-- 地名の表記（必ず守る）: Terengganu → トレンガヌ、Kelantan → クランタン、Kedah → クダ、Perlis → プルリス、Selangor → セランゴール、Pahang → パハン、Johor → ジョホール、Negeri Sembilan → ヌグリ・スンビラン、Melaka → マラッカ、Penang / Pulau Pinang → ペナン、Perak → ペラ、Sabah → サバ、Sarawak → サラワク、Kuala Lumpur → クアラルンプール、Putrajaya → プトラジャヤ、Kota Bharu → コタバル、Kota Kinabalu → コタキナバル、Johor Bahru → ジョホールバル、Dungun → ドゥングン、Hulu → フル、Mersing → メルシン、Cherating → チェラティン、Kuantan → クアンタン、Ipoh → イポー、Shah Alam → シャー・アラム、Petaling Jaya → ペタリン・ジャヤ、Klang → クラン、Langkawi → ランカウイ。迷う地名は無理にカタカナにせずローマ字のまま残す。
+- 肩書きの訳語（必ず守る）: Menteri（単独）/ Minister → 大臣・閣僚（州首相ではない）、MB / Menteri Besar → 州首相（例: MB Saarani → ペラ州首相サアラニ）（「新しいMB」は「新しい州首相」。国の首相と混同しない）、Chief Minister / Ketua Menteri / Premier（サバ・サラワク・ペナン・マラッカ）→ 州首相、PM / Perdana Menteri → 首相、Agong / King / YDPA → 国王、Sultan → スルタン、Exco → 州政府の閣僚、Adun / state assemblyman → 州議会議員、MP → 国会議員、GE16 / PRU16 → 第16回総選挙。
+- 地名の表記（必ず守る）: Terengganu → トレンガヌ、Kelantan → クランタン、Kedah → クダ、Perlis → プルリス、Selangor → セランゴール、Pahang → パハン、Johor → ジョホール、Negeri Sembilan → ヌグリ・スンビラン、Melaka → マラッカ、Penang / Pulau Pinang → ペナン、Perak → ペラ、Sabah → サバ、Sarawak → サラワク、Kuala Lumpur → クアラルンプール、Putrajaya → プトラジャヤ、Kota Bharu → コタバル、Kota Kinabalu → コタキナバル、Johor Bahru → ジョホールバル、Dungun → ドゥングン、Hulu → フル、Mersing → メルシン、Cherating → チェラティン、Kuantan → クアンタン、Ipoh → イポー、Shah Alam → シャー・アラム、Petaling Jaya → ペタリン・ジャヤ、Klang → クラン、Langkawi → ランカウイ。迷う地名は無理にカタカナにせずローマ字のまま残す。原文の地名を別の地名に置き換えない。
 - category: economy（経済・ビジネス）, society（政治・社会・事件・天気）, travel（旅行・交通・観光・ビザ）, food（グルメ・イベント・暮らし・文化）, other（海外ニュースやスポーツなど、マレーシアの旅行者や在住者に関係が薄いもの）
 - 入力の番号 n ごとに、キー tn（例: t0, t1）に ja と category を入れて、すべての番号について返す。`;
+
+// 訳に出てくる州名が原文にないもの（地名の取り違え）を見つける
+const PLACE_CHECK = [[/クランタン/, /Kelantan/i], [/クダ/, /Kedah/i], [/トレンガヌ/, /Terengganu/i], [/プルリス/, /Perlis/i], [/ペナン/, /Penang|Pinang/i], [/パハン/, /Pahang/i], [/ジョホール/, /Johor/i], [/セランゴール/, /Selangor/i], [/サラワク/, /Sarawak/i], [/マラッカ/, /Melaka|Malacca/i], [/ヌグリ/, /Negeri|Sembilan/i]];
+export function placeMismatch(ja, en) { return PLACE_CHECK.some(([j, e]) => j.test(ja) && !e.test(en)); }
 
 // 戻り値: 訳せたものは title_ja つき、"other" は null、訳せなかったものは undefined
 async function translate(env, items) {
@@ -132,6 +136,7 @@ async function translate(env, items) {
     const result = items.map((x, i) => {
       const r = data && data["t" + i];
       if (!r || typeof r.ja !== "string" || !r.ja.trim()) return undefined;
+      if (placeMismatch(r.ja, x.title_en)) { console.error("place mismatch", x.title_en, r.ja); return undefined; } // 次回もう一度訳す
       if (r.category === "other") return null;
       return { ...x, title_ja: r.ja.trim(), category: CATEGORIES.includes(r.category) ? r.category : x.category };
     });
@@ -147,7 +152,7 @@ async function translate(env, items) {
 // ---------- 保存（KV） ----------
 const KV_KEY = "news-v1";
 // 訳し方（プロンプト）を変えたら上げる。古い版の訳は使い回さず、訳し直す
-const PROMPT_VER = 2;
+const PROMPT_VER = 3;
 const CHUNK = 10;
 
 // 定期実行（cron）で呼ぶ。前回訳した見出しは使い回し、新しい見出しだけ訳す。
