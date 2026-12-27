@@ -74,6 +74,7 @@ button { font-family: inherit; }
 .filter .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; }
 .filter .dot.food { background: #FFE2A8; }
 .filter .dot.sight { background: #CFEADF; }
+.filter .dot.rail { background: #CFDDF2; }
 .back-btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--night); background: var(--lamp); color: var(--night); font-weight: 900; font-size: 15px; cursor: pointer; }
 .back-btn[hidden] { display: none; }
 .map-src { font-size: 12px; color: #6B5A4C; padding: 8px 0 28px; }
@@ -118,6 +119,14 @@ button { font-family: inherit; }
 .detail h3.food::before { background: #FFE2A8; }
 .detail h3.sight::before { background: #CFEADF; }
 .detail h3.mall::before { background: var(--lamp); }
+.detail h3.rail::before { background: #CFDDF2; }
+.line-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+.line-list li { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+.line-list i, .rail-legend i { flex: none; width: 22px; height: 6px; border-radius: 3px; display: inline-block; }
+.rail-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 14px; font-weight: 700; }
+.rail-legend { list-style: none; margin: 10px 6px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; font-weight: 700; color: #F3E9D8; }
+.map-box.kl .rail-legend { color: var(--ink); }
+.rail-legend li { display: inline-flex; align-items: center; gap: 6px; }
 .food-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .food-list li { background: var(--coconut); border-radius: 12px; padding: 10px 12px; }
 .food-list b { display: block; font-size: 16px; }
@@ -158,6 +167,7 @@ button { font-family: inherit; }
 .place .row b.food { background: #FFE2A8; }
 .place .row b.sight { background: #CFEADF; }
 .place .row b.mall { background: var(--lamp); }
+.place .row b.rail { background: #CFDDF2; }
 .place .go { margin-top: auto; align-self: flex-start; }
 .empty { color: var(--ink-soft); }
 
@@ -175,9 +185,9 @@ button { font-family: inherit; }
 <main id="main">
   <div class="page-head">
     <div class="wrap">
-      <p class="kicker"><b>PETA</b>観光地・グルメ</p>
+      <p class="kicker"><b>PETA</b>観光地・グルメ・鉄道</p>
       <h1>イラストマップ</h1>
-      <p>「観光地」「グルメ」の地図を切り替えて、マレーシア全体とクアラルンプールを絵で探せます。気になる場所を押してみてください。</p>
+      <p>「観光地」「グルメ」「鉄道」の3つの地図を切り替えて、マレーシア全体とクアラルンプールを絵で探せます。気になる場所を押してみてください。</p>
     </div>
   </div>
 
@@ -190,6 +200,7 @@ button { font-family: inherit; }
       <div class="filters" role="group" aria-label="地図の種類">
         <button type="button" class="filter" data-filter="sight"><span class="dot sight" aria-hidden="true"></span>観光地</button>
         <button type="button" class="filter" data-filter="food"><span class="dot food" aria-hidden="true"></span>グルメ</button>
+        <button type="button" class="filter" data-filter="rail"><span class="dot rail" aria-hidden="true"></span>鉄道</button>
       </div>
       <button type="button" class="back-btn" id="back-btn" hidden>← 全体地図に戻る</button>
     </div>
@@ -391,6 +402,90 @@ const MALLS_KL = [
 ];
 
 /* =========================================================
+   鉄道（主な路線と駅だけ。線は駅や町を結んだ簡略図）
+   lines: 路線の id（RAIL_LINES のキー）
+   ========================================================= */
+const KTM_URL = 'https://www.ktmb.com.my/';
+const RAIL_LINES = {
+  west: { name: 'KTM 西海岸線（ETS・コミューターなど）', color: '#2F6FC0', url: KTM_URL, region: 'pen',
+    pts: [[100.321, 6.663], [100.27, 6.43], [100.367, 6.121], [100.488, 5.647], [100.46, 5.363], [100.742, 4.851], [101.072, 4.597], [101.15, 4.31], [101.52, 3.685], [101.58, 3.32], [101.686, 3.134], [101.79, 2.99], [101.94, 2.719], [102.23, 2.47], [102.612, 2.583], [102.82, 2.507], [103.317, 2.033], [103.60, 1.66], [103.764, 1.463]] },
+  westB: { same: 'west', region: 'pen', pts: [[100.46, 5.363], [100.366, 5.394]] },
+  east: { name: 'KTM 東海岸線（通称ジャングル鉄道）', color: '#2F9D5B', url: KTM_URL, region: 'pen',
+    pts: [[102.612, 2.583], [102.35, 3.48], [102.047, 4.184], [101.968, 4.882], [102.2, 5.53], [102.198, 6.123], [102.171, 6.198]] },
+  airport: { name: 'KLIAエクスプレス／KLIAトランジット（空港鉄道）', color: '#9B4FC2', url: 'https://www.kliaekspres.com/', region: 'pen',
+    pts: [[101.686, 3.134], [101.73, 2.82], [101.707, 2.745]] },
+  sabah: { name: 'サバ州鉄道', color: '#E08A2E', region: 'bor',
+    pts: [[116.046, 5.947], [115.93, 5.735], [115.746, 5.347], [115.85, 5.25], [115.948, 5.115]] },
+};
+const RAIL_MY = [
+  { id: 'st-padangbesar', name: 'パダン・ブサール', local: 'Padang Besar', region: 'pen', lat: 6.663, lon: 100.321, q: 'Padang Besar railway station', lines: ['west'],
+    desc: 'タイとの国境にある、西海岸線の北の終点です。タイ側の列車と乗り継げます。' },
+  { id: 'st-alorsetar', name: 'アロースター', local: 'Alor Setar', region: 'pen', lat: 6.121, lon: 100.367, q: 'Alor Setar railway station', lines: ['west'],
+    desc: 'クダ州の州都の駅です。水田が広がる北部の町への入口です。' },
+  { id: 'st-butterworth', name: 'バターワース', local: 'Butterworth', region: 'pen', lat: 5.394, lon: 100.366, q: 'Butterworth railway station', lines: ['west'],
+    desc: 'ペナン島への玄関口です。駅のそばのフェリー乗り場から、ジョージタウンへ船で渡れます。' },
+  { id: 'st-ipoh', name: 'イポー', local: 'Ipoh', region: 'pen', lat: 4.597, lon: 101.072, q: 'Ipoh railway station', lines: ['west'], photo: 'ipoh-station',
+    desc: '白い外観とドームのある、歴史ある駅舎で知られます。旧市街へも歩いて行けます。' },
+  { id: 'st-klsentral', name: 'KLセントラル', local: 'KL Sentral', region: 'pen', lat: 3.134, lon: 101.686, q: 'KL Sentral', lines: ['west', 'airport'],
+    desc: '国の鉄道の中心となる駅です。ETS、KTMコミューター、空港鉄道、LRTが発着し、モノレールの駅もすぐそばにあります。' },
+  { id: 'st-gemas', name: 'ゲマス', local: 'Gemas', region: 'pen', lat: 2.583, lon: 102.612, q: 'Gemas railway station', lines: ['west', 'east'],
+    desc: '西海岸線と東海岸線が分かれる、鉄道の分かれ道の町です。' },
+  { id: 'st-jbsentral', name: 'JBセントラル', local: 'JB Sentral', region: 'pen', lat: 1.463, lon: 103.764, q: 'JB Sentral', lines: ['west'],
+    desc: 'シンガポールとの国境の街、ジョホールバルの駅です。シンガポール側のウッドランズへ渡るシャトル列車も出ています。' },
+  { id: 'st-kualalipis', name: 'クアラ・リピス', local: 'Kuala Lipis', region: 'pen', lat: 4.184, lon: 102.047, q: 'Kuala Lipis railway station', lines: ['east'],
+    desc: '東海岸線の途中にある、パハン州の古い町です。' },
+  { id: 'st-guamusang', name: 'グア・ムサン', local: 'Gua Musang', region: 'pen', lat: 4.882, lon: 101.968, q: 'Gua Musang railway station', lines: ['east'],
+    desc: '石灰岩の山に囲まれた、クランタン州南部の町です。' },
+  { id: 'st-wakafbharu', name: 'ワカフ・バル', local: 'Wakaf Bharu', region: 'pen', lat: 6.123, lon: 102.198, q: 'Wakaf Bharu railway station', lines: ['east'],
+    desc: 'コタバルにいちばん近い東海岸線の駅です。北の終点トゥンパットの近くにあります。' },
+  { id: 'st-klia', name: 'KLIA（空港）', local: 'KLIA', region: 'pen', lat: 2.745, lon: 101.707, q: 'KLIA Ekspres KLIA station', lines: ['airport'],
+    desc: 'クアラルンプール国際空港の駅です。KLIAエクスプレスなら、KLセントラルまで途中駅に止まらずに行けます。' },
+  { id: 'st-tanjungaru', name: 'タンジュン・アル', local: 'Tanjung Aru', region: 'bor', lat: 5.947, lon: 116.046, q: 'Tanjung Aru railway station', lines: ['sabah'],
+    desc: 'コタキナバル市内にある、サバ州鉄道の起点です。空港の近くにあります。' },
+  { id: 'st-beaufort', name: 'ボーフォート', local: 'Beaufort', region: 'bor', lat: 5.347, lon: 115.746, q: 'Beaufort railway station Sabah', lines: ['sabah'],
+    desc: 'サバ州鉄道の途中の町です。ここから先は、パダス川の谷に沿って山あいを走ります。' },
+  { id: 'st-tenom', name: 'テノム', local: 'Tenom', region: 'bor', lat: 5.115, lon: 115.948, q: 'Tenom railway station', lines: ['sabah'],
+    desc: 'サバ州鉄道の終点です。内陸の、コーヒーの産地として知られる町です。' },
+];
+const lineOf = (id) => { const l = RAIL_LINES[id]; return l && l.same ? RAIL_LINES[l.same] : l; };
+
+// 鉄道の地図：路線の線、駅の点、駅名の札（札は重ならない位置に置く）
+function railLayer(lines, stations, projOf, boundOf, obstacles, fs, dark) {
+  let bg = '', leaders = '', dots = '', cards = '';
+  Object.keys(lines).forEach((id) => {
+    const l = lines[id], c = lineOf(id).color;
+    const d = l.pts.map((p, i) => (i ? 'L' : 'M') + projOf(l.region)(p).map((v) => v.toFixed(1)).join(' ')).join('');
+    bg += `<path d="${d}" fill="none" stroke="${dark ? '#10292D' : '#FFF8EC'}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  });
+  const items = stations.map((s) => {
+    const [px, py] = projOf(s.region || s.box)(s.box && !s.region ? [s.lon, s.lat] : [s.lon, s.lat]);
+    const w = Math.ceil(textW(s.name, fs)) + 26, h = Math.round(fs * 1.75);
+    return { ...s, px, py, w, h, bound: boundOf(s) };
+  });
+  const obs = obstacles.concat(items.map((it) => ({ x: it.px - 8, y: it.py - 8, w: 16, h: 16 })));
+  place(items, obs);
+  items.forEach((it) => {
+    const big = it.lines.length > 1;
+    leaders += leaderSvg(it, dark ? '#FFF5E4' : '#10292D', dark ? '#10292D' : '#FFF8EC');
+    dots += `<circle class="pin${state.selected === it.id ? ' on' : ''}" data-pin="${it.id}" cx="${it.px}" cy="${it.py}" r="${big ? 7 : 5.5}" fill="#FFFFFF" stroke="#10292D" stroke-width="${big ? 3 : 2.5}"/>`;
+    const { x, y } = it.box;
+    const bars = it.lines.map((id, i) => `<rect x="${x + 6 + i * 5}" y="${y + 5}" width="4" height="${it.h - 10}" rx="2" fill="${lineOf(id).color}"/>`).join('');
+    const tx = x + 12 + (it.lines.length - 1) * 5;
+    cards += `<g class="spot" data-id="${it.id}" role="button" tabindex="0" aria-pressed="${state.selected === it.id}" aria-label="${esc(describe(it))}">` +
+      `<rect class="focus-ring" x="${x - 4}" y="${y - 4}" width="${it.w + 8 + (it.lines.length - 1) * 5}" height="${it.h + 8}" rx="14" fill="transparent" stroke="none"/>` +
+      `<rect class="label-bg" x="${x}" y="${y}" width="${it.w + (it.lines.length - 1) * 5}" height="${it.h}" rx="${it.h / 2}" fill="#FFF8EC" stroke="#10292D" stroke-width="2"/>` + bars +
+      `<text x="${tx + 4}" y="${y + it.h / 2 + fs * 0.36}" font-size="${fs}" font-weight="800" fill="#10292D">${esc(it.name)}</text></g>`;
+  });
+  return { bg, fg: leaders + dots + cards };
+}
+function railLegend(ids) {
+  const seen = {};
+  return '<ul class="rail-legend" aria-label="路線の色">' + ids.map((id) => lineOf(id)).filter((l) => !seen[l.name] && (seen[l.name] = 1))
+    .map((l) => `<li><i style="background:${l.color}"></i>${esc(l.name)}</li>`).join('') + '</ul>';
+}
+
+/* =========================================================
    イラスト（48×48 の枠に描く。線・色数・影をそろえる）
    ========================================================= */
 const K = '#2B1D16';
@@ -533,8 +628,8 @@ const COUNTRY_LABELS = [
 /* =========================================================
    状態と共通処理
    ========================================================= */
-const LAYERS = ['sight', 'food'];
-const LAYER_NAME = { sight: '観光地', food: 'グルメ' };
+const LAYERS = ['sight', 'food', 'rail'];
+const LAYER_NAME = { sight: '観光地', food: 'グルメ', rail: '鉄道' };
 const state = { map: 'my', filter: 'sight', selected: null, mode: 'wide' };
 let geo = null;          // { pen, bor, neighbors } 読み込み後に入る
 let geoError = false;
@@ -542,12 +637,15 @@ const pathCache = {};
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const textW = (s, fs) => [...s].reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? fs : fs * 0.62), 0);
 const gmap = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q + ', Malaysia');
-const allItems = () => SPOTS_MY.concat(SPOTS_KL, MALLS_KL);
+const allItems = () => SPOTS_MY.concat(SPOTS_KL, MALLS_KL, RAIL_MY, typeof RAIL_KL === 'undefined' ? [] : RAIL_KL);
+const isRail = (x) => !!x.lines;
 const findItem = (id) => allItems().find((x) => x.id === id);
-const isMall = (x) => !x.art;
+const isMall = (x) => !x.art && !x.lines;
 
 // 選んでいる地図（観光地／グルメ）で見せるアイコン
 function visibleArts(x) {
+  if (state.filter === 'rail') return isRail(x) ? ['station'] : null;
+  if (isRail(x)) return null;
   if (isMall(x)) return state.filter === 'sight' ? ['mall'] : null;
   if (state.filter === 'food') return x.art.food ? [x.art.food] : null;
   if (state.filter === 'sight') return x.art.sight ? [x.art.sight] : null;
@@ -652,6 +750,7 @@ function cardSvg(it, L, dark) {
 }
 
 function describe(it) {
+  if (isRail(it)) return it.name + '（' + it.lines.map((id) => lineOf(id).name).filter((v, i, a) => a.indexOf(v) === i).join('、') + '）' + (it.toKL ? '。押すとKLの鉄道の地図に切り替わります' : '。詳しく見る');
   if (isMall(it)) return it.name + '（ショッピングモール）。詳しく見る';
   const parts = [];
   if (state.filter === 'food' && it.food.length) parts.push('グルメ：' + it.food.map((f) => f.name).join('、'));
@@ -732,6 +831,12 @@ function renderMY() {
     const r = L[s.region].rect;
     items.push({ ...s, px, py, arts, size, w: size.w, h: size.h, bound: { x: r[0], y: r[1], w: r[2], h: r[3] } });
   });
+  if (state.filter === 'rail') {
+    const lines = {};
+    Object.keys(RAIL_LINES).forEach((id) => { lines[id] = RAIL_LINES[id]; });
+    const r = railLayer(lines, RAIL_MY, (reg) => projections[reg], (s) => { const q = L[s.region].rect; return { x: q[0], y: q[1], w: q[2], h: q[3] }; }, obstacles, L.fs - 1, true);
+    return svgWrap(W, H, 'マレーシア全体の鉄道の地図', bg + r.bg + fg + r.fg) + railLegend(Object.keys(RAIL_LINES));
+  }
   place(items, obstacles);
   items.forEach((it) => { leaders += leaderSvg(it, '#FFC94A', '#10292D'); pins += pinSvg(it); cards += cardSvg(it, L, false); });
   return svgWrap(W, H, 'マレーシア全体のイラストマップ', bg + leaders + pins + fg + cards);
@@ -865,7 +970,15 @@ function showDetail(it, opener) {
   if (SPOT_PHOTO[it.id] && window.MTS_PHOTO) html += `<figure class="spot-photo">${MTS_PHOTO.img(SPOT_PHOTO[it.id], { sizes: "(max-width: 999px) 100vw, 380px" })}<figcaption>${MTS_PHOTO.CREDIT}</figcaption></figure>`;
   else if (it.art && wmFor(it.art.sight) && state.filter === 'sight') html += WM.fig(wmFor(it.art.sight), '写真：' + it.sight.name, 'spot-wm');
   if (it.art && it.art.food && wmFor(it.art.food) && state.filter === 'food') html += WM.fig(wmFor(it.art.food), '写真：' + it.food[0].name, 'spot-wm food');
-  if (isMall(it)) {
+  if (isRail(it)) {
+    if (it.photo && window.MTS_PHOTO) html += `<figure class="spot-photo">${MTS_PHOTO.img(it.photo, { sizes: '(max-width: 999px) 100vw, 380px' })}<figcaption>${MTS_PHOTO.CREDIT}</figcaption></figure>`;
+    const ls = it.lines.map(lineOf).filter((v, i, a) => a.indexOf(v) === i);
+    html += '<h3 class="rail">鉄道</h3><ul class="line-list">' + ls.map((l) => `<li><i style="background:${l.color}"></i>${esc(l.name)}</li>`).join('') + '</ul>' +
+      `<p class="sight-text">${esc(it.desc)}</p>`;
+    const links = ls.filter((l) => l.url).filter((l, i, a) => a.findIndex((m) => m.url === l.url) === i);
+    if (links.length) html += '<p class="rail-links">' + links.map((l) => `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${esc(l.url.indexOf('ktmb') > 0 ? 'KTM 公式サイト' : l.url.indexOf('kliaekspres') > 0 ? 'KLIA Ekspres 公式サイト' : '公式サイト')}<span class="sr-only">（新しいタブで開きます）</span></a>`).join('') + '</p>';
+    html += '<p class="sight-text" style="margin-top:8px;font-size:12.5px">時刻表・運賃・運行区間は、各社の公式サイトで確認してください。</p>';
+  } else if (isMall(it)) {
     html += `<h3 class="mall">ショッピングモール</h3><p class="sight-text">${esc(it.desc)}</p>`;
   } else {
     if (state.filter === 'food' && it.food.length) {
@@ -897,7 +1010,8 @@ function renderList() {
     const rows = arr.map((it) => {
       if (!visibleArts(it)) return '';
       let body = '';
-      if (isMall(it)) body = `<p class="row"><b class="mall">モール</b><span>${esc(it.desc)}</span></p>`;
+      if (isRail(it)) body = `<p class="row"><b class="rail">路線</b><span>${it.lines.map(lineOf).filter((v, i, a) => a.indexOf(v) === i).map((l) => esc(l.name)).join('、')}</span></p>`;
+      else if (isMall(it)) body = `<p class="row"><b class="mall">モール</b><span>${esc(it.desc)}</span></p>`;
       else {
         if (state.filter === 'food' && it.food.length) body += `<p class="row"><b class="food">グルメ</b><span>${it.food.map((f) => esc(f.name)).join('、')}</span></p>`;
         if (state.filter === 'sight') body += `<p class="row"><b class="sight">観光地</b><span>${esc(it.sight.name)}</span></p>`;
@@ -908,6 +1022,10 @@ function renderList() {
     }).join('');
     return `<div class="list-group"><h3>${title}<span class="latin">${latin}</span></h3>` + (rows ? `<ul class="place-list">${rows}</ul>` : `<p class="empty">「${LAYER_NAME[state.filter]}」の地図に出る場所はありません。</p>`) + '</div>';
   };
+  if (state.filter === 'rail') {
+    $('place-lists').innerHTML = group('マレーシアの鉄道（主な駅）', 'KERETAPI', RAIL_MY, 'my') + (typeof RAIL_KL === 'undefined' ? '' : group('クアラルンプールの鉄道（主な駅）', 'RAIL KL', RAIL_KL, 'kl'));
+    return;
+  }
   $('place-lists').innerHTML = group('マレーシア全体', 'MALAYSIA', SPOTS_MY, 'my') + group('クアラルンプール', 'KUALA LUMPUR', SPOTS_KL, 'kl') +
     group('KLの主なショッピングモール', 'SHOPPING MALLS', MALLS_KL, 'kl');
 }
