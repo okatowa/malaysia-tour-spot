@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マレーシアのショッピングモール100 | ジャランジャラン・マレーシア</title>
+<meta name="description" content="クアラルンプール、セランゴール、ジョホール、ペナンなど、マレーシアのショッピングモール100か所をエリアや特徴から探して、Googleマップですぐ確認できます。">
+<meta name="theme-color" content="#1F6FB2">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#results">検索結果へスキップ</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="home" href="../index.html">← ジャランジャラン・マレーシア</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PUSAT BELI-BELAH</p>
+      <h1>マレーシアのショッピングモール100</h1>
+      <p class="lead">行きたいモールをエリアや特徴から探して、Googleマップですぐ場所を確かめられます。旅行・出張・移住の下調べにどうぞ。</p>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="モールの絞り込み">
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="エリア">
+        <button type="button" role="tab" class="tab" id="tab-all" data-group="all" aria-selected="true" aria-controls="results">すべて</button>
+        <button type="button" role="tab" class="tab" id="tab-kl" data-group="kl" aria-selected="false" aria-controls="results" tabindex="-1">KL</button>
+        <button type="button" role="tab" class="tab" id="tab-sel" data-group="sel" aria-selected="false" aria-controls="results" tabindex="-1">セランゴール</button>
+        <button type="button" role="tab" class="tab" id="tab-other" data-group="other" aria-selected="false" aria-controls="results" tabindex="-1">その他の州</button>
+      </div>
+
+      <div class="field state-field" id="state-field" hidden>
+        <label for="state">州で絞り込む</label>
+        <select id="state">
+          <option value="">その他の州すべて</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="q">キーワード</label>
+        <input type="search" id="q" placeholder="例：ブキッ・ビンタン、IKEA、Sunway" autocomplete="off">
+        <p class="hint">日本語名・英語名・地区・特徴から探します（大文字と小文字は区別しません）。</p>
+      </div>
+
+      <fieldset class="field tags-field">
+        <legend>特徴で絞り込む（複数選ぶと、すべてに当てはまるモール）</legend>
+        <div class="tag-list" id="tag-list"></div>
+      </fieldset>
+
+      <div class="row-actions">
+        <label class="fav-only"><input type="checkbox" id="fav-only"> お気に入りだけ表示</label>
+        <button type="button" class="reset" id="reset">条件をリセット</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="results" id="results" tabindex="-1" aria-label="検索結果">
+    <div class="wrap">
+      <p class="count" id="count" role="status" aria-live="polite"></p>
+      <ul class="grid" id="grid"></ul>
+      <div class="empty" id="empty" hidden>
+        <p><strong>条件に合うモールが見つかりませんでした。</strong></p>
+        <p>キーワードを短くしたり、特徴の選択を外したりしてみてください。</p>
+        <button type="button" class="reset" id="reset2">条件をリセット</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>最新情報は各モールの公式サイトでご確認ください。</strong></p>
+    <p>営業時間・住所・店舗数などは掲載していません。地図のリンクは、モールの英語名と州名で Google マップを検索します。</p>
+    <p>掲載しているモールの名前は、それぞれの運営会社のものです。このページは各社とは関係がありません。</p>
+    <p><a href="../index.html">ジャランジャラン・マレーシア トップへ</a></p>
+  </div>
+</footer>
+
+<script src="malls.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
