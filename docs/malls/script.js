@@ -75,7 +75,7 @@
   function card(m) {
     var s = stateOf(m);
     var on = !!favs[m.id];
-    var html = '<li class="card" style="--c:' + esc(s.color) + '">' +
+    var html = '<li class="card' + (m.id === shownId ? ' on' : '') + '" style="--c:' + esc(s.color) + '">' +
       '<div class="card-head"><div class="card-title">' +
         '<h2>' + esc(m.nameJa) + '</h2>' +
         '<p class="name-en" lang="en">' + esc(m.nameEn) + '</p>' +
@@ -84,7 +84,7 @@
       '<p class="place"><span class="state">' + esc(s.ja) + '</span>' + (m.area ? '<span class="area">' + esc(m.area) + '</span>' : '') + '</p>';
     if (m.description) html += '<p class="desc">' + esc(m.description) + '</p>';
     if (m.tags && m.tags.length) html += '<ul class="tags" aria-label="特徴">' + m.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
-    html += '<div class="links"><a class="map" href="' + esc(mapUrl(m)) + '" target="_blank" rel="noopener noreferrer">' + ICON_PIN + 'Googleマップで見る<span class="sr">（新しいタブ）</span></a>';
+    html += '<div class="links"><button type="button" class="show-map" data-show="' + esc(m.id) + '" aria-controls="map-panel">' + ICON_PIN + 'この画面で地図</button><a class="map" href="' + esc(mapUrl(m)) + '" target="_blank" rel="noopener noreferrer">' + ICON_PIN + 'Googleマップで見る<span class="sr">（新しいタブ）</span></a>';
     if (m.officialUrl) html += '<a class="official" href="' + esc(m.officialUrl) + '" target="_blank" rel="noopener noreferrer">公式サイト</a>';
     html += '</div></li>';
     return html;
@@ -138,7 +138,39 @@
   });
   $('fav-only').addEventListener('change', function () { state.favOnly = this.checked; render(); });
 
+  // ── ページ内の地図（Googleマップの埋め込み。APIキー不要の検索表示）──
+  var shownId = null;
+  var wide = window.matchMedia ? window.matchMedia('(min-width: 1000px)') : { matches: true };
+  var lastOpener = null;
+  function showMap(id, opener) {
+    var m = MALLS.filter(function (x) { return x.id === id; })[0]; if (!m) return;
+    shownId = id;
+    lastOpener = opener || null;
+    var q = encodeURIComponent(m.nameEn + ' ' + m.state);
+    $('map-title').innerHTML = esc(m.nameJa) + '<small lang="en">' + esc(m.nameEn) + '</small>';
+    $('map-body').innerHTML = '<iframe title="' + esc(m.nameJa) + 'の地図（Googleマップ）" src="https://www.google.com/maps?q=' + q + '&amp;hl=ja&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+    $('map-open').href = mapUrl(m);
+    $('map-foot').hidden = false;
+    $('map-panel').classList.add('open');
+    document.body.classList.add('map-open');
+    [].forEach.call(document.querySelectorAll('.card.on'), function (c) { c.classList.remove('on'); });
+    var b = $('grid').querySelector('[data-show="' + id + '"]');
+    if (b) b.closest('.card').classList.add('on');
+    if (!wide.matches) $('map-title').focus();
+  }
+  function closeMap() {
+    $('map-panel').classList.remove('open');
+    document.body.classList.remove('map-open');
+    if (lastOpener && document.body.contains(lastOpener)) lastOpener.focus();
+  }
+  $('map-close').addEventListener('click', closeMap);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !wide.matches && $('map-panel').classList.contains('open')) closeMap();
+  });
+
   $('grid').addEventListener('click', function (e) {
+    var sm = e.target.closest('.show-map');
+    if (sm) { showMap(sm.getAttribute('data-show'), sm); return; }
     var b = e.target.closest('.fav'); if (!b) return;
     var id = b.getAttribute('data-id');
     if (favs[id]) delete favs[id]; else favs[id] = 1;

@@ -62,14 +62,26 @@
   </section>
 
   <section class="results" id="results" tabindex="-1" aria-label="検索結果">
-    <div class="wrap">
-      <p class="count" id="count" role="status" aria-live="polite"></p>
-      <ul class="grid" id="grid"></ul>
-      <div class="empty" id="empty" hidden>
-        <p><strong>条件に合うモールが見つかりませんでした。</strong></p>
-        <p>キーワードを短くしたり、特徴の選択を外したりしてみてください。</p>
-        <button type="button" class="reset" id="reset2">条件をリセット</button>
+    <div class="wrap layout">
+      <div class="list-col">
+        <p class="count" id="count" role="status" aria-live="polite"></p>
+        <ul class="grid" id="grid"></ul>
+        <div class="empty" id="empty" hidden>
+          <p><strong>条件に合うモールが見つかりませんでした。</strong></p>
+          <p>キーワードを短くしたり、特徴の選択を外したりしてみてください。</p>
+          <button type="button" class="reset" id="reset2">条件をリセット</button>
+        </div>
       </div>
+      <aside class="map-panel" id="map-panel" aria-labelledby="map-title">
+        <div class="map-head">
+          <h2 id="map-title" tabindex="-1">地図</h2>
+          <button type="button" class="map-close" id="map-close" aria-label="地図を閉じる">閉じる</button>
+        </div>
+        <div class="map-body" id="map-body">
+          <p class="map-empty">カードの「この画面で地図」を押すと、ここにモールの場所が表示されます。</p>
+        </div>
+        <p class="map-foot" id="map-foot" hidden><a id="map-open" href="#" target="_blank" rel="noopener noreferrer">Googleマップで大きく開く<span class="sr">（新しいタブ）</span></a></p>
+      </aside>
     </div>
   </section>
 </main>
