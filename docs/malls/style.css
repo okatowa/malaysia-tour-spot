@@ -39,9 +39,9 @@ p { margin: 0; }
 /* 絞り込み */
 .controls { padding: 20px 0 8px; }
 .controls .wrap { display: grid; gap: 16px; }
-.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 720px; }
 .tabs::-webkit-scrollbar { display: none; }
-.tab { flex: 1 0 auto; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; padding: 10px 16px; min-height: 44px; border-radius: 999px; border: 2px solid var(--brand); background: #fff; color: var(--brand-dark); white-space: nowrap; }
+.tab { min-width: 0; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; padding: 8px 6px; min-height: 44px; border-radius: 999px; border: 2px solid var(--brand); background: #fff; color: var(--brand-dark); white-space: nowrap; }
 .tab[aria-selected="true"] { background: var(--brand); color: #fff; }
 .tab:hover { background: #E8F1FA; }
 .tab[aria-selected="true"]:hover { background: var(--brand-dark); }
@@ -104,3 +104,4 @@ p { margin: 0; }
   @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 }
 .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 479px) { .tab { font-size: 13px; padding: 8px 2px; } }
