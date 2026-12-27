@@ -146,6 +146,138 @@
     return '<ol class="timeline"><li class="rail" aria-hidden="true"></li>' + items.join('') + '</ol>';
   }
 
+  // ---------- 描画: ルートの地図 ----------
+  function stopQuery(s) {
+    return (s.city_latin || s.city || '') + ', Malaysia';
+  }
+  function routeLink(stops) {
+    if (stops.length === 1) return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(stopQuery(stops[0]));
+    var mid = stops.slice(1, -1).slice(0, 8).map(stopQuery);
+    return 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(stopQuery(stops[0])) +
+      '&destination=' + encodeURIComponent(stopQuery(stops[stops.length - 1])) +
+      (mid.length ? '&waypoints=' + encodeURIComponent(mid.join('|')) : '');
+  }
+  function routeMapHtml(plan) {
+    var O = window.MY_OUTLINE, R = window.MTS_ROUTE;
+    var stops = plan.stops || [];
+    if (!O || !R || !stops.length) return '';
+    var pts = [];
+    stops.forEach(function (s, i) {
+      var p = R.place(s);
+      if (p) pts.push({ i: i, s: s, x: (p.lon - O.LON0) * O.K, y: (O.LAT0 - p.lat) * O.K });
+    });
+    var svg = '';
+    if (pts.length) {
+      // 表示される枠の大きさに合わせて、縦横比を決める（余白が出ないように）
+      var dispW = Math.max(260, Math.min(820, (main.clientWidth || 360) - (innerWidth < 760 ? 34 : 360)));
+      var dispH = Math.min(420, Math.max(240, dispW * 0.78));
+      var ratio = dispW / dispH;
+      var w, h, vb, u, r, fs;
+      pts.forEach(function (p) { p.px = p.x; p.py = p.y; });
+      for (var pass = 0; pass < 2; pass++) {
+        // 2回目は、ずらしたあとの点の位置で範囲を決め直す
+        var xs = pts.map(function (p) { return p.px; }), ys = pts.map(function (p) { return p.py; });
+        var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+        w = Math.max(x1 - x0 + 240, 300); h = Math.max(y1 - y0 + 150, 220);
+        if (w / h > ratio) h = w / ratio; else w = h * ratio;
+        var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+        vb = [cx - w / 2, cy - h / 2, w, h].map(function (n) { return Math.round(n); });
+        u = w / dispW; // 画面の1pxに相当する長さ
+        r = 12 * u; fs = 13 * u;
+        // 近すぎる点は少しずらす
+        pts.forEach(function (p, k) {
+          p.px = p.x; p.py = p.y;
+          for (var j = 0; j < k; j++) {
+            var q = pts[j];
+            if (Math.abs(q.px - p.px) < r * 2.1 && Math.abs(q.py - p.py) < r * 2.1) { p.px = q.px + r * 2.3; p.py = q.py; j = -1; }
+          }
+        });
+      }
+      // 都市名は、点や他の名前と重ならない向きに置く
+      var boxes = pts.map(function (p) { return { x: p.px - r, y: p.py - r, w: 2 * r, h: 2 * r }; });
+      function hit(b) {
+        if (b.x < vb[0] + 2 * u || b.x + b.w > vb[0] + w - 2 * u || b.y < vb[1] + 2 * u || b.y + b.h > vb[1] + h - 2 * u) return true;
+        return boxes.some(function (o) { return b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y; });
+      }
+      pts.forEach(function (p) {
+        p.label = p.s.city.replace(/（.*?）/g, '');
+        var tw = p.label.length * fs * 1.02, th = fs * 1.2, gap = r + 4 * u;
+        var lo = vb[0] + 3 * u, hi = vb[0] + w - 3 * u - tw;
+        var mx = Math.max(lo, Math.min(hi, p.px - tw / 2));
+        var cands = [
+          { x: p.px + gap, y: p.py - th / 2, a: 'start' },
+          { x: p.px - gap - tw, y: p.py - th / 2, a: 'end' },
+          { x: mx, y: p.py - r - 3 * u - th, a: 'start' },
+          { x: mx, y: p.py + r + 3 * u, a: 'start' },
+          { x: p.px - tw, y: p.py - r - 3 * u - th, a: 'start' },
+          { x: p.px - tw, y: p.py + r + 3 * u, a: 'start' }
+        ];
+        var c = cands.filter(function (c) { return !hit({ x: c.x, y: c.y, w: tw, h: th }); })[0] || cands[(p.px - vb[0]) < w * 0.6 ? 0 : 1];
+        boxes.push({ x: c.x, y: c.y, w: tw, h: th });
+        p.lx = c.a === 'start' ? c.x : c.a === 'end' ? c.x + tw : c.x + tw / 2;
+        p.ly = c.y + th * 0.8; p.la = c.a;
+      });
+      var line = [];
+      pts.forEach(function (p) { line.push(p.x.toFixed(1) + ' ' + p.y.toFixed(1)); });
+      svg = '<svg class="rm-svg" viewBox="' + vb.join(' ') + '" role="img" aria-label="ルートの地図：' + esc(pts.map(function (p) { return p.s.city; }).join('→')) + '">' +
+        '<rect x="-2000" y="-2000" width="6000" height="5000" fill="#D6ECEF"/>' +
+        '<path d="' + O.nb + '" fill="#EFE8DA" stroke="#C9BBA3" stroke-width="1" vector-effect="non-scaling-stroke"/>' +
+        '<path d="' + O.my + '" fill="#FBEFD6" stroke="#8C6A4F" stroke-width="1.4" vector-effect="non-scaling-stroke"/>' +
+        (pts.length > 1 ? '<polyline points="' + line.join(' ') + '" fill="none" stroke="#C8243A" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' : '') +
+        pts.map(function (p) {
+          return '<g class="rm-pin" data-i="' + p.i + '" tabindex="0" role="button" aria-label="' + (p.i + 1) + '. ' + esc(p.s.city) + '：Googleマップで見る">' +
+            (p.px !== p.x ? '<line x1="' + p.x.toFixed(1) + '" y1="' + p.y.toFixed(1) + '" x2="' + p.px.toFixed(1) + '" y2="' + p.py.toFixed(1) + '" stroke="#0F4C4C" stroke-width="1.5" vector-effect="non-scaling-stroke"/>' : '') +
+            '<circle cx="' + p.px.toFixed(1) + '" cy="' + p.py.toFixed(1) + '" r="' + r.toFixed(2) + '" fill="#0F4C4C" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>' +
+            '<text x="' + p.px.toFixed(1) + '" y="' + (p.py + fs * 0.36).toFixed(1) + '" font-size="' + fs.toFixed(2) + '" text-anchor="middle" fill="#fff" font-weight="800">' + (p.i + 1) + '</text>' +
+            '<text class="rm-lbl" x="' + p.lx.toFixed(1) + '" y="' + p.ly.toFixed(1) + '" font-size="' + fs.toFixed(2) + '" text-anchor="' + p.la + '" stroke-width="' + (4 * u).toFixed(2) + '">' + esc(p.label) + '</text>' +
+            '</g>';
+        }).join('') +
+        '</svg>';
+    }
+    var chips = stops.map(function (s, i) {
+      return '<button type="button" class="rm-chip" data-i="' + i + '"><span>' + (i + 1) + '</span>' + esc(s.city) + '</button>';
+    }).join('');
+    return '<section class="route-map" aria-label="ルートの地図">' + svg +
+      '<div class="rm-bar"><p class="rm-help">番号や都市名を押すと、Googleマップで場所を表示します</p>' +
+      '<div class="rm-chips">' + chips + '</div>' +
+      '<a class="rm-open" href="' + esc(routeLink(stops)) + '" target="_blank" rel="noopener noreferrer">Googleマップでルートを開く <span aria-hidden="true">↗</span></a></div>' +
+      '<div class="rm-embed" id="rm-embed" hidden><div class="rm-embed-head"><b id="rm-embed-title"></b><button type="button" id="rm-embed-close" aria-label="地図を閉じる">×</button></div><div id="rm-embed-body"></div></div>' +
+      '<p class="rm-note">地図上の位置はおおよそです。経路は直線で結んでいます。</p>' +
+      '</section>';
+  }
+  function bindRouteMap(plan) {
+    var box = $('rm-embed');
+    if (!box) return;
+    var stops = plan.stops || [];
+    var at = -1;
+    function show(i, opener) {
+      var s = stops[i];
+      if (!s) return;
+      if (at === i && !box.hidden) { box.hidden = true; at = -1; mark(); return; }
+      at = i;
+      $('rm-embed-title').textContent = (i + 1) + '. ' + s.city;
+      $('rm-embed-body').innerHTML = '<iframe title="' + esc(s.city) + 'のGoogleマップ" src="https://www.google.com/maps?q=' + encodeURIComponent(stopQuery(s)) + '&hl=ja&z=11&output=embed" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
+      box.hidden = false;
+      mark();
+      if (opener && box.getBoundingClientRect().bottom > innerHeight) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    function mark() {
+      Array.prototype.forEach.call(main.querySelectorAll('.rm-chip, .rm-pin'), function (el) {
+        var on = +el.dataset.i === at;
+        el.classList.toggle('on', on);
+        if (el.classList.contains('rm-chip')) el.setAttribute('aria-pressed', String(on));
+      });
+    }
+    Array.prototype.forEach.call(main.querySelectorAll('.rm-chip, .rm-pin'), function (el) {
+      el.addEventListener('click', function () { show(+el.dataset.i, el); });
+      if (el.classList.contains('rm-pin')) el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(+el.dataset.i, el); }
+      });
+    });
+    mark();
+    $('rm-embed-close').addEventListener('click', function () { box.hidden = true; at = -1; mark(); });
+  }
+
   function listCard(title, items, warn) {
     if (!items || !items.length) return '';
     return '<section class="panel side-card' + (warn ? ' warn-card' : '') + '"><h2>' + esc(title) + '</h2><ul>' +
@@ -181,6 +313,7 @@
         '<section class="panel route-panel" id="route-panel" role="tabpanel" aria-label="案' + letters[sel] + 'のルート">' +
           '<div class="route-head"><h2>案' + letters[sel] + ' のルート</h2><p>' + esc(plan.route) + '</p></div>' +
           (plan.summary ? '<p class="route-summary">' + esc(plan.summary) + '</p>' : '') +
+          routeMapHtml(plan) +
           timelineHtml(plan) +
         '</section>' +
         '<aside class="side">' +
@@ -204,6 +337,7 @@
         '</aside>' +
       '</div>';
 
+    bindRouteMap(plan);
     Array.prototype.forEach.call(main.querySelectorAll('.opt'), function (b) {
       b.addEventListener('click', function () {
         current.selected = parseInt(b.dataset.i, 10);
