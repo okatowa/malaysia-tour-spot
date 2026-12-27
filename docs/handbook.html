@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅のハンドブック：入国・お金・SIM・Grab・交通 | ジャランジャラン・マレーシア</title>
+<meta name="description" content="マレーシア旅行の準備をひとまとめに。ビザと入国カード（MDAC）、お金と支払い、SIM・eSIM、Grabの使い方、電車と空港アクセス、入れておきたいアプリ。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ジャランジャラン・マレーシア">
+<meta property="og:title" content="旅のハンドブック｜マレーシア旅行の準備をひとまとめに">
+<meta property="og:description" content="ビザと入国カード、お金、SIM、Grab、交通、必須アプリ。出発前と現地で困らないための早見ガイド。">
+<meta property="og:url" content="https://okatowa.github.io/malaysia-tour-spot/handbook.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="theme-color" content="#0F3B5C">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+:root {
+  --sea: #0F3B5C; --sea-2: #164B73;
+  --red: #C8243A; --red-dark: #9E1A2D;
+  --paper: #FBF7EF; --paper-2: #F1E9DA;
+  --gold: #F2B33D; --green: #2F7D4F;
+  --ink: #1E1A16; --ink-soft: #4A4239; --line: #E2D5BE;
+  --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", sans-serif;
+  --latin: "Nunito", "Zen Maru Gothic", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+body { margin: 0; font-family: var(--font); font-weight: 500; color: var(--ink); background: var(--paper); line-height: 1.8; font-size: 16px; -webkit-text-size-adjust: 100%; }
+a { color: var(--red-dark); text-underline-offset: 3px; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--red-dark); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, h4 { line-height: 1.35; margin: 0; font-weight: 900; }
+p { margin: 0; }
+.wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+.latin { font-family: var(--latin); letter-spacing: .04em; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--gold); color: var(--sea); padding: 10px 16px; border-radius: 10px; font-weight: 700; }
+.skip:focus { top: 12px; }
+
+/* ヒーロー */
+.hero { color: #fff; padding: 40px 0 44px; background: radial-gradient(ellipse 60% 60% at 95% 0%, rgba(242, 179, 61, .22), transparent 70%), var(--sea); }
+.crumb { font-size: 13px; color: #CFE0EC; }
+.crumb a { color: var(--gold); }
+.hero h1 { font-size: clamp(32px, 8vw, 58px); margin: 12px 0 8px; text-wrap: balance; }
+.hero h1 .latin { display: block; font-size: .32em; color: var(--gold); letter-spacing: .3em; margin-bottom: 6px; }
+.hero .lead { color: #E3EDF4; max-width: 40em; }
+.asof { display: inline-block; margin-top: 12px; font-size: 13px; background: rgba(255, 255, 255, .12); border-radius: 999px; padding: 3px 12px; }
+.hero-photo { margin: 24px 0 0; position: relative; border-radius: 16px; overflow: hidden; border: 2px solid rgba(242, 179, 61, .35); }
+.hero-photo img { display: block; width: 100%; height: 240px; object-fit: cover; object-position: center 55%; }
+.hero-photo figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 16px 10px 5px; font-size: 11px; text-align: right; background: linear-gradient(transparent, rgba(0, 0, 0, .6)); }
+@media (max-width: 600px) { .hero-photo img { height: 170px; } }
+
+/* 目次（上に固定） */
+.toc { position: sticky; top: 56px; z-index: 20; background: rgba(251, 247, 239, .96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.toc ol { display: flex; gap: 6px; overflow-x: auto; list-style: none; margin: 0 auto; padding: 10px 0; scrollbar-width: none; }
+.toc ol::-webkit-scrollbar { display: none; }
+.toc a { display: block; white-space: nowrap; text-decoration: none; font-weight: 700; font-size: 14px; color: var(--sea); border: 2px solid var(--sea); border-radius: 999px; padding: 3px 12px; }
+.toc a:hover, .toc a.on { background: var(--sea); color: #fff; }
+
+section { padding: 52px 0; }
+section:nth-of-type(even) { background: var(--paper-2); }
+.sec-head { margin-bottom: 20px; }
+.sec-no { display: inline-block; font-family: var(--latin); font-weight: 900; font-size: 13px; letter-spacing: .18em; color: var(--red-dark); border: 2px solid currentColor; border-radius: 6px; padding: 0 8px; }
+.sec-head h2 { font-size: clamp(24px, 6vw, 34px); margin-top: 10px; }
+.sec-head p { color: var(--ink-soft); margin-top: 8px; max-width: 44em; }
+
+.cards { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .cards { grid-template-columns: 1fr 1fr; } }
+.card { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; }
+.card h3 { font-size: 18px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.card h3 .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--sea); color: #fff; font-family: var(--latin); font-size: 14px; display: grid; place-items: center; }
+.card p + p, .card p + ul, .card ul + p { margin-top: 8px; }
+.card ul, .card ol { margin: 0; padding-left: 1.3em; }
+.card li + li { margin-top: 4px; }
+.card.wide { grid-column: 1 / -1; }
+.small { font-size: 13px; color: var(--ink-soft); }
+
+.alert { border-left: 6px solid var(--red); background: #FFF0F0; border-radius: 10px; padding: 12px 14px; margin-top: 14px; }
+.alert b { color: var(--red-dark); }
+.tip { border-left: 6px solid var(--green); background: #EEF6F0; border-radius: 10px; padding: 12px 14px; margin-top: 14px; }
+.tip b { color: var(--green); }
+.new { display: inline-block; font-size: 11px; font-weight: 900; background: var(--red); color: #fff; border-radius: 999px; padding: 0 8px; margin-right: 4px; vertical-align: 2px; }
+
+/* 手順 */
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 10px; }
+.steps li { counter-increment: s; position: relative; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px 12px 56px; }
+.steps li::before { content: counter(s); position: absolute; left: 14px; top: 12px; width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff; font-family: var(--latin); font-weight: 900; display: grid; place-items: center; }
+.steps b { display: block; }
+
+/* 表 → スマホではカード */
+.tbl { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; border: 2px solid var(--line); }
+.tbl th, .tbl td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 15px; }
+.tbl thead th { background: var(--sea); color: #fff; font-size: 14px; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl td:first-child { font-weight: 900; white-space: nowrap; }
+@media (max-width: 640px) {
+  .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; width: 100%; }
+  .tbl thead { display: none; }
+  .tbl { border: 0; background: none; }
+  .tbl tr { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 8px 4px; margin-bottom: 10px; }
+  .tbl td { border: 0; padding: 4px 12px; }
+  .tbl td[data-h]::before { content: attr(data-h); display: block; font-size: 11px; font-weight: 700; color: var(--ink-soft); }
+  .tbl td:first-child { white-space: normal; font-size: 17px; }
+}
+
+/* アプリ */
+.apps { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); list-style: none; padding: 0; margin: 0; }
+.apps li { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.apps .tag { align-self: flex-start; font-size: 11px; font-weight: 900; border-radius: 999px; padding: 0 8px; }
+.apps .must { background: var(--red); color: #fff; }
+.apps .nice { background: var(--paper-2); color: var(--ink-soft); border: 1px solid var(--line); }
+.apps b { font-size: 17px; }
+.apps span { font-size: 14px; color: var(--ink-soft); line-height: 1.65; }
+
+/* チェックリスト */
+.check { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .check { grid-template-columns: 1fr 1fr; } }
+.check label { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; line-height: 1.6; }
+.check input { flex: none; width: 22px; height: 22px; margin-top: 1px; accent-color: var(--green); }
+.check input:checked + span { color: var(--ink-soft); text-decoration: line-through; }
+.check small { display: block; font-size: 12px; color: var(--ink-soft); text-decoration: none; }
+.check-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.meter { flex: 1 1 200px; height: 12px; background: #fff; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--green); transition: width .2s; }
+.check-bar button { font: inherit; font-size: 13px; font-weight: 700; background: none; border: 2px solid var(--line); border-radius: 999px; padding: 2px 12px; cursor: pointer; color: var(--ink-soft); }
+
+.sources { font-size: 13px; color: var(--ink-soft); }
+.sources ul { padding-left: 1.2em; margin: 8px 0 0; }
+.sources li + li { margin-top: 3px; }
+
+.next-grid { display: grid; gap: 14px; }
+@media (min-width: 720px) { .next-grid { grid-template-columns: 1fr 1fr 1fr; } }
+.next-card { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.next-card:hover { border-color: var(--red-dark); }
+.next-card .k { font-family: var(--latin); font-weight: 900; font-size: 12px; letter-spacing: .16em; color: var(--red-dark); }
+.next-card b { font-size: 18px; }
+.next-card span { font-size: 14px; color: var(--ink-soft); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<script src="js/site.js" data-page="handbook" data-note="制度・料金は変わることがあります。出発前に各公式サイトでご確認ください。"></script>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">ホーム</a> ／ 旅のハンドブック</p>
+      <h1><span class="latin">BUKU PANDUAN</span>旅のハンドブック</h1>
+      <p class="lead">入国の手続き、お金、スマホの通信、Grab、電車。マレーシアに着いてから困りがちなことを、出発前に読める形でまとめました。</p>
+      <span class="asof">2026年12月時点の情報</span>
+      <figure class="hero-photo"><img src="img/photos/ipoh-station-s.webp" srcset="img/photos/ipoh-station-s.webp 640w, img/photos/ipoh-station.webp 1600w" sizes="(max-width: 1100px) 100vw, 1040px" alt="白い外観のイポー駅の駅舎"><figcaption>イポー駅 ／ 撮影：サイト運営者</figcaption></figure>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="このページの目次">
+    <ol class="wrap">
+      <li><a href="#entry">入国・ビザ</a></li>
+      <li><a href="#money">お金</a></li>
+      <li><a href="#sim">SIM・ネット</a></li>
+      <li><a href="#grab">Grab</a></li>
+      <li><a href="#transit">電車・空港</a></li>
+      <li><a href="#apps">必須アプリ</a></li>
+      <li><a href="#misc">そのほか</a></li>
+      <li><a href="#checklist">持ち物チェック</a></li>
+    </ol>
+  </nav>
+
+  <!-- 01 入国 -->
+  <section id="entry" aria-labelledby="entry-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">01 / IMIGRESEN</span>
+        <h2 id="entry-t">入国・ビザ</h2>
+        <p>日本のパスポートなら、観光でのビザは不要です。ただし、オンラインの入国カードは毎回必要です。</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3><span class="n">1</span>ビザ：観光なら90日まで不要</h3>
+          <p>日本国籍の人が観光・知人訪問などで行く場合、滞在が90日以内ならビザはいりません。</p>
+          <ul>
+            <li>パスポートの残りの有効期間は<b>6か月以上</b>あると安心です（外務省の案内）。</li>
+            <li>仕事・留学・長期滞在は別の手続きが必要です。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="n">2</span>入国カード（MDAC）をオンラインで</h3>
+          <p>MDAC（Malaysia Digital Arrival Card）は、紙の入国カードに代わるオンライン登録です。</p>
+          <ul>
+            <li>登録できるのは<b>到着の3日前から</b>。早すぎると受け付けられません。</li>
+            <li>一人ずつ登録します（家族旅行でも人数分）。</li>
+            <li><b>無料</b>です。登録が済むと確認メールが届きます。</li>
+          </ul>
+        </div>
+        <div class="card wide">
+          <h3><span class="n">3</span><span><span class="new">NEW</span>2027年1月1日から：健康申告と旅程の入力が加わります</span></h3>
+          <p>マレーシア入国管理局の発表を伝えた現地報道によると、2027年1月1日以降の入国では、MDACに<b>健康申告</b>と<b>旅行情報</b>の入力が加わります。入力は入国管理局のアプリ<b>MyNIISe</b>か、NIISeのウェブサイトから行います。年末年始に出かける人は、出発前に最新の案内を確かめてください。</p>
+        </div>
+        <div class="card">
+          <h3><span class="n">4</span>2回目からは自動ゲート</h3>
+          <p>MDACを登録して入国する際に、入国審査で指紋を登録すると、日本国籍の人は次回から自動化ゲートを使えます（外務省の案内）。パスポートにスタンプがほしい人は、有人のカウンターに並びましょう。</p>
+        </div>
+        <div class="card">
+          <h3><span class="n">5</span>税関で気をつけること</h3>
+          <ul>
+            <li>電子たばこ・加熱式たばこ、医薬品の持ち込みには制限があります。</li>
+            <li>麻薬の持ち込みはきわめて重い刑罰の対象です。人から荷物を預からないこと。</li>
+          </ul>
+          <p class="small">細かな規定は、マレーシア税関の公式サイトで確認してください。</p>
+        </div>
+      </div>
+      <p class="alert"><b>偽サイトに注意：</b>MDACそっくりの偽サイトが、「手数料」としてクレジットカード番号を入力させる被害が報告されています。MDACは無料です。下の出典にある入国管理局の公式サイトから登録してください。</p>
+    </div>
+  </section>
+
+  <!-- 02 お金 -->
+  <section id="money" aria-labelledby="money-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02 / WANG</span>
+        <h2 id="money-t">お金と支払い</h2>
+        <p>通貨はリンギット（RM、MYR）。1リンギット＝100セン。モールやチェーン店はカード、屋台や市場は現金、と考えておくと安心です。</p>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>場面</th><th>使えるもの</th><th>メモ</th></tr></thead>
+        <tbody>
+          <tr><td>ショッピングモール・チェーン店・ホテル</td><td data-h="使えるもの">クレジットカード（タッチ決済も）</td><td data-h="メモ">Visa・Mastercardはほぼどこでも。JCB・アメックスは使えない店もあります。</td></tr>
+          <tr><td>屋台・ホーカー・夜市・ローカル食堂</td><td data-h="使えるもの">現金。DuitNow QR（QRコード決済）</td><td data-h="メモ">QRは現地の口座・電子マネー向け。旅行者は<b>現金がいちばん確実</b>です。小銭とRM1・RM5・RM10札を多めに。</td></tr>
+          <tr><td>Grab</td><td data-h="使えるもの">アプリに登録したカード、または現金</td><td data-h="メモ">アプリで先に料金が決まるので、値段交渉はいりません。</td></tr>
+          <tr><td>電車・バス</td><td data-h="使えるもの">Touch 'n Go カード、1回券（トークン）</td><td data-h="メモ">改札ではまだクレジットカードのタッチは使えません（<a href="#transit">電車・空港</a>）。</td></tr>
+          <tr><td>公衆トイレ・駐車場</td><td data-h="使えるもの">小銭</td><td data-h="メモ">ショッピングモール以外のトイレは有料のことがあります。</td></tr>
+        </tbody>
+      </table>
+      <div class="cards" style="margin-top:14px">
+        <div class="card">
+          <h3><span class="n">1</span>現金の用意のしかた</h3>
+          <ul>
+            <li><b>両替所（マネーチェンジャー）</b>：空港や大きなモールにあります。お店ごとにレートが違うので見比べて。</li>
+            <li><b>ATM</b>：海外で引き出せるカード（国際キャッシュカード、デビット、クレジットのキャッシング）があれば、現地で必要な分だけ引き出せます。手数料はカード会社ごとに違います。</li>
+            <li>ATMはモールや銀行の中にあるものを、明るい時間に使うと安心です。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="n">2</span>チップ・税金・サービス料</h3>
+          <ul>
+            <li><b>チップ</b>の習慣は基本的にありません。</li>
+            <li>レストランでは、レシートに<b>サービス料（10%が多い）</b>と<b>税金（SST）</b>が足されることがあります。</li>
+            <li>ホテルでは、外国人の宿泊者に<b>観光税 RM10（1部屋1泊あたり）</b>がかかります。チェックイン・チェックアウト時に別に払うことが多いです。州によっては独自の料金が加わります。</li>
+          </ul>
+        </div>
+        <div class="card wide">
+          <h3><span class="n">3</span>QRコード決済と Touch 'n Go eWallet</h3>
+          <p>マレーシアでは屋台までQRコード決済（DuitNow QR）が広まっています。電子マネーアプリ「Touch 'n Go eWallet」は2025年から外国人旅行者も登録できるようになりましたが、対象は当初ASEAN諸国の旅行者でした。<b>日本の電話番号で登録できるかどうかは、出発前に公式サイトで確かめてください</b>（要確認）。使えなくても、現金とカードがあれば旅行に困ることはありません。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 SIM -->
+  <section id="sim" aria-labelledby="sim-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">03 / INTERNET</span>
+        <h2 id="sim-t">SIMカード・eSIM・Wi-Fi</h2>
+        <p>Grabも地図もネットが前提。着いたその場でつながるようにしておきましょう。</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3><span class="n">A</span>空港で旅行者用SIMを買う</h3>
+          <ul>
+            <li>クアラルンプール国際空港（KLIA）の到着エリアに、<b>CelcomDigi</b>や<b>Hotlink</b>（Maxis系）のカウンターがあります。</li>
+            <li>購入には<b>パスポート</b>が必要です（本人確認の登録）。</li>
+            <li>データ容量の大きい旅行者向けプランが数十リンギットからあります。料金とプランはよく変わるので、各社の公式サイトで最新を確認してください。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="n">B</span>eSIMを日本で入れていく</h3>
+          <ul>
+            <li>スマホがeSIM対応なら、出発前に旅行用eSIMを買って設定しておけば、着陸してすぐ使えます。</li>
+            <li>現地の通信会社の旅行者向けeSIMや、旅行用eSIMのサービスがあります。</li>
+            <li>日本のキャリアの海外ローミングは手軽ですが、1日あたりの料金を確かめておきましょう。</li>
+          </ul>
+        </div>
+        <div class="card wide">
+          <h3><span class="n">C</span>Wi-Fi と連絡手段</h3>
+          <p>ホテル、ショッピングモール、カフェの多くに無料Wi-Fiがあります。現地の人との連絡は<b>WhatsApp</b>が定番で、ホテルやツアー会社、お店の問い合わせもWhatsAppが多いので、入れておくと便利です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Grab -->
+  <section id="grab" aria-labelledby="grab-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">04 / GRAB</span>
+        <h2 id="grab-t">Grab（配車アプリ）の使い方</h2>
+        <p>マレーシアの移動は、Grabがあればほぼ困りません。料金は乗る前に決まり、行き先もアプリで伝わるので、言葉の心配もいりません。</p>
+      </div>
+      <ol class="steps">
+        <li><b>日本でアプリを入れて登録</b>日本の電話番号でSMS認証ができます。支払い用のクレジットカードも登録しておくと、降りるときの支払いがいりません。</li>
+        <li><b>行き先を入力</b>ホテル名やお店の名前で検索できます。乗る場所（ピックアップ地点）が正しいか、地図で確かめましょう。大きなモールや空港は、乗り場が指定されていることがあります。</li>
+        <li><b>車の種類を選ぶ</b>ふつうは「GrabCar」。荷物が多い・4人以上なら大きめの車（6人乗りなど）を選びます。料金はここで表示されたものが確定です。</li>
+        <li><b>車のナンバーを確認して乗る</b>アプリに出る<b>ナンバー・車種・運転手の顔写真</b>が合っているか確かめてから乗ります。運転手から確認のメッセージや電話が来ることもあります。</li>
+        <li><b>降りたら評価</b>カード払いならそのまま降りるだけ。現金払いにした場合は、表示された金額を払います。</li>
+      </ol>
+      <div class="cards" style="margin-top:14px">
+        <div class="card">
+          <h3>こんなときに便利</h3>
+          <ul>
+            <li>空港からホテルへ（大きな荷物があるとき）</li>
+            <li>電車の駅から遠い観光地、夜の移動</li>
+            <li>ペナン、マラッカ、コタキナバルなど電車の少ない街</li>
+            <li>GrabFood（料理の宅配）でホテルに食事を届けてもらう</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>気をつけること</h3>
+          <ul>
+            <li>雨の日や夕方のラッシュは、料金が上がり、車もつかまりにくくなります。</li>
+            <li>空港などで声をかけてくる客引きのタクシーは使わず、アプリか正規のタクシー乗り場を利用しましょう。</li>
+            <li>アプリの「旅程を共有」機能で、家族や友人に現在地を知らせることができます。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 交通 -->
+  <section id="transit" aria-labelledby="transit-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">05 / PENGANGKUTAN</span>
+        <h2 id="transit-t">電車・バス・空港アクセス</h2>
+        <p>クアラルンプール周辺は電車網が充実。ICカードの「Touch 'n Go カード」を1枚持っておくのがおすすめです。</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3><span class="n">1</span>Touch 'n Go カード</h3>
+          <p>日本のSuicaのようなICカードです。LRT・MRT・モノレール・KTMコミューター・バスのほか、一部の駐車場や高速道路でも使えます。</p>
+          <ul>
+            <li>駅のカウンターやコンビニなどで買えます。</li>
+            <li>チャージ（リロード）は駅のカウンター・券売機、コンビニなどで。</li>
+            <li>改札は入るときと出るときの両方でタッチします。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="n">2</span>1回だけ乗るなら「トークン」</h3>
+          <p>券売機で行き先を選ぶと、丸いトークン（プラスチックのコイン）が出てきます。入るときはタッチ、出るときは改札に入れます。</p>
+          <p class="small">2026年の時点で、Rapid KLの改札でクレジットカードのタッチ決済はまだ使えません（導入の計画は発表済み）。</p>
+        </div>
+        <div class="card wide">
+          <h3><span class="n">3</span>空港（KLIA）から市内へ</h3>
+          <table class="tbl" style="margin-top:6px">
+            <thead><tr><th>方法</th><th>行き先・時間</th><th>料金のめやす</th></tr></thead>
+            <tbody>
+              <tr><td>KLIA エクスプレス</td><td data-h="行き先・時間">KLセントラル駅までノンストップ（約30分）</td><td data-h="料金のめやす">大人片道 RM55 → <b>2027年1月1日から RM65</b>。公式サイト・アプリで買うと割引あり</td></tr>
+              <tr><td>KLIA トランジット</td><td data-h="行き先・時間">途中駅にも止まりながらKLセントラルへ</td><td data-h="料金のめやす">KLセントラルまではエクスプレスと同じ値上げ（RM65）</td></tr>
+              <tr><td>Grab・タクシー</td><td data-h="行き先・時間">ホテルの前まで。道路の混み具合で時間は大きく変わります</td><td data-h="料金のめやす">時間帯や距離で変わります。アプリで事前に確認を</td></tr>
+              <tr><td>空港バス</td><td data-h="行き先・時間">KLセントラルなどへ。時間はかかるが安い</td><td data-h="料金のめやす">運行会社の公式情報で確認</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card wide">
+          <h3><span class="n">4</span>街から街へ</h3>
+          <ul>
+            <li><b>ETS（電車）</b>：KTMの都市間特急。クアラルンプールからイポーやバターワース（ペナンへの玄関口）方面などへ。休日は売り切れやすいので、公式アプリやサイトで早めに予約を。</li>
+            <li><b>長距離バス</b>：本数が多くて安いのが魅力。クアラルンプールではTBS（ブルスラヤ南ターミナル）が大きな発着地です。</li>
+            <li><b>国内線の飛行機</b>：ボルネオ島のサバ州・サラワク州（コタキナバル、クチンなど）へは飛行機が基本です。サバ州・サラワク州は独自の入域審査があるので、パスポートを手荷物に入れておきましょう。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 アプリ -->
+  <section id="apps" aria-labelledby="apps-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">06 / APLIKASI</span>
+        <h2 id="apps-t">入れておきたいアプリ</h2>
+        <p>日本にいるうちにダウンロードと登録を済ませておくと、着いてからが楽です。</p>
+      </div>
+      <ul class="apps">
+        <li><span class="tag must">必須</span><b>Grab</b><span>配車と料理の宅配。マレーシアの移動はまずこれ。</span></li>
+        <li><span class="tag must">必須</span><b>Google マップ</b><span>電車の乗り換えや徒歩のルート。行きたいお店を保存しておくと便利。</span></li>
+        <li><span class="tag must">必須</span><b>WhatsApp</b><span>ホテル、ツアー、お店との連絡に。現地ではLINEよりこちら。</span></li>
+        <li><span class="tag must">必須</span><b>MyNIISe（入国管理局）</b><span>入国カード（MDAC）や健康申告の入力に。2027年1月からの新しい手続きで使います。</span></li>
+        <li><span class="tag nice">あると便利</span><b>MyRapid PULSE</b><span>クアラルンプールの電車・バスを運行するRapid KLの公式アプリ。運行情報や路線図。</span></li>
+        <li><span class="tag nice">あると便利</span><b>KLIA Ekspres</b><span>空港特急のチケットをオンラインで。窓口より割引になります。</span></li>
+        <li><span class="tag nice">あると便利</span><b>KTMB Mobile</b><span>都市間特急ETSなど、KTMの電車の予約に。</span></li>
+        <li><span class="tag nice">あると便利</span><b>Waze</b><span>マレーシアで人気のカーナビアプリ。レンタカーで回る人に。</span></li>
+        <li><span class="tag nice">あると便利</span><b>Google 翻訳</b><span>英語が通じる場面が多いですが、マレー語や中国語の看板・メニューのカメラ翻訳に。</span></li>
+        <li><span class="tag nice">あると便利</span><b>foodpanda</b><span>Grab と並ぶ料理の宅配アプリ。</span></li>
+      </ul>
+      <p class="small" style="margin-top:12px">※ アプリの名前は 2026年12月時点のものです。公式ストアで提供元を確かめてからダウンロードしてください。</p>
+    </div>
+  </section>
+
+  <!-- 07 そのほか -->
+  <section id="misc" aria-labelledby="misc-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">07 / LAIN-LAIN</span>
+        <h2 id="misc-t">知っておくと安心なこと</h2>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3>電源プラグ</h3>
+          <p>プラグは<b>BFタイプ</b>（四角い3本ピン、イギリスと同じ形）、電圧は<b>240V</b>前後です。日本のプラグは挿さないので<b>変換プラグ</b>が必要。スマホやパソコンの充電器は多くが100〜240V対応ですが、ドライヤーなどは対応しているか確かめてください。</p>
+        </div>
+        <div class="card">
+          <h3>気候と服装</h3>
+          <p>一年中、日本の真夏のような暑さです。一方で、モールや電車、長距離バスは冷房がとても強いので、<b>羽織るもの</b>を1枚。午後のスコールに備えて折りたたみ傘も。モスクなどに入るときの服装は<a href="culture.html">文化紹介</a>のマナーの章を見てください。</p>
+        </div>
+        <div class="card">
+          <h3>水と食べ物</h3>
+          <p>水道水は飲まず、ペットボトルの水を買いましょう。コンビニやスーパーで安く手に入ります。屋台の注文のしかたは<a href="food.html">食べ物紹介</a>で紹介しています。</p>
+        </div>
+        <div class="card">
+          <h3>緊急のとき</h3>
+          <ul>
+            <li>警察・救急・消防：<b>999</b>（携帯からは112も可）</li>
+            <li>パスポートをなくしたら、まず警察で届出をして、日本大使館（領事館）へ。</li>
+            <li>外務省の「たびレジ」に登録すると、現地の安全情報がメールで届きます。</li>
+            <li>海外旅行保険には必ず入っておきましょう。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 チェックリスト -->
+  <section id="checklist" aria-labelledby="check-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">08 / CHECKLIST</span>
+        <h2 id="check-t">出発前チェックリスト</h2>
+        <p>チェックした内容はこのブラウザに保存されます。</p>
+      </div>
+      <div class="check-bar"><div class="meter" aria-hidden="true"><i id="meter"></i></div><span id="check-count" aria-live="polite">0 / 0</span><button type="button" id="check-reset">リセット</button></div>
+      <ul class="check" id="check">
+        <li><label><input type="checkbox" value="passport"><span>パスポート（残り6か月以上）<small>コピーやスマホの写真も別に保管</small></span></label></li>
+        <li><label><input type="checkbox" value="mdac"><span>MDAC（入国カード）の登録<small>到着3日前から。公式サイトで、無料</small></span></label></li>
+        <li><label><input type="checkbox" value="insurance"><span>海外旅行保険<small>クレジットカード付帯の条件も確認</small></span></label></li>
+        <li><label><input type="checkbox" value="tabireji"><span>外務省「たびレジ」に登録</span></label></li>
+        <li><label><input type="checkbox" value="sim"><span>eSIM か SIMの手配<small>または空港で買う予定を立てておく</small></span></label></li>
+        <li><label><input type="checkbox" value="grab"><span>Grab のインストールと登録<small>カードも登録しておくと楽</small></span></label></li>
+        <li><label><input type="checkbox" value="apps"><span>WhatsApp、Google マップなどのアプリ</span></label></li>
+        <li><label><input type="checkbox" value="card"><span>クレジットカード2枚以上<small>Visa か Mastercard があると安心</small></span></label></li>
+        <li><label><input type="checkbox" value="cash"><span>少しの現金（リンギット）<small>屋台・トイレ・チップ代わりの小銭に</small></span></label></li>
+        <li><label><input type="checkbox" value="plug"><span>変換プラグ（BFタイプ）</span></label></li>
+        <li><label><input type="checkbox" value="jacket"><span>冷房対策の羽織もの・折りたたみ傘</span></label></li>
+        <li><label><input type="checkbox" value="ticket"><span>空港からの移動手段を決める<small>KLIAエクスプレスはアプリで買うと割引</small></span></label></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="src-t">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">SOURCES</span><h2 id="src-t">出典・公式サイト</h2>
+        <p>このページは下の情報をもとに、サイト運営者が自分の言葉でまとめたものです。制度や料金は変わります。出発前に、必ず公式の最新情報を確認してください。</p></div>
+      <div class="sources">
+        <ul>
+          <li>入国・ビザ：<a href="https://www.anzen.mofa.go.jp/m/mbimmigration_017.html" target="_blank" rel="noopener">外務省 海外安全ホームページ（マレーシア 入国情報）</a></li>
+          <li>MDAC 登録（公式）：<a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener">マレーシア入国管理局 MDAC</a></li>
+          <li>2027年からの変更：<a href="https://www.freemalaysiatoday.com/category/nation/2026/12/24/foreign-travellers-must-complete-digital-arrival-cards-before-entering-malaysia" target="_blank" rel="noopener">Free Malaysia Today（2026年12月24日）</a></li>
+          <li>空港鉄道の運賃：<a href="https://www.thestar.com.my/news/nation/2026/10/01/klia-ekspres-transit-fares-up-from-jan-1" target="_blank" rel="noopener">The Star（2026年10月1日）</a>／<a href="https://www.kliaekspres.com/" target="_blank" rel="noopener">KLIA Ekspres 公式サイト</a></li>
+          <li>電車の支払い方法：<a href="https://www.malaymail.com/news/malaysia/2026/05/22/first-time-using-kuala-lumpurs-trains-here-are-some-tips-including-how-to-pay-tap-in-and-out/220875" target="_blank" rel="noopener">Malay Mail（2026年5月22日）</a></li>
+          <li>観光税：<a href="https://www.thestar.com.my/lifestyle/travel/2026/11/18/travellers-be-more-awareof-various-tourist-taxes-added-on-to-your-bills" target="_blank" rel="noopener">The Star（2026年11月18日）</a></li>
+          <li>Touch 'n Go eWallet の旅行者向け登録：<a href="https://www.thestar.com.my/tech/tech-news/2025/05/08/tourists-visiting-malaysia-can-now-sign-up-for-tng-ewallet-to-make-qr-payments" target="_blank" rel="noopener">The Star（2025年5月8日）</a></li>
+          <li>旅行者向けSIM：<a href="https://www.celcomdigi.com/roaming/tourist-sim" target="_blank" rel="noopener">CelcomDigi Tourist SIM（公式）</a></li>
+          <li>安全情報の登録：<a href="https://www.ezairyu.mofa.go.jp/tabireg/" target="_blank" rel="noopener">外務省 たびレジ</a>／<a href="https://www.my.emb-japan.go.jp/" target="_blank" rel="noopener">在マレーシア日本国大使館</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="next-t">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">NEXT</span><h2 id="next-t">あわせて読む</h2></div>
+      <div class="next-grid">
+        <a class="next-card" href="planner.html"><span class="k">PERANCANG</span><b>AIルート提案</b><span>日数と州を選ぶと、周り方を3案。</span></a>
+        <a class="next-card" href="culture.html"><span class="k">BUDAYA</span><b>文化紹介</b><span>民族、祭り、あいさつとマナー。</span></a>
+        <a class="next-card" href="map.html?map=kl"><span class="k">PETA</span><b>クアラルンプールの地図</b><span>見どころ、駅、屋台街をまとめて。</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // 持ち物チェック（このブラウザに保存）
+  var KEY = 'mts-handbook-check';
+  var box = document.getElementById('check');
+  var inputs = [].slice.call(box.querySelectorAll('input'));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  function update() {
+    var n = 0;
+    inputs.forEach(function (i) { if (i.checked) n++; saved[i.value] = i.checked; });
+    document.getElementById('check-count').textContent = n + ' / ' + inputs.length;
+    document.getElementById('meter').style.width = (n / inputs.length * 100) + '%';
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+  }
+  inputs.forEach(function (i) { i.checked = !!saved[i.value]; i.addEventListener('change', update); });
+  document.getElementById('check-reset').addEventListener('click', function () {
+    inputs.forEach(function (i) { i.checked = false; });
+    update();
+  });
+  update();
+
+  // 目次：いま読んでいる章を光らせる
+  var links = [].slice.call(document.querySelectorAll('.toc a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) {
+          var on = a.getAttribute('href') === '#' + e.target.id;
+          a.classList.toggle('on', on);
+          if (on && a.scrollIntoView && window.innerWidth < 720) a.parentNode.parentNode.scrollTo({ left: a.parentNode.offsetLeft - a.parentNode.parentNode.offsetLeft - 16, behavior: 'smooth' });
+        });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
