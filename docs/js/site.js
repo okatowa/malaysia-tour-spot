@@ -35,15 +35,17 @@
   var GROUPS = [
     { ja: '旅を計画する', items: [
       { id: 'planner', href: 'planner.html', ja: 'AIルート提案', sub: '日数と州を選ぶと、周り方を3案', color: '#C8243A' },
-      { id: 'handbook', href: 'handbook.html', ja: '旅のハンドブック', sub: '入国・お金・SIM・Grab・交通', color: '#0F3B5C' },
-      { id: 'flights', href: 'flights.html', ja: '直行便一覧', sub: '日本⇔マレーシアの時刻と曜日', color: '#164B73' },
-      { id: 'malls', href: 'malls/index.html', ja: 'ショッピングモール100', sub: 'エリアや特徴から探せる', color: '#1F6FB2' },
       { id: 'map', href: 'map.html', ja: '食べ歩きイラストマップ', sub: '全国とクアラルンプールの名物', color: '#2E8C8C' }
     ] },
-    { ja: '食べる', items: [
+    { ja: '旅の準備', items: [
+      { id: 'handbook', href: 'handbook.html', ja: '旅のハンドブック', sub: '入国・お金・SIM・Grab・交通', color: '#0F3B5C' },
+      { id: 'flights', href: 'flights.html', ja: '直行便一覧', sub: '日本⇔マレーシアの時刻と曜日', color: '#164B73' }
+    ] },
+    { ja: '食べる・買う', items: [
       { id: 'food', href: 'food.html', ja: '食べ物紹介', sub: 'マカン・マカン：定番10品と屋台の楽しみ方', color: '#B23A17' },
       { id: 'dishes', href: 'dishes.html', ja: '料理図鑑', sub: '50品と、ラクサ食べ比べなどの特集', color: '#D9822B' },
-      { id: 'chains', href: 'chains.html', ja: 'チェーン店ガイド', sub: 'カフェ、コンビニ、スーパーの早見表', color: '#8A5A12' }
+      { id: 'chains', href: 'chains.html', ja: 'チェーン店ガイド', sub: 'カフェ、コンビニ、スーパーの早見表', color: '#8A5A12' },
+      { id: 'malls', href: 'malls/index.html', ja: 'ショッピングモール100', sub: 'エリアや特徴から探せる', color: '#1F6FB2' }
     ] },
     { ja: '知る', items: [
       { id: 'news', href: 'news.html', ja: 'ニュース', sub: '現地メディアの見出しを日本語で', color: '#0B4D3B' },

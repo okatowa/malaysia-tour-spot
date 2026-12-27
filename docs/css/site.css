@@ -85,7 +85,8 @@
 .gx-foot .gx-brand { margin-bottom: 8px; }
 .gx-foot p { margin: 0; line-height: 1.7; }
 .gx-foot-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-@media (min-width: 760px) { .gx-foot-cols { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 760px) { .gx-foot-cols { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1000px) { .gx-foot-cols { grid-template-columns: repeat(5, 1fr); } }
 .gx-foot h3 { margin: 0 0 6px; font-size: 12px; letter-spacing: .14em; color: var(--gx-turmeric); }
 .gx-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .gx-foot a { color: #F4EBDD; text-decoration: none; }

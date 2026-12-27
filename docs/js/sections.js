@@ -4,7 +4,8 @@ window.MTS = window.MTS || {};
 
 MTS.GROUPS = [
   { id: 'plan', title: '旅を計画する', ml: 'Rancang' },
-  { id: 'eat', title: '食べる', ml: 'Makan' },
+  { id: 'prep', title: '旅の準備', ml: 'Persiapan' },
+  { id: 'eat', title: '食べる・買う', ml: 'Makan & Beli' },
   { id: 'learn', title: '知る', ml: 'Kenali' },
   { id: 'talk', title: '話す・読む', ml: 'Bersembang' }
 ];
@@ -13,15 +14,12 @@ MTS.SECTIONS = [
   { id: 'planner', group: 'plan', ready: true, featured: true, href: 'planner.html', title: 'AIルート提案', ml: 'Perancang Laluan', color: '#C8243A',
     desc: '日数と行きたい州を選ぶだけ。移動手段や季節まで考えた周り方を、AIが3つ提案します。',
     icon: '<circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"></path>' },
-  { id: 'handbook', group: 'plan', ready: true, href: 'handbook.html', title: '旅のハンドブック', ml: 'Buku Panduan', color: '#0F3B5C',
+  { id: 'handbook', group: 'prep', ready: true, href: 'handbook.html', title: '旅のハンドブック', ml: 'Buku Panduan', color: '#0F3B5C',
     desc: 'ビザと入国カード、お金、SIM、Grabの使い方、電車と空港アクセス。出発前にまとめて確認。',
     icon: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"></path><path d="M20 4h-4a2 2 0 0 0-2 2"></path><path d="M14 9h6v9h-6"></path>' },
-  { id: 'flights', group: 'plan', ready: true, href: 'flights.html', title: '直行便一覧', ml: 'Penerbangan', color: '#164B73',
+  { id: 'flights', group: 'prep', ready: true, href: 'flights.html', title: '直行便一覧', ml: 'Penerbangan', color: '#164B73',
     desc: '成田・羽田・関西・福岡・新千歳とクアラルンプールを結ぶ直行便。時刻と曜日、航空券の検索リンク。',
     icon: '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"></path>' },
-  { id: 'malls', group: 'plan', ready: true, href: 'malls/index.html', title: 'ショッピングモール100', ml: 'Pusat Beli-belah', color: '#1F6FB2',
-    desc: 'KL、セランゴール、ジョホール、ペナンなどのモール100か所。エリアや特徴で探して地図で確認。',
-    icon: '<path d="M6 8h12l-1 12H7z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path>' },
   { id: 'map', group: 'plan', ready: true, href: 'map.html', title: '食べ歩きイラストマップ', ml: 'Peta', color: '#2E8C8C',
     desc: 'どの街で何を食べる？ 全国とクアラルンプールの名物・名所を、イラストの地図で。',
     icon: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path>' },
@@ -34,6 +32,9 @@ MTS.SECTIONS = [
   { id: 'chains', group: 'eat', ready: true, href: 'chains.html', title: 'チェーン店ガイド', ml: 'Kedai Rantaian', color: '#8A5A12',
     desc: 'コピティアム、ドリンク、コンビニ、スーパー。街でよく見るお店の早見表。',
     icon: '<path d="M3 9l2-5h14l2 5"></path><path d="M4 9v11h16V9"></path><path d="M3 9h18"></path><path d="M10 20v-6h4v6"></path>' },
+  { id: 'malls', group: 'eat', ready: true, href: 'malls/index.html', title: 'ショッピングモール100', ml: 'Pusat Beli-belah', color: '#1F6FB2',
+    desc: 'KL、セランゴール、ジョホール、ペナンなどのモール100か所。エリアや特徴で探して地図で確認。',
+    icon: '<path d="M6 8h12l-1 12H7z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path>' },
   { id: 'culture', group: 'learn', ready: true, href: 'culture.html', title: '文化紹介', ml: 'Budaya', color: '#1E3557',
     desc: 'マレー系・中華系・インド系、先住民族の人々の暮らし。祭り、衣装、あいさつとマナー。',
     icon: '<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"></path>' },
