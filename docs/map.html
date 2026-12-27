@@ -426,7 +426,7 @@ const RAIL_MY = [
     desc: 'ペナン島への玄関口です。駅のそばのフェリー乗り場から、ジョージタウンへ船で渡れます。' },
   { id: 'st-ipoh', name: 'イポー', local: 'Ipoh', region: 'pen', lat: 4.597, lon: 101.072, q: 'Ipoh railway station', lines: ['west'], photo: 'ipoh-station',
     desc: '白い外観とドームのある、歴史ある駅舎で知られます。旧市街へも歩いて行けます。' },
-  { id: 'st-klsentral', name: 'KLセントラル', local: 'KL Sentral', region: 'pen', lat: 3.134, lon: 101.686, q: 'KL Sentral', lines: ['west', 'airport'],
+  { id: 'st-klsentral', name: 'KLセントラル', local: 'KL Sentral', region: 'pen', lat: 3.134, lon: 101.686, q: 'KL Sentral', lines: ['west', 'airport'], toKL: true,
     desc: '国の鉄道の中心となる駅です。ETS、KTMコミューター、空港鉄道、LRTが発着し、モノレールの駅もすぐそばにあります。' },
   { id: 'st-gemas', name: 'ゲマス', local: 'Gemas', region: 'pen', lat: 2.583, lon: 102.612, q: 'Gemas railway station', lines: ['west', 'east'],
     desc: '西海岸線と東海岸線が分かれる、鉄道の分かれ道の町です。' },
@@ -447,16 +447,79 @@ const RAIL_MY = [
   { id: 'st-tenom', name: 'テノム', local: 'Tenom', region: 'bor', lat: 5.115, lon: 115.948, q: 'Tenom railway station', lines: ['sabah'],
     desc: 'サバ州鉄道の終点です。内陸の、コーヒーの産地として知られる町です。' },
 ];
-const lineOf = (id) => { const l = RAIL_LINES[id]; return l && l.same ? RAIL_LINES[l.same] : l; };
+// クアラルンプール周辺（区間ごとに、市街 core／郊外・北 north／郊外・南 south の枠に描く）
+const RAPID_URL = 'https://myrapid.com.my/';
+const RAIL_KL_LINES = {
+  kj: { name: 'LRT クラナ・ジャヤ線', color: '#D50032', url: RAPID_URL, region: 'core',
+    pts: [[101.742, 3.180], [101.7357, 3.1757], [101.7354, 3.1672], [101.7317, 3.1650], [101.7244, 3.1645], [101.7196, 3.1597], [101.7136, 3.1590], [101.7066, 3.1614], [101.7019, 3.1567], [101.6963, 3.1497], [101.6955, 3.1424], [101.6865, 3.1340], [101.6793, 3.1277], [101.6730, 3.1188], [101.6684, 3.1153], [101.6618, 3.1146], [101.6453, 3.1042], [101.6377, 3.1043], [101.6231, 3.1047], [101.6127, 3.1107], [101.6044, 3.1124], [101.590, 3.110]] },
+  kjN: { same: 'kj', region: 'north', pts: [[101.737, 3.195], [101.7320, 3.2058], [101.7219, 3.2196], [101.7244, 3.2313]] },
+  ag: { name: 'LRT アンパン線', color: '#E57200', url: RAPID_URL, region: 'core',
+    pts: [[101.6952, 3.1856], [101.6955, 3.1789], [101.6953, 3.1736], [101.6937, 3.1669], [101.6942, 3.1611], [101.6945, 3.1557], [101.6963, 3.1497], [101.7022, 3.1446], [101.7058, 3.1404], [101.7115, 3.1349], [101.7156, 3.1283], [101.7178, 3.1210], [101.7274, 3.1235], [101.745, 3.132]] },
+  sp: { name: 'LRT スリ・プタリン線', color: '#8B2332', url: RAPID_URL, region: 'core',
+    pts: [[101.7156, 3.1283], [101.7140, 3.1123], [101.7055, 3.1020], [101.7125, 3.0896], [101.7110, 3.0763], [101.7082, 3.0638], [101.6922, 3.0583], [101.6871, 3.0612], [101.660, 3.055]] },
+  mono: { name: 'KLモノレール', color: '#7DB320', url: RAPID_URL, region: 'core',
+    pts: [[101.6878, 3.1325], [101.6906, 3.1310], [101.6995, 3.1385], [101.7058, 3.1404], [101.7095, 3.1429], [101.7113, 3.1461], [101.7106, 3.1508], [101.7046, 3.1564], [101.6985, 3.1594], [101.6983, 3.1672], [101.6953, 3.1736]] },
+  kg: { name: 'MRT カジャン線', color: '#047940', url: RAPID_URL, region: 'core',
+    pts: [[101.585, 3.152], [101.6181, 3.1465], [101.6309, 3.1361], [101.6424, 3.1296], [101.6625, 3.1433], [101.6653, 3.1508], [101.6874, 3.1374], [101.6955, 3.1424], [101.7018, 3.1418], [101.7114, 3.1463], [101.7185, 3.1420], [101.7228, 3.1325], [101.7274, 3.1235], [101.7298, 3.1127], [101.7330, 3.1040], [101.745, 3.085]] },
+  kgS: { same: 'kg', region: 'south', pts: [[101.745, 3.03], [101.765, 3.005], [101.7906, 2.9829]] },
+  py: { name: 'MRT プトラジャヤ線', color: '#E8B400', url: RAPID_URL, region: 'core',
+    pts: [[101.674, 3.215], [101.6810, 3.1967], [101.6907, 3.1793], [101.6953, 3.1736], [101.7013, 3.1717], [101.7196, 3.1597], [101.7181, 3.1572], [101.7180, 3.1513], [101.7185, 3.1420], [101.7156, 3.1283], [101.7085, 3.0900], [101.7082, 3.0638], [101.706, 3.035]] },
+  pyS: { same: 'py', region: 'south', pts: [[101.700, 3.03], [101.685, 2.97], [101.6716, 2.9318]] },
+  kom: { name: 'KTMコミューター', color: '#1964B7', url: KTM_URL, region: 'core',
+    pts: [[101.676, 3.215], [101.6810, 3.1984], [101.6894, 3.1830], [101.6914, 3.1658], [101.6930, 3.1550], [101.6936, 3.1394], [101.6865, 3.1340], [101.6782, 3.1181], [101.6900, 3.1000], [101.7110, 3.0763], [101.716, 3.035]] },
+  komW: { same: 'kom', region: 'core', pts: [[101.6865, 3.1340], [101.6727, 3.1165], [101.6670, 3.0990], [101.640, 3.085], [101.585, 3.070]] },
+  komN: { same: 'kom', region: 'north', pts: [[101.672, 3.195], [101.6811, 3.2378]] },
+  komS: { same: 'kom', region: 'south', pts: [[101.716, 3.03], [101.745, 3.00], [101.7906, 2.9829], [101.83, 2.95]] },
+  air: { same: 'airport', region: 'core', pts: [[101.6865, 3.1340], [101.6950, 3.1100], [101.7110, 3.0763], [101.703, 3.035]] },
+  airS: { same: 'airport', region: 'south', pts: [[101.703, 3.03], [101.690, 2.98], [101.6716, 2.9318], [101.668, 2.89]] },
+};
+const RAIL_KL = [
+  { id: 'kls-klsentral', name: 'KLセントラル', local: 'KL Sentral', box: 'core', lat: 3.1340, lon: 101.6865, q: 'KL Sentral', lines: ['kj', 'kom', 'airport', 'mono'],
+    desc: '国の鉄道の中心となる駅です。LRT、KTMコミューター、空港鉄道、ETSが発着し、モノレールの駅は通路でつながった隣の建物にあります。' },
+  { id: 'kls-masjidjamek', name: 'マスジッド・ジャメ', local: 'Masjid Jamek', box: 'core', lat: 3.1497, lon: 101.6963, q: 'Masjid Jamek LRT station', lines: ['kj', 'ag'],
+    desc: 'LRTの2路線が交わる駅です。ムルデカ広場やチャイナタウンへ歩いて行けます。' },
+  { id: 'kls-pasarseni', name: 'パサール・スニ', local: 'Pasar Seni', box: 'core', lat: 3.1424, lon: 101.6955, q: 'Pasar Seni station', lines: ['kj', 'kg'],
+    desc: 'チャイナタウン（ペタリン通り）とセントラルマーケットの最寄り駅です。LRTとMRTの乗り換え駅です。' },
+  { id: 'kls-klcc', name: 'KLCC', local: 'KLCC', box: 'core', lat: 3.1590, lon: 101.7136, q: 'KLCC LRT station', lines: ['kj'],
+    desc: 'ペトロナスツインタワーの足元にある駅です。' },
+  { id: 'kls-bukitbintang', name: 'ブキッ・ビンタン', local: 'Bukit Bintang', box: 'core', lat: 3.1463, lon: 101.7114, q: 'Bukit Bintang MRT station', lines: ['kg', 'mono'],
+    desc: 'MRTとモノレールの駅が並び、パビリオンKLやアロー通りの屋台街の最寄りです。' },
+  { id: 'kls-trx', name: 'TRX', local: 'Tun Razak Exchange', box: 'core', lat: 3.1420, lon: 101.7185, q: 'Tun Razak Exchange MRT station', lines: ['kg', 'py'],
+    desc: 'MRTの2路線が交わる駅です。高層ビルが集まる新しい街、トゥン・ラザク・エクスチェンジにあります。' },
+  { id: 'kls-titiwangsa', name: 'ティティワンサ', local: 'Titiwangsa', box: 'core', lat: 3.1736, lon: 101.6953, q: 'Titiwangsa station', lines: ['ag', 'mono', 'py'],
+    desc: 'LRT・モノレール・MRTの3路線が集まる乗り換え駅です。' },
+  { id: 'kls-chansowlin', name: 'チャン・ソウ・リン', local: 'Chan Sow Lin', box: 'core', lat: 3.1283, lon: 101.7156, q: 'Chan Sow Lin station', lines: ['ag', 'sp', 'py'],
+    desc: 'LRTのアンパン線とスリ・プタリン線が分かれる駅で、MRTにも乗り換えられます。' },
+  { id: 'kls-midvalley', name: 'ミッドバレー', local: 'Mid Valley', box: 'core', lat: 3.1181, lon: 101.6782, q: 'Mid Valley KTM station', lines: ['kom'],
+    desc: 'KTMコミューターの駅です。大型モールのミッドバレー・メガモールのそばにあります。' },
+  { id: 'kls-bts', name: 'バンダル・タシク・スラタン', local: 'Bandar Tasik Selatan', box: 'core', lat: 3.0763, lon: 101.7110, q: 'Bandar Tasik Selatan station', lines: ['sp', 'kom', 'airport'],
+    desc: 'LRT・KTMコミューター・KLIAトランジットが集まる駅です。長距離バスのTBSターミナルが隣にあります。' },
+  { id: 'kls-batucaves', name: 'バトゥ洞窟', local: 'Batu Caves', box: 'north', lat: 3.2378, lon: 101.6811, q: 'Batu Caves KTM station', lines: ['kom'],
+    desc: 'KTMコミューターの終点です。駅を出るとすぐにバトゥ洞窟があります。' },
+  { id: 'kls-gombak', name: 'ゴンバック', local: 'Gombak', box: 'north', lat: 3.2313, lon: 101.7244, q: 'Gombak LRT station', lines: ['kj'],
+    desc: 'LRTクラナ・ジャヤ線の北の終点です。' },
+  { id: 'kls-putrajaya', name: 'プトラジャヤ・セントラル', local: 'Putrajaya Sentral', box: 'south', lat: 2.9318, lon: 101.6716, q: 'Putrajaya Sentral', lines: ['airport', 'py'],
+    desc: 'KLIAトランジットとMRTプトラジャヤ線の駅です。プトラジャヤの官庁街へは、ここからバスなどで向かいます。' },
+  { id: 'kls-kajang', name: 'カジャン', local: 'Kajang', box: 'south', lat: 2.9829, lon: 101.7906, q: 'Kajang station', lines: ['kg', 'kom'],
+    desc: 'MRTカジャン線の終点で、KTMコミューターの駅もあります。サテの店が多い街として知られます。' },
+];
+const lineOf = (id) => { const l = RAIL_LINES[id] || RAIL_KL_LINES[id]; return l && l.same ? (RAIL_LINES[l.same] || RAIL_KL_LINES[l.same]) : l; };
 
 // 鉄道の地図：路線の線、駅の点、駅名の札（札は重ならない位置に置く）
-function railLayer(lines, stations, projOf, boundOf, obstacles, fs, dark) {
+function railLayer(lines, stations, projOf, boundOf, obstacles, fs, dark, clips) {
   let bg = '', leaders = '', dots = '', cards = '';
+  const byReg = {};
   Object.keys(lines).forEach((id) => {
     const l = lines[id], c = lineOf(id).color;
     const d = l.pts.map((p, i) => (i ? 'L' : 'M') + projOf(l.region)(p).map((v) => v.toFixed(1)).join(' ')).join('');
-    bg += `<path d="${d}" fill="none" stroke="${dark ? '#10292D' : '#FFF8EC'}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>` +
+    byReg[l.region] = (byReg[l.region] || '') + `<path d="${d}" fill="none" stroke="${dark ? '#10292D' : '#FFF8EC'}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>` +
       `<path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  });
+  // 線は枠の中だけに描く
+  Object.keys(byReg).forEach((reg) => {
+    const r = clips && clips[reg];
+    if (!r) { bg += byReg[reg]; return; }
+    bg += `<clipPath id="rc-${reg}"><rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="16"/></clipPath><g clip-path="url(#rc-${reg})">${byReg[reg]}</g>`;
   });
   const items = stations.map((s) => {
     const [px, py] = projOf(s.region || s.box)(s.box && !s.region ? [s.lon, s.lat] : [s.lon, s.lat]);
@@ -834,7 +897,7 @@ function renderMY() {
   if (state.filter === 'rail') {
     const lines = {};
     Object.keys(RAIL_LINES).forEach((id) => { lines[id] = RAIL_LINES[id]; });
-    const r = railLayer(lines, RAIL_MY, (reg) => projections[reg], (s) => { const q = L[s.region].rect; return { x: q[0], y: q[1], w: q[2], h: q[3] }; }, obstacles, L.fs - 1, true);
+    const r = railLayer(lines, RAIL_MY, (reg) => projections[reg], (s) => { const q = L[s.region].rect; return { x: q[0], y: q[1], w: q[2], h: q[3] }; }, obstacles, L.fs - 1, true, { pen: L.pen.rect, bor: L.bor.rect });
     return svgWrap(W, H, 'マレーシア全体の鉄道の地図', bg + r.bg + fg + r.fg) + railLegend(Object.keys(RAIL_LINES));
   }
   place(items, obstacles);
@@ -859,7 +922,8 @@ function renderKL() {
   let bg = '', fg = '', leaders = '', pins = '', cards = '';
   const obstacles = [];
   const proj = {
-    core: linearProj(L.core.rect, L.core.pad, 101.595, 101.735, 3.045, 3.205),
+    // 鉄道の地図では、駅が集まる中心部を大きく見せる
+    core: state.filter === 'rail' ? linearProj(L.core.rect, L.core.pad * 0.6, 101.645, 101.745, 3.065, 3.19) : linearProj(L.core.rect, L.core.pad, 101.595, 101.735, 3.045, 3.205),
     north: linearProj(L.north.rect, 20, 101.62, 101.75, 3.20, 3.27),
     south: linearProj(L.south.rect, 30, 101.66, 101.81, 2.90, 3.02),
   };
@@ -877,10 +941,12 @@ function renderKL() {
   const gombak = line([[101.690, 3.205], [101.694, 3.180], [101.697, 3.162], [101.696, 3.149]]);
   const [gx, gy] = pc([101.684, 3.143]);
   const [lx2, ly2] = pc([101.712, 3.155]);
-  bg += `<ellipse cx="${gx}" cy="${gy}" rx="34" ry="24" fill="#B9D9A0" stroke="#7FAF6A" stroke-width="1.5"/>` +
+  let city = `<ellipse cx="${gx}" cy="${gy}" rx="34" ry="24" fill="#B9D9A0" stroke="#7FAF6A" stroke-width="1.5"/>` +
     `<ellipse cx="${lx2}" cy="${ly2}" rx="20" ry="14" fill="#B9D9A0" stroke="#7FAF6A" stroke-width="1.5"/>`;
-  [klang, gombak].forEach((d) => { bg += `<path d="${d}" fill="none" stroke="#7BBBC8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#A9D6DE" stroke-width="3" stroke-linecap="round"/>`; });
-  const [rx, ry] = pc([101.622, 3.077]);
+  [klang, gombak].forEach((d) => { city += `<path d="${d}" fill="none" stroke="#7BBBC8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#A9D6DE" stroke-width="3" stroke-linecap="round"/>`; });
+  const cr = L.core.rect;
+  bg += `<clipPath id="kc-core"><rect x="${cr[0]}" y="${cr[1]}" width="${cr[2]}" height="${cr[3]}" rx="16"/></clipPath><g clip-path="url(#kc-core)">${city}</g>`;
+  const [rx, ry] = pc(state.filter === 'rail' ? [101.664, 3.096] : [101.622, 3.077]);
   fg += `<text x="${rx}" y="${ry + 26}" font-size="${L.fs - 3}" fill="#3E7F8C" font-weight="700" text-anchor="middle">クラン川</text>`;
   obstacles.push({ x: rx - 30, y: ry + 12, w: 60, h: 18 });
   // 方位
@@ -898,6 +964,11 @@ function renderKL() {
   arrow('north', '市街地の北');
   arrow('south', '市街地の南・南東');
 
+  if (state.filter === 'rail') {
+    const r = railLayer(RAIL_KL_LINES, RAIL_KL, (reg) => proj[reg], (s) => { const q = L[s.box].rect; return { x: q[0], y: q[1], w: q[2], h: q[3] }; }, obstacles, L.fs - 1, false, { core: L.core.rect, north: L.north.rect, south: L.south.rect });
+    return svgWrap(W, H, 'クアラルンプールの鉄道の地図', bg + r.bg + fg + r.fg) + railLegend(Object.keys(RAIL_KL_LINES)) +
+      '<p class="map-note">主な駅だけを載せています。線は駅を結んだ簡略図です。</p>';
+  }
   const items = [];
   SPOTS_KL.concat(MALLS_KL).forEach((s) => {
     const arts = visibleArts(s);
@@ -964,7 +1035,7 @@ function select(id, opener) {
 // 運営者が現地で撮った写真（js/photos.js）
 const SPOT_PHOTO = { ipoh: "ipoh-station", bukitbintang: "kl-street", penang: "shophouse-corner" };
 function showDetail(it, opener) {
-  const area = SPOTS_KL.includes(it) || MALLS_KL.includes(it)
+  const area = it.box
     ? ({ core: 'KL市街', north: '郊外・北', south: '郊外・南' })[it.box] : (it.region === 'bor' ? 'ボルネオ島' : '半島マレーシア');
   let html = `<h2 id="detail-title">${esc(it.name)}<span class="local" lang="ms">${esc(it.local)}</span></h2><span class="area-tag">${area}</span>`;
   if (SPOT_PHOTO[it.id] && window.MTS_PHOTO) html += `<figure class="spot-photo">${MTS_PHOTO.img(SPOT_PHOTO[it.id], { sizes: "(max-width: 999px) 100vw, 380px" })}<figcaption>${MTS_PHOTO.CREDIT}</figcaption></figure>`;
@@ -976,7 +1047,7 @@ function showDetail(it, opener) {
     html += '<h3 class="rail">鉄道</h3><ul class="line-list">' + ls.map((l) => `<li><i style="background:${l.color}"></i>${esc(l.name)}</li>`).join('') + '</ul>' +
       `<p class="sight-text">${esc(it.desc)}</p>`;
     const links = ls.filter((l) => l.url).filter((l, i, a) => a.findIndex((m) => m.url === l.url) === i);
-    if (links.length) html += '<p class="rail-links">' + links.map((l) => `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${esc(l.url.indexOf('ktmb') > 0 ? 'KTM 公式サイト' : l.url.indexOf('kliaekspres') > 0 ? 'KLIA Ekspres 公式サイト' : '公式サイト')}<span class="sr-only">（新しいタブで開きます）</span></a>`).join('') + '</p>';
+    if (links.length) html += '<p class="rail-links">' + links.map((l) => `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${esc(l.url.indexOf('ktmb') > 0 ? 'KTM 公式サイト' : l.url.indexOf('kliaekspres') > 0 ? 'KLIA Ekspres 公式サイト' : l.url.indexOf('myrapid') > 0 ? 'Rapid KL 公式サイト' : '公式サイト')}<span class="sr-only">（新しいタブで開きます）</span></a>`).join('') + '</p>';
     html += '<p class="sight-text" style="margin-top:8px;font-size:12.5px">時刻表・運賃・運行区間は、各社の公式サイトで確認してください。</p>';
   } else if (isMall(it)) {
     html += `<h3 class="mall">ショッピングモール</h3><p class="sight-text">${esc(it.desc)}</p>`;

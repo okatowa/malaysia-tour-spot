@@ -51,7 +51,7 @@ MTS.SECTIONS = [
     desc: '運営者が書く、旅のコラムや現地レポート。',
     icon: '<path d="M5 3h10l4 4v14H5z"></path><path d="M14 3v5h5M8 12h8M8 16h6"></path>' },
   { id: 'klmap', hidden: true, ready: true, href: 'map.html?map=kl', title: 'KLマップ', ml: 'Peta Kuala Lumpur',
-    desc: 'クアラルンプールの観光地と屋台街を、イラストの地図で。',
+    desc: 'クアラルンプールの観光地、屋台街、電車の路線を、イラストの地図で。',
     icon: '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle>' }
 ];
 
