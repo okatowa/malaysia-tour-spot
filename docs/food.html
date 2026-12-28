@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="マカン・マカン">
 <meta property="og:title" content="マカン・マカン｜マレーシア料理の食べ歩き帖">
-<meta property="og:description" content="屋台の定番10品を、味・辛さ・注意点つきで紹介。地域の名物、ホーカーでの注文のしかたも。">
+<meta property="og:description" content="屋台の定番16品を、味・辛さ・注意点と運営者のひとことつきで紹介。運営者がよく行くクアラルンプールの店、飲み物とお菓子も。地域の名物、ホーカーでの注文のしかたも。">
 <meta property="og:url" content="https://okatowa.github.io/malaysia-tour-spot/food.html">
 <meta property="og:image" content="https://okatowa.github.io/malaysia-tour-spot/img/ogp-food.jpg">
 <meta property="og:locale" content="ja_JP">
@@ -205,6 +205,36 @@ section { padding: 64px 0; }
 .caution { font-size: 13px; background: #FDEDE6; border-left: 4px solid var(--sambal-dark); border-radius: 0 10px 10px 0; padding: 8px 12px; color: #5C2410; }
 .caution b { color: var(--sambal-dark); }
 .compare { display: grid; gap: 10px; }
+.me { background: #EEF5F0; border-radius: 12px; padding: 10px 12px; font-size: 14px; color: #1F3B2B; }
+.me b { display: block; color: var(--pandan); font-size: 13px; }
+.me-shops { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.me-shops li { background: #fff; border-radius: 10px; padding: 6px 10px; line-height: 1.5; }
+.me-shops a { font-weight: 900; }
+.me-shops a::before { content: "📍 "; }
+.me-shops span { display: block; font-size: 12px; color: var(--ink-soft); }
+.spots { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.spot { background: #fff; border: 2px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.spot .tag { align-self: flex-start; font-size: 12px; font-weight: 700; background: var(--coconut-2); border-radius: 99px; padding: 2px 10px; color: var(--ink-soft); }
+.spot h3 { font-size: 18px; }
+.spot h3 small { display: block; font-size: 13px; color: var(--sambal-dark); font-family: var(--latin); }
+.spot p { font-size: 14px; color: var(--ink-soft); }
+.spot .go { margin-top: auto; font-weight: 900; font-size: 14px; }
+.spot .warn { font-size: 13px; background: #FDEDE6; border-radius: 10px; padding: 6px 10px; color: #5C2410; }
+.spots-note { font-size: 13px; color: var(--ink-soft); margin-top: 14px; }
+.drinks { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-bottom: 28px; }
+.drink { background: var(--night-2); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.drink .art { aspect-ratio: 4 / 3; background: #0b1f22; }
+.drink .art figure, .drink .art img { width: 100%; height: 100%; object-fit: cover; margin: 0; }
+.drink div.b { padding: 12px 14px 14px; }
+.drink h3 { font-size: 18px; color: #fff; }
+.drink h3 small { display: block; font-family: var(--latin); font-size: 13px; color: var(--lamp); }
+.drink p { font-size: 14px; color: #D9CDB9; margin-top: 4px; }
+.drink .big { display: grid; place-items: center; font-size: 64px; aspect-ratio: 4 / 3; background: linear-gradient(135deg, #1d4b50, #10292D); }
+.snacks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.snacks li { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); border-radius: 14px; padding: 10px 14px; font-size: 14px; color: #E8DCC6; }
+.snacks b { display: block; color: #fff; font-size: 16px; }
+.snacks b span { font-family: var(--latin); font-size: 12px; color: var(--lamp); margin-left: 6px; }
+.dark h3.sub { color: #fff; font-size: 20px; margin: 0 0 12px; }
 .compare div { border-radius: 12px; padding: 10px 12px; font-size: 14px; background: var(--coconut); border: 1px solid var(--line); }
 .compare b { display: block; color: var(--night); }
 .dish-foot { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 700; }
@@ -346,7 +376,7 @@ section { padding: 64px 0; }
         <p class="stall-sign"><b>GERAI 01</b>マレーシアの食べ歩き帖</p>
         <h1><span class="latin">MAKAN MAKAN</span>マカン・マカン</h1>
         <p class="catch">夜の屋台で、<em>ひと皿ずつ</em>覚えていこう。</p>
-        <p class="lead">ココナッツで炊いたご飯、すっぱ辛い麺、高く注いで泡立てるミルクティー。マレーシアの屋台に並ぶ定番の10品を、味や辛さ、気をつけたい食材と一緒に紹介します。</p>
+        <p class="lead">ココナッツで炊いたご飯、すっぱ辛い麺、高く注いで泡立てるミルクティー。マレーシアの屋台に並ぶ定番の16品を、味や辛さ、気をつけたい食材と一緒に紹介します。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#menu">料理一覧を見る
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -395,11 +425,39 @@ section { padding: 64px 0; }
       <div class="sec-head">
         <span class="sec-no">03 / MENU</span>
         <h2 id="menu-title">料理一覧</h2>
-        <p>まずはこの10品から。カテゴリで絞り込めます。唐辛子のマークは辛さの目安（0〜3）で、店や地域によって変わります。</p>
+        <p>まずはこの16品から。現地に住んだ運営者のひとことと、行ってよかった店も添えました。カテゴリで絞り込めます。唐辛子のマークは辛さの目安（0〜3）で、店や地域によって変わります。</p>
       </div>
       <div class="filters" role="group" aria-label="カテゴリで絞り込む" id="filters"></div>
       <p class="result-note" id="result-note" aria-live="polite"></p>
       <ul class="dish-grid" id="dish-grid"></ul>
+    </div>
+  </section>
+
+  <!-- 運営者がよく行く店 -->
+  <section id="shops" aria-labelledby="shops-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">KEDAI PILIHAN</span>
+        <h2 id="shops-title">運営者がよく行く店（クアラルンプール）</h2>
+        <p>現地で実際に食べて、おいしかった店です。場所は運営者が選んだGoogleマップのリンクで開きます。</p>
+      </div>
+      <ul class="spots" id="spot-list"></ul>
+      <p class="spots-note">営業時間や定休日は変わることがあります。出かける前にGoogleマップで確認してください。</p>
+    </div>
+  </section>
+
+  <!-- 飲み物とお菓子 -->
+  <section id="drinks" class="dark" aria-labelledby="drinks-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">MINUMAN &amp; SNEK</span>
+        <h2 id="drinks-title">飲み物とお菓子</h2>
+        <p>食堂で頼む甘い飲み物と、コンビニやスーパーで買える運営者お気に入りのお菓子です。</p>
+      </div>
+      <h3 class="sub">飲み物</h3>
+      <div class="drinks" id="drink-list"></div>
+      <h3 class="sub">お菓子（コンビニ・スーパー）</h3>
+      <ul class="snacks" id="snack-list"></ul>
     </div>
   </section>
 
@@ -460,7 +518,7 @@ section { padding: 64px 0; }
       <div class="sec-head">
         <span class="sec-no">DEEP DIVE</span>
         <h2 id="deep-title">もっと深く食べ歩く</h2>
-        <p>10品の次は、もっとたくさんの料理と、街でよく見るチェーン店へ。</p>
+        <p>16品の次は、もっとたくさんの料理と、街でよく見るチェーン店へ。</p>
       </div>
       <ul class="link-grid">
         <li><a class="link-card" href="dishes.html"><span class="site">ENSIKLOPEDIA MAKANAN</span><span class="ttl">料理図鑑：料理53品と特集</span><span class="txt">ご飯もの、麺、肉と魚介、野菜とスープ、パンと軽食、デザートと飲み物。ラクサ食べ比べやママッ食堂の楽しみ方などの特集も。</span><span class="go">図鑑を開く →</span></a></li>
@@ -514,6 +572,8 @@ section { padding: 64px 0; }
     <ul class="foot-nav">
       <li><a href="#about">マレーシア料理とは</a></li>
       <li><a href="#menu">料理一覧</a></li>
+      <li><a href="#shops">よく行く店</a></li>
+      <li><a href="#drinks">飲み物とお菓子</a></li>
       <li><a href="#regions">地域の名物</a></li>
       <li><a href="#hawker">屋台の楽しみ方</a></li>
       <li><a href="#learn">もっと知る</a></li>
@@ -556,6 +616,8 @@ const DISHES = [
     spice: 2,
     caution: 'ピーナッツ、魚、卵を含みます。サンバルにエビの発酵調味料（ブラチャン）が使われることが多く、甲殻類に注意が必要です。',
     wiki: 'ナシレマッ',
+    me: 'マレーシア料理の代表格です。全部を混ぜて食べますが、お皿の上では別々に盛られているので、辛さは自分で調整できます。サンバルが辛いので、甘いテタレと一緒に食べるのが好きです。アヤムゴレン（スパイスのフライドチキン）をのせるのもおすすめ。チェーン店のオリエンタルコピのナシレマもおいしいです。',
+    shops: [{ n: 'Nasi Lemak Wanjo', a: 'カンポン・バル', u: 'https://maps.app.goo.gl/3CjCBfhGm34PySJg8' }],
   },
   {
     id: 'bak-kut-teh', name: 'バクテー', local: 'Bak Kut Teh（肉骨茶）', category: 'rice',
@@ -565,6 +627,8 @@ const DISHES = [
     spice: 0,
     caution: '豚肉を使う料理です。ムスリム向け（ハラル）の店では提供されません。',
     wiki: '肉骨茶',
+    me: '最初はやさしい味です。テーブルにあるブラックソース（醤油のような黒いたれ）、刻みにんにく、唐辛子を入れて、自分好みに仕上げます。もとは港で働く人たちが、1日動けるように朝に食べていたと言われ、量もしっかり。ご飯と油条（揚げパン）と一緒にどうぞ。ラーメン屋のように「バクテーの専門店」で食べるもので、ふつうの中華料理店ではまず出てきません。こしょうの効いたシンガポールのバクテーとはまったくの別物です。',
+    shops: [{ n: 'Sun Fong Bak Kut Teh', a: 'クアラルンプール', u: 'https://maps.app.goo.gl/HvPqdwXmEjiS2kvo8' }],
   },
   {
     id: 'satay', name: 'サテ', local: 'Satay', category: 'rice',
@@ -574,6 +638,7 @@ const DISHES = [
     spice: 1,
     caution: 'ソースにピーナッツを使います。',
     wiki: 'サテ',
+    me: 'ピーナッツとココナッツミルクのソースで食べる焼き鳥、という感じです。めちゃくちゃ好きです。屋台やナイトマーケットなど、いろいろな所で食べられます。',
   },
   {
     id: 'rendang', name: 'ルンダン', local: 'Rendang', category: 'rice',
@@ -583,6 +648,7 @@ const DISHES = [
     spice: 2,
     caution: '材料に特定の注意食材は少ないですが、店によって異なります。',
     wiki: 'ルンダン',
+    me: 'チェーン店のオリエンタルコピでも、きれいなお店で落ち着いて食べられます。',
   },
   {
     id: 'laksa', name: 'ラクサ', local: 'Laksa', category: 'noodle',
@@ -596,6 +662,7 @@ const DISHES = [
       { title: 'サラワクラクサ', text: 'スパイスのペーストとココナッツミルクのスープに、細い米麺、エビ、裂いた鶏肉、細切りの卵焼きがのります。辛さの中にまろやかなコクがあり、ライムをしぼって食べます。' },
     ],
     wiki: 'ラクサ',
+    me: '麺はビーフンのような細い米麺のときも、中華麺のときも、両方入っていることもあります。地域で味がかなり違いますが、魚介とココナッツミルクのまろやかなスープのニョニャラクサ（マラッカなど）や、ジョホールラクサが食べやすいと思います。',
   },
   {
     id: 'char-kway-teow', name: 'チャークイティオ', local: 'Char Kway Teow', category: 'noodle',
@@ -605,6 +672,7 @@ const DISHES = [
     spice: 1,
     caution: 'エビ（甲殻類）や貝を使うことがあります。豚の脂や中華ソーセージを使う店もあるので、気になる方はハラルの店を選びましょう。',
     wiki: 'チャークイティオ',
+    me: '醤油系の味で辛さはほとんどなく、日本人の口に合いやすい一皿です。「東南アジアの中華」という感じで、マレーシアらしさもあります。どこでも食べられます。',
   },
   {
     id: 'roti-canai', name: 'ロティチャナイ', local: 'Roti Canai', category: 'snack',
@@ -614,6 +682,7 @@ const DISHES = [
     spice: 1,
     caution: '小麦を使います。卵を入れたロティ・テロールなどの種類もあります。',
     wiki: null, // 専用記事が確認できていないためリンクなし
+    me: 'インド系の朝ごはんの定番で、大好きです。テタレと一緒に食べるのがお気に入りです。',
   },
   {
     id: 'cendol', name: 'チェンドル', local: 'Cendol', category: 'sweet',
@@ -623,6 +692,7 @@ const DISHES = [
     spice: 0,
     caution: '特に注意の多い食材は使いませんが、トッピングは店によって異なります。',
     wiki: 'チェンドル',
+    me: 'ココナッツミルク、小豆、黒糖のシロップ、パンダンで緑に色づけしたゼリー、ときどきスイートコーン。甘いですが大好きです。',
   },
   {
     id: 'ais-kacang', name: 'アイスカチャン', local: 'Ais Kacang / ABC', category: 'sweet',
@@ -632,6 +702,7 @@ const DISHES = [
     spice: 0,
     caution: '練乳（乳）を使います。ピーナッツがのることもあります。',
     wiki: 'アイス・カチャン',
+    me: 'チェンドルに似ていますが、カチャン（豆）が入っていて、栄養補給としても愛されています。チェンドル以上に甘いです（笑）。',
   },
   {
     id: 'teh-tarik', name: 'テタレ', local: 'Teh Tarik', category: 'sweet',
@@ -641,6 +712,68 @@ const DISHES = [
     spice: 0,
     caution: '乳製品を使います。',
     wiki: 'テータリック',
+    me: 'カフェや食堂で飲むなら、テタレ一択です。ロティチャナイやナシレマと一緒に。',
+  },
+  {
+    id: 'chicken-rice', name: 'チキンライス', local: 'Nasi Ayam（海南鶏飯）', category: 'rice',
+    catch: 'ゆで鶏と、鶏の旨みで炊いたご飯',
+    desc: 'ゆでたり焼いたりした鶏肉を、鶏のスープで炊いた香りのよいご飯と一緒に食べる料理です。海南島から渡ってきた人たちが伝えたとされ、チリソース、黒い醤油、しょうがのたれを添えます。小さなスープが付くことも多いです。',
+    ingredients: ['鶏肉', '米', '鶏のスープ', 'しょうが', 'にんにく', 'チリソース'],
+    spice: 0,
+    caution: 'チリソースは別に添えられるので、辛さは調整できます。中華系の店では、豚肉料理（ローストポークなど）も一緒に出すことがあります。',
+    wiki: '海南鶏飯',
+    me: '海南鶏飯は海南鶏飯。どこで食べてもおいしいです。タイのカオマンガイとは少し違います。',
+    shops: [{ n: 'Wong Mei Kee', a: 'プドゥ', t: 'チキンライスとローストポークの店。ミシュランガイドにも載っています', u: 'https://maps.app.goo.gl/g1FDCEfF7vasyPJT9' }],
+  },
+  {
+    id: 'nasi-goreng', name: 'ナシゴレン', local: 'Nasi Goreng', category: 'rice',
+    catch: 'マレーシアのチャーハン',
+    desc: 'ご飯を、にんにくや唐辛子、エビの発酵調味料などと一緒に炒めた料理です。小魚と空芯菜を入れた「ナシゴレン・カンポン（田舎風）」など種類が多く、目玉焼きをのせることもあります。',
+    ingredients: ['米', 'にんにく', '唐辛子', '卵', '野菜', 'ブラチャン（エビの調味料）'],
+    spice: 2,
+    caution: 'エビの調味料を使うことが多く、甲殻類に注意が必要です。辛さは店によってかなり違います。',
+    wiki: 'ナシゴレン',
+    me: 'おいしいですが、ものによっては辛いです。どこでも食べられます。',
+  },
+  {
+    id: 'mee-goreng', name: 'ミーゴレン', local: 'Mee Goreng', category: 'noodle',
+    catch: 'マレーシアの焼きそば',
+    desc: '黄色い中華麺を、甘辛いソースや唐辛子、卵、もやし、豆腐などと一緒に炒めた焼きそばです。インド系ムスリムの食堂（ママック）の「ミーゴレン・ママッ」が有名で、ライムをしぼって食べます。',
+    ingredients: ['中華麺', '卵', 'もやし', '豆腐', '唐辛子', '甘辛いソース'],
+    spice: 2,
+    caution: '店によってエビやイカなどの魚介が入ります。',
+    wiki: 'ミーゴレン',
+    me: 'おいしいですが、ものによっては辛いです。どこでも食べられます。',
+  },
+  {
+    id: 'pan-mee', name: 'パンミー', local: 'Pan Mee（板面）', category: 'noodle',
+    catch: 'もちもちの平たい手作り麺',
+    desc: '「板面」と書く通り、小麦粉の生地を平たくのばした麺の料理です。小魚の出汁に青菜やきのこ、ひき肉がのるやさしいスープ麺と、ひき肉や唐辛子のフレーク、半熟卵を混ぜて食べる汁なしの「チリパンミー」があります。',
+    ingredients: ['小麦粉の麺', '小魚（イカンビリス）', 'ひき肉', '青菜', 'きのこ', '卵'],
+    spice: 1,
+    caution: '小麦と魚を使います。豚肉を使う店も多いです。汁なしは唐辛子のフレークでかなり辛くできます。',
+    wiki: null,
+    me: 'やさしいスープ系と、味の濃い汁なし系があります。自分はがっつり味の濃い方が好き。麺がもちもちで食べ応えがあります。',
+  },
+  {
+    id: 'kaya-toast', name: 'カヤトースト', local: 'Kaya Toast', category: 'snack',
+    catch: 'ココナッツジャムとバターのトースト',
+    desc: 'ココナッツミルク、卵、砂糖をじっくり煮た甘いジャム「カヤ」と、冷たいバターをはさんだトーストです。醤油とこしょうをかけた半熟卵、甘いコーヒー（コピ）と合わせるのが、コピティアム（喫茶食堂）の定番の朝ごはんです。',
+    ingredients: ['パン', 'カヤ（ココナッツミルク・卵・砂糖）', 'バター', '半熟卵'],
+    spice: 0,
+    caution: '小麦、卵、乳を使います。',
+    wiki: null,
+    me: '中華系の人たちの朝ごはんの定番です。温泉卵とコピとカヤトーストのセットで。マラッカにはお店がたくさんあると思います。',
+  },
+  {
+    id: 'durian', name: 'ドリアン', local: 'Durian', category: 'sweet',
+    catch: '強い香りの「果物の王様」',
+    desc: 'とげのある硬い殻の中に、クリームのように濃厚で甘い果肉が入った果物です。屋台で選んで割ってもらい、その場で食べられます。品種によって値段も味も大きく違い、猫山王（ムサンキング）は高級品種として知られています。',
+    ingredients: ['ドリアンの果肉'],
+    spice: 0,
+    caution: 'においがとても強く、ホテルや電車などは持ち込み禁止のことが多いです。お酒と一緒に食べるのは避けたほうがよいと言われます。',
+    wiki: 'ドリアン',
+    me: 'マレーシアのドリアンは世界一おいしいとも言われます。猫山王は高級ブランドなので、思いきって挑戦するのもアリだと思います。自分は好きです。',
   },
 ];
 
@@ -965,7 +1098,7 @@ const ART = {
 const DISH_PHOTO = { "roti-canai": "roti-canai" };
 
 // 写真（js/wm-photos.js）があれば写真と出典を出す。なければイラスト
-const WM_KEY = { laksa: 'd-curry-laksa', hero: 'f-hero', about: 'mf-foodCourt', PENANG: 'r-penang', 'KUALA LUMPUR': 'r-kuala-lumpur', MELAKA: 'r-melaka', SARAWAK: 'r-sarawak' };
+const WM_KEY = { laksa: 'd-curry-laksa', 'chicken-rice': 'd-nasi-ayam', 'nasi-goreng': 'd-nasi-goreng-kampung', 'mee-goreng': 'd-mee-goreng-mamak', hero: 'f-hero', about: 'mf-foodCourt', PENANG: 'r-penang', 'KUALA LUMPUR': 'r-kuala-lumpur', MELAKA: 'r-melaka', SARAWAK: 'r-sarawak' };
 const WM_ALT = { hero: 'マレーシアの料理', about: '屋台の料理', PENANG: 'ペナンの街並み', 'KUALA LUMPUR': 'クアラルンプールの屋台街', MELAKA: 'マラッカの街並み', SARAWAK: 'クチンの街並み' };
 function artSvg(key) {
   const a = ART[key];
@@ -1017,6 +1150,7 @@ function dishHtml(d, index) {
       spiceHtml(d.spice) +
       '<dl class="dl"><dt>主な材料</dt><dd>' + d.ingredients.map(esc).join('、') + '</dd></dl>' +
       (d.caution ? '<p class="caution"><b>注意点</b>　' + esc(d.caution) + '</p>' : '') +
+      (d.me ? '<div class="me"><p><b>運営者のひとこと</b>' + esc(d.me) + '</p>' + (d.shops ? '<ul class="me-shops">' + d.shops.map((s) => '<li><a href="' + esc(s.u) + '" target="_blank" rel="noopener noreferrer">' + esc(s.n) + newTab + '</a><span>' + esc(s.a) + (s.t ? '・' + esc(s.t) : '') + '</span></li>').join('') + '</ul>' : '') + '</div>' : '') +
       (wiki ? '<p class="dish-foot">' + wiki + '</p>' : '') +
     '</div></li>';
 }
@@ -1054,6 +1188,51 @@ function renderRegions() {
         '<p>' + esc(r.text) + '</p>' +
         '<ul class="famous" aria-label="' + esc(r.name) + 'の名物">' + r.famous.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>' +
       '</div></article>'
+  ).join('');
+}
+
+// 運営者がよく行く店
+const SPOTS = [
+  { tag: 'バクテー', n: 'Sun Fong Bak Kut Teh', t: 'バクテーの専門店。ご飯と油条（揚げパン）も一緒に頼むのがおすすめです。', u: 'https://maps.app.goo.gl/HvPqdwXmEjiS2kvo8' },
+  { tag: 'ナシレマ', n: 'Nasi Lemak Wanjo', a: 'カンポン・バル', t: 'マレー系の人たちが多く住む地区にある、ナシレマの人気店です。', u: 'https://maps.app.goo.gl/3CjCBfhGm34PySJg8' },
+  { tag: 'チキンライス', n: 'Wong Mei Kee', a: 'プドゥ', t: 'チキンライスとローストポークの店。ミシュランガイドにも載っています。', u: 'https://maps.app.goo.gl/g1FDCEfF7vasyPJT9' },
+  { tag: '屋台センター', n: 'ICC Pudu', a: 'プドゥ', t: '中華系の屋台が集まる、かなりローカルなフードセンター。なんでもそろいます。鉄観音茶のアイスクリームがおいしかったです。', warn: '中心部から少し離れていて、周りは歩きにくい道もあります。安心のため、行き帰りともGrabがおすすめです。', u: 'https://share.google/JDmlK1L18pkwEdRVa' },
+  { tag: 'フードコート', n: 'Lot 10 地下の中華フードコート', a: 'ブキッ・ビンタン', t: '伊勢丹やドン・キホーテが入る日系のモールの地下にある、わりとローカルなフードコート。ブキッ・ビンタン駅の前なので行きやすいです。', u: 'https://maps.app.goo.gl/ro4BHFsiE1DWD3rt8' },
+  { tag: '食べ歩き', n: '牛肉パイの店', a: 'ジャラン・アローのすぐ近く', t: '作りたての牛肉パイ。屋台街を歩きながら食べるのにぴったりです。', u: 'https://maps.app.goo.gl/CkmYaNC7WQ425wY89' },
+  { tag: 'チェーン店', n: 'オリエンタルコピ', a: 'パビリオンKL、スリアKLCC、空港など', t: 'きれいな店内でマレーシア料理が食べられるチェーン店。ナシレマ、ルンダン、パンミー、カレーがおすすめ。エッグタルトとカヤトーストもあります。', u: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Oriental Kopi Kuala Lumpur'), more: ['chains.html', 'チェーン店ガイドへ'] },
+];
+function renderSpots() {
+  document.getElementById('spot-list').innerHTML = SPOTS.map((s) =>
+    '<li class="spot"><span class="tag">' + esc(s.tag) + '</span>' +
+    '<h3>' + esc(s.n) + (s.a ? '<small>' + esc(s.a) + '</small>' : '') + '</h3>' +
+    '<p>' + esc(s.t) + '</p>' + (s.warn ? '<p class="warn">' + esc(s.warn) + '</p>' : '') +
+    '<a class="go" href="' + esc(s.u) + '" target="_blank" rel="noopener noreferrer">Googleマップで見る →' + newTab + '</a>' +
+    (s.more ? '<a href="' + s.more[0] + '" style="font-size:13px">' + esc(s.more[1]) + '</a>' : '') + '</li>'
+  ).join('');
+}
+
+// 飲み物とお菓子
+const DRINKS = [
+  { wm: 'd-teh-tarik', n: 'テタレ', l: 'Teh Tarik', t: '練乳を加えた、濃くて甘いミルクティー。食堂で飲むならこれ一択です。' },
+  { emoji: '☕', n: 'コピ', l: 'Kopi', t: '砂糖や練乳を加えた、濃くて甘いローカルのコーヒー。カヤトーストと一緒に。' },
+  { wm: 'd-milo', n: 'ミロ・ダイナソー', l: 'Milo Dinosaur', t: 'マレーシアはミロが世界一おいしい国とも言われます。溶けきらないミロの粉を山盛りにのせた、甘くて冷たい一杯です。' },
+  { emoji: '🥤', n: '100PLUS', l: '100PLUS', t: '国民的な炭酸のスポーツドリンク。アクエリアスを炭酸にしたような味です。コンビニでどこでも買えます。' },
+];
+const SNACKS = [
+  { n: 'しょうゆみぃ', t: 'ベビースターのようなスナック麺。' },
+  { n: 'モンスター', l: 'Monster', t: 'こちらもベビースターのようなスナック麺。' },
+  { n: 'ミスターポテト', l: 'Mister Potato', t: '筒に入ったポテトチップス。' },
+  { n: 'スーパーリング', l: 'Super Ring', t: '輪っかの形をした、うまい棒のようなチーズ味のスナック。' },
+  { n: 'ポポ', l: 'Popo', t: '魚介のような風味のする豆菓子。' },
+  { n: 'ベリーズのティラミスチョコ', l: "Beryl's", t: 'コンビニには売っていませんが、モールに入っている直売店で買えます。白いティラミスが大好きです。おみやげにも。' },
+];
+function renderDrinks() {
+  document.getElementById('drink-list').innerHTML = DRINKS.map((d) =>
+    '<article class="drink"><div class="art">' + (d.wm && window.WM && WM.has(d.wm) ? WM.fig(d.wm, '写真：' + d.n, '') : '<div class="big" aria-hidden="true">' + (d.emoji || '🥤') + '</div>') + '</div>' +
+    '<div class="b"><h3>' + esc(d.n) + '<small lang="ms">' + esc(d.l) + '</small></h3><p>' + esc(d.t) + '</p></div></article>'
+  ).join('');
+  document.getElementById('snack-list').innerHTML = SNACKS.map((s) =>
+    '<li><b>' + esc(s.n) + (s.l ? '<span lang="en">' + esc(s.l) + '</span>' : '') + '</b>' + esc(s.t) + '</li>'
   ).join('');
 }
 
@@ -1118,6 +1297,8 @@ renderFilters();
 renderDishes();
 renderRegions();
 renderPhrases();
+renderSpots();
+renderDrinks();
 renderArticles();
 renderBooks();
 renderFaq();

@@ -24,7 +24,7 @@ MTS.SECTIONS = [
     desc: '観光地・グルメ・鉄道の3つの地図を切り替えて、全国とクアラルンプールを絵で探せます。',
     icon: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path>' },
   { id: 'food', group: 'eat', ready: true, href: 'food.html', title: '食べ物紹介', ml: 'Makan Makan', color: '#B23A17',
-    desc: 'ナシレマ、ラクサ、ロティチャナイ。まず覚えたい定番10品と、屋台での注文のしかた。',
+    desc: 'ナシレマ、ラクサ、ロティチャナイ。まず覚えたい定番16品と運営者のおすすめの店、屋台での注文のしかた。',
     icon: '<path d="M4 11h16a8 8 0 0 1-16 0z"></path><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"></path>' },
   { id: 'dishes', group: 'eat', ready: true, href: 'dishes.html', title: '料理図鑑', ml: 'Ensiklopedia', color: '#D9822B',
     desc: '料理53品を地域やルーツで探せる図鑑。ラクサの食べ比べなど、5本の特集も。',
