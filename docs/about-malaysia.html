@@ -139,7 +139,7 @@ p { margin: 0; }
 
 <main id="main">
   <div class="hero">
-    <figure class="bg" data-own="kl-street" data-alt="クアラルンプールのブキッ・ビンタンの街並み"></figure>
+    <figure class="bg" data-wm="a-hero" data-alt="クアラルンプールの夜景。遠くにペトロナスツインタワー"></figure>
     <div class="wrap">
       <p class="crumb"><a href="index.html">ホーム</a> ／ 3分でわかるマレーシア</p>
       <span class="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>約3分で読めます</span>
@@ -208,7 +208,7 @@ p { margin: 0; }
   <!-- 3 元は別の国 -->
   <section class="topic" id="union" aria-labelledby="t3">
     <div class="wrap">
-      <div class="media"><figure class="ph" data-wm="r-sarawak" data-alt="ボルネオ島サラワク州クチンの川沿いの街並み"></figure></div>
+      <div class="media"><figure class="ph" data-wm="a-kuching" data-alt="ボルネオ島サラワク州クチンの川沿いの遊歩道"></figure></div>
       <div class="text">
         <p class="no">03 / PERSEKUTUAN</p>
         <h2 id="t3">元々は別の国だった</h2>
@@ -229,7 +229,7 @@ p { margin: 0; }
     <div class="wrap">
       <div class="media">
         <div class="trio">
-          <div><figure class="ph" data-own="mosque-white" data-alt="2本の高いミナレットが立つ白いモスク"></figure><p class="ph-label">モスク</p></div>
+          <div><figure class="ph" data-own="mosque-blue" data-alt="青いドームと金色の尖塔のモスク"></figure><p class="ph-label">モスク</p></div>
           <div><figure class="ph" data-own="lantern-street" data-alt="赤い提灯が連なるショップハウスの通り"></figure><p class="ph-label">中華系の街並み</p></div>
           <div><figure class="ph" data-wm="m-brickfields" data-alt="クアラルンプールのリトル・インディア、ブリックフィールズ"></figure><p class="ph-label">リトル・インディア</p></div>
         </div>
@@ -271,8 +271,8 @@ p { margin: 0; }
     <div class="wrap">
       <div class="media">
         <div class="duo">
-          <div><figure class="ph" data-wm="f-hero" data-alt="ナシレマ。ココナッツご飯にサンバル、揚げた鶏肉"></figure><p class="ph-label">ナシレマ（マレー系）</p></div>
-          <div><figure class="ph" data-own="roti-canai" data-alt="ロティチャナイとカレーの小皿"></figure><p class="ph-label">ロティチャナイ（インド系）</p></div>
+          <div><figure class="ph" data-wm="a-food" data-alt="ご飯に好きなおかずを盛ったナシチャンプル"></figure><p class="ph-label">ナシチャンプル（マレー系の食堂）</p></div>
+          <div><figure class="ph" data-wm="a-hawker" data-alt="中華系の屋台が集まるホーカーセンター"></figure><p class="ph-label">ホーカーセンター（屋台街）</p></div>
         </div>
       </div>
       <div class="text">
@@ -372,8 +372,9 @@ p { margin: 0; }
   [].forEach.call(document.querySelectorAll('[data-wm]'), function (f) {
     var k = f.getAttribute('data-wm');
     if (!window.WM || !WM.has(k)) return;
-    f.classList.add('wm');
-    f.innerHTML = WM.img(k, f.getAttribute('data-alt')) + '<figcaption class="wm-credit">' + WM.credit(k) + '</figcaption>';
+    var bg = f.classList.contains('bg');
+    if (!bg) f.classList.add('wm');
+    f.innerHTML = WM.img(k, f.getAttribute('data-alt')) + '<figcaption' + (bg ? '' : ' class="wm-credit"') + '>' + WM.credit(k) + '</figcaption>';
   });
   [].forEach.call(document.querySelectorAll('[data-own]'), function (f) {
     var k = f.getAttribute('data-own');

@@ -612,7 +612,7 @@ const newTab = '<span class="sr-only">（新しいタブで開きます）</span
 // イラスト（js/culture-art.js）。見つからないときは説明文の枠を出す
 const cleanAlt = (t) => String(t).replace(/（[^）]*(許可|マネキン|外観のみ)[^）]*）/g, "");
 // 運営者の写真がある枠は写真を優先（js/photos.js）
-const PHOTO_FOR = { "p-chinese": "lantern-street", h1: "shophouse-corner", food: "roti-canai" };
+const PHOTO_FOR = { "p-chinese": "lantern-street", h1: "shophouse-corner" };
 const photoFig = (key) => `<figure class="ph is-photo">${MTS_PHOTO.img(PHOTO_FOR[key])}<figcaption>${MTS_PHOTO.CREDIT}</figcaption></figure>`;
 const hasPhoto = (key) => window.MTS_PHOTO && MTS_PHOTO.has(PHOTO_FOR[key]);
 // Wikimedia Commons などの写真（js/wm-photos.js）。出典は写真の上に表示
