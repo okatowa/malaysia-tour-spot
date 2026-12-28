@@ -18,6 +18,7 @@
     malls: '<path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
     flights: '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
     'handbook-local': '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    souvenirs: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1s4 1 6 1c2 0 6 2 6-1s-4-3-6 1"/>',
     life: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
     'life-home': '<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 12h2M13 12h2M9 16h2M13 16h2"/>',
     'life-connect': '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/>',
@@ -60,6 +61,7 @@
       { id: 'food', href: 'food.html', ja: '食べ物紹介', sub: 'マカン・マカン：定番16品・おすすめの店・屋台', color: '#B23A17' },
       { id: 'dishes', href: 'dishes.html', ja: '料理図鑑', sub: '53品と、ラクサ食べ比べなどの特集', color: '#D9822B' },
       { id: 'chains', href: 'chains.html', ja: 'チェーン店ガイド', sub: 'カフェ、コンビニ、スーパーの早見表', color: '#8A5A12' },
+      { id: 'souvenirs', href: 'souvenirs.html', ja: 'お土産ガイド', sub: '食べ物・工芸品・買う場所・持ち帰りの注意', color: '#6B2A53' },
       { id: 'malls', href: 'malls/index.html', ja: 'ショッピングモール100', sub: 'エリアや特徴から探せる', color: '#1F6FB2' }
     ] },
     { ja: '知る', items: [
