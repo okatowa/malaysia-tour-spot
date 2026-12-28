@@ -15,7 +15,7 @@ MTS.SECTIONS = [
     desc: '日数と行きたい州を選ぶだけ。移動手段や季節まで考えた周り方を、AIが3つ提案します。',
     icon: '<circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"></path>' },
   { id: 'handbook', group: 'prep', ready: true, href: 'handbook.html', title: '旅のハンドブック', ml: 'Buku Panduan', color: '#0F3B5C',
-    desc: 'ビザと入国カード、お金、SIM、Grabの使い方、電車と空港アクセス。出発前にまとめて確認。',
+    desc: '① 出発前の準備（ビザと入国カード・お金・SIM）と、② 現地で（Grab・電車と空港アクセス・アプリ）の2ページ。',
     icon: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"></path><path d="M20 4h-4a2 2 0 0 0-2 2"></path><path d="M14 9h6v9h-6"></path>' },
   { id: 'flights', group: 'prep', ready: true, href: 'flights.html', title: '直行便一覧', ml: 'Penerbangan', color: '#164B73',
     desc: '成田・羽田・関西・福岡・新千歳とクアラルンプールを結ぶ直行便。時刻と曜日、航空券の検索リンク。',

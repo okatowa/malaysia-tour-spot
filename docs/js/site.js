@@ -17,6 +17,7 @@
     planner: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/>',
     malls: '<path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
     flights: '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
+    'handbook-local': '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     handbook: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a2 2 0 0 0-2 2"/><path d="M14 9h6v9h-6"/>',
     map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
     food: '<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"/>',
@@ -42,7 +43,8 @@
       { id: 'map', href: 'map.html', ja: 'イラストマップ', sub: '観光地・グルメ・鉄道を地図で', color: '#2E8C8C' }
     ] },
     { ja: '旅の準備', items: [
-      { id: 'handbook', href: 'handbook.html', ja: '旅のハンドブック', sub: '入国・お金・SIM・Grab・交通', color: '#0F3B5C' },
+      { id: 'handbook', href: 'handbook.html', ja: '旅のハンドブック', sub: '① 出発前の準備：入国・お金・SIM', color: '#0F3B5C' },
+      { id: 'handbook-local', href: 'handbook-local.html', ja: '旅のハンドブック ② 現地で', sub: 'Grab・電車・アプリ・マナー', color: '#164B73' },
       { id: 'flights', href: 'flights.html', ja: '直行便一覧', sub: '日本⇔マレーシアの時刻と曜日', color: '#164B73' }
     ] },
     { ja: '食べる・買う', items: [
@@ -61,7 +63,7 @@
     ] }
   ];
   // 料理図鑑とチェーン店は「食べ物」の仲間として扱う
-  var SECTION = { dishes: 'food', chains: 'food', malls: 'food', flights: 'handbook' }[current] || current;
+  var SECTION = { dishes: 'food', chains: 'food', malls: 'food', flights: 'handbook', 'handbook-local': 'handbook' }[current] || current;
   function cur(id) { return id === current || (id === SECTION && id !== 'home') ? ' aria-current="page"' : ''; }
 
   // 上のバー（PCは主なページを並べ、狭い画面は「メニュー」ボタン）

@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>旅のハンドブック：入国・お金・SIM・Grab・交通 | ジャランジャラン・マレーシア</title>
-<meta name="description" content="マレーシア旅行の準備をひとまとめに。ビザと入国カード（MDAC）、お金と支払い、SIM・eSIM、Grabの使い方、電車と空港アクセス、入れておきたいアプリ。">
+<title>旅のハンドブック ① 出発前の準備：入国・お金・SIM | ジャランジャラン・マレーシア</title>
+<meta name="description" content="マレーシア旅行の出発前の準備。ビザと入国カード（MDAC）、2027年からの健康申告、お金と支払い、SIM・eSIM、持ち物チェックリスト。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ジャランジャラン・マレーシア">
-<meta property="og:title" content="旅のハンドブック｜マレーシア旅行の準備をひとまとめに">
-<meta property="og:description" content="ビザと入国カード、お金、SIM、Grab、交通、必須アプリ。出発前と現地で困らないための早見ガイド。">
+<meta property="og:title" content="旅のハンドブック①｜出発前の準備（入国・お金・SIM・持ち物）">
+<meta property="og:description" content="マレーシア旅行の出発前の準備。ビザと入国カード（MDAC）、2027年からの健康申告、お金と支払い、SIM・eSIM、持ち物チェックリスト。">
 <meta property="og:url" content="https://okatowa.github.io/malaysia-tour-spot/handbook.html">
 <meta property="og:locale" content="ja_JP">
 <meta name="theme-color" content="#0F3B5C">
@@ -17,196 +17,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
-<style>
-:root {
-  --sea: #0F3B5C; --sea-2: #164B73;
-  --red: #C8243A; --red-dark: #9E1A2D;
-  --paper: #FBF7EF; --paper-2: #F1E9DA;
-  --gold: #F2B33D; --green: #2F7D4F;
-  --ink: #1E1A16; --ink-soft: #4A4239; --line: #E2D5BE;
-  --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", sans-serif;
-  --latin: "Nunito", "Zen Maru Gothic", sans-serif;
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 120px; }
-body { margin: 0; font-family: var(--font); font-weight: 500; color: var(--ink); background: var(--paper); line-height: 1.8; font-size: 16px; -webkit-text-size-adjust: 100%; }
-a { color: var(--red-dark); text-underline-offset: 3px; overflow-wrap: anywhere; }
-:focus-visible { outline: 3px solid var(--red-dark); outline-offset: 3px; border-radius: 6px; }
-h1, h2, h3, h4 { line-height: 1.35; margin: 0; font-weight: 900; }
-p { margin: 0; }
-.wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
-.latin { font-family: var(--latin); letter-spacing: .04em; }
-.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--gold); color: var(--sea); padding: 10px 16px; border-radius: 10px; font-weight: 700; }
-.skip:focus { top: 12px; }
-
-/* ヒーロー */
-.hero { color: #fff; padding: 40px 0 44px; background: radial-gradient(ellipse 60% 60% at 95% 0%, rgba(242, 179, 61, .22), transparent 70%), var(--sea); }
-.crumb { font-size: 13px; color: #CFE0EC; }
-.crumb a { color: var(--gold); }
-.hero h1 { font-size: clamp(32px, 8vw, 58px); margin: 12px 0 8px; text-wrap: balance; }
-.hero h1 .latin { display: block; font-size: .32em; color: var(--gold); letter-spacing: .3em; margin-bottom: 6px; }
-.hero .lead { color: #E3EDF4; max-width: 40em; }
-.asof { display: inline-block; margin-top: 12px; font-size: 13px; background: rgba(255, 255, 255, .12); border-radius: 999px; padding: 3px 12px; }
-.hero-photo { margin: 24px 0 0; position: relative; border-radius: 16px; overflow: hidden; border: 2px solid rgba(242, 179, 61, .35); }
-.hero-photo img { display: block; width: 100%; height: 240px; object-fit: cover; object-position: center 55%; }
-.hero-photo figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 16px 10px 5px; font-size: 11px; text-align: right; background: linear-gradient(transparent, rgba(0, 0, 0, .6)); }
-@media (max-width: 600px) { .hero-photo img { height: 170px; } }
-@media (min-width: 900px) {
-  .hero { padding: 36px 0 40px; }
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 440px; column-gap: 40px; align-items: start; }
-  .hero .wrap > * { grid-column: 1; }
-  .hero .asof { justify-self: start; }
-  .hero .wrap > .hero-photo { grid-column: 2; grid-row: 1 / span 4; margin: 0; align-self: center; }
-  .hero-photo img { height: 260px; }
-}
-
-/* 目次（上に固定） */
-.toc { position: sticky; top: 56px; z-index: 20; background: rgba(251, 247, 239, .96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
-.toc ol { display: flex; gap: 6px; overflow-x: auto; list-style: none; margin: 0 auto; padding: 10px 0; scrollbar-width: none; }
-.toc ol::-webkit-scrollbar { display: none; }
-.toc a { display: block; white-space: nowrap; text-decoration: none; font-weight: 700; font-size: 14px; color: var(--sea); border: 2px solid var(--sea); border-radius: 999px; padding: 3px 12px; }
-.toc a:hover, .toc a.on { background: var(--sea); color: #fff; }
-
-section { padding: 52px 0; }
-section:nth-of-type(even) { background: var(--paper-2); }
-.sec-head { margin-bottom: 20px; }
-.sec-no { display: inline-block; font-family: var(--latin); font-weight: 900; font-size: 13px; letter-spacing: .18em; color: var(--red-dark); border: 2px solid currentColor; border-radius: 6px; padding: 0 8px; }
-.sec-head h2 { font-size: clamp(24px, 6vw, 34px); margin-top: 10px; }
-.sec-head p { color: var(--ink-soft); margin-top: 8px; max-width: 44em; }
-
-.cards { display: grid; gap: 14px; grid-template-columns: 1fr; }
-@media (min-width: 720px) { .cards { grid-template-columns: 1fr 1fr; } }
-.card { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; }
-.card h3 { font-size: 18px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
-.card h3 .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--sea); color: #fff; font-family: var(--latin); font-size: 14px; display: grid; place-items: center; }
-.card p + p, .card p + ul, .card ul + p { margin-top: 8px; }
-.card ul, .card ol { margin: 0; padding-left: 1.3em; }
-.card li + li { margin-top: 4px; }
-.card.wide { grid-column: 1 / -1; }
-.small { font-size: 13px; color: var(--ink-soft); }
-
-.alert { border-left: 6px solid var(--red); background: #FFF0F0; border-radius: 10px; padding: 12px 14px; margin-top: 14px; }
-.alert b { color: var(--red-dark); }
-.tip { border-left: 6px solid var(--green); background: #EEF6F0; border-radius: 10px; padding: 12px 14px; margin-top: 14px; }
-.tip b { color: var(--green); }
-.new { display: inline-block; font-size: 11px; font-weight: 900; background: var(--red); color: #fff; border-radius: 999px; padding: 0 8px; margin-right: 4px; vertical-align: 2px; }
-
-/* 手順 */
-.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 10px; }
-.steps li { counter-increment: s; position: relative; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px 12px 56px; }
-.steps li::before { content: counter(s); position: absolute; left: 14px; top: 12px; width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff; font-family: var(--latin); font-weight: 900; display: grid; place-items: center; }
-.steps li > b:first-child { display: block; }
-
-/* 表 → スマホではカード */
-.tbl { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; border: 2px solid var(--line); }
-.tbl th, .tbl td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 15px; }
-.tbl thead th { background: var(--sea); color: #fff; font-size: 14px; }
-.tbl tr:last-child td { border-bottom: 0; }
-.tbl td:first-child { font-weight: 900; white-space: nowrap; }
-@media (max-width: 640px) {
-  .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; width: 100%; }
-  .tbl thead { display: none; }
-  .tbl { border: 0; background: none; }
-  .tbl tr { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 8px 4px; margin-bottom: 10px; }
-  .tbl td { border: 0; padding: 4px 12px; }
-  .tbl td[data-h]::before { content: attr(data-h); display: block; font-size: 11px; font-weight: 700; color: var(--ink-soft); }
-  .tbl td:first-child { white-space: normal; font-size: 17px; }
-}
-
-/* アプリ */
-.apps { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); list-style: none; padding: 0; margin: 0; }
-.apps li { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
-.apps .tag { align-self: flex-start; font-size: 11px; font-weight: 900; border-radius: 999px; padding: 0 8px; }
-.apps .must { background: var(--red); color: #fff; }
-.apps .nice { background: var(--paper-2); color: var(--ink-soft); border: 1px solid var(--line); }
-.apps b { font-size: 17px; }
-.apps span { font-size: 14px; color: var(--ink-soft); line-height: 1.65; }
-
-/* チェックリスト */
-.check { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; grid-template-columns: 1fr; }
-@media (min-width: 720px) { .check { grid-template-columns: 1fr 1fr; } }
-.check label { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; line-height: 1.6; }
-.check input { flex: none; width: 22px; height: 22px; margin-top: 1px; accent-color: var(--green); }
-.check input:checked + span { color: var(--ink-soft); text-decoration: line-through; }
-.check small { display: block; font-size: 12px; color: var(--ink-soft); text-decoration: none; }
-.check-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
-.meter { flex: 1 1 200px; height: 12px; background: #fff; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; }
-.meter i { display: block; height: 100%; width: 0; background: var(--green); transition: width .2s; }
-.check-bar button { font: inherit; font-size: 13px; font-weight: 700; background: none; border: 2px solid var(--line); border-radius: 999px; padding: 2px 12px; cursor: pointer; color: var(--ink-soft); }
-
-.sources { font-size: 13px; color: var(--ink-soft); }
-.sources ul { padding-left: 1.2em; margin: 8px 0 0; }
-.sources li + li { margin-top: 3px; }
-
-.next-grid { display: grid; gap: 14px; }
-@media (min-width: 720px) { .next-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
-.next-card { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px; }
-.next-card:hover { border-color: var(--red-dark); }
-.next-card .k { font-family: var(--latin); font-weight: 900; font-size: 12px; letter-spacing: .16em; color: var(--red-dark); }
-.next-card b { font-size: 18px; }
-.next-card span { font-size: 14px; color: var(--ink-soft); }
-/* 読みやすさ：要点・早見表・進み具合 */
-.card p, .card li, .steps li { font-size: 15.5px; line-height: 1.85; }
-.card b, .steps li b, .sec-head p b { background: linear-gradient(transparent 62%, rgba(242, 179, 61, .38) 62%); }
-.steps li > b:first-child, .card h3 b { background: none; }
-.sec-head h2 { display: flex; align-items: center; gap: 12px; }
-.sec-ic { flex: none; width: 46px; height: 46px; border-radius: 14px; background: var(--sea); color: #fff; display: grid; place-items: center; }
-.sec-ic svg { width: 26px; height: 26px; }
-.key { margin: 16px 0 0; padding: 14px 16px 14px 16px; background: #fff; border: 2px solid var(--gold); border-radius: 14px; max-width: 44em; }
-.key > p { font-size: 13px; font-weight: 900; color: #8A5A00; letter-spacing: .08em; margin-bottom: 6px; }
-.key ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.key li { position: relative; padding-left: 28px; font-weight: 700; line-height: 1.6; }
-.key li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat; }
-
-.quick { padding: 32px 0 8px; background: var(--paper) !important; }
-.quick h2 { font-size: clamp(20px, 5vw, 26px); margin-bottom: 4px; }
-.quick .sub { color: var(--ink-soft); font-size: 14px; margin-bottom: 14px; }
-.when { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-@media (min-width: 820px) { .when { grid-template-columns: repeat(3, 1fr); } }
-.when > li { background: #fff; border: 2px solid var(--line); border-radius: 16px; overflow: hidden; }
-.when h3 { display: flex; align-items: baseline; gap: 8px; font-size: 17px; padding: 10px 16px; color: #fff; background: var(--sea); }
-.when h3 small { font-size: 12px; font-weight: 700; opacity: .85; }
-.when > li:nth-child(2) h3 { background: var(--red-dark); }
-.when > li:nth-child(3) h3 { background: var(--green); }
-.when ul { list-style: none; margin: 0; padding: 6px 0; }
-.when li li a { display: block; position: relative; padding: 9px 36px 9px 16px; text-decoration: none; color: var(--ink); font-weight: 700; line-height: 1.5; }
-.when li li a:hover { background: var(--paper); }
-.when li li a::after { content: "›"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); font-size: 22px; line-height: 1; }
-.when li li + li a { border-top: 1px dashed var(--line); }
-.when li li small { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-soft); }
-
-.toc-bar { height: 3px; background: transparent; }
-.toc-bar i { display: block; height: 100%; width: 0; background: var(--red); }
-.totop { position: fixed; right: 16px; bottom: calc(var(--gx-tab-h, 0px) + 16px); z-index: 60; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--sea); color: #fff; box-shadow: 0 4px 14px rgba(15, 59, 92, .3); cursor: pointer; display: grid; place-items: center; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s; }
-.totop.show { opacity: 1; transform: none; pointer-events: auto; }
-
-@media (max-width: 640px) {
-  .tbl td:first-child { color: var(--sea); padding-top: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
-  .tbl td[data-h]::before { font-size: 12px; color: var(--red-dark); margin-bottom: 1px; }
-  .tbl td[data-h] + td[data-h] { margin-top: 6px; }
-}
-/* 開け閉めできる項目 */
-.cards { align-items: start; }
-details.card { padding: 0; transition: border-color .15s; }
-details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 13px 14px 13px 16px; min-height: 58px; border-radius: 14px; }
-details > summary::-webkit-details-marker { display: none; }
-details > summary h3 { margin: 0 !important; flex: 1; min-width: 0; font-size: 17px; }
-.chev { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--paper-2); display: grid; place-items: center; transition: transform .2s, background .15s; }
-.chev::before { content: ""; width: 8px; height: 8px; border-right: 2.5px solid var(--sea); border-bottom: 2.5px solid var(--sea); transform: translateY(-2px) rotate(45deg); }
-details[open] > summary .chev { transform: rotate(180deg); }
-details > summary:hover .chev { background: var(--gold); }
-details.card:hover, details.fold:hover { border-color: #CBB894; }
-details.card[open], details.fold[open] { border-color: var(--sea); }
-.card-body { padding: 0 18px 16px; }
-.fold { background: #fff; border: 2px solid var(--line); border-radius: 16px; }
-.fold-body { padding: 0 14px 14px; }
-.fold + .cards, .fold + .alert { margin-top: 14px !important; }
-.toc .fold-all { display: block; white-space: nowrap; font: inherit; font-weight: 700; font-size: 14px; color: #fff; background: var(--red-dark); border: 2px solid var(--red-dark); border-radius: 999px; padding: 3px 12px; cursor: pointer; line-height: 1.8; }
-.toc .fold-all:hover { background: var(--red); }
-.toc li.fa { order: -1; position: sticky; left: 0; z-index: 1; background: var(--paper); padding-right: 4px; box-shadow: 8px 0 8px -6px rgba(30, 26, 22, .18); }
-@media print { details > summary .chev, .totop, .toc { display: none; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-</style>
+<link rel="stylesheet" href="css/handbook.css">
+<script>
+// 以前の1ページ版の章（Grab・電車・アプリ・そのほか）へのリンクは、新しいページへ移す
+(function () { var h = location.hash.slice(1); if (/^(grab|transit|apps|misc)$/.test(h)) location.replace('handbook-local.html#' + h); })();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -215,10 +30,11 @@ details.card[open], details.fold[open] { border-color: var(--sea); }
 <main id="main">
   <div class="hero">
     <div class="wrap">
-      <p class="crumb"><a href="index.html">ホーム</a> ／ 旅のハンドブック</p>
-      <h1><span class="latin">BUKU PANDUAN</span>旅のハンドブック</h1>
-      <p class="lead">入国の手続き、お金、スマホの通信、Grab、電車。マレーシアに着いてから困りがちなことを、出発前に読める形でまとめました。</p>
+      <p class="crumb"><a href="index.html">ホーム</a> ／ 旅のハンドブック ／ ① 出発前の準備</p>
+      <h1><span class="latin">BUKU PANDUAN</span>旅のハンドブック<span class="h1-sub">① 出発前の準備</span></h1>
+      <p class="lead">入国の手続き、お金、スマホの通信、持ち物。日本にいるうちに済ませておきたいことをまとめました。現地での移動やアプリは「② 現地で」へ。</p>
       <span class="asof">2026年12月時点の情報</span>
+      <nav class="hb-pages" aria-label="ハンドブックのページ"><a href="handbook.html" aria-current="page"><span class="no">PAGE 1</span><b>① 出発前の準備</b><small>入国・お金・SIM・持ち物</small></a><a href="handbook-local.html"><span class="no">PAGE 2</span><b>② 現地で</b><small>Grab・電車・アプリ・マナー</small></a></nav>
       <figure class="hero-photo"><img src="img/photos/ipoh-station-s.webp" srcset="img/photos/ipoh-station-s.webp 640w, img/photos/ipoh-station.webp 1600w" sizes="(max-width: 1100px) 100vw, 1040px" alt="白い外観のイポー駅の駅舎"><figcaption>イポー駅 ／ 撮影：サイト運営者</figcaption></figure>
     </div>
   </div>
@@ -229,12 +45,8 @@ details.card[open], details.fold[open] { border-color: var(--sea); }
       <li><a href="#entry">入国・ビザ</a></li>
       <li><a href="#money">お金</a></li>
       <li><a href="#sim">SIM・ネット</a></li>
-      <li><a href="#grab">Grab</a></li>
-      <li><a href="#transit">電車・空港</a></li>
-      <li><a href="#apps">必須アプリ</a></li>
-      <li><a href="#misc">そのほか</a></li>
       <li><a href="#checklist">持ち物チェック</a></li>
-      <li><a href="flights.html">直行便一覧 →</a></li>
+      <li><a href="handbook-local.html">② 現地で →</a></li>
     </ol>
     <div class="toc-bar" aria-hidden="true"><i id="read-bar"></i></div>
   </nav>
@@ -248,9 +60,9 @@ details.card[open], details.fold[open] { border-color: var(--sea); }
           <h3>出発の1か月前まで <small>日本で</small></h3>
           <ul>
             <li><a href="#entry">パスポートの期限を確認<small>残り6か月以上あると安心</small></a></li>
-            <li><a href="#misc">海外旅行保険に入る<small>カード付帯なら条件も確認</small></a></li>
+            <li><a href="handbook-local.html#misc">海外旅行保険に入る<small>カード付帯なら条件も確認</small></a></li>
             <li><a href="#sim">eSIMを選ぶ／空港で買うか決める</a></li>
-            <li><a href="#apps">Grab・WhatsAppなどを入れて登録</a></li>
+            <li><a href="handbook-local.html#apps">Grab・WhatsAppなどを入れて登録</a></li>
           </ul>
         </li>
         <li>
@@ -265,7 +77,7 @@ details.card[open], details.fold[open] { border-color: var(--sea); }
           <h3>着いたら <small>空港で</small></h3>
           <ul>
             <li><a href="#sim">SIMを買う・eSIMをオンに<small>SIMの購入はパスポートが必要</small></a></li>
-            <li><a href="#transit">市内へは KLIAエクスプレスかGrab</a></li>
+            <li><a href="handbook-local.html#transit">市内へは KLIAエクスプレスかGrab</a></li>
             <li><a href="#money">現金を少し用意<small>屋台・トイレ用に小さいお札と小銭</small></a></li>
           </ul>
         </li>
@@ -342,7 +154,7 @@ details.card[open], details.fold[open] { border-color: var(--sea); }
           <tr><td>ショッピングモール・チェーン店・ホテル</td><td data-h="使えるもの">クレジットカード（タッチ決済も）</td><td data-h="メモ">Visa・Mastercardはほぼどこでも。JCB・アメックスは使えない店もあります。</td></tr>
           <tr><td>屋台・ホーカー・夜市・ローカル食堂</td><td data-h="使えるもの">現金。DuitNow QR（QRコード決済）</td><td data-h="メモ">QRは現地の口座・電子マネー向け。旅行者は<b>現金がいちばん確実</b>です。小銭とRM1・RM5・RM10札を多めに。</td></tr>
           <tr><td>Grab</td><td data-h="使えるもの">アプリに登録したカード、または現金</td><td data-h="メモ">アプリで先に料金が決まるので、値段交渉はいりません。</td></tr>
-          <tr><td>電車・バス</td><td data-h="使えるもの">Touch 'n Go カード、1回券（トークン）</td><td data-h="メモ">改札ではまだクレジットカードのタッチは使えません（<a href="#transit">電車・空港</a>）。</td></tr>
+          <tr><td>電車・バス</td><td data-h="使えるもの">Touch 'n Go カード、1回券（トークン）</td><td data-h="メモ">改札ではまだクレジットカードのタッチは使えません（<a href="handbook-local.html#transit">電車・空港</a>）。</td></tr>
           <tr><td>公衆トイレ・駐車場</td><td data-h="使えるもの">小銭</td><td data-h="メモ">ショッピングモール以外のトイレは有料のことがあります。</td></tr>
         </tbody>
       </table></div>
@@ -412,169 +224,11 @@ details.card[open], details.fold[open] { border-color: var(--sea); }
     </div>
   </section>
 
-  <!-- 04 Grab -->
-  <section id="grab" aria-labelledby="grab-t">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-no">04 / GRAB</span>
-        <h2 id="grab-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16v-5l2-5h10l2 5v5M3 16h18M7 19v-3M17 19v-3"/></svg></span>Grab（配車アプリ）の使い方</h2>
-        <p>マレーシアの移動は、Grabがあればほぼ困りません。料金は乗る前に決まり、行き先もアプリで伝わるので、言葉の心配もいりません。</p>
-        <div class="key"><p>ポイント</p><ul><li>料金は乗る前に決まる。値段交渉はいらない</li><li>乗る前にナンバーと運転手の顔写真を確認</li><li>雨の日と夕方は高く、つかまりにくい</li></ul></div>
-      </div>
-      <details class="fold"><summary><h3>使い方：5つのステップ</h3><span class="chev" aria-hidden="true"></span></summary>
-      <div class="fold-body"><ol class="steps">
-        <li><b>日本でアプリを入れて登録</b>日本の電話番号でSMS認証ができます。支払い用のクレジットカードも登録しておくと、降りるときの支払いがいりません。</li>
-        <li><b>行き先を入力</b>ホテル名やお店の名前で検索できます。乗る場所（ピックアップ地点）が正しいか、地図で確かめましょう。大きなモールや空港は、乗り場が指定されていることがあります。</li>
-        <li><b>車の種類を選ぶ</b>ふつうは「GrabCar」。荷物が多い・4人以上なら大きめの車（6人乗りなど）を選びます。料金はここで表示されたものが確定です。</li>
-        <li><b>車のナンバーを確認して乗る</b>アプリに出る<b>ナンバー・車種・運転手の顔写真</b>が合っているか確かめてから乗ります。運転手から確認のメッセージや電話が来ることもあります。</li>
-        <li><b>降りたら評価</b>カード払いならそのまま降りるだけ。現金払いにした場合は、表示された金額を払います。</li>
-      </ol></div>
-      </details>
-      <div class="cards" style="margin-top:14px">
-        <details class="card"><summary><h3>こんなときに便利</h3><span class="chev" aria-hidden="true"></span></summary>
-          <div class="card-body">
-          <ul>
-            <li>空港からホテルへ（大きな荷物があるとき）</li>
-            <li>電車の駅から遠い観光地、夜の移動</li>
-            <li>ペナン、マラッカ、コタキナバルなど電車の少ない街</li>
-            <li>GrabFood（料理の宅配）でホテルに食事を届けてもらう</li>
-          </ul>
-          </div>
-        </details>
-        <details class="card"><summary><h3>気をつけること</h3><span class="chev" aria-hidden="true"></span></summary>
-          <div class="card-body">
-          <ul>
-            <li>雨の日や夕方のラッシュは、料金が上がり、車もつかまりにくくなります。</li>
-            <li>空港などで声をかけてくる客引きのタクシーは使わず、アプリか正規のタクシー乗り場を利用しましょう。</li>
-            <li>アプリの「旅程を共有」機能で、家族や友人に現在地を知らせることができます。</li>
-          </ul>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 交通 -->
-  <section id="transit" aria-labelledby="transit-t">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-no">05 / PENGANGKUTAN</span>
-        <h2 id="transit-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 20l2-4M16 20l-2-4"/></svg></span>電車・バス・空港アクセス</h2>
-        <p>クアラルンプール周辺は電車網が充実。ICカードの「Touch 'n Go カード」を1枚持っておくのがおすすめです。</p>
-        <div class="key"><p>ポイント</p><ul><li>電車・バスは「Touch 'n Go カード」が1枚あれば楽</li><li>改札でクレジットカードのタッチはまだ使えない（2026年時点）</li><li>KLIAエクスプレスは片道RM65（2027年1月1日に改定。それまではRM55）</li></ul></div>
-      </div>
-      <div class="cards">
-        <details class="card"><summary><h3><span class="n">1</span>Touch 'n Go カード</h3><span class="chev" aria-hidden="true"></span></summary>
-          <div class="card-body">
-          <p>日本のSuicaのようなICカードです。LRT・MRT・モノレール・KTMコミューター・バスのほか、一部の駐車場や高速道路でも使えます。</p>
-          <ul>
-            <li>駅のカウンターやコンビニなどで買えます。</li>
-            <li>チャージ（リロード）は駅のカウンター・券売機、コンビニなどで。</li>
-            <li>改札は入るときと出るときの両方でタッチします。</li>
-          </ul>
-          </div>
-        </details>
-        <details class="card"><summary><h3><span class="n">2</span>1回だけ乗るなら「トークン」</h3><span class="chev" aria-hidden="true"></span></summary>
-          <div class="card-body">
-          <p>券売機で行き先を選ぶと、丸いトークン（プラスチックのコイン）が出てきます。入るときはタッチ、出るときは改札に入れます。</p>
-          <p class="small">2026年の時点で、Rapid KLの改札でクレジットカードのタッチ決済はまだ使えません（導入の計画は発表済み）。</p>
-          </div>
-        </details>
-        <details class="card wide"><summary><h3><span class="n">3</span>空港（KLIA）から市内へ</h3><span class="chev" aria-hidden="true"></span></summary>
-          <div class="card-body">
-          <table class="tbl" style="margin-top:6px">
-            <thead><tr><th>方法</th><th>行き先・時間</th><th>料金のめやす</th></tr></thead>
-            <tbody>
-              <tr><td>KLIA エクスプレス</td><td data-h="行き先・時間">KLセントラル駅までノンストップ（約30分）</td><td data-h="料金のめやす">大人片道 <b>RM65</b>（2027年1月1日に改定。それより前の乗車はRM55）。公式サイト・アプリで買うと割引あり</td></tr>
-              <tr><td>KLIA トランジット</td><td data-h="行き先・時間">途中駅にも止まりながらKLセントラルへ</td><td data-h="料金のめやす">KLセントラルまではエクスプレスと同じ値上げ（RM65）</td></tr>
-              <tr><td>Grab・タクシー</td><td data-h="行き先・時間">ホテルの前まで。道路の混み具合で時間は大きく変わります</td><td data-h="料金のめやす">時間帯や距離で変わります。アプリで事前に確認を</td></tr>
-              <tr><td>空港バス</td><td data-h="行き先・時間">KLセントラルなどへ。時間はかかるが安い</td><td data-h="料金のめやす">運行会社の公式情報で確認</td></tr>
-            </tbody>
-          </table>
-          </div>
-        </details>
-        <details class="card wide"><summary><h3><span class="n">4</span>街から街へ</h3><span class="chev" aria-hidden="true"></span></summary>
-          <div class="card-body">
-          <ul>
-            <li><b>ETS（電車）</b>：KTMの都市間特急。クアラルンプールからイポーやバターワース（ペナンへの玄関口）方面などへ。休日は売り切れやすいので、公式アプリやサイトで早めに予約を。</li>
-            <li><b>長距離バス</b>：本数が多くて安いのが魅力。クアラルンプールではTBS（ブルスラヤ南ターミナル）が大きな発着地です。</li>
-            <li><b>国内線の飛行機</b>：ボルネオ島のサバ州・サラワク州（コタキナバル、クチンなど）へは飛行機が基本です。サバ州・サラワク州は独自の入域審査があるので、パスポートを手荷物に入れておきましょう。</li>
-          </ul>
-          </div>
-        </details>
-      </div>
-      <p class="tip"><b>路線図：</b>クアラルンプールの電車の路線と主な駅は<a href="map.html?map=kl&amp;layer=rail">イラストマップ（鉄道）</a>で、全国の鉄道は<a href="map.html?layer=rail">マレーシア全体の鉄道の地図</a>で見られます。</p>
-    </div>
-  </section>
-
-  <!-- 06 アプリ -->
-  <section id="apps" aria-labelledby="apps-t">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-no">06 / APLIKASI</span>
-        <h2 id="apps-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>入れておきたいアプリ</h2>
-        <p>日本にいるうちにダウンロードと登録を済ませておくと、着いてからが楽です。</p>
-        <div class="key"><p>ポイント</p><ul><li>必須はGrab・Googleマップ・WhatsApp・MyNIISe</li><li>日本にいるうちに入れて登録まで済ませる</li></ul></div>
-      </div>
-      <ul class="apps">
-        <li><span class="tag must">必須</span><b>Grab</b><span>配車と料理の宅配。マレーシアの移動はまずこれ。</span></li>
-        <li><span class="tag must">必須</span><b>Google マップ</b><span>電車の乗り換えや徒歩のルート。行きたいお店を保存しておくと便利。</span></li>
-        <li><span class="tag must">必須</span><b>WhatsApp</b><span>ホテル、ツアー、お店との連絡に。現地ではLINEよりこちら。</span></li>
-        <li><span class="tag must">必須</span><b>MyNIISe（入国管理局）</b><span>入国カード（MDAC）や健康申告の入力に。2027年1月1日以降の入国で必要な健康申告にも使います。</span></li>
-        <li><span class="tag nice">あると便利</span><b>MyRapid PULSE</b><span>クアラルンプールの電車・バスを運行するRapid KLの公式アプリ。運行情報や路線図。</span></li>
-        <li><span class="tag nice">あると便利</span><b>KLIA Ekspres</b><span>空港特急のチケットをオンラインで。窓口より割引になります。</span></li>
-        <li><span class="tag nice">あると便利</span><b>KTMB Mobile</b><span>都市間特急ETSなど、KTMの電車の予約に。</span></li>
-        <li><span class="tag nice">あると便利</span><b>Waze</b><span>マレーシアで人気のカーナビアプリ。レンタカーで回る人に。</span></li>
-        <li><span class="tag nice">あると便利</span><b>Google 翻訳</b><span>英語が通じる場面が多いですが、マレー語や中国語の看板・メニューのカメラ翻訳に。</span></li>
-        <li><span class="tag nice">あると便利</span><b>foodpanda</b><span>Grab と並ぶ料理の宅配アプリ。</span></li>
-      </ul>
-      <p class="small" style="margin-top:12px">※ アプリの名前は 2026年12月時点のものです。公式ストアで提供元を確かめてからダウンロードしてください。</p>
-    </div>
-  </section>
-
-  <!-- 07 そのほか -->
-  <section id="misc" aria-labelledby="misc-t">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-no">07 / LAIN-LAIN</span>
-        <h2 id="misc-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span>知っておくと安心なこと</h2>
-        <div class="key"><p>ポイント</p><ul><li>プラグはBFタイプ・240V。変換プラグが必要</li><li>水道水は飲まない。冷房対策に羽織るもの</li><li>緊急は999（携帯からは112も可）</li></ul></div>
-      </div>
-      <div class="cards">
-        <details class="card"><summary><h3>電源プラグ</h3><span class="chev" aria-hidden="true"></span></summary>
-          <div class="card-body">
-          <p>プラグは<b>BFタイプ</b>（四角い3本ピン、イギリスと同じ形）、電圧は<b>240V</b>前後です。日本のプラグは挿さないので<b>変換プラグ</b>が必要。スマホやパソコンの充電器は多くが100〜240V対応ですが、ドライヤーなどは対応しているか確かめてください。</p>
-          </div>
-        </details>
-        <details class="card"><summary><h3>気候と服装</h3><span class="chev" aria-hidden="true"></span></summary>
-          <div class="card-body">
-          <p>一年中、日本の真夏のような暑さです。一方で、モールや電車、長距離バスは冷房がとても強いので、<b>羽織るもの</b>を1枚。午後のスコールに備えて折りたたみ傘も。モスクなどに入るときの服装は<a href="culture.html">文化紹介</a>のマナーの章を見てください。</p>
-          </div>
-        </details>
-        <details class="card"><summary><h3>水と食べ物</h3><span class="chev" aria-hidden="true"></span></summary>
-          <div class="card-body">
-          <p>水道水は飲まず、ペットボトルの水を買いましょう。コンビニやスーパーで安く手に入ります。屋台の注文のしかたは<a href="food.html">食べ物紹介</a>で紹介しています。</p>
-          </div>
-        </details>
-        <details class="card"><summary><h3>緊急のとき</h3><span class="chev" aria-hidden="true"></span></summary>
-          <div class="card-body">
-          <ul>
-            <li>警察・救急・消防：<b>999</b>（携帯からは112も可）</li>
-            <li>パスポートをなくしたら、まず警察で届出をして、日本大使館（領事館）へ。</li>
-            <li>外務省の「たびレジ」に登録すると、現地の安全情報がメールで届きます。</li>
-            <li>海外旅行保険には必ず入っておきましょう。</li>
-          </ul>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- 08 チェックリスト -->
+  <!-- 04 チェックリスト -->
   <section id="checklist" aria-labelledby="check-t">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">08 / CHECKLIST</span>
+        <span class="sec-no">04 / CHECKLIST</span>
         <h2 id="check-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 4.5M3.5 12l1.5 1.5 2.5-3M3.5 18l1.5 1.5 2.5-3"/></svg></span>出発前チェックリスト</h2>
         <p>チェックした内容はこのブラウザに保存されます。</p>
       </div>
@@ -605,8 +259,6 @@ details.card[open], details.fold[open] { border-color: var(--sea); }
           <li>入国・ビザ：<a href="https://www.anzen.mofa.go.jp/m/mbimmigration_017.html" target="_blank" rel="noopener">外務省 海外安全ホームページ（マレーシア 入国情報）</a></li>
           <li>MDAC 登録（公式）：<a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener">マレーシア入国管理局 MDAC</a></li>
           <li>2027年からの変更：<a href="https://www.freemalaysiatoday.com/category/nation/2026/12/24/foreign-travellers-must-complete-digital-arrival-cards-before-entering-malaysia" target="_blank" rel="noopener">Free Malaysia Today（2026年12月24日）</a></li>
-          <li>空港鉄道の運賃：<a href="https://www.thestar.com.my/news/nation/2026/10/01/klia-ekspres-transit-fares-up-from-jan-1" target="_blank" rel="noopener">The Star（2026年10月1日）</a>／<a href="https://www.kliaekspres.com/" target="_blank" rel="noopener">KLIA Ekspres 公式サイト</a></li>
-          <li>電車の支払い方法：<a href="https://www.malaymail.com/news/malaysia/2026/05/22/first-time-using-kuala-lumpurs-trains-here-are-some-tips-including-how-to-pay-tap-in-and-out/220875" target="_blank" rel="noopener">Malay Mail（2026年5月22日）</a></li>
           <li>観光税：<a href="https://www.thestar.com.my/lifestyle/travel/2026/11/18/travellers-be-more-awareof-various-tourist-taxes-added-on-to-your-bills" target="_blank" rel="noopener">The Star（2026年11月18日）</a></li>
           <li>Touch 'n Go eWallet の旅行者向け登録：<a href="https://www.thestar.com.my/tech/tech-news/2025/05/08/tourists-visiting-malaysia-can-now-sign-up-for-tng-ewallet-to-make-qr-payments" target="_blank" rel="noopener">The Star（2025年5月8日）</a></li>
           <li>旅行者向けSIM：<a href="https://www.celcomdigi.com/roaming/tourist-sim" target="_blank" rel="noopener">CelcomDigi Tourist SIM（公式）</a></li>
@@ -620,6 +272,7 @@ details.card[open], details.fold[open] { border-color: var(--sea); }
     <div class="wrap">
       <div class="sec-head"><span class="sec-no">NEXT</span><h2 id="next-t">あわせて読む</h2></div>
       <div class="next-grid">
+        <a class="next-card big" href="handbook-local.html"><span class="k">PAGE 2</span><b>② 現地で →</b><span>Grabの使い方、電車と空港からの移動、入れておきたいアプリ、チップや治安などのそのほか。</span></a>
         <a class="next-card" href="flights.html"><span class="k">PENERBANGAN</span><b>直行便一覧</b><span>日本⇔マレーシアの直行便の時刻と曜日。</span></a>
         <a class="next-card" href="planner.html"><span class="k">PERANCANG</span><b>AIルート提案</b><span>日数と州を選ぶと、周り方を3案。</span></a>
         <a class="next-card" href="malls/index.html"><span class="k">PUSAT BELI-BELAH</span><b>ショッピングモール100</b><span>買い物の下調べに。エリアや特徴から探して地図で確認。</span></a>
@@ -636,6 +289,7 @@ details.card[open], details.fold[open] { border-color: var(--sea); }
   // 持ち物チェック（このブラウザに保存）
   var KEY = 'mts-handbook-check';
   var box = document.getElementById('check');
+  if (box) (function () {
   var inputs = [].slice.call(box.querySelectorAll('input'));
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
@@ -652,6 +306,7 @@ details.card[open], details.fold[open] { border-color: var(--sea); }
     update();
   });
   update();
+  })();
 
   // 目次：いま読んでいる章を光らせる
   var links = [].slice.call(document.querySelectorAll('.toc a'));
