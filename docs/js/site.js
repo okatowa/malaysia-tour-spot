@@ -65,7 +65,7 @@
     ] }
   ];
   // 料理図鑑とチェーン店は「食べ物」の仲間として扱う
-  var SECTION = { dishes: 'food', chains: 'food', malls: 'food', flights: 'handbook', 'handbook-local': 'handbook', about: 'culture' }[current] || current;
+  var SECTION = { 'life-home': 'life', dishes: 'food', chains: 'food', malls: 'food', flights: 'handbook', 'handbook-local': 'handbook', about: 'culture' }[current] || current;
   function cur(id) { return id === current || (id === SECTION && id !== 'home') ? ' aria-current="page"' : ''; }
 
   // 上のバー（PCは主なページを並べ、狭い画面は「メニュー」ボタン）
