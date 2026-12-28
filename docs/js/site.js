@@ -18,6 +18,7 @@
     malls: '<path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
     flights: '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
     'handbook-local': '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    about: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
     handbook: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a2 2 0 0 0-2 2"/><path d="M14 9h6v9h-6"/>',
     map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
     food: '<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"/>',
@@ -55,6 +56,7 @@
     ] },
     { ja: '知る', items: [
       { id: 'news', href: 'news.html', ja: 'ニュース', sub: '現地メディアの見出しを日本語で', color: '#0B4D3B' },
+      { id: 'about', href: 'about-malaysia.html', ja: '3分でわかるマレーシア', sub: '歴史・民族・食・経済・日本との関係', color: '#0E5C47' },
       { id: 'culture', href: 'culture.html', ja: '文化紹介', sub: 'ブダヤ手帖：民族、祭り、マナー', color: '#1E3557' },
       { id: 'university', href: 'university.html', ja: '大学紹介', sub: 'キャンパス・マレーシア：20校をくらべる', color: '#1B3A6B' }
     ] },
@@ -63,7 +65,7 @@
     ] }
   ];
   // 料理図鑑とチェーン店は「食べ物」の仲間として扱う
-  var SECTION = { dishes: 'food', chains: 'food', malls: 'food', flights: 'handbook', 'handbook-local': 'handbook' }[current] || current;
+  var SECTION = { dishes: 'food', chains: 'food', malls: 'food', flights: 'handbook', 'handbook-local': 'handbook', about: 'culture' }[current] || current;
   function cur(id) { return id === current || (id === SECTION && id !== 'home') ? ' aria-current="page"' : ''; }
 
   // 上のバー（PCは主なページを並べ、狭い画面は「メニュー」ボタン）

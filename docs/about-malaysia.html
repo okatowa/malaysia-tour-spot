@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3分でわかるマレーシア：歴史・民族・食・経済・日本との関係 | ジャランジャラン・マレーシア</title>
+<meta name="description" content="マレーシアってどんな国？ 港の王国からイギリス領、3つの地域がひとつになった成り立ち、多民族の暮らし、住みやすさ、食べ物、経済発展、日本との関わりを、写真つきで3分で。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ジャランジャラン・マレーシア">
+<meta property="og:title" content="3分でわかるマレーシア">
+<meta property="og:description" content="歴史、多民族、住みやすさ、食べ物、経済、日本との関わり。写真つきでざっくりつかむ。">
+<meta property="og:url" content="https://okatowa.github.io/malaysia-tour-spot/about-malaysia.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="theme-color" content="#0B4D3B">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+:root {
+  --green: #0B4D3B; --green-2: #0E5C47;
+  --red: #C8243A; --red-dark: #A11B2E;
+  --gold: #F2B33D;
+  --paper: #FFF9F0; --paper-2: #F6EBDB;
+  --ink: #2B1D14; --ink-soft: #5A4A3C; --line: #E6D9C6;
+  --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", sans-serif;
+  --latin: "Nunito", "Zen Maru Gothic", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; font-family: var(--font); font-weight: 500; color: var(--ink); background: var(--paper); line-height: 1.85; font-size: 16px; -webkit-text-size-adjust: 100%; }
+a { color: var(--red-dark); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--red-dark); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { line-height: 1.35; margin: 0; font-weight: 900; }
+p { margin: 0; }
+.wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+.latin { font-family: var(--latin); }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--gold); color: var(--ink); padding: 10px 14px; border-radius: 10px; font-weight: 700; }
+.skip:focus { top: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* 写真と出典（js/wm-photos.js の .wm を使う） */
+.ph { margin: 0; border-radius: 18px; overflow: hidden; background: var(--paper-2); aspect-ratio: 4 / 3; }
+.ph.wide { aspect-ratio: 16 / 9; }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* 見出し */
+.hero { position: relative; color: #fff; background: var(--green); overflow: hidden; }
+.hero .bg { position: absolute; inset: 0; margin: 0; }
+.hero .bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 40, 31, .92) 0%, rgba(8, 40, 31, .75) 45%, rgba(8, 40, 31, .25) 100%); }
+.hero .bg figcaption { position: absolute; right: 10px; bottom: 8px; z-index: 1; font-size: 11px; color: rgba(255, 255, 255, .85); }
+.hero .wrap { position: relative; z-index: 1; padding: 44px 0 40px; }
+.crumb { font-size: 13px; color: #CFE3DA; }
+.crumb a { color: var(--gold); }
+.timer { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-weight: 900; font-size: 14px; background: var(--gold); color: var(--green); border-radius: 999px; padding: 4px 14px; }
+.timer svg { width: 16px; height: 16px; }
+.hero h1 { font-size: clamp(32px, 8vw, 60px); margin: 10px 0 10px; }
+.hero h1 .latin { display: block; font-size: .3em; letter-spacing: .3em; color: var(--gold); margin-bottom: 4px; }
+.hero .lead { max-width: 30em; color: #E9F2EE; font-size: 16.5px; }
+.facts { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 640px; }
+.facts li { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); border-radius: 14px; padding: 8px 12px; font-size: 13px; line-height: 1.5; color: #D8E8E1; }
+.facts b { display: block; font-size: 17px; color: #fff; }
+@media (min-width: 720px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* 目次 */
+.chips { position: sticky; top: 0; z-index: 20; background: rgba(255, 249, 240, .96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.chips ol { list-style: none; margin: 0 auto; padding: 10px 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.chips ol::-webkit-scrollbar { display: none; }
+.chips a { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; text-decoration: none; font-weight: 700; font-size: 14px; color: var(--green); border: 2px solid var(--green); border-radius: 999px; padding: 3px 12px 3px 4px; }
+.chips a span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; font-family: var(--latin); font-size: 12px; }
+.chips a:hover, .chips a.on { background: var(--green); color: #fff; }
+.chips a:hover span, .chips a.on span { background: var(--gold); color: var(--green); }
+.chips .bar { height: 3px; background: var(--line); }
+.chips .bar i { display: block; height: 100%; width: 0; background: var(--red); }
+
+/* 各テーマ */
+.topic { padding: 44px 0; }
+.topic:nth-of-type(even) { background: #fff; }
+.topic .wrap { display: grid; gap: 22px; align-items: center; }
+@media (min-width: 860px) {
+  .topic .wrap { grid-template-columns: 1fr 1fr; gap: 44px; }
+  .topic.flip .media { order: 2; }
+}
+.no { font-family: var(--latin); font-weight: 900; font-size: 13px; letter-spacing: .2em; color: var(--red-dark); }
+.topic h2 { font-size: clamp(24px, 5vw, 32px); margin: 4px 0 6px; }
+.catch { font-weight: 900; font-size: 17px; color: var(--green); margin-bottom: 12px; }
+.text p + p { margin-top: 10px; }
+.num { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.num div { background: var(--paper-2); border-radius: 14px; padding: 8px 14px; font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
+.topic:nth-of-type(even) .num div { background: var(--paper); }
+.num b { display: block; font-family: var(--latin); font-size: 22px; color: var(--green); }
+.num b small { font-family: var(--font); font-size: 13px; }
+.more { display: inline-block; margin-top: 14px; font-weight: 700; }
+
+/* 年表 */
+.timeline { list-style: none; margin: 16px 0 0; padding: 0 0 0 18px; border-left: 3px solid var(--gold); display: grid; gap: 6px; font-size: 14.5px; }
+.timeline li { position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -26px; top: .62em; width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 3px solid var(--green); }
+.timeline b { font-family: var(--latin); color: var(--green); margin-right: 6px; }
+
+/* 写真を並べる（多民族・食べ物） */
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.trio .ph { aspect-ratio: 3 / 4; border-radius: 14px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.duo .ph { aspect-ratio: 1 / 1; border-radius: 14px; }
+.ph-label { margin-top: 6px; font-size: 12.5px; color: var(--ink-soft); text-align: center; }
+
+/* 日本との関わり：写真のかわりの図 */
+.jp-card { background: var(--green); color: #fff; border-radius: 22px; padding: 26px 24px; display: grid; gap: 14px; }
+.jp-card .flags { display: flex; align-items: center; gap: 12px; }
+.jp-card .flags svg { width: 64px; height: 42px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.jp-card .flags i { font-style: normal; font-size: 22px; color: var(--gold); font-weight: 900; }
+.jp-card ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.jp-card li { display: grid; grid-template-columns: 58px 1fr; gap: 10px; font-size: 14px; line-height: 1.55; color: #E3EFEA; }
+.jp-card li b { font-family: var(--latin); color: var(--gold); font-size: 15px; }
+
+/* まとめ */
+.wrapup { padding: 44px 0 36px; }
+.wrapup .box { background: #fff; border: 2px solid var(--green); border-radius: 22px; padding: 22px 22px 18px; box-shadow: 0 6px 0 var(--green); }
+.wrapup h2 { font-size: 22px; margin-bottom: 10px; }
+.wrapup ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.next { display: grid; gap: 10px; margin-top: 22px; }
+@media (min-width: 720px) { .next { grid-template-columns: repeat(3, 1fr); } }
+.next a { display: block; text-decoration: none; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.next a:hover { border-color: var(--red-dark); }
+.next b { display: block; font-size: 17px; }
+.next span { font-size: 13.5px; color: var(--ink-soft); }
+.sources { margin-top: 26px; font-size: 13px; color: var(--ink-soft); }
+.sources h3 { font-size: 14px; margin-bottom: 4px; color: var(--ink); }
+.sources ul { margin: 0; padding-left: 1.2em; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<script src="js/site.js" data-page="about" data-note="数字は記載の時点のものです。最新の統計は各公式機関の発表をご確認ください。"></script>
+
+<main id="main">
+  <div class="hero">
+    <figure class="bg" data-own="kl-street" data-alt="クアラルンプールのブキッ・ビンタンの街並み"></figure>
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">ホーム</a> ／ 3分でわかるマレーシア</p>
+      <span class="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>約3分で読めます</span>
+      <h1><span class="latin">MALAYSIA DALAM 3 MINIT</span>3分でわかる<wbr>マレーシア</h1>
+      <p class="lead">赤道のすぐ北、東南アジアの真ん中にある国。どうやってできて、どんな人が暮らし、日本とどうつながってきたのか。8つのテーマでざっくりつかみましょう。</p>
+      <ul class="facts" aria-label="基本データ">
+        <li>人口<b>約3,430万人</b>2025年</li>
+        <li>面積<b>約33万km²</b>日本の約0.9倍</li>
+        <li>首都<b>クアラルンプール</b>行政の中心はプトラジャヤ</li>
+        <li>通貨・言葉<b>リンギット</b>国語はマレー語</li>
+      </ul>
+    </div>
+  </div>
+
+  <nav class="chips" aria-label="このページの目次">
+    <ol class="wrap">
+      <li><a href="#history"><span>1</span>歴史</a></li>
+      <li><a href="#british"><span>2</span>イギリス領</a></li>
+      <li><a href="#union"><span>3</span>元は別の国</a></li>
+      <li><a href="#people"><span>4</span>多民族国家</a></li>
+      <li><a href="#living"><span>5</span>住みやすさ</a></li>
+      <li><a href="#food"><span>6</span>食べ物</a></li>
+      <li><a href="#economy"><span>7</span>経済発展</a></li>
+      <li><a href="#japan"><span>8</span>日本との関わり</a></li>
+    </ol>
+    <div class="bar" aria-hidden="true"><i id="read-bar"></i></div>
+  </nav>
+
+  <!-- 1 歴史 -->
+  <section class="topic" id="history" aria-labelledby="t1">
+    <div class="wrap">
+      <div class="media"><figure class="ph" data-wm="m-melaka" data-alt="マラッカに残るオランダ時代の赤い建物、スタダイス"></figure></div>
+      <div class="text">
+        <p class="no">01 / SEJARAH</p>
+        <h2 id="t1">歴史：海の道の交差点</h2>
+        <p class="catch">インド洋と南シナ海をつなぐ港が、国の始まり。</p>
+        <p>15世紀の初めに<b>マラッカ王国</b>が生まれ、香辛料や布を運ぶ船が集まる港町として栄えました。イスラム教が広まったのもこのころです。</p>
+        <p>豊かな港は外国にねらわれ、1511年にポルトガル、1641年にオランダが支配。写真の赤い建物は、オランダ時代に建てられたものです。</p>
+        <ol class="timeline" aria-label="年表">
+          <li><b>1400年ごろ</b>マラッカ王国ができる</li>
+          <li><b>1511</b>ポルトガルがマラッカを占領</li>
+          <li><b>1641</b>オランダがマラッカを支配</li>
+          <li><b>1786</b>イギリスがペナンに拠点</li>
+          <li><b>1941–45</b>日本が占領</li>
+          <li><b>1957</b>マラヤ連邦として独立</li>
+          <li><b>1963</b>マレーシアが誕生</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 イギリス領 -->
+  <section class="topic flip" id="british" aria-labelledby="t2">
+    <div class="wrap">
+      <div class="media"><figure class="ph" data-wm="m-merdeka" data-alt="クアラルンプールのスルタン・アブドゥル・サマド・ビル"></figure></div>
+      <div class="text">
+        <p class="no">02 / BRITISH MALAYA</p>
+        <h2 id="t2">イギリス領の時代</h2>
+        <p class="catch">今の暮らしにも、イギリスの名残があちこちに。</p>
+        <p>イギリスは1786年のペナンを皮切りに、マラッカやシンガポールを「海峡植民地」とし、19世紀の後半には半島の各州にも力を広げました。写真のスルタン・アブドゥル・サマド・ビルも、このころに建てられたものです。</p>
+        <p>錫（すず）の鉱山やゴム農園で働く人として、中国やインドから多くの人が渡ってきました。これが今の多民族社会の始まりです。英語がよく通じる、車は左側通行、といった点も、この時代の名残です。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 元は別の国 -->
+  <section class="topic" id="union" aria-labelledby="t3">
+    <div class="wrap">
+      <div class="media"><figure class="ph" data-wm="r-sarawak" data-alt="ボルネオ島サラワク州クチンの川沿いの街並み"></figure></div>
+      <div class="text">
+        <p class="no">03 / PERSEKUTUAN</p>
+        <h2 id="t3">元々は別の国だった</h2>
+        <p class="catch">半島とボルネオ島。海をはさんだ地域がひとつに。</p>
+        <p>まず1957年8月31日に、半島の州が「<b>マラヤ連邦</b>」として独立しました。1963年9月16日、ボルネオ島の<b>サバ</b>・<b>サラワク</b>、そして<b>シンガポール</b>が加わり、「マレーシア」が誕生。シンガポールは1965年に分かれて、別の国になりました。</p>
+        <p>サバとサラワクは今も独自の入国管理を持っていて、半島から行くときも入国審査があります。国王は9つの州のスルタン（君主）の中から5年ごとに選ばれる、世界でも珍しいしくみです。</p>
+        <div class="num">
+          <div><b>13<small>州</small></b>＋連邦直轄領3つ</div>
+          <div><b>8月31日</b>独立記念日</div>
+          <div><b>9月16日</b>マレーシア・デー</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 多民族 -->
+  <section class="topic flip" id="people" aria-labelledby="t4">
+    <div class="wrap">
+      <div class="media">
+        <div class="trio">
+          <div><figure class="ph" data-own="mosque-white" data-alt="2本の高いミナレットが立つ白いモスク"></figure><p class="ph-label">モスク</p></div>
+          <div><figure class="ph" data-own="lantern-street" data-alt="赤い提灯が連なるショップハウスの通り"></figure><p class="ph-label">中華系の街並み</p></div>
+          <div><figure class="ph" data-wm="m-brickfields" data-alt="クアラルンプールのリトル・インディア、ブリックフィールズ"></figure><p class="ph-label">リトル・インディア</p></div>
+        </div>
+      </div>
+      <div class="text">
+        <p class="no">04 / RAKYAT</p>
+        <h2 id="t4">多民族国家</h2>
+        <p class="catch">モスク、お寺、ヒンドゥー寺院が、同じ街に並ぶ。</p>
+        <p>国民の約7割がマレー系と先住民（まとめて「ブミプトラ」）、約2割が中華系、約7%がインド系です。国の宗教はイスラム教ですが、仏教・ヒンドゥー教・キリスト教なども信仰が認められています。</p>
+        <p>ハリラヤ（断食明け）、旧正月、ディーパバリ、クリスマスと、それぞれの民族の祭りが国の祝日。街ではマレー語、英語、中国語の方言、タミル語が飛び交います。</p>
+        <div class="num">
+          <div><b>約70<small>%</small></b>ブミプトラ</div>
+          <div><b>約22<small>%</small></b>中華系</div>
+          <div><b>約6.5<small>%</small></b>インド系</div>
+        </div>
+        <p style="margin-top:6px;font-size:12px;color:var(--ink-soft)">国民に占める割合（2025年、マレーシア統計局）</p>
+        <a class="more" href="culture.html">文化紹介で、民族と祭りをもっと →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 住みやすさ -->
+  <section class="topic" id="living" aria-labelledby="t5">
+    <div class="wrap">
+      <div class="media"><figure class="ph" data-wm="m-montkiara" data-alt="クアラルンプールのモントキアラに並ぶ高層マンション"></figure></div>
+      <div class="text">
+        <p class="no">05 / KEHIDUPAN</p>
+        <h2 id="t5">住みやすさ</h2>
+        <p class="catch">日本人の「住みたい国」で、長く1位を続けた国。</p>
+        <p>ロングステイ財団の調査では、2006年度から10年以上にわたって、マレーシアが日本人の「住みたい国」の1位に選ばれてきました。英語が通じること、外食や交通が日本より安いこと、プール付きのマンションに住めることなどが理由に挙げられます。</p>
+        <p>一年中夏で、日中は30度前後。地震や台風はほとんどありませんが、雨季には大雨や洪水が起きることがあり、輸入品は日本より高いことも。良い面と気をつける面の両方を知っておきましょう。</p>
+        <a class="more" href="life.html">生活の準備（ビザ・届け出・銀行）へ →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 食べ物 -->
+  <section class="topic flip" id="food" aria-labelledby="t6">
+    <div class="wrap">
+      <div class="media">
+        <div class="duo">
+          <div><figure class="ph" data-wm="f-hero" data-alt="ナシレマ。ココナッツご飯にサンバル、揚げた鶏肉"></figure><p class="ph-label">ナシレマ（マレー系）</p></div>
+          <div><figure class="ph" data-own="roti-canai" data-alt="ロティチャナイとカレーの小皿"></figure><p class="ph-label">ロティチャナイ（インド系）</p></div>
+        </div>
+      </div>
+      <div class="text">
+        <p class="no">06 / MAKANAN</p>
+        <h2 id="t6">食べ物の豊富さ</h2>
+        <p class="catch">3つの民族の料理が、ひとつの屋台街にそろう。</p>
+        <p>ココナッツと唐辛子のマレー料理、麺や炒め物の中華料理、カレーとパンのインド料理。さらに、中華とマレーが混ざった<b>ニョニャ料理</b>まであります。</p>
+        <p>朝からにぎわう屋台（ホーカー）では、1皿数百円ほどから食べられます。イスラム教の決まりにそった<b>ハラール</b>の店が多いのも特徴。どこへ行っても、何を食べるか迷うのが悩みです。</p>
+        <a class="more" href="dishes.html">料理図鑑で53品を見る →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 経済 -->
+  <section class="topic" id="economy" aria-labelledby="t7">
+    <div class="wrap">
+      <div class="media"><figure class="ph" data-wm="m-kl" data-alt="クアラルンプールのペトロナスツインタワー"></figure></div>
+      <div class="text">
+        <p class="no">07 / EKONOMI</p>
+        <h2 id="t7">経済発展</h2>
+        <p class="catch">錫とゴムの国から、半導体とデジタルの国へ。</p>
+        <p>独立のころは錫とゴムが主な産業でした。その後、石油・天然ガス、パーム油に加えて、電子機器や半導体の工場が増え、ペナンは半導体の組み立て・検査の一大拠点になっています。</p>
+        <p>1998年に完成したペトロナスツインタワーは、当時世界一の高さのビルでした。2023年には、世界で2番目に高い「ムルデカ118」もクアラルンプールに完成。今は高所得国の仲間入りを目指しています。</p>
+        <div class="num">
+          <div><b>452<small>m</small></b>ペトロナスツインタワー</div>
+          <div><b>679<small>m</small></b>ムルデカ118</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 日本との関わり -->
+  <section class="topic flip" id="japan" aria-labelledby="t8">
+    <div class="wrap">
+      <div class="media">
+        <div class="jp-card" role="img" aria-label="日本とマレーシアの関わりの年表">
+          <div class="flags" aria-hidden="true">
+            <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><circle cx="30" cy="20" r="12" fill="#BC002D"/></svg>
+            <i>×</i>
+            <svg viewBox="0 0 28 14"><rect width="28" height="14" fill="#fff"/><g fill="#CC0001"><rect y="0" width="28" height="1"/><rect y="2" width="28" height="1"/><rect y="4" width="28" height="1"/><rect y="6" width="28" height="1"/><rect y="8" width="28" height="1"/><rect y="10" width="28" height="1"/><rect y="12" width="28" height="1"/></g><rect width="14" height="8" fill="#010066"/><circle cx="5.2" cy="4" r="2.6" fill="#FC0"/><circle cx="6" cy="4" r="2.2" fill="#010066"/><path d="M10 1.6l.45 1.35h1.4l-1.15.85.45 1.35-1.15-.85-1.15.85.45-1.35-1.15-.85h1.4z" fill="#FC0"/></svg>
+          </div>
+          <ol>
+            <li><b>1941</b>日本軍がコタバルに上陸。約3年8か月、占領が続いた</li>
+            <li><b>1957</b>独立したマラヤ連邦と国交を結ぶ</li>
+            <li><b>1982</b>マハティール首相の「ルック・イースト政策」が始まる</li>
+            <li><b>1985</b>日本の技術協力で国民車「プロトン」が誕生</li>
+            <li><b>今</b>日本の大学の分校もでき、留学先としても身近に</li>
+          </ol>
+        </div>
+      </div>
+      <div class="text">
+        <p class="no">08 / JEPUN</p>
+        <h2 id="t8">日本との関わり</h2>
+        <p class="catch">つらい歴史を越えて、「日本に学ぼう」の国に。</p>
+        <p>1941年12月、日本軍がマレー半島のコタバルに上陸し、終戦まで占領しました。多くの人が苦しんだこの歴史は、現地でも語り継がれています。</p>
+        <p>戦後の1982年、マハティール首相は日本の働き方や技術に学ぶ「<b>ルック・イースト（東方）政策</b>」を始め、たくさんの留学生や研修生を日本へ送りました。今も日本企業の工場や店が多く、日本のパスポートなら観光で90日までビザがいりません。</p>
+        <a class="more" href="university.html">日本の大学の分校も載っている、大学紹介へ →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrapup" aria-labelledby="t9">
+    <div class="wrap">
+      <div class="box">
+        <h2 id="t9">3分のまとめ</h2>
+        <ul>
+          <li>港の王国から始まり、ヨーロッパの国々とイギリスの支配を経て、1957年に独立</li>
+          <li>半島とボルネオ島の地域が1963年にひとつになった「連邦」の国</li>
+          <li>マレー系・中華系・インド系が暮らす多民族国家。祭りも料理も3倍楽しい</li>
+          <li>錫とゴムから半導体へ。日本とは「ルック・イースト」で深くつながる</li>
+        </ul>
+      </div>
+      <div class="next">
+        <a href="culture.html"><b>文化紹介</b><span>民族、祭り、あいさつとマナー</span></a>
+        <a href="planner.html"><b>AIルート提案</b><span>日数と州を選ぶと、周り方を3案</span></a>
+        <a href="map.html"><b>イラストマップ</b><span>観光地・グルメ・鉄道を地図で</span></a>
+      </div>
+      <div class="sources">
+        <h3>出典・参考</h3>
+        <ul>
+          <li>人口・民族の割合：<a href="https://www.dosm.gov.my/portal-main/release-content/current-population-estimates-2025" target="_blank" rel="noopener">マレーシア統計局（DOSM）Current Population Estimates 2025</a></li>
+          <li>住みたい国の調査：<a href="https://www.travelvoice.jp/20150527-43566" target="_blank" rel="noopener">トラベルボイス（ロングステイ財団の調査、2015年）</a></li>
+          <li>ルック・イースト政策：<a href="https://www.my.emb-japan.go.jp/English/JIS/education/LEP.htm" target="_blank" rel="noopener">在マレーシア日本国大使館</a></li>
+          <li>写真の出典（撮影者・ライセンス）は、各写真に記載しています。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/photos.js"></script>
+<script src="js/wm-photos.js"></script>
+<script>
+(function () {
+  'use strict';
+  // 写真を入れる（出典つき）
+  [].forEach.call(document.querySelectorAll('[data-wm]'), function (f) {
+    var k = f.getAttribute('data-wm');
+    if (!window.WM || !WM.has(k)) return;
+    f.classList.add('wm');
+    f.innerHTML = WM.img(k, f.getAttribute('data-alt')) + '<figcaption class="wm-credit">' + WM.credit(k) + '</figcaption>';
+  });
+  [].forEach.call(document.querySelectorAll('[data-own]'), function (f) {
+    var k = f.getAttribute('data-own');
+    if (!window.MTS_PHOTO || !MTS_PHOTO.has(k)) return;
+    var hero = f.classList.contains('bg');
+    if (!hero) f.classList.add('wm');
+    f.innerHTML = MTS_PHOTO.img(k, { alt: f.getAttribute('data-alt'), sizes: hero ? '100vw' : '(max-width: 860px) 50vw, 300px' }) +
+      '<figcaption' + (hero ? '' : ' class="wm-credit"') + '>' + MTS_PHOTO.CREDIT + '</figcaption>';
+  });
+
+  // 目次：いま読んでいるテーマを光らせる＋読み進み具合
+  var links = [].slice.call(document.querySelectorAll('.chips a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) {
+          var on = a.getAttribute('href') === '#' + e.target.id;
+          a.classList.toggle('on', on);
+          if (on) { var ol = a.parentNode.parentNode; ol.scrollTo({ left: a.parentNode.offsetLeft - ol.offsetLeft - 16, behavior: 'smooth' }); }
+        });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    [].forEach.call(document.querySelectorAll('.topic'), function (s) { io.observe(s); });
+  }
+  var bar = document.getElementById('read-bar'), ticking = false;
+  function onScroll() {
+    ticking = false;
+    var d = document.documentElement, max = d.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, pageYOffset / max * 100) : 0) + '%';
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
