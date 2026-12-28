@@ -18,6 +18,7 @@
     malls: '<path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
     flights: '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
     'handbook-local': '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    kl: '<path d="M8 21V6l2-3 2 3v15M14 21V6l2-3 2 3v15M10 10h4M4 21h16"/>',
     souvenirs: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1s4 1 6 1c2 0 6 2 6-1s-4-3-6 1"/>',
     life: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
     'life-home': '<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 12h2M13 12h2M9 16h2M13 16h2"/>',
@@ -45,7 +46,8 @@
   var GROUPS = [
     { ja: '旅を計画する', items: [
       { id: 'planner', href: 'planner.html', ja: 'AIルート提案', sub: '日数と州を選ぶと、周り方を3案', color: '#C8243A' },
-      { id: 'map', href: 'map.html', ja: 'イラストマップ', sub: '観光地・グルメ・鉄道を地図で', color: '#2E8C8C' }
+      { id: 'map', href: 'map.html', ja: 'イラストマップ', sub: '観光地・グルメ・鉄道を地図で', color: '#2E8C8C' },
+      { id: 'kl', href: 'kl.html', ja: 'クアラルンプール観光ガイド', sub: '運営者のおすすめ10か所とモデルコース', color: '#14284B' }
     ] },
     { ja: '旅の準備', items: [
       { id: 'handbook', href: 'handbook.html', ja: '旅のハンドブック', sub: '① 出発前の準備：入国・お金・SIM', color: '#0F3B5C' },
@@ -75,7 +77,7 @@
     ] }
   ];
   // 料理図鑑とチェーン店は「食べ物」の仲間として扱う
-  var SECTION = { 'life-home': 'life', 'life-connect': 'life', dishes: 'food', chains: 'food', malls: 'food', flights: 'handbook', 'handbook-local': 'handbook', about: 'culture' }[current] || current;
+  var SECTION = { kl: 'map', 'life-home': 'life', 'life-connect': 'life', dishes: 'food', chains: 'food', malls: 'food', flights: 'handbook', 'handbook-local': 'handbook', about: 'culture' }[current] || current;
   function cur(id) { return id === current || (id === SECTION && id !== 'home') ? ' aria-current="page"' : ''; }
 
   // 上のバー（PCは主なページを並べ、狭い画面は「メニュー」ボタン）
