@@ -116,6 +116,9 @@ section { padding: 56px 0; }
 .badges { display: flex; flex-wrap: wrap; gap: 4px; }
 .badge { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; background: var(--coconut); border: 1px solid var(--line); color: var(--ink-soft); }
 .badge.my { background: #FFF1C9; border-color: #E8C35A; color: #6B4A00; }
+.badge.fav { background: #FDE4EC; border-color: #E79AB2; color: #8A1E44; }
+.me { font-size: 13px; background: #FFF4F7; border-left: 4px solid #C2416B; border-radius: 0 10px 10px 0; padding: 8px 10px; color: #4A1A2A; line-height: 1.6; }
+.me b { display: block; color: #A3264F; font-size: 12px; }
 .shop .desc { font-size: 14px; color: var(--ink-soft); line-height: 1.65; }
 .stat { font-size: 13px; background: #EEF5F0; border-radius: 10px; padding: 8px 10px; color: #1F4E33; line-height: 1.6; }
 .stat b { color: var(--pandan); }
@@ -188,7 +191,7 @@ section { padding: 56px 0; }
       <div class="sec-head">
         <span class="sec-no">02 / LIST</span>
         <h2 id="list-title">チェーン店一覧</h2>
-        <p><span class="badge my">★ マレーシア発</span> のマークは、マレーシアで生まれたブランドです。お店の名前を押すと、Googleマップで近くの店舗を探せます。</p>
+        <p><span class="badge my">★ マレーシア発</span> のマークは、マレーシアで生まれたブランド、<span class="badge fav">♥ 運営者のおすすめ</span> は運営者がよく使う店です。お店の名前を押すと、Googleマップで近くの店舗を探せます。</p>
       </div>
       <div class="tools">
         <div class="search">
@@ -197,6 +200,7 @@ section { padding: 56px 0; }
           <input id="q" type="search" placeholder="例: コーヒー、寿司、日本" autocomplete="off">
         </div>
         <label class="toggle"><input type="checkbox" id="only-my"> マレーシア発だけ</label>
+        <label class="toggle"><input type="checkbox" id="only-fav"> 運営者のおすすめだけ</label>
       </div>
       <div class="filter-row" id="filters" role="group" aria-label="ジャンルで絞り込む"></div>
       <p class="result-note" id="result-note" aria-live="polite"></p>
@@ -264,7 +268,7 @@ section { padding: 56px 0; }
 
   // o: 発祥（マレーシア発は MY）／ stat: [内容, 出典]
   var SHOPS = [
-    { g: 'cafe', ja: 'オリエンタルコピ', en: 'Oriental Kopi', o: MY, d: 'エッグタルトやポロパンが人気の行列店' },
+    { g: 'cafe', ja: 'オリエンタルコピ', en: 'Oriental Kopi', o: MY, d: 'エッグタルトやポロパンが人気の行列店', me: 'きれいな店内でマレーシア料理が食べられます。ナシレマ、ルンダン、パンミー、カレーがおすすめ。エッグタルトとカヤトーストも。パビリオンKLやスリアKLCC、空港などにあります。' },
     { g: 'cafe', ja: 'オールドタウン・ホワイトコーヒー', en: 'OldTown White Coffee', o: MY, d: 'イポー発祥のホワイトコーヒー' },
     { g: 'cafe', ja: 'ズース・コーヒー', en: 'ZUS Coffee', o: MY, d: 'アプリ注文が主体のコーヒーチェーン', stat: ['2024年前半に、店舗数でスターバックスを抜いて国内首位に', 'The Star'] },
     { g: 'cafe', ja: 'ジジ・コーヒー', en: 'Gigi Coffee', o: MY, d: '手頃な価格のコーヒー' },
@@ -283,14 +287,14 @@ section { padding: 56px 0; }
     { g: 'food', ja: 'マクドナルド', en: "McDonald's", o: '米国', d: 'プロスペリティバーガーなどの限定品' },
     { g: 'food', ja: 'ナンドス', en: "Nando's", o: '南アフリカ', d: 'ペリペリチキン' },
 
-    { g: 'sweet', ja: 'ロティボーイ', en: 'Rotiboy', o: MY, d: 'パン' },
-    { g: 'sweet', ja: 'ラオラオ', en: 'llaollao', o: 'スペイン', d: 'フローズンヨーグルト' },
+    { g: 'sweet', ja: 'ロティボーイ', en: 'Rotiboy', o: MY, d: '丸いパン「ロティボーイ」の店', me: '丸いパンの中にバターと砂糖が入った、カロリー爆弾を売っています。' },
+    { g: 'sweet', ja: 'ラオラオ', en: 'llaollao', o: 'スペイン', d: 'フローズンヨーグルト', me: 'めっちゃおいしいです。' },
 
     { g: 'drink', ja: 'ティーライブ', en: 'Tealive', o: MY, d: 'タピオカミルクティー' },
-    { g: 'drink', ja: 'ブーストジュース', en: 'Boost Juice', o: 'オーストラリア', d: 'スムージー' },
+    { g: 'drink', ja: 'ブーストジュース', en: 'Boost Juice', o: 'オーストラリア', d: 'スムージーやフレッシュジュース', me: 'フレッシュなジュースをその場で作ってくれます。おいしいです。' },
     { g: 'drink', ja: 'コーヒービーン', en: 'The Coffee Bean & Tea Leaf', o: '米国', d: '米国発祥のコーヒーと紅茶のカフェ', stat: ['2026年12月19日に国内250店へ', 'insiderph'] },
-    { g: 'drink', ja: 'ミーシュー（蜜雪冰城）', en: 'Mixue', o: '中国', d: 'ソフトクリームとティードリンクを手頃な価格で' },
-    { g: 'drink', ja: 'チャジー（霸王茶姬）', en: 'Chagee', o: '中国', d: '中国茶を使ったミルクティー' },
+    { g: 'drink', ja: 'ミーシュー（蜜雪冰城）', en: 'Mixue', o: '中国', d: 'ソフトクリームとティードリンクを手頃な価格で', me: '激安で、おいしいです。' },
+    { g: 'drink', ja: 'チャジー（霸王茶姬）', en: 'Chagee', o: '中国', d: '中国茶を使ったミルクティー', me: 'おいしいミルクティーのお店。めっちゃ好きです。' },
     { g: 'drink', ja: 'ビンシュエ', en: 'Bingxue', d: 'ティードリンクとアイスクリーム' },
     { g: 'drink', ja: 'アイチャ', en: 'Aicha', d: 'ティードリンクとアイスクリーム' },
     { g: 'drink', ja: 'ビューティー', en: 'Beu Tea', d: 'ティードリンク' },
@@ -336,7 +340,7 @@ section { padding: 56px 0; }
   }).join('');
   $('use-list').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-jump]'); if (!b) return;
-    state.g = 'all'; state.q = ''; state.my = false; $('q').value = ''; $('only-my').checked = false;
+    state.g = 'all'; state.q = ''; state.my = false; state.fav = false; $('q').value = ''; $('only-my').checked = false; $('only-fav').checked = false;
     render();
     var el = $('g-' + b.dataset.jump);
     if (el) el.scrollIntoView({ block: 'start' });
@@ -354,13 +358,15 @@ section { padding: 56px 0; }
   });
   $('q').addEventListener('input', function () { state.q = this.value.trim(); render(); });
   $('only-my').addEventListener('change', function () { state.my = this.checked; render(); });
+  $('only-fav').addEventListener('change', function () { state.fav = this.checked; render(); });
 
   function norm(s) { return String(s).toLowerCase().normalize('NFKC').replace(/[\s・\-'’&]/g, ''); }
   function match(s) {
     if (state.g !== 'all' && s.g !== state.g) return false;
     if (state.my && s.o !== MY) return false;
+    if (state.fav && !s.me) return false;
     if (state.q) {
-      var hay = norm([s.ja, s.en, s.d, s.o || '', gById[s.g].ja, s.stat ? s.stat[0] : ''].join(' '));
+      var hay = norm([s.ja, s.en, s.d, s.o || '', gById[s.g].ja, s.stat ? s.stat[0] : '', s.me || ''].join(' '));
       return norm(state.q).split(/\s+/).every(function (t) { return hay.indexOf(t) >= 0; });
     }
     return true;
@@ -386,9 +392,10 @@ section { padding: 56px 0; }
     var map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.en + ' Malaysia');
     return '<li class="shop"><div class="shop-top">' + logoHtml(s, g) +
       '<div><h4>' + esc(s.ja) + '<span class="en" lang="en">' + esc(s.en) + '</span></h4></div></div>' +
-      '<div class="badges">' + (s.o === MY ? '<span class="badge my">★ マレーシア発</span>' : s.o ? '<span class="badge">' + esc(s.o) + '発</span>' : '') + '</div>' +
+      '<div class="badges">' + (s.o === MY ? '<span class="badge my">★ マレーシア発</span>' : s.o ? '<span class="badge">' + esc(s.o) + '発</span>' : '') + (s.me ? '<span class="badge fav">♥ 運営者のおすすめ</span>' : '') + '</div>' +
       '<p class="desc">' + esc(s.d) + '</p>' +
       (s.stat ? '<p class="stat"><b>' + (/\d/.test(s.stat[0]) ? '数字で見る' : 'ひとこと') + '</b>　' + esc(s.stat[0]) + '<small>出典：' + esc(s.stat[1]) + '</small></p>' : '') +
+      (s.me ? '<p class="me"><b>運営者のひとこと</b>' + esc(s.me) + '</p>' : '') +
       logoSrc(s) +
       '<a class="map" href="' + map + '" target="_blank" rel="noopener noreferrer">Googleマップで店舗を探す<span class="sr-only">（新しいタブで開きます）</span>' +
       '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z" fill="currentColor"/></svg></a></li>';
@@ -397,7 +404,7 @@ section { padding: 56px 0; }
   function render() {
     Array.prototype.forEach.call($('filters').children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.g === state.g)); });
     var list = SHOPS.filter(match);
-    $('result-note').textContent = list.length + '件を表示中' + (state.my ? '（マレーシア発のみ）' : '') + (state.q ? '（「' + state.q + '」で検索）' : '');
+    $('result-note').textContent = list.length + '件を表示中' + (state.my ? '（マレーシア発のみ）' : '') + (state.fav ? '（運営者のおすすめのみ）' : '') + (state.q ? '（「' + state.q + '」で検索）' : '');
     if (!list.length) { $('groups').innerHTML = '<p class="empty">条件に合うお店が見つかりませんでした。</p>'; return; }
     $('groups').innerHTML = GROUPS.map(function (g) {
       var items = list.filter(function (s) { return s.g === g.id; });
