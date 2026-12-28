@@ -8,7 +8,7 @@
 
   function wmc(a, l, file) {
     return '写真：<a href="https://commons.wikimedia.org/wiki/File:' + file + '" target="_blank" rel="noopener">' + a + ' / ' + l + ' / Wikimedia Commons</a>';
-  }
+  // トップのスライドの写真（img/hero/）。いまは使っていない（重複を避けるため、各地は wm: の別の写真）
   // トップのスライドと同じ写真（img/hero/）
   var HERO = {
     petronas: { alt: 'ペトロナスツインタワーとクアラルンプールの街', credit: wmc('CEphoto, Uwe Aranas', 'CC BY-SA 3.0', 'Kuala_Lumpur_Malaysia_Skyline-03.jpg') },
@@ -22,29 +22,29 @@
 
   // k: 探すことば（小文字の英字か日本語。上から順に調べるので、細かい場所を先に書く）
   var PLACES = [
-    { k: ['batu cave', 'バトゥ洞窟', 'バトゥ・ケイブ'], lat: 3.237, lon: 101.684, hero: 'batu' },
-    { k: ['putrajaya', 'プトラジャヤ'], lat: 2.926, lon: 101.696, hero: 'putra' },
+    { k: ['batu cave', 'バトゥ洞窟', 'バトゥ・ケイブ'], lat: 3.237, lon: 101.684, wm: 'rt-batu' },
+    { k: ['putrajaya', 'プトラジャヤ'], lat: 2.926, lon: 101.696, wm: 'rt-putra' },
     { k: ['genting', 'ゲンティン'], lat: 3.423, lon: 101.793 },
     { k: ['fraser', 'フレイザー'], lat: 3.712, lon: 101.740 },
     { k: ['kuala selangor', 'クアラ・セランゴール', 'クアラセランゴール'], lat: 3.340, lon: 101.250 },
     { k: ['sekinchan', 'スキンチャン'], lat: 3.503, lon: 101.103 },
-    { k: ['klang', 'クラン（', 'クラン港'], lat: 3.044, lon: 101.445, wm: 'm-klang' },
-    { k: ['kuala lumpur', 'クアラルンプール', 'kl sentral'], lat: 3.139, lon: 101.687, hero: 'petronas' },
-    { k: ['george town', 'georgetown', 'ジョージタウン'], lat: 5.414, lon: 100.329, hero: 'georgetown' },
-    { k: ['penang hill', 'ペナンヒル', 'air itam', 'kek lok si'], lat: 5.400, lon: 100.277, hero: 'keklok' },
+    { k: ['klang', 'クラン（', 'クラン港'], lat: 3.044, lon: 101.445, wm: 'rt-klang' },
+    { k: ['kuala lumpur', 'クアラルンプール', 'kl sentral'], lat: 3.139, lon: 101.687, wm: 'rt-kl' },
+    { k: ['george town', 'georgetown', 'ジョージタウン'], lat: 5.414, lon: 100.329, wm: 'rt-georgetown' },
+    { k: ['penang hill', 'ペナンヒル', 'air itam', 'kek lok si'], lat: 5.400, lon: 100.277, wm: 'rt-penanghill' },
     { k: ['batu ferringhi', 'バトゥ・フェリンギ'], lat: 5.472, lon: 100.247 },
-    { k: ['penang', 'pinang', 'ペナン'], lat: 5.414, lon: 100.329, hero: 'georgetown' },
-    { k: ['melaka', 'malacca', 'マラッカ', 'ムラカ'], lat: 2.194, lon: 102.249, wm: 'm-melaka' },
-    { k: ['cameron', 'キャメロン'], lat: 4.471, lon: 101.377, hero: 'cameron' },
-    { k: ['ipoh', 'イポー'], lat: 4.597, lon: 101.090, wm: 'm-ipoh' },
+    { k: ['penang', 'pinang', 'ペナン'], lat: 5.414, lon: 100.329, wm: 'rt-georgetown' },
+    { k: ['melaka', 'malacca', 'マラッカ', 'ムラカ'], lat: 2.194, lon: 102.249, wm: 'rt-melaka' },
+    { k: ['cameron', 'キャメロン'], lat: 4.471, lon: 101.377, wm: 'rt-cameron' },
+    { k: ['ipoh', 'イポー'], lat: 4.597, lon: 101.090, wm: 'rt-ipoh' },
     { k: ['taiping', 'タイピン'], lat: 4.851, lon: 100.741 },
     { k: ['pangkor', 'パンコール'], lat: 4.215, lon: 100.556 },
     { k: ['langkawi', 'ランカウイ'], lat: 6.350, lon: 99.800 },
-    { k: ['alor setar', 'alor star', 'アロースター', 'アロースタ'], lat: 6.121, lon: 100.367, wm: 'm-kedah' },
-    { k: ['kangar', 'perlis', 'padang besar', 'プルリス', 'ペルリス'], lat: 6.440, lon: 100.198, wm: 'm-perlis' },
-    { k: ['kota bharu', 'kota bahru', 'コタバル', 'コタ・バル'], lat: 6.125, lon: 102.238, wm: 'm-kotabharu' },
-    { k: ['perhentian', 'プルフンティアン', 'ペルヘンティアン'], lat: 5.917, lon: 102.735, wm: 'm-terengganu' },
-    { k: ['redang', 'レダン'], lat: 5.775, lon: 103.010, wm: 'm-terengganu' },
+    { k: ['alor setar', 'alor star', 'アロースター', 'アロースタ'], lat: 6.121, lon: 100.367, wm: 'rt-alorsetar' },
+    { k: ['kangar', 'perlis', 'padang besar', 'プルリス', 'ペルリス'], lat: 6.440, lon: 100.198, wm: 'rt-perlis' },
+    { k: ['kota bharu', 'kota bahru', 'コタバル', 'コタ・バル'], lat: 6.125, lon: 102.238, wm: 'rt-kotabharu' },
+    { k: ['perhentian', 'プルフンティアン', 'ペルヘンティアン'], lat: 5.917, lon: 102.735, wm: 'rt-perhentian' },
+    { k: ['redang', 'レダン'], lat: 5.775, lon: 103.010, wm: 'rt-redang' },
     { k: ['kuala terengganu', 'クアラ・トレンガヌ', 'クアラトレンガヌ'], lat: 5.330, lon: 103.137 },
     { k: ['kuantan', 'クアンタン'], lat: 3.808, lon: 103.326 },
     { k: ['cherating', 'チェラティン'], lat: 4.128, lon: 103.392 },
@@ -52,28 +52,28 @@
     { k: ['tioman', 'ティオマン'], lat: 2.790, lon: 104.170 },
     { k: ['mersing', 'メルシン'], lat: 2.431, lon: 103.838 },
     { k: ['desaru', 'デサル'], lat: 1.548, lon: 104.262 },
-    { k: ['johor bahru', 'johor baharu', 'ジョホールバル', 'ジョホール・バル'], lat: 1.465, lon: 103.758, wm: 'm-jb' },
+    { k: ['johor bahru', 'johor baharu', 'ジョホールバル', 'ジョホール・バル'], lat: 1.465, lon: 103.758, wm: 'rt-jb' },
     { k: ['seremban', 'スレンバン'], lat: 2.726, lon: 101.938 },
     { k: ['port dickson', 'ポート・ディクソン', 'ポートディクソン'], lat: 2.522, lon: 101.796 },
-    { k: ['kundasang', 'mount kinabalu', 'kinabalu park', 'クンダサン', 'キナバル山', 'キナバル公園'], lat: 5.984, lon: 116.580, hero: 'kinabalu' },
-    { k: ['kota kinabalu', 'コタキナバル', 'コタ・キナバル'], lat: 5.980, lon: 116.073, wm: 'm-kk' },
+    { k: ['kundasang', 'mount kinabalu', 'kinabalu park', 'クンダサン', 'キナバル山', 'キナバル公園'], lat: 5.984, lon: 116.580, wm: 'rt-kinabalu' },
+    { k: ['kota kinabalu', 'コタキナバル', 'コタ・キナバル'], lat: 5.980, lon: 116.073, wm: 'rt-kk' },
     { k: ['sandakan', 'サンダカン', 'sepilok', 'セピロック'], lat: 5.840, lon: 118.117 },
     { k: ['kinabatangan', 'キナバタンガン'], lat: 5.500, lon: 118.250 },
     { k: ['semporna', 'センポルナ', 'sipadan', 'シパダン'], lat: 4.480, lon: 118.611 },
     { k: ['tawau', 'タワウ'], lat: 4.245, lon: 117.891 },
-    { k: ['kuching', 'クチン'], lat: 1.558, lon: 110.344, wm: 'r-sarawak' },
+    { k: ['kuching', 'クチン'], lat: 1.558, lon: 110.344, wm: 'rt-kuching' },
     { k: ['bako', 'バコ'], lat: 1.716, lon: 110.467 },
     { k: ['miri', 'ミリ'], lat: 4.399, lon: 113.991 },
     { k: ['mulu', 'ムル'], lat: 4.048, lon: 114.812 },
     { k: ['sibu', 'シブ'], lat: 2.287, lon: 111.831 },
-    { k: ['labuan', 'ラブアン'], lat: 5.280, lon: 115.242, wm: 'm-labuan' },
-    { k: ['kajang', 'カジャン'], lat: 2.993, lon: 101.787, wm: 'm-kajang' },
-    { k: ['petaling jaya', 'ペタリンジャヤ'], lat: 3.107, lon: 101.607, wm: 'm-pj' }
+    { k: ['labuan', 'ラブアン'], lat: 5.280, lon: 115.242, wm: 'rt-labuan' },
+    { k: ['kajang', 'カジャン'], lat: 2.993, lon: 101.787, wm: 'rt-kajang' },
+    { k: ['petaling jaya', 'ペタリンジャヤ'], lat: 3.107, lon: 101.607, wm: 'rt-pj' }
   ];
   // 都市で見つからないときの州（州都あたり）。写真は州全体を表すものがあるときだけ
   var STATES = [
     { k: ['selangor', 'セランゴール'], lat: 3.073, lon: 101.518 },
-    { k: ['kedah', 'クダ', 'ケダ'], lat: 6.121, lon: 100.367, wm: 'm-kedah' },
+    { k: ['kedah', 'クダ', 'ケダ'], lat: 6.121, lon: 100.367, wm: 'rt-alorsetar' },
     { k: ['perak', 'ペラ'], lat: 4.597, lon: 101.090 },
     { k: ['pahang', 'パハン'], lat: 3.808, lon: 103.326 },
     { k: ['terengganu', 'トレンガヌ'], lat: 5.330, lon: 103.137 },

@@ -438,7 +438,7 @@ const RAIL_MY = [
     desc: 'クダ州の州都の駅です。水田が広がる北部の町への入口です。' },
   { id: 'st-butterworth', name: 'バターワース', local: 'Butterworth', region: 'pen', lat: 5.394, lon: 100.366, q: 'Butterworth railway station', lines: ['west'],
     desc: 'ペナン島への玄関口です。駅のそばのフェリー乗り場から、ジョージタウンへ船で渡れます。' },
-  { id: 'st-ipoh', name: 'イポー', local: 'Ipoh', region: 'pen', lat: 4.597, lon: 101.072, q: 'Ipoh railway station', lines: ['west'], photo: 'ipoh-station',
+  { id: 'st-ipoh', name: 'イポー', local: 'Ipoh', region: 'pen', lat: 4.597, lon: 101.072, q: 'Ipoh railway station', lines: ['west'], wm: 'mp-ipohst',
     desc: '白い外観とドームのある、歴史ある駅舎で知られます。旧市街へも歩いて行けます。' },
   { id: 'st-klsentral', name: 'KLセントラル', local: 'KL Sentral', region: 'pen', lat: 3.134, lon: 101.686, q: 'KL Sentral', lines: ['west', 'airport'], toKL: true,
     desc: '国の鉄道の中心となる駅です。ETS、KTMコミューター、空港鉄道、LRTが発着し、モノレールの駅もすぐそばにあります。' },
@@ -731,11 +731,11 @@ function visibleArts(x) {
 
 // 地図のアイコンと詳細を写真に（js/wm-photos.js、出典は詳細欄に表示）
 const ART2WM = {
-  mango: 'mf-mango', laksaKedah: 'mf-laksaKedah', assamLaksa: 'd-asam-laksa', taugeAyam: 'mf-taugeAyam', teaScone: 'mf-teaScone',
-  nasiLemak: 'd-nasi-lemak', bakKutTeh: 'd-bak-kut-teh', chickenRiceBall: 'mf-chickenRiceBall', laksaJohor: 'mf-laksaJohor',
-  nasiKerabu: 'd-nasi-kerabu', keropokLekor: 'mf-keropokLekor', sarawakLaksa: 'd-sarawak-laksa', fishGrill: 'mf-fishGrill',
-  seafood: 'mf-seafood', foodCourt: 'mf-foodCourt', chickenWings: 'mf-chickenWings', hokkienMee: 'd-hokkien-mee',
-  bananaLeaf: 'd-banana-leaf-rice', tehTarik: 'd-teh-tarik', dosa: 'mf-dosa', satay: 'd-satay',
+  mango: 'mf-mango', laksaKedah: 'mp-laksaKedah', assamLaksa: 'mp-assamLaksa', taugeAyam: 'mf-taugeAyam', teaScone: 'mf-teaScone',
+  nasiLemak: 'mp-nasiLemak', bakKutTeh: 'mp-bakKutTeh', chickenRiceBall: 'mf-chickenRiceBall', laksaJohor: 'mp-laksaJohor',
+  nasiKerabu: 'mp-nasiKerabu', keropokLekor: 'mf-keropokLekor', sarawakLaksa: 'mp-sarawakLaksa', fishGrill: 'mf-fishGrill',
+  seafood: 'mf-seafood', foodCourt: 'mp-foodCourt', chickenWings: 'mf-chickenWings', hokkienMee: 'mp-hokkienMee',
+  bananaLeaf: 'mp-bananaLeaf', tehTarik: 'mp-tehTarik', dosa: 'mf-dosa', satay: 'mp-satay',
   borderTrain: 'm-perlis', paddy: 'm-kedah', shophouse: 'm-penang', limestoneCave: 'm-ipoh', teaHills: 'm-cameron',
   twinTowers: 'm-kl', port: 'm-klang', redSquare: 'm-melaka', bridge: 'm-jb', market: 'm-kotabharu', turtle: 'm-terengganu',
   catStatue: 'm-kuching', island: 'm-labuan', kinabalu: 'm-kk', lanternStreet: 'm-bukitbintang', centralMarket: 'm-chinatown',
@@ -1077,7 +1077,7 @@ function select(id, opener) {
 }
 
 // 運営者が現地で撮った写真（js/photos.js）
-const SPOT_PHOTO = { ipoh: "ipoh-station", bukitbintang: "kl-street", penang: "shophouse-corner" };
+const SPOT_PHOTO = {}; // 運営者の写真はほかのページで使うため、地図では出典つきの写真とイラストを使う
 function showDetail(it, opener) {
   const area = it.box
     ? ({ core: 'KL市街', north: '郊外・北', south: '郊外・南' })[it.box] : (it.region === 'bor' ? 'ボルネオ島' : '半島マレーシア');
@@ -1087,6 +1087,7 @@ function showDetail(it, opener) {
   if (it.art && it.art.food && wmFor(it.art.food) && state.filter === 'food') html += WM.fig(wmFor(it.art.food), '写真：' + it.food[0].name, 'spot-wm food');
   if (isRail(it)) {
     if (it.photo && window.MTS_PHOTO) html += `<figure class="spot-photo">${MTS_PHOTO.img(it.photo, { sizes: '(max-width: 999px) 100vw, 380px' })}<figcaption>${MTS_PHOTO.CREDIT}</figcaption></figure>`;
+    else if (it.wm && window.WM && WM.has(it.wm)) html += WM.fig(it.wm, '写真：' + it.name + '駅', 'spot-wm');
     const ls = it.lines.map(lineOf).filter((v, i, a) => a.indexOf(v) === i);
     html += '<h3 class="rail">鉄道</h3><ul class="line-list">' + ls.map((l) => `<li><i style="background:${l.color}"></i>${esc(l.name)}</li>`).join('') + '</ul>' +
       `<p class="sight-text">${esc(it.desc)}</p>`;

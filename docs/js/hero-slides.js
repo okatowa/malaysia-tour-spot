@@ -8,17 +8,15 @@
   }
   var SLIDES = [
     { src: 'hero/petronas', cap: 'ペトロナスツインタワーとクアラルンプールの街', credit: wm('CEphoto, Uwe Aranas', 'CC BY-SA 3.0', 'Kuala_Lumpur_Malaysia_Skyline-03.jpg') },
-    { src: 'photos/lantern-street', cap: '赤い提灯が連なる古い通り', credit: OWN },
+    { src: 'hero/langkawi', cap: 'ランカウイ島のスカイブリッジ（クダ州）', credit: wm('CEphoto, Uwe Aranas', 'CC BY-SA 3.0', 'Langkawi_Malaysia_Langkawi-Sky-Bridge-01.jpg') },
     { src: 'hero/batu', cap: 'バトゥ洞窟の虹色の階段（セランゴール州）', credit: wm('Chainwit.', 'CC BY-SA 4.0', 'Batu_Caves_stairs_2022-05.jpg') },
-    { src: 'photos/kl-street', cap: 'クアラルンプール、ブキッ・ビンタン', credit: OWN },
+    { src: 'photos/hills-view', cap: '山並みと、斜面に広がる農園', credit: OWN },
     { src: 'hero/putra', cap: 'プトラ・モスク（プトラジャヤ）', credit: wm('Santaria Fi', 'CC BY 4.0', 'Masjid_Putra,_Putrajaya,_Malaysia.jpg') },
-    { src: 'photos/ipoh-station', cap: 'イポー駅（ペラ州）', credit: OWN },
+    { src: 'hero/tioman', cap: 'ティオマン島の海辺（パハン州）', credit: wm('Peter Gronemann from Switzerland', 'CC BY 2.0', 'Tioman_island_(3678622941).jpg') },
     { src: 'hero/kinabalu', cap: 'キナバル山（サバ州・ボルネオ島）', credit: wm('kallerna', 'CC BY-SA 4.0', 'Kinabalu_Sabah_Borneo_Kampong_Kundasang_panorama_2.jpg') },
-    { src: 'photos/mosque-blue', cap: '青いドームのモスク', credit: OWN },
+    { src: 'photos/limestone-hills', cap: '湿地の向こうにそびえる石灰岩の山', credit: OWN },
     { src: 'hero/keklok', cap: '夕暮れの極楽寺（ペナン島）', credit: wm('HundenvonPenang', 'CC BY-SA 4.0', 'Kek_Lok_Si_at_dusk.jpg') },
-    { src: 'photos/shophouse-corner', cap: '昔ながらのショップハウスの街角', credit: OWN },
     { src: 'hero/cameron', cap: 'キャメロンハイランドの茶畑（パハン州）', credit: wm('Will Ellis', 'CC BY 2.0', 'Tea_fields_(Will_Ellis).jpg') },
-    { src: 'photos/jetty', cap: '木の桟橋から見た海と対岸の街', credit: OWN },
     { src: 'hero/georgetown', cap: 'ジョージタウンの夜景（ペナン島）', credit: wm('HundenvonPenang', 'CC BY-SA 4.0', 'Skyline_of_George_Town,_Penang_at_night_Nov2024-29-17.jpg') }
   ];
   var INTERVAL = 6000;
