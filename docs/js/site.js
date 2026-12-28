@@ -111,7 +111,7 @@
     '<div class="gx-foot-cols">' + GROUPS.map(function (g) {
       return '<div><h3>' + g.ja + '</h3><ul>' + g.items.map(function (it) { return '<li><a href="' + it.href + '">' + it.ja + '</a></li>'; }).join('') + '</ul></div>';
     }).join('') + '</div>' +
-    '<p class="gx-copy">© ジャランジャラン・マレーシア ／ 掲載内容は変わることがあります。お出かけ前に公式の情報もご確認ください。</p>' +
+    '<p class="gx-copy"><a href="site-info.html" style="text-decoration:underline">このサイトについて・プライバシーポリシー</a><br>© ジャランジャラン・マレーシア ／ 掲載内容は変わることがあります。お出かけ前に公式の情報もご確認ください。</p>' +
     '</div></footer>';
 
   // バーは読み込んだ位置（body の先頭）にすぐ出す。ほかはページの最後に足す
