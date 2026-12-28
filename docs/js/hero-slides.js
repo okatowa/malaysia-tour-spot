@@ -14,6 +14,7 @@
     { src: 'hero/putra', cap: 'プトラ・モスク（プトラジャヤ）', credit: wm('Santaria Fi', 'CC BY 4.0', 'Masjid_Putra,_Putrajaya,_Malaysia.jpg') },
     { src: 'hero/tioman', cap: 'ティオマン島の海辺（パハン州）', credit: wm('Peter Gronemann from Switzerland', 'CC BY 2.0', 'Tioman_island_(3678622941).jpg') },
     { src: 'hero/kinabalu', cap: 'キナバル山（サバ州・ボルネオ島）', credit: wm('kallerna', 'CC BY-SA 4.0', 'Kinabalu_Sabah_Borneo_Kampong_Kundasang_panorama_2.jpg') },
+    { src: 'hero/longhouse', cap: '森の中のロングハウス（サラワク州・ボルネオ島）', credit: wm('Rod Waddington from Kergunyah, Australia', 'CC BY-SA 2.0', 'Longhouse,_Sarawak_(7246599192).jpg') },
     { src: 'photos/limestone-hills', cap: '湿地の向こうにそびえる石灰岩の山', credit: OWN },
     { src: 'hero/keklok', cap: '夕暮れの極楽寺（ペナン島）', credit: wm('HundenvonPenang', 'CC BY-SA 4.0', 'Kek_Lok_Si_at_dusk.jpg') },
     { src: 'hero/cameron', cap: 'キャメロンハイランドの茶畑（パハン州）', credit: wm('Will Ellis', 'CC BY 2.0', 'Tea_fields_(Will_Ellis).jpg') },
