@@ -5,6 +5,7 @@ window.MTS = window.MTS || {};
 MTS.GROUPS = [
   { id: 'plan', title: '旅を計画する', ml: 'Rancang' },
   { id: 'prep', title: '旅の準備', ml: 'Persiapan' },
+  { id: 'live', title: '住む・暮らす', ml: 'Tinggal' },
   { id: 'eat', title: '食べる・買う', ml: 'Makan & Beli' },
   { id: 'learn', title: '知る', ml: 'Kenali' },
   { id: 'talk', title: '話す・読む', ml: 'Bersembang' }
@@ -17,6 +18,9 @@ MTS.SECTIONS = [
   { id: 'handbook', group: 'prep', ready: true, href: 'handbook.html', title: '旅のハンドブック', ml: 'Buku Panduan', color: '#0F3B5C',
     desc: '① 出発前の準備（ビザと入国カード・お金・SIM）と、② 現地で（Grab・電車と空港アクセス・アプリ）の2ページ。',
     icon: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"></path><path d="M20 4h-4a2 2 0 0 0-2 2"></path><path d="M14 9h6v9h-6"></path>' },
+  { id: 'life', group: 'live', ready: true, href: 'life.html', title: '生活の準備', ml: 'Persediaan Hidup', color: '#1F5F4A',
+    desc: '留学・仕事・長期滞在の人へ。① 手続き（ビザ・在留届・銀行・税金）、② 住まい（エリア・契約・光熱費）、③ アプリと仲間（日本人会・コミュニティ）の3ページ。',
+    icon: '<path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-5h4v5"></path>' },
   { id: 'flights', group: 'prep', ready: true, href: 'flights.html', title: '直行便一覧', ml: 'Penerbangan', color: '#164B73',
     desc: '成田・羽田・関西・福岡・新千歳とクアラルンプールを結ぶ直行便。時刻と曜日、航空券の検索リンク。',
     icon: '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"></path>' },

@@ -18,6 +18,9 @@
     malls: '<path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
     flights: '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
     'handbook-local': '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    life: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+    'life-home': '<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 12h2M13 12h2M9 16h2M13 16h2"/>',
+    'life-connect': '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/>',
     about: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
     handbook: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a2 2 0 0 0-2 2"/><path d="M14 9h6v9h-6"/>',
     map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
@@ -48,6 +51,11 @@
       { id: 'handbook-local', href: 'handbook-local.html', ja: '旅のハンドブック ② 現地で', sub: 'Grab・電車・アプリ・マナー', color: '#164B73' },
       { id: 'flights', href: 'flights.html', ja: '直行便一覧', sub: '日本⇔マレーシアの時刻と曜日', color: '#164B73' }
     ] },
+    { ja: '住む・暮らす', items: [
+      { id: 'life', href: 'life.html', ja: '生活の準備 ① 手続き', sub: 'ビザ・在留届・銀行・税金', color: '#1F5F4A' },
+      { id: 'life-home', href: 'life-home.html', ja: '生活の準備 ② 住まい', sub: 'エリア・探し方・契約・光熱費', color: '#2B6E57' },
+      { id: 'life-connect', href: 'life-connect.html', ja: '生活の準備 ③ アプリと仲間', sub: 'アプリ・日本人会・コミュニティ', color: '#2F7D4F' }
+    ] },
     { ja: '食べる・買う', items: [
       { id: 'food', href: 'food.html', ja: '食べ物紹介', sub: 'マカン・マカン：定番16品・おすすめの店・屋台', color: '#B23A17' },
       { id: 'dishes', href: 'dishes.html', ja: '料理図鑑', sub: '53品と、ラクサ食べ比べなどの特集', color: '#D9822B' },
@@ -65,7 +73,7 @@
     ] }
   ];
   // 料理図鑑とチェーン店は「食べ物」の仲間として扱う
-  var SECTION = { 'life-home': 'life', dishes: 'food', chains: 'food', malls: 'food', flights: 'handbook', 'handbook-local': 'handbook', about: 'culture' }[current] || current;
+  var SECTION = { 'life-home': 'life', 'life-connect': 'life', dishes: 'food', chains: 'food', malls: 'food', flights: 'handbook', 'handbook-local': 'handbook', about: 'culture' }[current] || current;
   function cur(id) { return id === current || (id === SECTION && id !== 'home') ? ' aria-current="page"' : ''; }
 
   // 上のバー（PCは主なページを並べ、狭い画面は「メニュー」ボタン）
