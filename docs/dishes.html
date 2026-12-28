@@ -596,7 +596,7 @@ section { padding: 60px 0; }
   // ヒーロー
   $('hero-stats').innerHTML = '<li><b>' + DISHES.length + '</b>品の料理</li><li><b>' + CATS.length + '</b>つのジャンル</li><li><b>' + FEATURES.length + '</b>本の特集</li>';
   $('plates').innerHTML = ['nasi-lemak', 'curry-laksa', 'satay', 'roti-canai', 'cendol', 'teh-tarik', 'char-kway-teow', 'ais-kacang', 'bak-kut-teh', 'kaya-toast', 'nasi-kerabu', 'murtabak'].map(function (id) {
-    var p = (id === 'roti-canai' && window.MTS_PHOTO) ? 'roti-canai' : null;
+    var p = null; // 運営者の写真は食べ物ページで使うため、ここでは出典つきの写真
     return '<span>' + (p ? MTS_PHOTO.img(p, { sizes: '92px' }) : (window.WM && WM.has('d-' + id)) ? WM.img('d-' + id, '写真：' + byId[id].ja, { eager: true }) : art(byId[id].art, byId[id].ja)) + '</span>';
   }).join('');
 
@@ -620,7 +620,7 @@ section { padding: 60px 0; }
           return '<li><h4>' + c[0] + '<small>' + c[1] + '</small></h4><dl>' + f.table.rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1][i] + '</dd>'; }).join('') + '</dl></li>';
         }).join('') + '</ul></div>';
     } else if (f.tips) {
-      inner = (f.photo && window.MTS_PHOTO ? '<figure class="feat-photo">' + MTS_PHOTO.img(f.photo[0]) + '<figcaption>' + f.photo[1] + '<small>' + MTS_PHOTO.CREDIT + '</small></figcaption></figure>' : '') +
+      inner = (f.photo && window.WM && WM.has('d-' + f.photo[0]) ? '<figure class="feat-photo">' + WM.img('d-' + f.photo[0], f.photo[1]) + '<figcaption>' + f.photo[1] + '<small>' + WM.credit('d-' + f.photo[0]) + '</small></figcaption></figure>' : '') +
         '<div class="feature-body"><ul class="tips">' + f.tips.map(function (t) { return '<li><b>' + t[0] + '</b><span class="ml">' + t[1] + '</span><span>' + t[2] + '</span></li>'; }).join('') + '</ul></div>';
     } else {
       inner = '<div class="feature-body">' + f.body + '</div>';
@@ -667,7 +667,7 @@ section { padding: 60px 0; }
   }
 
   // 運営者の写真がある料理は写真で（js/photos.js）
-  var DISH_PHOTO = window.MTS_PHOTO ? { "roti-canai": "roti-canai" } : {};
+  var DISH_PHOTO = {};
   // Wikimedia Commons などの写真（js/wm-photos.js）。出典は写真の上に表示
   function wmKey(id) { var d = byId[id]; return d && d.w2 ? d.w2 : 'd-' + id; }
   function wmHas(id) { return !!(window.WM && WM.has(wmKey(id))); }
