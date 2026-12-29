@@ -31,6 +31,7 @@
     dishes: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/>',
     chains: '<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M10 20v-6h4v6"/>',
     news: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 16h3"/>',
+    malay: '<path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/>',
     culture: '<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/>',
     university: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
     bbs: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
@@ -72,6 +73,7 @@
       { id: 'news', href: 'news.html', ja: 'ニュース', sub: '現地メディアの見出しを日本語で', color: '#0B4D3B' },
       { id: 'about', href: 'about-malaysia.html', ja: '3分でわかるマレーシア', sub: '歴史・民族・食・経済・日本との関係', color: '#0E5C47' },
       { id: 'culture', href: 'culture.html', ja: '文化紹介', sub: 'ブダヤ手帖：民族、祭り、マナー', color: '#1E3557' },
+      { id: 'malay', href: 'malay.html', ja: 'はじめてのマレー語', sub: 'あいさつ・数字・屋台のひとこと', color: '#0F6E74' },
       { id: 'university', href: 'university.html', ja: '大学紹介', sub: 'キャンパス・マレーシア：20校をくらべる', color: '#1B3A6B' }
     ] },
     { ja: '話す', items: [
@@ -122,7 +124,7 @@
     document.body.insertAdjacentHTML('beforeend', fix(foot + tabs + drawer));
     // フェリシアとファリヒンのチャット（js/chat.js）
     var cs = document.createElement('script');
-    cs.src = root + 'js/chat.js?v=20261229b';
+    cs.src = root + 'js/chat.js?v=20261229c';
     cs.setAttribute('data-page', current);
     cs.setAttribute('data-root', root);
     document.body.appendChild(cs);

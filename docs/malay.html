@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はじめてのマレー語：あいさつ・数字・屋台で使えるひとこと | ジャランジャラン・マレーシア</title>
+<meta name="description" content="マレーシアの国語、マレー語（マレーシア語）の入り口。発音のきほん、あいさつ、数字とお金、屋台や買い物で使えるひとこと、文のしくみ、小テスト。もっと学びたい人のための教材も紹介します。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ジャランジャラン・マレーシア">
+<meta property="og:title" content="はじめてのマレー語｜あいさつ・数字・屋台のひとこと">
+<meta property="og:description" content="発音のきほん、あいさつ、数字とお金、屋台や買い物で使えるひとこと。小テストつき。">
+<meta property="og:url" content="https://okatowa.github.io/malaysia-tour-spot/malay.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="theme-color" content="#0F6E74">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/handbook.css">
+<style>
+/* マレー語：ハンドブックの部品を使い、色だけ青緑に */
+:root { --sea: #0F6E74; --sea-2: #168A91; }
+.ph { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .ph { grid-template-columns: 1fr 1fr; } }
+.ph li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; padding: 12px 14px; border-radius: 14px; background: #fff; border: 2px solid #E6DCCB; }
+.ph .ms { font-family: var(--latin, 'Nunito', sans-serif); font-weight: 900; font-size: 19px; color: var(--sea); line-height: 1.3; }
+.ph .kana { font-size: 13px; color: #6B5B4D; }
+.ph .ja { font-size: 15px; font-weight: 700; }
+.ph .memo { font-size: 12.5px; color: #6B5B4D; }
+.ph .say { grid-column: 2; grid-row: 1 / span 4; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.say { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #E3F1F1; color: var(--sea); cursor: pointer; display: grid; place-items: center; }
+.say:hover { background: #CDE6E6; }
+.say:focus-visible, .quiz button:focus-visible, .toggle-kana:focus-visible { outline: 3px solid #F2B33D; outline-offset: 2px; }
+.say svg { width: 20px; height: 20px; }
+.no-voice .say { display: none; }
+.hide-kana .ph .kana { visibility: hidden; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 14px; font-size: 13.5px; color: #5B4B3E; }
+.toggle-kana { font: inherit; font-weight: 800; font-size: 13.5px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--sea); background: #fff; color: var(--sea); cursor: pointer; }
+.toggle-kana[aria-pressed="true"] { background: var(--sea); color: #fff; }
+.nums { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; font-size: 15px; }
+.nums th, .nums td { padding: 8px 10px; border-bottom: 1px solid #EEE4D4; text-align: left; }
+.nums th { background: #E3F1F1; color: #0B4F53; font-size: 13px; }
+.nums td:first-child { font-weight: 800; text-align: right; width: 4.5em; }
+.nums .ms { font-family: var(--latin, 'Nunito', sans-serif); font-weight: 900; color: var(--sea); }
+.nums .kana { color: #6B5B4D; font-size: 13px; }
+.nums-wrap { display: grid; gap: 14px; }
+@media (min-width: 760px) { .nums-wrap { grid-template-columns: 1fr 1fr; } }
+.rule { margin: 8px 0 0; padding: 12px 14px; border-radius: 14px; background: #FFF4DE; font-size: 14.5px; line-height: 1.75; }
+.rule b { color: #8A5A12; }
+.ex { font-family: var(--latin, 'Nunito', sans-serif); font-weight: 800; color: var(--sea); }
+/* 小テスト */
+.quiz { padding: 18px; border-radius: 18px; background: #fff; border: 2px solid #E6DCCB; }
+.quiz .q-no { font-size: 13px; font-weight: 800; color: #6B5B4D; margin: 0; }
+.quiz .q-ms { font-family: var(--latin, 'Nunito', sans-serif); font-weight: 900; font-size: 26px; color: var(--sea); margin: 4px 0 12px; display: flex; align-items: center; gap: 10px; }
+.quiz .opts { display: grid; gap: 8px; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .quiz .opts { grid-template-columns: 1fr 1fr; } }
+.quiz .opts button { font: inherit; font-weight: 700; font-size: 15px; min-height: 48px; padding: 8px 14px; text-align: left; border-radius: 12px; border: 2px solid #CDBFA9; background: #FFFCF6; color: #2A211B; cursor: pointer; }
+.quiz .opts button.ok { border-color: #2D7A4F; background: #E7F4EC; }
+.quiz .opts button.ng { border-color: #B23A3A; background: #FBE9E9; }
+.quiz .fb { min-height: 1.6em; margin: 10px 0 0; font-weight: 700; }
+.quiz .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.quiz .row button { font: inherit; font-weight: 800; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: var(--sea); color: #fff; cursor: pointer; }
+.quiz .row button.sub { background: #fff; color: var(--sea); border: 2px solid var(--sea); }
+/* もっと学ぶ */
+.more { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .more { grid-template-columns: 1fr 1fr; } }
+.more li { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 18px; background: #fff; border: 2px solid #E6DCCB; }
+.more h3 { margin: 0; font-size: 19px; line-height: 1.4; }
+.more .tag { align-self: flex-start; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #E3F1F1; color: #0B4F53; }
+.more p { margin: 0; font-size: 14.5px; line-height: 1.75; }
+.more .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.more .go { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--sea); color: #fff; font-weight: 800; text-decoration: none; font-size: 14px; }
+.more .go.sub { background: #fff; color: var(--sea); border: 2px solid var(--sea); }
+.more .go:hover { background: var(--sea-2); color: #fff; }
+.more .go:focus-visible { outline: 3px solid #F2B33D; outline-offset: 2px; }
+.disclaimer { margin: 16px 0 0; font-size: 13px; color: #6B5B4D; }
+</style>
+</head>
+<body>
+<script src="js/site.js" data-page="malay" data-note="カタカナの読みは目安です。地域や人によって発音や言い方がちがうことがあります。"></script>
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">ホーム</a> ／ <a href="index.html#shelf-learn">知る</a> ／ はじめてのマレー語</p>
+      <h1><span class="latin">BAHASA MELAYU</span>はじめてのマレー語<span class="h1-sub">ひとことから始めよう</span></h1>
+      <p class="lead">マレーシアの国語はマレー語（マレーシア語）です。英語がよく通じる国ですが、あいさつやお礼をマレー語で言うと、ぐっと距離が縮まります。ローマ字で書くので、読み方のきまりを覚えれば、看板やメニューも読めるようになります。</p>
+      <span class="asof">2026年12月時点の情報</span>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="このページの目次">
+    <ol class="wrap">
+      <li class="fa"><button type="button" class="fold-all" id="fold-all" aria-pressed="false">すべて開く</button></li>
+      <li><a href="#sound">発音</a></li>
+      <li><a href="#greet">あいさつ</a></li>
+      <li><a href="#num">数字とお金</a></li>
+      <li><a href="#eat">屋台・食堂</a></li>
+      <li><a href="#go">買い物・移動</a></li>
+      <li><a href="#grammar">文のしくみ</a></li>
+      <li><a href="#quiz">小テスト</a></li>
+      <li><a href="#more">もっと学ぶ</a></li>
+    </ol>
+    <div class="toc-bar" aria-hidden="true"><i id="read-bar"></i></div>
+  </nav>
+
+  <!-- 01 発音 -->
+  <section id="sound" aria-labelledby="sound-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">01 / SEBUTAN</span>
+        <h2 id="sound-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>発音のきほん</h2>
+        <p>マレー語はアルファベットで書き、ほとんどローマ字のとおりに読めます。日本語の話し手には発音しやすい言葉です。気をつけたいのは、下のいくつかの文字だけです。</p>
+        <div class="key"><p>ポイント</p><ul><li>だいたいローマ字読みでOK</li><li><b>c</b> は「チャ行」、<b>e</b> は弱い「ウ」に近いことが多い</li><li>言葉の終わりの <b>k</b> は、のどで止めるだけ（「ッ」）</li></ul></div>
+      </div>
+      <div class="cards">
+        <details class="card"><summary><h3><span class="n">1</span>ローマ字とちがう文字</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <ul>
+            <li><b>c</b> ＝ チャ行。<span class="ex">cari</span>（さがす）は「チャリ」、<span class="ex">kucing</span>（ねこ）は「クチン」</li>
+            <li><b>e</b> ＝ 多くは口をあまり開けない弱い「ウ」。<span class="ex">emas</span>（金）は「ウマス」、<span class="ex">selamat</span> は「スラマッ」。「エ」と読む言葉もあります（<span class="ex">meja</span>：机は「メジャ」）</li>
+            <li><b>sy</b> ＝ シャ行。<span class="ex">syarikat</span>（会社）は「シャリカッ」</li>
+            <li><b>ny</b> ＝ ニャ行。<span class="ex">nyonya</span> は「ニョニャ」</li>
+            <li><b>ng</b> ＝ 鼻にぬける「ン」。<span class="ex">bunga</span>（花）は「ブンガ」。<b>ngg</b> は「ンg」で、<span class="ex">tinggi</span>（高い）は「ティンギ」</li>
+            <li><b>kh</b> ＝ のどの奥で出す「ハ」に近い音。<span class="ex">khabar</span>（知らせ）</li>
+          </ul>
+          </div>
+        </details>
+        <details class="card"><summary><h3><span class="n">2</span>終わりの音</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <ul>
+            <li>言葉の終わりの <b>k</b> は、はっきり言わずにのどで止めます。<span class="ex">tidak</span>（〜ない）は「ティダッ」、<span class="ex">masak</span>（料理する）は「マサッ」</li>
+            <li>終わりの <b>t・p</b> も、口の形だけ作って止める感じです。<span class="ex">selamat</span> は「スラマッ」、<span class="ex">sedap</span>（おいしい）は「スダップ」</li>
+            <li>終わりの <b>h</b> は軽い息だけ。<span class="ex">rumah</span>（家）は「ルマ(ハ)」</li>
+            <li><b>r</b> は舌を軽くふるわせます。終わりの r は弱く、ほとんど聞こえないこともあります</li>
+          </ul>
+          </div>
+        </details>
+        <details class="card"><summary><h3><span class="n">3</span>アクセントと「聞く」ボタン</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <p>強いアクセントはなく、平らに、少しゆっくり言えば通じます。このページの <b>▶</b> ボタンを押すと、お使いの端末の読み上げ機能で発音を聞けます（端末にマレー語かインドネシア語の音声がないときは、ボタンが出ません）。</p>
+          <p class="note">読み上げは機械の声なので、本物の発音とは少しちがうことがあります。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 あいさつ -->
+  <section id="greet" aria-labelledby="greet-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02 / SALAM</span>
+        <h2 id="greet-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>あいさつ</h2>
+        <p>まずはこれだけ。<span class="ex">Terima kasih</span>（ありがとう）と <span class="ex">Selamat pagi</span>（おはよう）を言えれば、それだけで喜ばれます。</p>
+      </div>
+      <div class="tools"><button type="button" class="toggle-kana" aria-pressed="false">カタカナをかくす</button><span>読みをかくして、自分で読めるか試せます。</span></div>
+      <ul class="ph" data-set="greet"></ul>
+    </div>
+  </section>
+
+  <!-- 03 数字 -->
+  <section id="num" aria-labelledby="num-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">03 / NOMBOR</span>
+        <h2 id="num-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>数字とお金</h2>
+        <p>1から10を覚えれば、あとは組み合わせです。値段を聞きとれると、屋台や市場がぐっと楽しくなります。</p>
+        <div class="key"><p>ポイント</p><ul><li>11〜19は「〜<span class="ex">belas</span>」、20・30…は「〜<span class="ex">puluh</span>」</li><li>「1つの」は <span class="ex">se-</span>：<span class="ex">sepuluh</span>（10）、<span class="ex">seratus</span>（100）</li><li>お金は <span class="ex">ringgit</span>（リンギット）と <span class="ex">sen</span>（セン）。100セン＝1リンギット</li></ul></div>
+      </div>
+      <div class="nums-wrap">
+        <table class="nums" id="nums-a"><thead><tr><th scope="col">数</th><th scope="col">マレー語</th><th scope="col">読み</th><th scope="col"><span class="vh">聞く</span></th></tr></thead><tbody></tbody></table>
+        <table class="nums" id="nums-b"><thead><tr><th scope="col">数</th><th scope="col">マレー語</th><th scope="col">読み</th><th scope="col"><span class="vh">聞く</span></th></tr></thead><tbody></tbody></table>
+      </div>
+      <p class="rule"><b>組み立て方</b>　25 ＝ <span class="ex">dua puluh lima</span>（2×10＋5）、150 ＝ <span class="ex">seratus lima puluh</span>。値段の <b>RM 5.50</b> は <span class="ex">lima ringgit lima puluh sen</span>（5リンギット50セン）。くだけた場面では <span class="ex">lima lima puluh</span> のように「リンギット」「セン」を省くこともあります。</p>
+    </div>
+  </section>
+
+  <!-- 04 屋台・食堂 -->
+  <section id="eat" aria-labelledby="eat-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">04 / DI KEDAI MAKAN</span>
+        <h2 id="eat-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"/></svg></span>屋台・食堂で</h2>
+        <p>屋台やママッ（インド系ムスリムの食堂）では、短いひとことで注文できます。ここでは、街でよく聞く話し言葉の形をのせています。</p>
+        <div class="key"><p>ポイント</p><ul><li>「〜をください」は <span class="ex">Saya nak 〜</span>、または品名と数だけでも通じる</li><li>持ち帰りは <span class="ex">bungkus</span>、店で食べるなら <span class="ex">makan sini</span></li><li>飲み物の名前は <a href="food.html">食べ物紹介</a> でも紹介しています</li></ul></div>
+      </div>
+      <ul class="ph" data-set="eat"></ul>
+      <p class="rule"><b>飲み物の名前のしくみ</b>　<span class="ex">teh</span>（紅茶）・<span class="ex">kopi</span>（コーヒー）だけだと、ふつうは練乳入りの甘い飲み物が出てきます。<span class="ex">O</span> がつくとミルクなし（砂糖は入る）、<span class="ex">ais</span> がつくとアイス。たとえば <span class="ex">kopi O ais</span> は「ミルクなしのアイスコーヒー」です。</p>
+    </div>
+  </section>
+
+  <!-- 05 買い物・移動 -->
+  <section id="go" aria-labelledby="go-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">05 / BELI-BELAH &amp; JALAN</span>
+        <h2 id="go-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>買い物・移動</h2>
+        <p>市場での値段の聞き方、道のたずね方、タクシーや Grab で使うひとことです。看板によく出てくる言葉も覚えておくと便利です。</p>
+      </div>
+      <ul class="ph" data-set="go"></ul>
+      <p class="rule"><b>看板でよく見る言葉</b>　<span class="ex">Masuk</span>（入口）／<span class="ex">Keluar</span>（出口）／<span class="ex">Tolak</span>（押す）／<span class="ex">Tarik</span>（引く）／<span class="ex">Tandas</span>（トイレ：<span class="ex">Lelaki</span> 男性・<span class="ex">Wanita</span> 女性）／<span class="ex">Buka</span>（営業中）／<span class="ex">Tutup</span>（閉店）／<span class="ex">Dilarang merokok</span>（禁煙）</p>
+    </div>
+  </section>
+
+  <!-- 06 文のしくみ -->
+  <section id="grammar" aria-labelledby="grammar-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">06 / TATABAHASA</span>
+        <h2 id="grammar-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h4z"/></svg></span>文のしくみ</h2>
+        <p>マレー語は、動詞の形が変わらず、過去や未来も短い言葉を足すだけ。はじめの一歩がやさしい言葉です。</p>
+        <div class="key"><p>ポイント</p><ul><li>並びは英語と同じ「だれが・どうする・何を」</li><li>形容詞は名詞のうしろ：<span class="ex">nasi goreng</span>（ごはん＋炒めた）</li><li>動詞は変化しない。時は <span class="ex">sudah</span>（もう）、<span class="ex">akan</span>（〜する予定）で表す</li></ul></div>
+      </div>
+      <div class="cards">
+        <details class="card"><summary><h3><span class="n">1</span>語順：説明はうしろから</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <p>文の並びは「主語＋動詞＋目的語」です。<span class="ex">Saya makan nasi.</span>（わたしは ごはんを 食べる）</p>
+          <p>名詞をくわしくする言葉は、うしろにつきます。<span class="ex">nasi lemak</span> は「ごはん＋こくのある」、<span class="ex">teh tarik</span> は「紅茶＋引っぱった」、<span class="ex">rumah besar</span> は「家＋大きい」で「大きい家」です。料理の名前の意味がわかるようになります。</p>
+          </div>
+        </details>
+        <details class="card"><summary><h3><span class="n">2</span>時をあらわす言葉</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <p>動詞の形は変わりません。時を言いたいときは、動詞の前に言葉を足します。</p>
+          <ul>
+            <li><span class="ex">sudah</span>（もう〜した）：<span class="ex">Saya sudah makan.</span>（もう食べました）。話し言葉では <span class="ex">dah</span></li>
+            <li><span class="ex">belum</span>（まだ〜していない）：<span class="ex">Belum.</span>（まだです）</li>
+            <li><span class="ex">sedang</span>（〜しているところ）、<span class="ex">akan</span>（〜する予定）</li>
+          </ul>
+          <p>マレーシアでは <span class="ex">Sudah makan?</span>（ごはん食べた？）が、あいさつがわりによく使われます。</p>
+          </div>
+        </details>
+        <details class="card"><summary><h3><span class="n">3</span>「ない」と「いくつも」</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <ul>
+            <li>動詞や形容詞を打ち消すときは <span class="ex">tidak</span>（話し言葉では <span class="ex">tak</span>）：<span class="ex">Tidak pedas.</span>（辛くない）</li>
+            <li>名詞を打ち消すときは <span class="ex">bukan</span>：<span class="ex">Saya bukan pelajar.</span>（わたしは学生ではありません）</li>
+            <li>数が多いことは、言葉を2回くり返してあらわせます：<span class="ex">orang-orang</span>（人びと）。数がわかるときはくり返しません：<span class="ex">tiga orang</span>（3人）</li>
+          </ul>
+          </div>
+        </details>
+        <details class="card"><summary><h3><span class="n">4</span>たずねる言葉</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <ul>
+            <li><span class="ex">apa</span>（何）、<span class="ex">siapa</span>（だれ）、<span class="ex">bila</span>（いつ）</li>
+            <li><span class="ex">di mana</span>（どこに）、<span class="ex">ke mana</span>（どこへ）</li>
+            <li><span class="ex">berapa</span>（いくつ・いくら）、<span class="ex">kenapa</span>（なぜ）、<span class="ex">bagaimana</span>（どうやって）</li>
+          </ul>
+          <p>「はい／いいえ」で答える質問は、文の終わりを上げるだけでも通じます。</p>
+          </div>
+        </details>
+        <details class="card"><summary><h3><span class="n">5</span>「わたし」と「あなた」、「わたしたち」が2つ</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <ul>
+            <li><span class="ex">saya</span>（わたし）：だれにでも使えるていねいな形</li>
+            <li><span class="ex">anda</span>（あなた）：ていねいで、案内や広告によく出てくる。会話では <span class="ex">awak</span> や、相手の名前・<span class="ex">encik</span>（男性に）・<span class="ex">puan</span>（女性に）で呼ぶことが多い</li>
+            <li><span class="ex">dia</span>（彼・彼女）：男女の区別はありません</li>
+            <li><span class="ex">kita</span>（相手をふくむ「わたしたち」）と <span class="ex">kami</span>（相手をふくまない「わたしたち」）を使い分けます</li>
+          </ul>
+          <p>屋台では、店の人を親しみをこめて <span class="ex">boss</span>（ボス）、<span class="ex">abang</span>（お兄さん）、<span class="ex">kakak</span>（お姉さん）、年上の人を <span class="ex">pakcik</span>（おじさん）、<span class="ex">makcik</span>（おばさん）と呼ぶことがよくあります。</p>
+          </div>
+        </details>
+        <details class="card"><summary><h3><span class="n">6</span>マレー語・マレーシア語・インドネシア語</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <p>マレーシアの国語は <span class="ex">Bahasa Melayu</span>（マレー語）で、<span class="ex">Bahasa Malaysia</span>（マレーシア語）とも呼ばれます。シンガポールやブルネイでも使われ、インドネシア語ともよく似ていて、多くの言葉が通じます。ただ、言葉や綴りがちがうものもあります（たとえば「トイレ」はマレーシアでは <span class="ex">tandas</span>、インドネシアでは <span class="ex">toilet</span> や <span class="ex">WC</span> がよく使われます）。</p>
+          <p>マレーシアは多民族の国なので、街では英語、中国語（広東語、福建語など）、タミル語も聞こえます。いろいろな言葉がまじった話し方も、マレーシアらしさのひとつです。くわしくは <a href="culture.html">文化紹介</a> へ。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 小テスト -->
+  <section id="quiz" aria-labelledby="quiz-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">07 / KUIZ</span>
+        <h2 id="quiz-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg></span>小テスト</h2>
+        <p>このページのひとことから、5問出します。マレー語を見て、意味を選んでください。</p>
+      </div>
+      <div class="quiz" id="quiz-box" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 08 もっと学ぶ -->
+  <section id="more" aria-labelledby="more-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">08 / BELAJAR LAGI</span>
+        <h2 id="more-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></span>もっと学びたい人へ</h2>
+        <p>もっとしっかり学びたい人のために、日本語で学べる教材を紹介します。会話・文法・単語を順に学べます。</p>
+      </div>
+      <ul class="more">
+        <li>
+          <span class="tag">無料・ウェブ</span>
+          <h3>東京外国語大学 言語モジュール（マレーシア語）</h3>
+          <p>東京外国語大学が無料で公開している、ウェブの語学教材です。マレーシア語は、場面ごとの会話を音声つきで学べる「会話モジュール」、文のきまりを順に学べる「文法モジュール」、テーマ別に単語を覚える「語彙モジュール」があります。</p>
+          <div class="links">
+            <a class="go" href="https://www.coelang.tufs.ac.jp/mt/ms/" target="_blank" rel="noopener">マレーシア語のページ <span aria-hidden="true">↗</span></a>
+            <a class="go sub" href="https://www.coelang.tufs.ac.jp/mt/ms/dmod/" target="_blank" rel="noopener">会話 <span aria-hidden="true">↗</span></a>
+            <a class="go sub" href="https://www.coelang.tufs.ac.jp/mt/ms/gmod/" target="_blank" rel="noopener">文法 <span aria-hidden="true">↗</span></a>
+            <a class="go sub" href="https://www.coelang.tufs.ac.jp/mt/ms/vmod/" target="_blank" rel="noopener">語彙 <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li>
+          <span class="tag">本・音声つき</span>
+          <h3>ニューエクスプレスプラス マレー語（白水社）</h3>
+          <p>入門から初級までを1冊で学べる、白水社の語学書シリーズのマレー語版です。全20課で、見開きの左に会話、右に文法の説明があり、練習問題と単語リストもついています。音声はCDとアプリで聞けます。</p>
+          <div class="links">
+            <a class="go" href="https://www.hakusuisha.co.jp/book/b432168.html" target="_blank" rel="noopener">白水社の本の紹介 <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+      </ul>
+      <p class="disclaimer">このサイトは、上の教材の作り手とは関係がありません。内容や価格、音声の聞き方は、各ページで確かめてください。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="src-t">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">SOURCES</span><h2 id="src-t">出典・参考</h2>
+        <p>このページの説明と例文は、サイト運営者が自分の言葉でまとめたものです。カタカナの読みは目安です。</p></div>
+      <div class="sources">
+        <ul>
+          <li>教材：<a href="https://www.coelang.tufs.ac.jp/mt/ms/" target="_blank" rel="noopener">東京外国語大学 言語モジュール（マレーシア語）</a>／<a href="https://www.hakusuisha.co.jp/book/b432168.html" target="_blank" rel="noopener">白水社『ニューエクスプレスプラス マレー語』</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="next-t">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">NEXT</span><h2 id="next-t">あわせて読む</h2></div>
+      <div class="next-grid">
+        <a class="next-card big" href="culture.html"><span class="k">BUDAYA</span><b>文化紹介</b><span>マレー系・中華系・インド系、先住民族の人々の暮らし。祭り、衣装、あいさつとマナー。</span></a>
+        <a class="next-card big" href="food.html"><span class="k">MAKAN</span><b>食べ物紹介</b><span>屋台での注文のしかたと、まず覚えたい定番の料理。</span></a>
+        <a class="next-card" href="handbook-local.html"><span class="k">DI MALAYSIA</span><b>旅のハンドブック ② 現地で</b><span>Grab、電車、マナー。</span></a>
+        <a class="next-card" href="university.html"><span class="k">UNIVERSITI</span><b>大学紹介</b><span>留学するなら。</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // ひとこと集：ms＝マレー語、kana＝読みの目安、ja＝意味、memo＝ひとこと説明
+  var SETS = {
+    greet: [
+      { ms: 'Selamat pagi', kana: 'スラマッ・パギ', ja: 'おはようございます', memo: '昼ごろまで' },
+      { ms: 'Selamat petang', kana: 'スラマッ・プタン', ja: 'こんにちは', memo: '午後から夕方に' },
+      { ms: 'Selamat malam', kana: 'スラマッ・マラム', ja: 'こんばんは／おやすみなさい', memo: '夜に' },
+      { ms: 'Apa khabar?', kana: 'アパ・カバール', ja: 'お元気ですか', memo: '時間を問わず使えるあいさつ' },
+      { ms: 'Khabar baik', kana: 'カバール・バイッ', ja: '元気です', memo: '「お元気ですか」への答え' },
+      { ms: 'Terima kasih', kana: 'トゥリマ・カシ', ja: 'ありがとう' },
+      { ms: 'Sama-sama', kana: 'サマ・サマ', ja: 'どういたしまして' },
+      { ms: 'Maaf', kana: 'マアフ', ja: 'ごめんなさい／すみません' },
+      { ms: 'Tumpang lalu', kana: 'トゥンパン・ラル', ja: 'ちょっと通してください', memo: '人の前を通るときに' },
+      { ms: 'Nama saya …', kana: 'ナマ・サヤ …', ja: 'わたしの名前は…です' },
+      { ms: 'Saya orang Jepun', kana: 'サヤ・オラン・ジュプン', ja: 'わたしは日本人です' },
+      { ms: 'Saya tak faham', kana: 'サヤ・タッ・ファハム', ja: 'わかりません' },
+      { ms: 'Boleh cakap bahasa Inggeris?', kana: 'ボレ・チャカップ・バハサ・イングリス', ja: '英語を話せますか' },
+      { ms: 'Jumpa lagi', kana: 'ジュンパ・ラギ', ja: 'またね' }
+    ],
+    eat: [
+      { ms: 'Saya nak nasi lemak', kana: 'サヤ・ナッ・ナシ・ルマッ', ja: 'ナシレマをください', memo: 'nak は「〜したい・〜がほしい」の話し言葉' },
+      { ms: 'Satu teh tarik', kana: 'サトゥ・テ・タリッ', ja: 'テタレをひとつ', memo: '品名と数だけでも通じる' },
+      { ms: 'Kurang manis', kana: 'クラン・マニス', ja: '甘さひかえめで' },
+      { ms: 'Tak nak pedas', kana: 'タッ・ナッ・プダス', ja: '辛くしないでください' },
+      { ms: 'Bungkus', kana: 'ブンクス', ja: '持ち帰りで' },
+      { ms: 'Makan sini', kana: 'マカン・シニ', ja: 'ここで食べます' },
+      { ms: 'Air kosong', kana: 'アイル・コソン', ja: '（味のない）お水', memo: 'ais をつけると氷入り' },
+      { ms: 'Tambah satu lagi', kana: 'タンバ・サトゥ・ラギ', ja: 'もうひとつ追加で' },
+      { ms: 'Sedap!', kana: 'スダップ', ja: 'おいしい！' },
+      { ms: 'Kira', kana: 'キラ', ja: 'お会計をお願いします', memo: '屋台で手を上げて' }
+    ],
+    go: [
+      { ms: 'Berapa harga?', kana: 'ブラパ・ハルガ', ja: 'いくらですか' },
+      { ms: 'Mahal', kana: 'マハル', ja: '（値段が）高い' },
+      { ms: 'Murah', kana: 'ムラ', ja: '安い' },
+      { ms: 'Boleh kurang sikit?', kana: 'ボレ・クラン・シキッ', ja: '少し安くなりますか', memo: '市場や露店で。お店によっては値段が決まっている' },
+      { ms: 'Di mana tandas?', kana: 'ディ・マナ・タンダス', ja: 'トイレはどこですか' },
+      { ms: 'Saya nak pergi ke …', kana: 'サヤ・ナッ・プルギ・ク …', ja: '…へ行きたいです' },
+      { ms: 'Kiri / Kanan', kana: 'キリ／カナン', ja: '左／右' },
+      { ms: 'Terus', kana: 'トゥルス', ja: 'まっすぐ' },
+      { ms: 'Berhenti sini', kana: 'ブルフンティ・シニ', ja: 'ここで止めてください', memo: 'タクシーや Grab で' },
+      { ms: 'Jauh?', kana: 'ジャウ', ja: '遠いですか', memo: '近いは dekat（ドゥカッ）' }
+    ]
+  };
+  var NUMS = [
+    [1, 'satu', 'サトゥ'], [2, 'dua', 'ドゥア'], [3, 'tiga', 'ティガ'], [4, 'empat', 'ウンパッ'], [5, 'lima', 'リマ'],
+    [6, 'enam', 'ウナム'], [7, 'tujuh', 'トゥジュ'], [8, 'lapan', 'ラパン'], [9, 'sembilan', 'スンビラン'], [10, 'sepuluh', 'スプル'],
+    [0, 'kosong', 'コソン'], [11, 'sebelas', 'スブラス'], [12, 'dua belas', 'ドゥア・ブラス'], [20, 'dua puluh', 'ドゥア・プル'], [21, 'dua puluh satu', 'ドゥア・プル・サトゥ'],
+    [50, 'lima puluh', 'リマ・プル'], [100, 'seratus', 'スラトゥス'], [200, 'dua ratus', 'ドゥア・ラトゥス'], [1000, 'seribu', 'スリブ'], [10000, 'sepuluh ribu', 'スプル・リブ']
+  ];
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  function sayBtn(ms) { return '<button type="button" class="say" data-say="' + esc(ms) + '" aria-label="「' + esc(ms) + '」を聞く">' + PLAY + '</button>'; }
+
+  // ひとこと集を並べる
+  [].forEach.call(document.querySelectorAll('.ph[data-set]'), function (ul) {
+    ul.innerHTML = SETS[ul.getAttribute('data-set')].map(function (p) {
+      return '<li><span class="ms" lang="ms">' + esc(p.ms) + '</span><span class="kana">' + esc(p.kana) + '</span><span class="ja">' + esc(p.ja) + '</span>' +
+        (p.memo ? '<span class="memo">' + esc(p.memo) + '</span>' : '') + sayBtn(p.ms.replace(/\s*…/g, '').replace(' / ', ', ')) + '</li>';
+    }).join('');
+  });
+  // 数字の表
+  function rows(a) { return a.map(function (n) { return '<tr><td>' + n[0].toLocaleString('ja-JP') + '</td><td class="ms" lang="ms">' + n[1] + '</td><td class="kana">' + n[2] + '</td><td>' + sayBtn(n[1]) + '</td></tr>'; }).join(''); }
+  document.querySelector('#nums-a tbody').innerHTML = rows(NUMS.slice(0, 10));
+  document.querySelector('#nums-b tbody').innerHTML = rows(NUMS.slice(10));
+
+  // 読み上げ（端末にマレー語かインドネシア語の声があるときだけ）
+  var voice = null;
+  function pickVoice() {
+    if (!('speechSynthesis' in window)) return;
+    var vs = speechSynthesis.getVoices();
+    voice = vs.filter(function (v) { return /^ms/i.test(v.lang); })[0] || vs.filter(function (v) { return /^id|^in-/i.test(v.lang); })[0] || null;
+    document.body.classList.toggle('no-voice', !voice);
+  }
+  document.body.classList.add('no-voice');
+  if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', pickVoice); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button.say');
+    if (!b || !voice) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(b.getAttribute('data-say'));
+    u.voice = voice; u.lang = voice.lang; u.rate = 0.85;
+    speechSynthesis.speak(u);
+  });
+
+  // カタカナをかくす
+  [].forEach.call(document.querySelectorAll('.toggle-kana'), function (t) {
+    t.addEventListener('click', function () {
+      var on = !document.body.classList.contains('hide-kana');
+      document.body.classList.toggle('hide-kana', on);
+      [].forEach.call(document.querySelectorAll('.toggle-kana'), function (x) { x.setAttribute('aria-pressed', String(on)); x.textContent = on ? 'カタカナを出す' : 'カタカナをかくす'; });
+    });
+  });
+
+  // 小テスト：ひとこと集から5問、4択
+  var POOL = [].concat(SETS.greet, SETS.eat, SETS.go).filter(function (p) { return p.ms.indexOf('…') === -1 && p.ms.indexOf('/') === -1; });
+  var box = document.getElementById('quiz-box'), qs = [], qi = 0, score = 0;
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function start() { qs = shuffle(POOL).slice(0, 5); qi = 0; score = 0; show(); }
+  function show() {
+    var q = qs[qi];
+    var opts = shuffle([q].concat(shuffle(POOL.filter(function (p) { return p !== q && p.ja !== q.ja; })).slice(0, 3)));
+    box.innerHTML = '<p class="q-no">' + (qi + 1) + ' / ' + qs.length + ' 問目</p>' +
+      '<p class="q-ms"><span lang="ms">' + esc(q.ms) + '</span>' + sayBtn(q.ms) + '</p>' +
+      '<div class="opts">' + opts.map(function (o) { return '<button type="button" data-ok="' + (o === q ? 1 : 0) + '">' + esc(o.ja) + '</button>'; }).join('') + '</div>' +
+      '<p class="fb"></p><div class="row"></div>';
+  }
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.opts button');
+    if (b && !box.querySelector('.opts button.ok')) {
+      var q = qs[qi], ok = b.getAttribute('data-ok') === '1';
+      if (ok) score++;
+      [].forEach.call(box.querySelectorAll('.opts button'), function (x) { if (x.getAttribute('data-ok') === '1') x.classList.add('ok'); x.disabled = true; });
+      if (!ok) b.classList.add('ng');
+      box.querySelector('.fb').textContent = (ok ? '正解！ ' : '答えは「' + q.ja + '」。 ') + '読み：' + q.kana;
+      box.querySelector('.row').innerHTML = qi + 1 < qs.length ? '<button type="button" data-next>次の問題へ</button>' : '<button type="button" data-end>結果を見る</button>';
+      box.querySelector('.row button').focus();
+      return;
+    }
+    if (e.target.closest('[data-next]')) { qi++; show(); box.querySelector('.opts button').focus(); return; }
+    if (e.target.closest('[data-end]')) {
+      box.innerHTML = '<p class="q-no">結果</p><p class="q-ms">' + score + ' / ' + qs.length + ' 問 正解</p>' +
+        '<p>' + (score === qs.length ? 'Bagus!（すばらしい！）全問正解です。' : score >= 3 ? 'Bagus!（いいね！）もう少しで全問正解です。' : 'まずはあいさつから、声に出して覚えてみましょう。') + '</p>' +
+        '<div class="row"><button type="button" data-again>もう一度（問題が変わります）</button></div>';
+      box.querySelector('[data-again]').focus();
+      return;
+    }
+    if (e.target.closest('[data-again]')) { start(); box.querySelector('.opts button').focus(); }
+  });
+  start();
+
+  // 目次：いま読んでいる章を光らせる
+  var links = [].slice.call(document.querySelectorAll('.toc a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+  }
+
+  // 項目の開け閉め：「すべて開く／閉じる」
+  var folds = [].slice.call(document.querySelectorAll('main details'));
+  var fa = document.getElementById('fold-all');
+  function syncFa() {
+    var all = folds.every(function (d) { return d.open; });
+    fa.textContent = all ? 'すべて閉じる' : 'すべて開く';
+    fa.setAttribute('aria-pressed', String(all));
+  }
+  fa.addEventListener('click', function () {
+    var open = !folds.every(function (d) { return d.open; });
+    folds.forEach(function (d) { d.open = open; });
+    syncFa();
+  });
+  folds.forEach(function (d) { d.addEventListener('toggle', syncFa); });
+  window.addEventListener('beforeprint', function () { folds.forEach(function (d) { d.open = true; }); });
+  syncFa();
+
+  // 読み進み具合のバー
+  var bar = document.getElementById('read-bar');
+  function onScroll() {
+    var d = document.documentElement, max = d.scrollHeight - innerHeight;
+    if (bar) bar.style.width = (max > 0 ? Math.min(100, window.pageYOffset / max * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
