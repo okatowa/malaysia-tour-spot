@@ -1,4 +1,4 @@
-// マレーシアのショッピングモール100：絞り込み・お気に入り
+// マレーシアのショッピングモール100：地図（Leaflet＋OpenStreetMap）と一覧・絞り込み・お気に入り
 (function () {
   'use strict';
 
@@ -6,8 +6,10 @@
   var STATES = window.MALL_STATES || {};
   var TAGS = window.MALL_TAGS || [];
   var FAV_KEY = 'mts-mall-favorites';
+  var ORDER = Object.keys(STATES);
 
   var state = { group: 'all', st: '', q: '', tags: [], favOnly: false };
+  var shownId = null;
 
   // ── お気に入り（localStorage が使えなくても動くように）──
   var favs = {};
@@ -34,20 +36,23 @@
     });
   }
   function norm(s) { var v = String(s || ''); if (v.normalize) v = v.normalize('NFKC'); return v.toLowerCase(); }
+  // 検索用：中黒・ハイフン・空白などを除いて比べる（「クイーンズベイモール」でも「クイーンズベイ・モール」でも見つかるように）
+  function squash(s) { return norm(s).replace(/[\s・･·\-‐‑–—_.,、。（）()'’&]/g, ''); }
   function stateOf(m) { return STATES[m.state] || { ja: m.state, group: 'other', color: '#1F6FB2' }; }
-  function mapUrl(m) {
+  function byId(id) { for (var i = 0; i < MALLS.length; i++) if (MALLS[i].id === id) return MALLS[i]; return null; }
+  function gmapUrl(m) {
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(m.nameEn + ' ' + m.state);
   }
   var ICON_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.4C1.2 8.4 3.3 5 6.7 5c2 0 3.4 1.1 4.3 2.4h2C13.9 6.1 15.3 5 17.3 5c3.4 0 5.5 3.4 4.2 6.6C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
-  var ICON_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>';
 
   // ── 検索用の文字列を先に作っておく ──
   MALLS.forEach(function (m) {
-    m._hay = norm([m.nameJa, m.nameEn, m.area, m.description].join(' '));
+    m._hay = squash([m.nameJa, m.nameEn, m.area, m.description, m.more, (m.tags || []).join(' ')].join(' '));
   });
+  $('fact-n').textContent = MALLS.length;
 
   // ── 州のセレクト（その他の州）──
-  var otherStates = Object.keys(STATES).filter(function (k) { return STATES[k].group === 'other'; });
+  var otherStates = ORDER.filter(function (k) { return STATES[k].group === 'other'; });
   $('state').insertAdjacentHTML('beforeend', otherStates.map(function (k) {
     var n = MALLS.filter(function (m) { return m.state === k; }).length;
     return '<option value="' + esc(k) + '">' + esc(STATES[k].ja) + '（' + n + '）</option>';
@@ -58,29 +63,55 @@
     return '<button type="button" class="tag-btn" data-tag="' + esc(t) + '" aria-pressed="false">' + esc(t) + '</button>';
   }).join('');
 
-  // ── 州のタイル地図（位置はおおまかな並び）──
-  var TILE = {
-    'Kedah': [2, 1], 'Kelantan': [3, 1], 'Terengganu': [4, 1],
-    'Penang': [1, 2], 'Perak': [2, 2], 'Pahang': [3, 2, 2, 2],
-    'Selangor': [1, 3], 'Kuala Lumpur': [2, 3],
-    'Putrajaya': [1, 4], 'Negeri Sembilan': [2, 4], 'Johor': [3, 4, 2, 2],
-    'Melaka': [2, 5],
-    'Sabah': [7, 2], 'Sarawak': [6, 3, 1, 2]
-  };
-  var SHORT = { 'Selangor': 'セラン\nゴール', 'Kuala Lumpur': 'KL', 'Negeri Sembilan': 'ヌグリ', 'Terengganu': 'トレンガヌ', 'Putrajaya': 'プトラ' };
-  $('tm-grid').innerHTML = '<span class="tm-sea" aria-hidden="true"></span><span class="tm-label" aria-hidden="true">ボルネオ島</span>' +
-    Object.keys(TILE).map(function (k) {
-      var p = TILE[k], s = STATES[k];
-      var n = MALLS.filter(function (m) { return m.state === k; }).length;
-      return '<button type="button" class="tm" data-state="' + esc(k) + '" aria-pressed="false" aria-label="' + esc(s.ja) + '（' + n + '件）" style="--c:' + s.color +
-        ';grid-column:' + p[0] + ' / span ' + (p[2] || 1) + ';grid-row:' + p[1] + ' / span ' + (p[3] || 1) + '"><span>' + esc(SHORT[k] || s.ja) + '</span><b>' + n + '</b></button>';
-    }).join('');
-  function syncTiles() {
-    [].forEach.call(document.querySelectorAll('.tm'), function (b) {
-      var k = b.getAttribute('data-state'), g = STATES[k].group;
-      var on = state.group === 'other' ? state.st === k : (state.group !== 'all' && g === state.group);
-      b.setAttribute('aria-pressed', on);
-      b.classList.toggle('dim', state.group !== 'all' && !on);
+  // ── 地図 ──
+  var map = null, cluster = null, markers = {};
+  var MY_BOUNDS = [[1.2, 100.0], [7.0, 118.6]]; // マレーシア全体
+  var PENINSULA = [[1.25, 100.1], [6.75, 104.4]]; // マレー半島（モールの多くはここ）
+  // 最初の表示：PCはマレーシア全体（ピンが画面の上寄りに来るよう下に余白）、スマホは半島を大きく
+  function fitHome() {
+    var narrow = window.matchMedia && window.matchMedia('(max-width: 999px)').matches;
+    if (narrow) map.fitBounds(PENINSULA);
+    else map.fitBounds(MY_BOUNDS, { paddingTopLeft: [20, 20], paddingBottomRight: [20, 220] });
+  }
+  function pinIcon(color, on) {
+    return L.divIcon({
+      className: 'pin' + (on ? ' on' : ''), iconSize: [26, 34], iconAnchor: [13, 33], popupAnchor: [0, -30],
+      html: '<svg viewBox="0 0 26 34" aria-hidden="true"><path d="M13 33S2 21 2 12.5a11 11 0 0 1 22 0C24 21 13 33 13 33z" fill="' + color + '" stroke="#fff" stroke-width="2"/><circle cx="13" cy="12.5" r="4.2" fill="#fff"/></svg>'
+    });
+  }
+  function popupHtml(m) {
+    var s = stateOf(m);
+    var h = '<div class="pop"><h3>' + esc(m.nameJa) + '</h3><p class="en" lang="en">' + esc(m.nameEn) + '</p>' +
+      '<p class="area">' + esc(s.ja) + (m.area ? '・' + esc(m.area) : '') + '</p>';
+    if (m.description) h += '<p class="desc">' + esc(m.description) + '</p>';
+    if (m.more) h += '<p class="desc">' + esc(m.more) + '</p>';
+    h += '<div class="links"><a href="' + esc(gmapUrl(m)) + '" target="_blank" rel="noopener noreferrer">Googleマップ<span class="sr">で見る（新しいタブ）</span></a>';
+    if (m.officialUrl) h += '<a href="' + esc(m.officialUrl) + '" target="_blank" rel="noopener noreferrer">公式サイト<span class="sr">（新しいタブ）</span></a>';
+    return h + '</div></div>';
+  }
+  if (window.L && $('map')) {
+    map = L.map('map', { zoomSnap: 0.25, scrollWheelZoom: true, minZoom: 4 });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    fitHome();
+    setTimeout(function () { map.invalidateSize(); if (!shownId) fitHome(); }, 200); // レイアウトが決まってから合わせ直す
+    cluster = L.markerClusterGroup({
+      showCoverageOnHover: false, maxClusterRadius: 44, spiderfyOnMaxZoom: true,
+      iconCreateFunction: function (c) {
+        var n = c.getChildCount();
+        return L.divIcon({ className: '', iconSize: n > 9 ? [48, 48] : [40, 40], html: '<div class="mc' + (n > 9 ? ' big' : '') + '">' + n + '</div>' });
+      }
+    });
+    map.addLayer(cluster);
+    MALLS.forEach(function (m) {
+      if (!m.ll) return;
+      var mk = L.marker(m.ll, { icon: pinIcon(stateOf(m).color), title: m.nameJa, alt: m.nameJa, riseOnHover: true });
+      mk.bindPopup(function () { return popupHtml(m); }, { maxWidth: 280 });
+      mk.on('click', function () { select(m.id, 'map'); });
+      mk.on('popupclose', function () { if (shownId === m.id) setOn(null); });
+      markers[m.id] = mk;
     });
   }
 
@@ -90,7 +121,7 @@
     if (state.group !== 'all' && s.group !== state.group) return false;
     if (state.group === 'other' && state.st && m.state !== state.st) return false;
     if (state.q) {
-      var words = norm(state.q).split(/\s+/).filter(Boolean);
+      var words = norm(state.q).split(/\s+/).map(squash).filter(Boolean);
       for (var i = 0; i < words.length; i++) if (m._hay.indexOf(words[i]) < 0) return false;
     }
     for (var j = 0; j < state.tags.length; j++) if (m.tags.indexOf(state.tags[j]) < 0) return false;
@@ -98,42 +129,97 @@
     return true;
   }
 
-  function card(m) {
+  function row(m) {
     var s = stateOf(m);
     var on = !!favs[m.id];
-    var html = '<li class="card' + (m.id === shownId ? ' on' : '') + '" style="--c:' + esc(s.color) + '">' +
-      '<div class="card-head"><div class="card-title">' +
-        '<h2>' + esc(m.nameJa) + '</h2>' +
-        '<p class="name-en" lang="en">' + esc(m.nameEn) + '</p>' +
-      '</div>' +
-      '<button type="button" class="fav" data-id="' + esc(m.id) + '" aria-pressed="' + on + '" aria-label="' + esc(m.nameJa) + 'をお気に入り' + (on ? 'から外す' : 'に追加') + '">' + ICON_HEART + '</button></div>' +
-      '<p class="place"><span class="state">' + esc(s.ja) + '</span>' + (m.area ? '<span class="area">' + esc(m.area) + '</span>' : '') + '</p>';
-    if (m.description) html += '<p class="desc">' + esc(m.description) + '</p>';
-    if (m.tags && m.tags.length) html += '<ul class="tags" aria-label="特徴">' + m.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
-    html += '<div class="links"><button type="button" class="show-map" data-show="' + esc(m.id) + '" aria-controls="map-panel">' + ICON_PIN + 'この画面で地図</button><a class="map" href="' + esc(mapUrl(m)) + '" target="_blank" rel="noopener noreferrer">' + ICON_PIN + 'Googleマップ<span class="sr">で見る（新しいタブ）</span></a>';
-    if (m.officialUrl) html += '<a class="official" href="' + esc(m.officialUrl) + '" target="_blank" rel="noopener noreferrer">公式サイト</a>';
-    html += '</div></li>';
-    return html;
+    var h = '<li class="row' + (m.id === shownId ? ' on' : '') + '" data-id="' + esc(m.id) + '" style="--c:' + esc(s.color) + '">' +
+      '<button type="button" class="row-main" data-go="' + esc(m.id) + '">' +
+        '<b>' + esc(m.nameJa) + '</b><span class="en" lang="en">' + esc(m.nameEn) + '</span>' +
+        '<span class="area">' + esc(s.ja) + (m.area ? '・' + esc(m.area) : '') + '</span>';
+    if (m.description) h += '<span class="desc">' + esc(m.description) + '</span>';
+    if (m.tags && m.tags.length) h += '<span class="tags">' + m.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</span>';
+    h += '<span class="sr">（' + (m.ll ? '地図で見る' : 'Googleマップで見る') + '）</span></button>' +
+      '<button type="button" class="fav" data-id="' + esc(m.id) + '" aria-pressed="' + on + '" aria-label="' + esc(m.nameJa) + 'をお気に入り' + (on ? 'から外す' : 'に追加') + '">' + ICON_HEART + '</button></li>';
+    return h;
   }
 
-  function render() {
+  var lastKey = null;
+  function render(keepView) {
     var list = MALLS.filter(matches);
-    syncTiles();
-    $('grid').innerHTML = list.map(card).join('');
+    // 州ごとに見出しをつけて並べる
+    var html = '', cur = '';
+    list.slice().sort(function (a, b) { return ORDER.indexOf(a.state) - ORDER.indexOf(b.state); }).forEach(function (m) {
+      if (m.state !== cur) {
+        cur = m.state;
+        var s = stateOf(m), n = list.filter(function (x) { return x.state === cur; }).length;
+        html += '<li class="st-head" style="--c:' + esc(s.color) + '" aria-hidden="true">' + esc(s.ja) + '（' + n + '）</li>';
+      }
+      html += row(m);
+    });
+    $('list').innerHTML = html;
     $('empty').hidden = list.length > 0;
     var label = { all: 'すべて', kl: 'KL', sel: 'セランゴール', other: 'その他の州' }[state.group];
     if (state.group === 'other' && state.st) label = STATES[state.st].ja;
-    $('count').innerHTML = esc(label) + '：<b>' + list.length + '</b>件 ／ 全' + MALLS.length + '件' +
-      (Object.keys(favs).length ? '（お気に入り ' + Object.keys(favs).length + '件）' : '');
+    var nf = Object.keys(favs).length;
+    $('count').innerHTML = esc(label) + '：<b>' + list.length + '</b>件 ／ 全' + MALLS.length + '件' + (nf ? '（お気に入り ' + nf + '件）' : '');
+    var nOn = state.tags.length + (state.favOnly ? 1 : 0);
+    $('on-n').hidden = !nOn; $('on-n').textContent = nOn + '件選択中';
+
+    // 地図のピンも同じ条件で
+    if (cluster) {
+      var key = list.map(function (m) { return m.id; }).join(',');
+      if (key !== lastKey) {
+        lastKey = key;
+        cluster.clearLayers();
+        var shown = list.filter(function (m) { return markers[m.id]; }).map(function (m) { return markers[m.id]; });
+        cluster.addLayers(shown);
+        if (!keepView) {
+          if (shown.length && list.length < MALLS.length) map.fitBounds(L.featureGroup(shown).getBounds(), { padding: [40, 40], maxZoom: 14 });
+          else fitHome();
+        }
+      }
+    }
   }
 
-  // ── タブ（左右キーでも移動）──
+  // ── 選ぶ（一覧→地図、地図→一覧）──
+  var wide = window.matchMedia ? window.matchMedia('(min-width: 1000px)') : { matches: true };
+  function setOn(id) {
+    if (shownId && markers[shownId]) markers[shownId].setIcon(pinIcon(stateOf(byId(shownId)).color));
+    shownId = id;
+    [].forEach.call(document.querySelectorAll('.row.on'), function (r) { r.classList.remove('on'); });
+    if (!id) return null;
+    if (markers[id]) markers[id].setIcon(pinIcon(stateOf(byId(id)).color, true));
+    var r = $('list').querySelector('.row[data-id="' + id + '"]');
+    if (r) r.classList.add('on');
+    return r;
+  }
+  function select(id, from) {
+    var m = byId(id); if (!m) return;
+    var r = setOn(id);
+    if (from === 'map' || from === 'hash') {
+      // PCでは一覧の中だけをスクロール（ページは動かさない）
+      if (r && wide.matches) {
+        var box = $("list"), top = r.offsetTop; // .list は position: relative
+        if (top < box.scrollTop + 30 || top > box.scrollTop + box.clientHeight - 80) box.scrollTop = top - 60;
+      }
+      if (from === 'map') return;
+    }
+    if (!markers[id]) { window.open(gmapUrl(m), '_blank', 'noopener'); return; } // 位置が分からないモールはGoogleマップで
+    if (!wide.matches) $('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    cluster.zoomToShowLayer(markers[id], function () {
+      if (map.getZoom() < 14) map.setView(markers[id].getLatLng(), 14);
+      markers[id].openPopup();
+    });
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  }
+
+  // ── 操作 ──
   var tabs = [].slice.call(document.querySelectorAll('.tab'));
   function selectTab(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', on);
-      t.tabIndex = on ? 0 : -1;
+    tabs.forEach(function (x) {
+      var on = x === tab;
+      x.setAttribute('aria-selected', on);
+      x.tabIndex = on ? 0 : -1;
     });
     if (focus) tab.focus();
     state.group = tab.getAttribute('data-group');
@@ -141,81 +227,42 @@
     if (state.group !== 'other') { state.st = ''; $('state').value = ''; }
     render();
   }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { selectTab(t, false); });
-    t.addEventListener('keydown', function (e) {
-      var n = null;
-      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
-      else if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if (e.key === 'Home') n = tabs[0];
-      else if (e.key === 'End') n = tabs[tabs.length - 1];
-      if (n) { e.preventDefault(); selectTab(n, true); }
+  tabs.forEach(function (x, i) {
+    x.addEventListener('click', function () { selectTab(x, false); });
+    x.addEventListener('keydown', function (e) {
+      var j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (j === undefined) return;
+      e.preventDefault(); selectTab(tabs[(j + tabs.length) % tabs.length], true);
     });
   });
-
   $('state').addEventListener('change', function () { state.st = this.value; render(); });
-  $('tm-grid').addEventListener('click', function (e) {
-    var b = e.target.closest('.tm'); if (!b) return;
-    var k = b.getAttribute('data-state'), g = STATES[k].group;
-    if (b.getAttribute('aria-pressed') === 'true') { selectTab(tabs[0], false); return; } // もう一度押すと解除
-    selectTab(document.querySelector('.tab[data-group="' + g + '"]'), false);
-    if (g === 'other') { state.st = k; $('state').value = k; render(); }
+  var qTimer = null;
+  $('q').addEventListener('input', function () {
+    var v = this.value.trim();
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function () { state.q = v; render(); }, 180);
   });
-  $('q').addEventListener('input', function () { state.q = this.value.trim(); render(); });
   $('tag-list').addEventListener('click', function (e) {
     var b = e.target.closest('.tag-btn'); if (!b) return;
-    var t = b.getAttribute('data-tag');
-    var i = state.tags.indexOf(t);
-    if (i >= 0) state.tags.splice(i, 1); else state.tags.push(t);
+    var tg = b.getAttribute('data-tag');
+    var i = state.tags.indexOf(tg);
+    if (i >= 0) state.tags.splice(i, 1); else state.tags.push(tg);
     b.setAttribute('aria-pressed', i < 0);
     render();
   });
   $('fav-only').addEventListener('change', function () { state.favOnly = this.checked; render(); });
 
-  // ── ページ内の地図（Googleマップの埋め込み。APIキー不要の検索表示）──
-  var shownId = null;
-  var wide = window.matchMedia ? window.matchMedia('(min-width: 1000px)') : { matches: true };
-  var lastOpener = null;
-  function showMap(id, opener) {
-    var m = MALLS.filter(function (x) { return x.id === id; })[0]; if (!m) return;
-    shownId = id;
-    lastOpener = opener || null;
-    var q = encodeURIComponent(m.nameEn + ' ' + m.state);
-    $('map-title').innerHTML = esc(m.nameJa) + '<small lang="en">' + esc(m.nameEn) + '</small>';
-    $('map-body').innerHTML = '<iframe title="' + esc(m.nameJa) + 'の地図（Googleマップ）" src="https://www.google.com/maps?q=' + q + '&amp;hl=ja&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>';
-    $('map-open').href = mapUrl(m);
-    $('map-foot').hidden = false;
-    $('map-panel').classList.add('open');
-    document.body.classList.add('map-open');
-    [].forEach.call(document.querySelectorAll('.card.on'), function (c) { c.classList.remove('on'); });
-    var b = $('grid').querySelector('[data-show="' + id + '"]');
-    if (b) b.closest('.card').classList.add('on');
-    if (!wide.matches) $('map-title').focus();
-  }
-  function closeMap() {
-    $('map-panel').classList.remove('open');
-    document.body.classList.remove('map-open');
-    if (lastOpener && document.body.contains(lastOpener)) lastOpener.focus();
-  }
-  $('map-close').addEventListener('click', closeMap);
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !wide.matches && $('map-panel').classList.contains('open')) closeMap();
-  });
-
-  $('grid').addEventListener('click', function (e) {
-    var sm = e.target.closest('.show-map');
-    if (sm) { showMap(sm.getAttribute('data-show'), sm); return; }
+  $('list').addEventListener('click', function (e) {
+    var go = e.target.closest('[data-go]');
+    if (go) { select(go.getAttribute('data-go'), 'list'); return; }
     var b = e.target.closest('.fav'); if (!b) return;
     var id = b.getAttribute('data-id');
     if (favs[id]) delete favs[id]; else favs[id] = 1;
     saveFavs();
-    if (state.favOnly) { render(); return; }
-    var on = !!favs[id];
-    var name = b.closest('.card').querySelector('h2').textContent;
-    b.setAttribute('aria-pressed', on);
-    b.setAttribute('aria-label', name + 'をお気に入り' + (on ? 'から外す' : 'に追加'));
-    render();
-    var again = $('grid').querySelector('.fav[data-id="' + id + '"]');
+    var box = $('list'), y = box.scrollTop;
+    render(true);
+    box.scrollTop = y;
+    var again = $('list').querySelector('.fav[data-id="' + id + '"]');
     if (again) again.focus();
   });
 
@@ -228,8 +275,11 @@
   $('reset').addEventListener('click', reset);
   $('reset2').addEventListener('click', function () { reset(); $('q').focus(); });
 
-  // スマホでは州の地図を最初は閉じておく（一覧をすぐ見られるように）
-  if (window.matchMedia && window.matchMedia('(max-width: 899px)').matches) document.querySelector('.tilemap').removeAttribute('open');
+  // PCでは絞り込みを最初から開いておく
+  if (wide.matches) $('more').open = true;
 
   render();
+  // malls/index.html#kl-pavilion のように、モールを指定して開ける
+  var start = location.hash.slice(1);
+  if (start && byId(start)) setTimeout(function () { select(start, 'hash'); }, 400);
 })();
