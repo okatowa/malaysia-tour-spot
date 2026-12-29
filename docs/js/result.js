@@ -129,6 +129,7 @@
       '<p class="meta">' + esc(s.days) + ' ・ <span class="latin">' + esc(s.city_latin) + '</span>' + (s.state ? ' ・ ' + esc(s.state) : '') + '</p>' +
       '<h3>' + esc(s.city) + '</h3>' +
       '<p class="desc">' + esc(s.description) + '</p>' +
+      (s.spots && s.spots.length ? '<p class="spots"><b>見どころ</b>' + s.spots.map(esc).join(' ・ ') + '</p>' : '') +
       (s.tags && s.tags.length ? '<div class="tags">' + s.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
       '</div></div></li>';
   }

@@ -284,6 +284,8 @@ button { font: inherit; }
 .stay-card .meta .latin { color: var(--teal-text); }
 .stay-card h3 { margin: 0 0 4px; font-weight: 900; font-size: 21px; }
 .stay-card .desc { margin: 0; font-size: 14px; color: #4A3B30; }
+.stay-card .spots { margin: 6px 0 0; font-size: 13px; color: #4A3B30; }
+.stay-card .spots b { display: inline-block; margin-right: 8px; padding: 0 7px; border-radius: 999px; background: #F3E6D6; font-size: 12px; }
 .stay-card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 12px; }
 .stay-card .tags span { padding: 2px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
 .route-map { border: 2px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
