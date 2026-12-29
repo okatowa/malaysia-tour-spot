@@ -137,6 +137,7 @@
         '<b>' + esc(m.nameJa) + '</b><span class="en" lang="en">' + esc(m.nameEn) + '</span>' +
         '<span class="area">' + esc(s.ja) + (m.area ? '・' + esc(m.area) : '') + '</span>';
     if (m.description) h += '<span class="desc">' + esc(m.description) + '</span>';
+    if (m.more) h += '<span class="more-tx">' + esc(m.more) + '</span>';
     if (m.tags && m.tags.length) h += '<span class="tags">' + m.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</span>';
     h += '<span class="sr">（' + (m.ll ? '地図で見る' : 'Googleマップで見る') + '）</span></button>' +
       '<button type="button" class="fav" data-id="' + esc(m.id) + '" aria-pressed="' + on + '" aria-label="' + esc(m.nameJa) + 'をお気に入り' + (on ? 'から外す' : 'に追加') + '">' + ICON_HEART + '</button></li>';
