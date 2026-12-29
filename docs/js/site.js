@@ -122,7 +122,7 @@
     document.body.insertAdjacentHTML('beforeend', fix(foot + tabs + drawer));
     // フェリシアとファリヒンのチャット（js/chat.js）
     var cs = document.createElement('script');
-    cs.src = root + 'js/chat.js?v=20261229';
+    cs.src = root + 'js/chat.js?v=20261229b';
     cs.setAttribute('data-page', current);
     cs.setAttribute('data-root', root);
     document.body.appendChild(cs);

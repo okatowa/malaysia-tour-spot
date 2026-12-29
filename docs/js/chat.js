@@ -202,7 +202,7 @@
     typing(true);
     var messages = state.log.filter(function (m) { return m.role !== 'sys'; }).slice(-8).map(function (m) { return { role: m.role, text: m.text }; });
     fetch(API + '/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: state.mode, page: page, messages: messages }) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.turns) throw new Error(d.error || 'うまくつながりませんでした。少し待ってから、もう一度送ってください。'); return d; }); })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.turns) throw new Error(d.error && /[ぁ-んァ-ン]/.test(d.error) ? d.error : 'いまチャットにつながりません。少し時間をおいて、もう一度送ってください。'); return d; }); })
       .then(function (d) {
         typing(false);
         // 一人ずつ、少し間をあけて話す
