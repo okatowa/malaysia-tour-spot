@@ -600,8 +600,8 @@ section { padding: 60px 0; }
     return '<span>' + (p ? MTS_PHOTO.img(p, { sizes: '92px' }) : (window.WM && WM.has('d-' + id)) ? WM.img('d-' + id, '写真：' + byId[id].ja, { eager: true }) : art(byId[id].art, byId[id].ja)) + '</span>';
   }).join('');
 
-  // 特集（PCは開いた状態、スマホは見出しだけ）
-  var WIDE = matchMedia('(min-width: 720px)').matches;
+  // 特集（PCでもスマホでも、最初は見出しだけ）
+  // 特集は最初は見出しだけ（閉じた状態）。読みたいものを開く
   $('feature-nav').innerHTML = FEATURES.map(function (f, i) {
     return '<li><a href="#f-' + f.id + '"><span class="no">' + (i + 1) + '</span>' + esc(f.title) + '</a></li>';
   }).join('');
@@ -625,7 +625,7 @@ section { padding: 60px 0; }
     } else {
       inner = '<div class="feature-body">' + f.body + '</div>';
     }
-    return '<details class="feature" id="f-' + f.id + '"' + (WIDE ? ' open' : '') + '><summary><span class="sum"><span class="kicker">' + f.kicker + '</span><h3 id="ft-' + f.id + '">' + esc(f.title) + '</h3></span><span class="chev" aria-hidden="true"></span></summary><p class="intro">' + f.intro + '</p>' + inner +
+    return '<details class="feature" id="f-' + f.id + '"><summary><span class="sum"><span class="kicker">' + f.kicker + '</span><h3 id="ft-' + f.id + '">' + esc(f.title) + '</h3></span><span class="chev" aria-hidden="true"></span></summary><p class="intro">' + f.intro + '</p>' + inner +
       (f.more ? '<div class="feature-body">' + f.more + '</div>' : '') +
       (f.note ? '<p class="note-line">' + f.note + '</p>' : '') +
       '<div class="related"><span>図鑑で見る：</span>' + f.related.map(function (id) { return '<button type="button" data-goto="' + id + '">' + byId[id].ja + '</button>'; }).join('') + '</div></details>';
