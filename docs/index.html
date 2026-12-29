@@ -42,10 +42,24 @@
   @media (prefers-reduced-motion: reduce) { .hs-slide { transition: opacity .6s; transform: none !important; } }
   @media (max-width: 759px) { .hero-slides::after { background: linear-gradient(0deg, rgba(8,24,18,.88) 0%, rgba(8,24,18,.55) 55%, rgba(8,24,18,.25) 100%); } .photo-hero .hero-inner { align-items: flex-end; padding-bottom: 96px; } .hs-dots { display: none; } }
   .find { display: flex; flex-direction: column; gap: 8px; }
-  .groups { display: grid; gap: 28px; }
-  @media (min-width: 900px) { .groups { grid-template-columns: 1fr 1fr; gap: 28px 32px; } }
-  .group-title { margin: 0 0 10px; font-size: 18px; font-weight: 900; display: flex; align-items: baseline; gap: 8px; }
-  .group-title .latin { font-size: 13px; color: var(--teal-text); font-weight: 700; }
+  /* 目的からさがす：グループごとのタブ */
+  .gtabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 14px; }
+  @media (min-width: 900px) { .gtabs { grid-template-columns: repeat(6, 1fr); } }
+  .gtab { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px 9px; border-radius: 14px; border: 2px solid var(--line); background: #fff;
+    color: var(--ink); font: inherit; font-size: 14px; font-weight: 900; line-height: 1.3; cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+  .gtab .latin { font-size: 11px; font-weight: 700; color: var(--teal-text); }
+  .gtab .n { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .gtab:hover { border-color: var(--green); }
+  .gtab[aria-selected="true"] { background: var(--green); border-color: var(--green); color: var(--paper); }
+  .gtab[aria-selected="true"] .latin { color: var(--turmeric); }
+  .gtab[aria-selected="true"] .n { color: var(--sand); }
+  .gtab:focus-visible { outline: 3px solid var(--turmeric); outline-offset: 2px; }
+  .gpanel { animation: gfade .25s ease; }
+  .gpanel[hidden] { display: none; }
+  @keyframes gfade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .gpanel { animation: none; } }
+  .gpanel .cards { grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .gpanel .cards { grid-template-columns: 1fr 1fr; } .gpanel .cards li.wide { grid-column: 1 / -1; } }
   .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .card { --c: var(--green); display: grid; grid-template-columns: 48px 1fr auto; gap: 14px; align-items: center; height: 100%;
     padding: 14px 16px; border-radius: 18px; background: #fff; border: 2px solid var(--line); color: var(--ink); text-decoration: none;
@@ -147,7 +161,7 @@
 <main class="container home-main">
   <section id="find" class="find" aria-labelledby="h-find">
     <div class="section-head"><h2 id="h-find">目的からさがす <span class="latin">Cari</span></h2></div>
-    <div id="home-groups" class="groups"></div>
+    <div id="home-groups"></div>
   </section>
 
   <section aria-labelledby="h-news" style="display:flex;flex-direction:column;gap:16px">
@@ -172,9 +186,19 @@
 
     // 目的ごとのカード
     var list = MTS.SECTIONS.filter(function (s) { return !s.hidden && s.ready; }); // 準備中のページはまだ出さない
-    document.getElementById('home-groups').innerHTML = MTS.GROUPS.map(function (g) {
+    // グループごとのタブ。index.html#find-eat のように開くタブを指定できる
+    var groups = MTS.GROUPS.filter(function (g) { return list.some(function (s) { return s.group === g.id; }); });
+    var start = (location.hash.match(/^#find-(\w+)$/) || [])[1];
+    if (!groups.some(function (g) { return g.id === start; })) start = groups[0].id;
+    var box = document.getElementById('home-groups');
+    box.innerHTML = '<div class="gtabs" role="tablist" aria-label="目的のグループ">' + groups.map(function (g) {
+      var n = list.filter(function (s) { return s.group === g.id; }).length;
+      var on = g.id === start;
+      return '<button type="button" class="gtab" role="tab" id="gt-' + g.id + '" aria-controls="gp-' + g.id + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '">' +
+        g.title + '<span class="latin">' + g.ml + '</span><span class="n">' + n + 'ページ</span></button>';
+    }).join('') + '</div>' + groups.map(function (g) {
       var items = list.filter(function (s) { return s.group === g.id; });
-      return '<div class="group"><h3 class="group-title">' + g.title + '<span class="latin">' + g.ml + '</span></h3><ul class="cards">' +
+      return '<div class="gpanel" role="tabpanel" id="gp-' + g.id + '" aria-labelledby="gt-' + g.id + '"' + (g.id === start ? '' : ' hidden') + '><ul class="cards">' +
         items.map(function (s) {
           var href = s.ready ? s.href : 'soon.html?p=' + s.id;
           return '<li' + (s.featured ? ' class="wide"' : '') + '><a class="card' + (s.featured ? ' featured' : '') + (s.ready ? '' : ' is-soon') + '" href="' + href + '" style="--c:' + s.color + '">' +
@@ -183,6 +207,25 @@
             '<span class="arw" aria-hidden="true">→</span></a></li>';
         }).join('') + '</ul></div>';
     }).join('');
+    var tabs = [].slice.call(box.querySelectorAll('.gtab'));
+    function pick(t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) t.focus();
+      history.replaceState(null, '', '#find-' + t.id.slice(3));
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('keydown', function (e) {
+        var j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (j === undefined) return;
+        e.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true);
+      });
+    });
+    if (/^#find-/.test(location.hash)) document.getElementById("find").scrollIntoView(); // タブを指定して開いたときだけ
 
     MTS.loadArticles().then(function (list) {
       document.getElementById('home-articles').innerHTML = list.length
