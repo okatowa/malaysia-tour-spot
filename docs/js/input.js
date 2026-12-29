@@ -102,7 +102,11 @@
       return '<button type="button" class="st" data-state="' + s.id + '" aria-pressed="false">' +
         '<span class="name">' + s.name + (s.ft ? '<span class="ft">直轄領</span>' : '') + '</span>' +
         '<span class="ml">' + s.ml + '</span>' +
-        '<span class="hl">' + s.hl + '</span>' +
+        (s.first ? '<span class="first">はじめての旅で人気</span>' : '') +
+        // 有名なもの：地名を知らなくても「何があるか」が分かるように、アイコンとひと言をつける
+        (s.fam ? '<span class="fam"><span class="fam-h">有名なもの</span>' + s.fam.map(function (f) {
+          return '<span class="fam-i"><span class="fam-ic" aria-hidden="true">' + f[0] + '</span><span><b>' + f[1] + '</b><small>' + f[2] + '</small></span></span>';
+        }).join('') + '</span>' : '<span class="hl">' + s.hl + '</span>') +
         '<span class="stamp">' + MTS.FLOWER_SVG(26) + '</span>' +
         '</button>';
     }).join('') + '</div>';
