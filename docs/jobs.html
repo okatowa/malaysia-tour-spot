@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仕事・求人をさがす：日本語を使うマレーシアの求人サイトと応募の前に | ジャランジャラン・マレーシア</title>
+<meta name="description" content="マレーシアで日本語を使う仕事を探すための求人サイト（カモメアジア転職、マレーシアスカウト、マイナビ転職、CareerCross、Indeed、JobStreet）と、探し方のコツ、応募の前に確かめること。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ジャランジャラン・マレーシア">
+<meta property="og:title" content="仕事・求人をさがす｜マレーシアで日本語を使う仕事">
+<meta property="og:description" content="日本語を使う仕事が見つかる求人サイトと、探し方のコツ、応募の前に確かめること。">
+<meta property="og:url" content="https://okatowa.github.io/malaysia-tour-spot/jobs.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="theme-color" content="#2D6A3E">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/handbook.css">
+<style>
+/* 仕事・求人：ハンドブックの部品を使い、色だけ緑に */
+:root { --sea: #2D6A3E; --sea-2: #3B8350; }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.filter button { font: inherit; font-weight: 800; font-size: 14px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--sea); background: #fff; color: var(--sea); cursor: pointer; }
+.filter button[aria-pressed="true"] { background: var(--sea); color: #fff; }
+.filter button:focus-visible { outline: 3px solid #F2B33D; outline-offset: 2px; }
+.sites { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .sites { grid-template-columns: 1fr 1fr; } }
+.site { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 18px; background: #fff; border: 2px solid #E6DCCB; }
+.site[hidden] { display: none; }
+.site .top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.site h3 { margin: 0; font-size: 20px; line-height: 1.35; }
+.site .en { font-family: var(--latin, 'Nunito', sans-serif); font-weight: 800; font-size: 12.5px; color: var(--sea); letter-spacing: .03em; }
+.site .tag { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #E7F1EA; color: #245733; }
+.site .tag.jp { background: #FCE8EA; color: #A51E31; }
+.site .tag.en2 { background: #E6EEF8; color: #1F4E86; }
+.site p { margin: 0; font-size: 14.5px; line-height: 1.75; }
+.site .for { font-size: 13.5px; color: #5B4B3E; }
+.site .for b { color: var(--sea); }
+.site .go { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--sea); color: #fff; font-weight: 800; text-decoration: none; }
+.site .go:hover { background: var(--sea-2); }
+.site .go:focus-visible { outline: 3px solid #F2B33D; outline-offset: 2px; }
+.site .note { font-size: 12.5px; color: #7A6A5C; }
+.disclaimer { margin: 16px 0 0; font-size: 13px; color: #6B5B4D; }
+</style>
+</head>
+<body>
+<script src="js/site.js" data-page="jobs" data-note="求人の内容・条件・ビザの制度は変わります。応募や手続きの前に、各求人サイトと公式の情報でご確認ください。"></script>
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">ホーム</a> ／ <a href="index.html#for-life">for Life</a> ／ 仕事・求人をさがす</p>
+      <h1><span class="latin">CARI KERJA</span>仕事・求人をさがす<span class="h1-sub">日本語を使う仕事</span></h1>
+      <p class="lead">マレーシアには、日本語を使う仕事の求人がたくさんあります。日本語の求人が見つかるサイトと、探し方のコツ、応募の前に確かめておきたいことをまとめました。求人そのものは各サイトで見てください。</p>
+      <span class="asof">2026年12月時点の情報</span>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="このページの目次">
+    <ol class="wrap">
+      <li class="fa"><button type="button" class="fold-all" id="fold-all" aria-pressed="false">すべて開く</button></li>
+      <li><a href="#sites">求人サイト</a></li>
+      <li><a href="#howto">探し方のコツ</a></li>
+      <li><a href="#before">応募の前に</a></li>
+    </ol>
+    <div class="toc-bar" aria-hidden="true"><i id="read-bar"></i></div>
+  </nav>
+
+  <!-- 01 求人サイト -->
+  <section id="sites" aria-labelledby="sites-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">01 / LAMAN KERJAYA</span>
+        <h2 id="sites-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>求人サイト</h2>
+        <p>ボタンを押すと、各サイトのマレーシアの求人（日本語を使う仕事）のページが開きます。サイトによって、日本語で探せるもの・英語で探すものがあります。</p>
+      </div>
+      <div class="filter" role="group" aria-label="サイトの種類でしぼる">
+        <button type="button" data-f="all" aria-pressed="true">すべて</button>
+        <button type="button" data-f="jp" aria-pressed="false">日本語のサイト</button>
+        <button type="button" data-f="scout" aria-pressed="false">スカウト</button>
+        <button type="button" data-f="local" aria-pressed="false">現地のサイト（英語）</button>
+      </div>
+      <ul class="sites" id="sites-list">
+        <li class="site" data-k="jp">
+          <div class="top"><span class="tag jp">日本語</span><span class="tag">求人サイト</span></div>
+          <h3>カモメアジア転職<br><span class="en">kamome.asia</span></h3>
+          <p>アジア各国の、日本語を使う仕事の求人を集めたサイトです。マレーシアのページでは、都市や「新卒可」「未経験歓迎」「住宅補助あり」などの条件でしぼりこめます。企業の直接の募集と、人材紹介会社を通した募集の両方が載っています。</p>
+          <p class="for"><b>こんな人に</b>　まず求人をたくさん見てみたい人。無料の会員登録をすると、スカウトも受け取れます。</p>
+          <a class="go" href="https://kamome.asia/malaysia/" target="_blank" rel="noopener">マレーシアの求人を見る <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="site" data-k="jp scout">
+          <div class="top"><span class="tag jp">日本語</span><span class="tag">スカウト型</span></div>
+          <h3>マレーシアスカウト<br><span class="en">malaysiascout.jp</span></h3>
+          <p>マレーシアでの転職に特化した、スカウト型のサービスです。名前を伏せた経歴を登録しておくと、企業や人材紹介会社から声がかかります。「マレーシア在住者歓迎」「英語は日常会話レベルで可」などの条件でも探せます。</p>
+          <p class="for"><b>こんな人に</b>　急がず、条件の合う話を待ちたい人。求人を見るには無料の会員登録が必要です。</p>
+          <a class="go" href="https://malaysiascout.jp/job/malaysia" target="_blank" rel="noopener">マレーシアの求人を見る <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="site" data-k="jp">
+          <div class="top"><span class="tag jp">日本語</span><span class="tag">求人サイト</span></div>
+          <h3>マイナビ転職（海外求人）<br><span class="en">tenshoku.mynavi.jp</span></h3>
+          <p>日本の大手転職サイトにある、海外で働く求人のページです。マレーシアで働く求人を一覧で見られます。</p>
+          <p class="for"><b>こんな人に</b>　日本にいながら、いつもの転職サイトと同じ使い方で探したい人。</p>
+          <a class="go" href="https://tenshoku.mynavi.jp/global/list/p78/" target="_blank" rel="noopener">マレーシアの求人を見る <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="site" data-k="jp">
+          <div class="top"><span class="tag jp">日本語</span><span class="tag en2">英語の求人も</span></div>
+          <h3>キャリアクロス<br><span class="en">CareerCross</span></h3>
+          <p>英語を使う仕事に強い、外資系や日系のグローバル企業の求人サイトです。キーワード「Malaysia」で探すと、マレーシア勤務の求人が出てきます。</p>
+          <p class="for"><b>こんな人に</b>　日本語と英語の両方を使って働きたい人。</p>
+          <a class="go" href="https://www.careercross.com/en/job-search/result?keyword=malaysia" target="_blank" rel="noopener">マレーシアの求人を見る <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="site" data-k="local">
+          <div class="top"><span class="tag en2">英語</span><span class="tag">求人検索</span></div>
+          <h3>インディード（マレーシア）<br><span class="en">Indeed Malaysia</span></h3>
+          <p>マレーシア国内の求人がたくさん集まる検索サイトです。サイトは英語ですが、「Japanese」で検索すると日本語を使う仕事が出てきます。</p>
+          <p class="for"><b>こんな人に</b>　現地の会社の求人まで広く見たい人。</p>
+          <a class="go" href="https://my.indeed.com/jobs?q=Japanese" target="_blank" rel="noopener">「Japanese」で探す <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="site" data-k="local">
+          <div class="top"><span class="tag en2">英語</span><span class="tag">求人サイト</span></div>
+          <h3>ジョブストリート<br><span class="en">JobStreet Malaysia</span></h3>
+          <p>マレーシアでよく使われている求人サイトです。現地の会社の求人が多く、「Japanese」の求人ページで日本語を使う仕事をまとめて見られます。</p>
+          <p class="for"><b>こんな人に</b>　すでにマレーシアに住んでいて、現地の会社で働きたい人。</p>
+          <a class="go" href="https://my.jobstreet.com/Japanese-jobs" target="_blank" rel="noopener">「Japanese」の求人を見る <span aria-hidden="true">↗</span></a>
+        </li>
+      </ul>
+      <p class="disclaimer">このサイトは、上の求人サイトとは関係がありません。求人の内容、応募の方法、登録の条件は、各サイトで確かめてください。</p>
+    </div>
+  </section>
+
+  <!-- 02 探し方 -->
+  <section id="howto" aria-labelledby="howto-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02 / CARA MENCARI</span>
+        <h2 id="howto-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>探し方のコツ</h2>
+        <p>いまどこに住んでいるか、英語をどのくらい使えるかで、向いている探し方が変わります。</p>
+        <div class="key"><p>ポイント</p><ul><li>サイトは1つにしぼらず、2〜3か所を見くらべる</li><li>日本語のサイトと、現地の英語のサイトでは、載っている求人がちがう</li><li>同じ会社の求人が、いくつものサイトに載っていることもある</li></ul></div>
+      </div>
+      <div class="cards">
+        <details class="card"><summary><h3><span class="n">1</span>日本にいて探す</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <p>日本語のサイト（カモメアジア転職、マイナビ転職、キャリアクロス）から始めると探しやすいです。「オンライン面接OK」の求人もあり、日本にいながら選考を受けられることがあります。</p>
+          <p>人材紹介会社を通す求人では、担当の人が条件の確認や面接の日程をまとめて手伝ってくれます。</p>
+          </div>
+        </details>
+        <details class="card"><summary><h3><span class="n">2</span>マレーシアにいて探す</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <p>日本語のサイトに加えて、Indeed や JobStreet などの現地のサイトも見てみましょう。現地の会社の求人は、英語で書かれていることがほとんどです。</p>
+          <p>すでに住んでいる人は「マレーシア在住者歓迎」の求人にしぼると、話が早く進むことがあります。</p>
+          </div>
+        </details>
+        <details class="card"><summary><h3><span class="n">3</span>スカウトを使う</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <p>経歴を登録しておくと、企業や人材紹介会社から声がかかるしくみです。すぐに転職しない人でも、どんな求人があるかを知るのに役立ちます。</p>
+          <p>経歴は名前を伏せて登録できるサイトが多いですが、どこまで公開されるかは、登録の前に各サイトで確かめましょう。</p>
+          </div>
+        </details>
+        <details class="card"><summary><h3><span class="n">4</span>求人の英語を読む</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <ul>
+            <li><b>Japanese speaker</b>：日本語を使う仕事（多くはネイティブレベルが条件）</li>
+            <li><b>Customer Service / Support</b>：お客さま対応の窓口（電話・メール・チャット）</li>
+            <li><b>Permanent / Contract</b>：期間の定めのない雇用／期間の決まった契約</li>
+            <li><b>Allowance</b>：手当（住宅、交通など）</li>
+          </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 応募の前に -->
+  <section id="before" aria-labelledby="before-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">03 / SEBELUM MEMOHON</span>
+        <h2 id="before-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>応募の前に確かめること</h2>
+        <p>海外の仕事では、日本の転職とはちがう点がいくつかあります。気になることは、面接で遠慮なく聞きましょう。</p>
+        <div class="key"><p>ポイント</p><ul><li>働くには就労ビザが必要。会社が申請してくれるかを確かめる</li><li>給与だけでなく、手当や保険、一時帰国の扱いも見る</li><li>話がうますぎる求人には近づかない</li></ul></div>
+      </div>
+      <div class="cards">
+        <details class="card"><summary><h3><span class="n">1</span>就労ビザ</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <p>マレーシアで働くには、仕事のためのパス（就労ビザ）が必要です。外国人を雇う会社が、入国管理局に申請するのが一般的です。観光で入国したまま働くことはできません。</p>
+          <p>パスの種類や条件（給与の下限など）は変わることがあります。求人に「ビザサポートあり」とあるか、だれが申請して費用を払うかを確かめましょう。パスの種類は<a href="life.html#visa">生活の準備 ① 手続き</a>にもまとめています。</p>
+          </div>
+        </details>
+        <details class="card"><summary><h3><span class="n">2</span>現地採用と駐在のちがい</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <p><b>現地採用</b>は、マレーシアの会社（日系企業の現地法人を含む）にじかに雇われる働き方です。給与は現地の通貨（リンギット）で払われ、条件は会社ごとにちがいます。</p>
+          <p><b>駐在</b>は、日本の会社に雇われたまま、マレーシアに送られる働き方です。求人サイトに「駐在」と書かれている求人は多くありません。</p>
+          </div>
+        </details>
+        <details class="card"><summary><h3><span class="n">3</span>給与と手当</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <p>月給の金額に加えて、次のものがあるかを見ておくと、くらべやすくなります。</p>
+          <ul>
+            <li>住宅手当、交通費</li>
+            <li>医療保険（会社の保険に入れるか）</li>
+            <li>赴任のときの航空券、一時帰国の費用</li>
+            <li>有給休暇の日数、試用期間</li>
+          </ul>
+          <p>税金のしくみは<a href="life.html#tax">生活の準備 ① 手続きの「税金」</a>へ。</p>
+          </div>
+        </details>
+        <details class="card"><summary><h3><span class="n">4</span>あやしい求人に注意</h3><span class="chev" aria-hidden="true"></span></summary>
+          <div class="card-body">
+          <p>SNS などで「簡単な仕事で高収入」と誘われて海外へ行き、犯罪に加担させられる被害が東南アジアで報告されています。次のような話には応じないでください。</p>
+          <ul>
+            <li>仕事の内容や会社の名前が、はっきりしない</li>
+            <li>面接がなく、すぐに渡航をすすめられる</li>
+            <li>渡航費を立て替えると言われる、パスポートを預けるよう言われる</li>
+          </ul>
+          <p>最新の注意は、外務省の<a href="https://www.anzen.mofa.go.jp/" target="_blank" rel="noopener">海外安全ホームページ</a>で確かめられます。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="src-t">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">SOURCES</span><h2 id="src-t">出典・公式サイト</h2>
+        <p>このページは下の情報をもとに、サイト運営者が自分の言葉でまとめたものです。求人や制度は変わります。最新の情報は各サイトで確認してください。</p></div>
+      <div class="sources">
+        <ul>
+          <li>求人サイト：<a href="https://kamome.asia/malaysia/" target="_blank" rel="noopener">カモメアジア転職（マレーシア）</a>／<a href="https://malaysiascout.jp/" target="_blank" rel="noopener">マレーシアスカウト</a>／<a href="https://tenshoku.mynavi.jp/global/" target="_blank" rel="noopener">マイナビ転職（海外求人）</a>／<a href="https://www.careercross.com/" target="_blank" rel="noopener">キャリアクロス</a>／<a href="https://my.indeed.com/" target="_blank" rel="noopener">Indeed Malaysia</a>／<a href="https://my.jobstreet.com/" target="_blank" rel="noopener">JobStreet Malaysia</a></li>
+          <li>就労のパス：<a href="https://esd.imi.gov.my/" target="_blank" rel="noopener">マレーシア入国管理局 外国人専門職の窓口（ESD）</a></li>
+          <li>安全：<a href="https://www.anzen.mofa.go.jp/" target="_blank" rel="noopener">外務省 海外安全ホームページ</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="next-t">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">NEXT</span><h2 id="next-t">あわせて読む</h2></div>
+      <div class="next-grid">
+        <a class="next-card big" href="life.html"><span class="k">PAGE 1</span><b>生活の準備 ① 手続き</b><span>ビザ・パスの種類、在留届、銀行口座、携帯電話、税金、病院と保険。</span></a>
+        <a class="next-card big" href="life-home.html"><span class="k">PAGE 2</span><b>生活の準備 ② 住まい</b><span>エリアの選び方、物件探しと内見、契約と初期費用、電気・水道・ネット。</span></a>
+        <a class="next-card" href="life-connect.html"><span class="k">KOMUNITI</span><b>③ アプリと仲間</b><span>暮らしのアプリと日本人会。</span></a>
+        <a class="next-card" href="bbs.html"><span class="k">PAPAN</span><b>掲示板</b><span>仕事や暮らしの相談を。</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // サイトの種類でしぼる
+  var btns = [].slice.call(document.querySelectorAll('.filter button'));
+  var items = [].slice.call(document.querySelectorAll('#sites-list .site'));
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      items.forEach(function (li) { li.hidden = f !== 'all' && li.getAttribute('data-k').split(' ').indexOf(f) === -1; });
+    });
+  });
+
+  // 目次：いま読んでいる章を光らせる
+  var links = [].slice.call(document.querySelectorAll('.toc a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+  }
+
+  // 項目の開け閉め：「すべて開く／閉じる」
+  var folds = [].slice.call(document.querySelectorAll('main details'));
+  var fa = document.getElementById('fold-all');
+  function syncFa() {
+    var all = folds.every(function (d) { return d.open; });
+    fa.textContent = all ? 'すべて閉じる' : 'すべて開く';
+    fa.setAttribute('aria-pressed', String(all));
+  }
+  fa.addEventListener('click', function () {
+    var open = !folds.every(function (d) { return d.open; });
+    folds.forEach(function (d) { d.open = open; });
+    syncFa();
+  });
+  folds.forEach(function (d) { d.addEventListener('toggle', syncFa); });
+  window.addEventListener('beforeprint', function () { folds.forEach(function (d) { d.open = true; }); });
+  syncFa();
+
+  // 読み進み具合のバー
+  var bar = document.getElementById('read-bar');
+  function onScroll() {
+    var d = document.documentElement, max = d.scrollHeight - innerHeight;
+    if (bar) bar.style.width = (max > 0 ? Math.min(100, window.pageYOffset / max * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
