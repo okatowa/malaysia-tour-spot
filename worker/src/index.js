@@ -2,6 +2,7 @@
 // POST /plan に旅行条件を送ると、AIが周り方を3案返します。
 // GET /news で現地メディアの見出し（日本語訳つき）を返します。
 // /bbs/... は掲示板（bbs.js）。
+// POST /chat はサイト全体のチャット（chat.js）。
 //
 // 精度のための考え方:
 // - AI に任せるのは「どの都市に何泊、どの順番で、何で移動するか」の組み立てだけ
@@ -9,6 +10,7 @@
 // - AI が書く短い文章（理由・注意）は、一覧にないカタカナの名前や、根拠のない「世界遺産」を含む文を取り除く
 import { getNews, updateNews } from "./news.js";
 import { handleBbs } from "./bbs.js";
+import { handleChat } from "./chat.js";
 import { PLACES, PLACE_BY_ID, HERITAGE, ALLOWED_KATAKANA, placesForPrompt } from "./places.js";
 
 // wrangler.toml の AI_MODEL で変更できます（JSON Mode に対応したモデルを選ぶこと）
@@ -528,6 +530,12 @@ export default {
     // 掲示板
     const bbs = await handleBbs(request, env, url, cors, json);
     if (bbs) return bbs;
+
+    // チャット（フェリシアとファリヒン）。許可したサイトからだけ受け付ける
+    if (url.pathname === "/chat" && request.method === "POST") {
+      if (cors["Access-Control-Allow-Origin"] !== origin) return json({ error: "Forbidden" }, 403, cors);
+      return handleChat(request, env, cors, json);
+    }
 
     if (url.pathname !== "/plan" || request.method !== "POST") return json({ error: "Not found" }, 404, cors);
 
