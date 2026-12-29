@@ -42,24 +42,49 @@
   @media (prefers-reduced-motion: reduce) { .hs-slide { transition: opacity .6s; transform: none !important; } }
   @media (max-width: 759px) { .hero-slides::after { background: linear-gradient(0deg, rgba(8,24,18,.88) 0%, rgba(8,24,18,.55) 55%, rgba(8,24,18,.25) 100%); } .photo-hero .hero-inner { align-items: flex-end; padding-bottom: 96px; } .hs-dots { display: none; } }
   .find { display: flex; flex-direction: column; gap: 8px; }
-  /* 目的からさがす：グループごとのタブ */
-  .gtabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 14px; }
-  @media (min-width: 900px) { .gtabs { grid-template-columns: repeat(6, 1fr); } }
-  .gtab { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px 9px; border-radius: 14px; border: 2px solid var(--line); background: #fff;
-    color: var(--ink); font: inherit; font-size: 14px; font-weight: 900; line-height: 1.3; cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
-  .gtab .latin { font-size: 11px; font-weight: 700; color: var(--teal-text); }
-  .gtab .n { font-size: 11px; font-weight: 700; color: var(--muted); }
-  .gtab:hover { border-color: var(--green); }
-  .gtab[aria-selected="true"] { background: var(--green); border-color: var(--green); color: var(--paper); }
-  .gtab[aria-selected="true"] .latin { color: var(--turmeric); }
-  .gtab[aria-selected="true"] .n { color: var(--sand); }
-  .gtab:focus-visible { outline: 3px solid var(--turmeric); outline-offset: 2px; }
-  .gpanel { animation: gfade .25s ease; }
-  .gpanel[hidden] { display: none; }
+  /* 大きなタブ：for Travel / for Life / for Student / 掲示板 */
+  .ftabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 4px 0 16px; }
+  @media (min-width: 760px) { .ftabs { grid-template-columns: repeat(4, 1fr); gap: 10px; } }
+  .ftab { --c: var(--green); display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left;
+    padding: 12px 14px; border-radius: 16px; border: 2px solid var(--line); background: #fff; color: var(--ink); font: inherit; cursor: pointer;
+    transition: border-color .15s, background .15s, color .15s, transform .15s; }
+  .ftab .fic { grid-row: 1 / span 2; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); }
+  .ftab .en { font-family: var(--latin); font-size: 19px; font-weight: 800; line-height: 1.15; letter-spacing: .01em; }
+  .ftab .ja { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .ftab .en, .ftab .ja { white-space: nowrap; }
+  @media (max-width: 759px) { .ftab { grid-template-columns: 1fr; grid-template-rows: auto auto auto; row-gap: 4px; padding: 12px; } .ftab .fic { grid-row: auto; width: 34px; height: 34px; border-radius: 10px; margin-bottom: 2px; } .ftab .en { font-size: 18px; } }
+  @media (min-width: 760px) { .ftab { padding: 16px; } .ftab .en { font-size: 22px; } .ftab .fic { width: 46px; height: 46px; } }
+  .ftab:hover { border-color: var(--c); transform: translateY(-1px); }
+  .ftab[aria-selected="true"] { background: var(--c); border-color: var(--c); color: #fff; }
+  .ftab[aria-selected="true"] .fic { background: rgba(255,255,255,.18); color: #fff; }
+  .ftab[aria-selected="true"] .ja { color: rgba(255,255,255,.85); }
+  .ftab:focus-visible { outline: 3px solid var(--turmeric); outline-offset: 2px; }
+  .fpanel { animation: gfade .25s ease; }
+  .fpanel[hidden] { display: none; }
+  .fpanel .lead { margin: 0 0 12px; color: var(--ink-soft, #4A3B30); font-size: 15px; }
   @keyframes gfade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .gpanel { animation: none; } }
-  .gpanel .cards { grid-template-columns: 1fr; }
-  @media (min-width: 760px) { .gpanel .cards { grid-template-columns: 1fr 1fr; } .gpanel .cards li.wide { grid-column: 1 / -1; } }
+  @media (prefers-reduced-motion: reduce) { .fpanel { animation: none; } .ftab:hover { transform: none; } }
+  .fpanel .cards { grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .fpanel .cards { grid-template-columns: 1fr 1fr; } .fpanel .cards li.wide { grid-column: 1 / -1; } }
+  /* 掲示板タブ：新着スレッド */
+  .bbs-new { list-style: none; margin: 0 0 12px; padding: 0; border: 2px solid var(--line); border-radius: 16px; background: #fff; overflow: hidden; }
+  .bbs-new li + li { border-top: 1px solid var(--line); }
+  .bbs-new a { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 12px 14px; color: inherit; text-decoration: none; }
+  .bbs-new a:hover { background: var(--coconut-2, #FBF4EA); }
+  .bbs-new .cat { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #EFE7F6; color: #6B4FA0; white-space: nowrap; }
+  .bbs-new .t { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bbs-new .r { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .bbs-new .empty-note { padding: 14px; }
+  .bbs-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bbs-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 800; text-decoration: none; border: 2px solid #6B4FA0; background: #6B4FA0; color: #fff; }
+  .bbs-actions a.ghost { background: #fff; color: #6B4FA0; }
+  .bbs-actions a:hover { filter: brightness(1.08); }
+  /* タブとは別の棚：食べる・買う／知る */
+  .shelves { display: grid; gap: 28px; }
+  @media (min-width: 960px) { .shelves { grid-template-columns: 1fr 1fr; gap: 24px; } }
+  .shelf { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 80px; }
+  .shelf .cards { grid-template-columns: 1fr; }
+  .shelf .card .ds { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .card { --c: var(--green); display: grid; grid-template-columns: 48px 1fr auto; gap: 14px; align-items: center; height: 100%;
     padding: 14px 16px; border-radius: 18px; background: #fff; border: 2px solid var(--line); color: var(--ink); text-decoration: none;
@@ -144,7 +169,7 @@
       <p class="hero-lead rise3">旅のルートづくり、屋台ごはん、多民族の文化、留学まで。マレーシアを旅する人・学ぶ人のための情報をまとめています。</p>
       <div class="hero-cta rise3">
         <a class="hc-main" href="planner.html">AIで旅のルートを作る <span aria-hidden="true">→</span></a>
-        <a class="hc-sub" href="#find">目的からさがす</a>
+        <a class="hc-sub" href="#find">旅・暮らし・留学からさがす</a>
       </div>
     </div>
   </div>
@@ -160,8 +185,13 @@
 
 <main class="container home-main">
   <section id="find" class="find" aria-labelledby="h-find">
-    <div class="section-head"><h2 id="h-find">目的からさがす <span class="latin">Cari</span></h2></div>
-    <div id="home-groups"></div>
+    <div class="section-head"><h2 id="h-find">あなたに合わせてさがす <span class="latin">Untuk Anda</span></h2></div>
+    <div id="home-for"></div>
+  </section>
+
+  <section class="shelves" aria-label="食べる・買う、知る">
+    <div class="shelf" id="shelf-eat"><div class="section-head"><h2>食べる・買う <span class="latin">Makan &amp; Beli</span></h2></div><ul class="cards"></ul></div>
+    <div class="shelf" id="shelf-learn"><div class="section-head"><h2>知る <span class="latin">Kenali</span></h2></div><ul class="cards"></ul></div>
   </section>
 
   <section aria-labelledby="h-news" style="display:flex;flex-direction:column;gap:16px">
@@ -184,30 +214,34 @@
 <script>
   (function () {
 
-    // 目的ごとのカード
     var list = MTS.SECTIONS.filter(function (s) { return !s.hidden && s.ready; }); // 準備中のページはまだ出さない
-    // グループごとのタブ。index.html#find-eat のように開くタブを指定できる
-    var groups = MTS.GROUPS.filter(function (g) { return list.some(function (s) { return s.group === g.id; }); });
-    var start = (location.hash.match(/^#find-(\w+)$/) || [])[1];
-    if (!groups.some(function (g) { return g.id === start; })) start = groups[0].id;
-    var box = document.getElementById('home-groups');
-    box.innerHTML = '<div class="gtabs" role="tablist" aria-label="目的のグループ">' + groups.map(function (g) {
-      var n = list.filter(function (s) { return s.group === g.id; }).length;
+    function cardHtml(s, wide) {
+      return '<li' + (wide ? ' class="wide"' : '') + '><a class="card' + (wide ? ' featured' : '') + '" href="' + s.href + '" style="--c:' + s.color + '">' +
+        '<span class="ic">' + MTS.ICON(s.icon, 24) + '</span>' +
+        '<span class="tx"><b>' + s.title + '</b><span class="ml latin">' + s.ml + '</span><span class="ds">' + s.desc + '</span></span>' +
+        '<span class="arw" aria-hidden="true">→</span></a></li>';
+    }
+    var COLOR = { travel: '#C8243A', life: '#1F5F4A', student: '#1B3A6B', board: '#6B4FA0' };
+
+    // 大きなタブ。index.html#for-life のように開くタブを指定できる（前の #find-◯◯ も受け付ける）
+    var OLD = { plan: 'travel', prep: 'travel', live: 'life', talk: 'board' };
+    var h = location.hash;
+    var start = (h.match(/^#for-(\w+)$/) || [])[1] || OLD[(h.match(/^#find-(\w+)$/) || [])[1]];
+    if (!MTS.FOR.some(function (g) { return g.id === start; })) start = 'travel';
+    var box = document.getElementById('home-for');
+    box.innerHTML = '<div class="ftabs" role="tablist" aria-label="あなたに合わせてさがす">' + MTS.FOR.map(function (g) {
       var on = g.id === start;
-      return '<button type="button" class="gtab" role="tab" id="gt-' + g.id + '" aria-controls="gp-' + g.id + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '">' +
-        g.title + '<span class="latin">' + g.ml + '</span><span class="n">' + n + 'ページ</span></button>';
-    }).join('') + '</div>' + groups.map(function (g) {
-      var items = list.filter(function (s) { return s.group === g.id; });
-      return '<div class="gpanel" role="tabpanel" id="gp-' + g.id + '" aria-labelledby="gt-' + g.id + '"' + (g.id === start ? '' : ' hidden') + '><ul class="cards">' +
-        items.map(function (s) {
-          var href = s.ready ? s.href : 'soon.html?p=' + s.id;
-          return '<li' + (s.featured ? ' class="wide"' : '') + '><a class="card' + (s.featured ? ' featured' : '') + (s.ready ? '' : ' is-soon') + '" href="' + href + '" style="--c:' + s.color + '">' +
-            '<span class="ic">' + MTS.ICON(s.icon, 24) + '</span>' +
-            '<span class="tx"><b>' + s.title + (s.ready ? '' : '<em>準備中</em>') + '</b><span class="ml latin">' + s.ml + '</span><span class="ds">' + s.desc + '</span></span>' +
-            '<span class="arw" aria-hidden="true">→</span></a></li>';
-        }).join('') + '</ul></div>';
+      return '<button type="button" class="ftab" role="tab" id="ft-' + g.id + '" aria-controls="fp-' + g.id + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" style="--c:' + COLOR[g.id] + '">' +
+        '<span class="fic">' + MTS.ICON(g.icon, 22) + '</span><span class="en">' + g.en + '</span><span class="ja">' + g.title + '</span></button>';
+    }).join('') + '</div>' + MTS.FOR.map(function (g) {
+      var items = list.filter(function (s) { return (s.for || []).indexOf(g.id) !== -1; });
+      var body = g.id === 'board'
+        ? '<ul class="bbs-new" id="bbs-new" aria-busy="true"><li class="empty-note">新着スレッドを読み込み中…</li></ul>' +
+          '<div class="bbs-actions"><a class="btn" href="bbs.html">掲示板を見る →</a><a class="btn ghost" href="bbs.html#new">スレッドを立てる</a></div>'
+        : '<ul class="cards">' + items.map(function (s) { return cardHtml(s, s.featuredFor === g.id); }).join('') + '</ul>';
+      return '<div class="fpanel" role="tabpanel" id="fp-' + g.id + '" aria-labelledby="ft-' + g.id + '"' + (g.id === start ? '' : ' hidden') + '><p class="lead">' + g.lead + '</p>' + body + '</div>';
     }).join('');
-    var tabs = [].slice.call(box.querySelectorAll('.gtab'));
+    var tabs = [].slice.call(box.querySelectorAll('.ftab'));
     function pick(t, focus) {
       tabs.forEach(function (x) {
         var on = x === t;
@@ -215,7 +249,8 @@
         document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
       });
       if (focus) t.focus();
-      history.replaceState(null, '', '#find-' + t.id.slice(3));
+      history.replaceState(null, '', '#for-' + t.id.slice(3));
+      if (t.id === 'ft-board') loadBoard();
     }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { pick(t); });
@@ -225,7 +260,35 @@
         e.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true);
       });
     });
-    if (/^#find-/.test(location.hash)) document.getElementById("find").scrollIntoView(); // タブを指定して開いたときだけ
+
+    // 掲示板の新着（タブを開いたときに1回だけ読む）
+    var boardLoaded = false;
+    function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function loadBoard() {
+      if (boardLoaded) return; boardLoaded = true;
+      var ul = document.getElementById('bbs-new');
+      fetch(((window.MTS_CONFIG && MTS_CONFIG.API_URL) || '').replace(/\/+$/, '') + '/bbs/threads?page=1').then(function (r) { return r.json(); }).then(function (d) {
+        var cats = d.cats || {};
+        var th = (d.threads || []).slice(0, 5);
+        ul.innerHTML = th.length ? th.map(function (t) {
+          return '<li><a href="bbs.html?t=' + encodeURIComponent(t.id) + '"><span class="cat">' + esc(cats[t.cat] || t.cat) + '</span><span class="t">' + esc(t.title) + '</span><span class="r">返信 ' + esc(t.replies) + '</span></a></li>';
+        }).join('') : '<li class="empty-note">まだスレッドがありません。最初のスレッドを立ててみませんか？</li>';
+      }).catch(function () {
+        ul.innerHTML = '<li class="empty-note">新着を読み込めませんでした。<a href="bbs.html">掲示板を開く →</a></li>';
+      }).then(function () { ul.removeAttribute('aria-busy'); });
+    }
+    if (start === 'board') loadBoard();
+
+    // 棚：食べる・買う、知る
+    MTS.SHELVES.forEach(function (sh) {
+      document.querySelector('#shelf-' + sh.id + ' .cards').innerHTML = list.filter(function (s) { return s.shelf === sh.id; }).map(function (s) { return cardHtml(s, false); }).join('');
+    });
+
+    // タブや棚を指定して開いたときだけ、その場所へ
+    if (/^#(for|find)-/.test(h)) {
+      var shelf = (h.match(/^#find-(eat|learn)$/) || [])[1];
+      document.getElementById(shelf ? 'shelf-' + shelf : 'find').scrollIntoView();
+    }
 
     MTS.loadArticles().then(function (list) {
       document.getElementById('home-articles').innerHTML = list.length

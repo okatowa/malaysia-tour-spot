@@ -391,6 +391,8 @@
   newForm.querySelector('[data-close]').addEventListener('click', function () {
     newForm.hidden = true; $('open-new').hidden = false; showMsg(newForm, '');
   });
+  // bbs.html#new で開いたときは、スレッドを立てるフォームを開く（トップページの掲示板タブから）
+  if (location.hash === '#new') setTimeout(function () { $('open-new').click(); }, 0);
 
   // ---------- スレッド ----------
   function loadThread(id, focusNo) {
