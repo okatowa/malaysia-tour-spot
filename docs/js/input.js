@@ -21,6 +21,11 @@
     var saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null');
     if (saved) applyConditions(saved);
   } catch (e) { /* ignore */ }
+  // 州の特集ページから来たとき（planner.html?state=penang）：その州を選んだ状態にする
+  (function () {
+    var m = /[?&]state=([a-z]+)/.exec(location.search);
+    if (m && MTS.STATE_BY_ID[m[1]]) { state.states = {}; state.states[m[1]] = true; }
+  })();
 
   function applyConditions(c) {
     if (c.nights) state.nights = clampNights(c.nights);

@@ -32,6 +32,7 @@
     chains: '<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M10 20v-6h4v6"/>',
     news: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 16h3"/>',
     malay: '<path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/>',
+    states: '<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 4v14M15 6v14"/><circle cx="12" cy="11" r="1.5"/>',
     culture: '<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/>',
     university: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
     bbs: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
@@ -49,7 +50,8 @@
     { ja: '旅を計画する', items: [
       { id: 'planner', href: 'planner.html', ja: 'AIルート提案', sub: '日数と州を選ぶと、周り方を3案', color: '#C8243A' },
       { id: 'map', href: 'map.html', ja: 'イラストマップ', sub: '観光地・グルメ・鉄道を地図で', color: '#2E8C8C' },
-      { id: 'kl', href: 'kl.html', ja: 'クアラルンプール観光ガイド', sub: '運営者のおすすめ10か所とモデルコース', color: '#14284B' }
+      { id: 'kl', href: 'kl.html', ja: 'クアラルンプール観光ガイド', sub: '運営者のおすすめ10か所とモデルコース', color: '#14284B' },
+      { id: 'states', href: 'states.html', ja: '州めぐり', sub: '13州と3つの連邦直轄領の見どころ・名物', color: '#7A3B1E' }
     ] },
     { ja: '旅の準備', items: [
       { id: 'handbook', href: 'handbook.html', ja: '旅のハンドブック', sub: '① 出発前の準備：入国・お金・SIM', color: '#0F3B5C' },
@@ -124,7 +126,7 @@
     document.body.insertAdjacentHTML('beforeend', fix(foot + tabs + drawer));
     // フェリシアとファリヒンのチャット（js/chat.js）
     var cs = document.createElement('script');
-    cs.src = root + 'js/chat.js?v=20261229c';
+    cs.src = root + 'js/chat.js?v=20261230';
     cs.setAttribute('data-page', current);
     cs.setAttribute('data-root', root);
     document.body.appendChild(cs);
