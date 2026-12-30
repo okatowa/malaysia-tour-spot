@@ -113,12 +113,40 @@
   };
   var MODE_LABEL = { bus: 'バス', train: '鉄道', flight: '飛行機', ferry: 'フェリー', car: '車', walk: '徒歩', other: '移動' };
 
-  function legHtml(leg, i) {
+  // 予約サイトへのリンク：バスは redBus（区間のページ）、鉄道は KTMB（ETS などの時刻と予約）
+  // redBus の町の名前（URL の中の名前）。島や国立公園は、バスで向かう町にする。わからない所は redBus のトップへ
+  var BUS_TOWN = {
+    kl: 'kuala-lumpur', putrajaya: 'putrajaya', kselangor: 'kuala-selangor', sekinchan: 'sekinchan', genting: 'genting-highlands',
+    georgetown: 'penang', ferringhi: 'penang', alorsetar: 'alor-setar', kangar: 'kangar', ipoh: 'ipoh', taiping: 'taiping',
+    pangkor: 'lumut', cameron: 'cameron-highlands', melaka: 'malacca', seremban: 'seremban', pd: 'port-dickson', jb: 'johor-bahru',
+    mersing: 'mersing', tioman: 'mersing', kuantan: 'kuantan', tamannegara: 'jerantut', kterengganu: 'kuala-terengganu',
+    redang: 'merang', perhentian: 'kuala-besut', kotabharu: 'kota-bharu', kk: 'kota-kinabalu', kinabalu: 'kundasang',
+    sandakan: 'sandakan', kinabatangan: 'sandakan', semporna: 'semporna', tawau: 'tawau', kuching: 'kuching', bako: 'kuching',
+    miri: 'miri', sibu: 'sibu'
+  };
+  var KTMB = 'https://online.ktmb.com.my/';
+  function AIR_TOWN(code) { var p = { KUL: 'kl', PEN: 'georgetown', BKI: 'kk', KCH: 'kuching', LGK: 'langkawi', JHB: 'jb' }[code]; return p ? { place: p } : null; }
+  function bookHtml(leg, from, to, airport) {
+    var link = null;
+    if (leg.mode === 'bus') {
+      var a = from && BUS_TOWN[from.place], b = to && BUS_TOWN[to.place];
+      link = {
+        href: a && b && a !== b ? 'https://www.redbus.my/bus-tickets/' + a + '-to-' + b : 'https://www.redbus.my/',
+        label: 'redBus でバスをさがす'
+      };
+    } else if (leg.mode === 'train' && !airport) { // 空港の電車（KLIA エクスプレスなど）は KTMB ではないので出さない
+      link = { href: KTMB, label: 'KTMB（ETS）の時刻と予約' };
+    }
+    if (!link) return '';
+    return '<a class="book" href="' + link.href + '" target="_blank" rel="noopener">' + link.label + ' <span aria-hidden="true">↗</span><span class="vh">（新しいタブで開きます）</span></a>';
+  }
+
+  function legHtml(leg, i, from, to, airport) {
     var icon = ICONS[leg.mode] || ICONS.other;
     var head = [MODE_LABEL[leg.mode] || '移動', leg.duration].filter(Boolean).join(' ');
     return '<li class="tl-item tl-move" style="animation-delay:' + (i * 0.1) + 's">' +
       '<div class="tl-icon"><div class="move-dot"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + icon + '</svg></div></div>' +
-      '<p><b>' + esc(head) + '</b>　' + esc(leg.detail) + '</p></li>';
+      '<div class="mv"><p><b>' + esc(head) + '</b>　' + esc(leg.detail) + '</p>' + bookHtml(leg, from, to, airport) + '</div></li>';
   }
 
   function stopHtml(s, i) {
@@ -140,10 +168,11 @@
     var items = [];
     var k = 0;
     for (var i = 0; i < stops.length; i++) {
-      if (legs[i]) items.push(legHtml(legs[i], k++));
+      // 最初と最後の移動は空港から／空港へ（空港のある町として扱う）
+      if (legs[i]) items.push(legHtml(legs[i], k++, i ? stops[i - 1] : AIR_TOWN(cond.arrival), stops[i], !i));
       items.push(stopHtml(stops[i], k++));
     }
-    for (var j = stops.length; j < legs.length; j++) items.push(legHtml(legs[j], k++));
+    for (var j = stops.length; j < legs.length; j++) items.push(legHtml(legs[j], k++, stops[j - 1], AIR_TOWN(cond.departure === 'ANY' ? cond.arrival : cond.departure), true));
     return '<ol class="timeline"><li class="rail" aria-hidden="true"></li>' + items.join('') + '</ol>';
   }
 
