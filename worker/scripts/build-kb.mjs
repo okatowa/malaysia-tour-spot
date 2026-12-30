@@ -4,7 +4,7 @@
 //      msedge --headless=new --virtual-time-budget=6000 --dump-dom file:///.../docs/kl.html > dom/kl.html
 //      （malls/index.html は dom/malls_index.html として保存）
 //   2) node scripts/build-kb.mjs <dom のフォルダ>
-//   → src/kb.js ができる（ページ一覧・章ごとの本文・キーワードの索引）
+//   → src/kb.js ができる（ページ一覧・章ごとの本文）
 import fs from "node:fs";
 import path from "node:path";
 
@@ -61,34 +61,12 @@ for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".html")).sort()
   }
 }
 
-// キーワードの索引（カタカナ・漢字のつながり・英字）
-function terms(s) {
-  const out = new Set();
-  for (const w of s.match(/[ァ-ヶー]{2,}(?:・[ァ-ヶー]{2,})*|[一-龯々]{2,}|[A-Za-z][A-Za-z0-9'’-]{2,}/g) || []) {
-    const t = w.toLowerCase();
-    out.add(t);
-    if (t.includes("・")) t.split("・").forEach((x) => x.length >= 2 && out.add(x));
-  }
-  return out;
-}
-const df = new Map();
-CHUNKS.forEach((c, i) => {
-  for (const t of terms(PAGES[c.p].title + " " + c.h + " " + c.t)) {
-    if (!df.has(t)) df.set(t, []);
-    df.get(t).push(i);
-  }
-});
+// 索引は Worker の起動時に src/search.js が作る
 const N = CHUNKS.length;
-const TERMS = {};
-for (const [t, list] of df) {
-  if (list.length > N * 0.12) continue; // どこにでも出る語は使わない
-  TERMS[t] = list;
-}
 
 const out = `// 自動生成（scripts/build-kb.mjs）。手で直さないでください
 export const PAGES = ${JSON.stringify(PAGES)};
 export const CHUNKS = ${JSON.stringify(CHUNKS)};
-export const TERMS = ${JSON.stringify(TERMS)};
 `;
 fs.writeFileSync(new URL("../src/kb.js", import.meta.url), out);
-console.log("pages", PAGES.length, "chunks", N, "terms", Object.keys(TERMS).length, "bytes", out.length);
+console.log("pages", PAGES.length, "chunks", N, "bytes", out.length);

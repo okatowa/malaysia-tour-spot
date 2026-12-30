@@ -6,7 +6,8 @@
 // - サイトの本文（kb.js）から、質問に関係する部分を探して AI に渡す
 // - 店名・料金・制度の数字など、資料にない細かい事実は言わせない（分からなければ関連ページや公式の窓口へ）
 // - 会話はサーバーに保存しない
-import { PAGES, CHUNKS, TERMS } from "./kb.js";
+import { PAGES, CHUNKS } from "./kb.js";
+import { makeSearch } from "./search.js";
 import { ALLOWED_KATAKANA, HERITAGE } from "./places.js";
 
 // 答えに出てきてよいカタカナの言葉 = サイトの本文に出てくる言葉 + よく使う言葉（places.js）
@@ -59,33 +60,8 @@ export const PERSONAS = {
 const WHO = Object.keys(PERSONAS);
 
 const PAGE_IDS = PAGES.map((p) => p.id);
-const N = CHUNKS.length;
-
-// 質問に関係する資料を探す（キーワードの重なりで点をつける）
-function search(query, page) {
-  const q = query.toLowerCase();
-  const score = new Map();
-  for (const term in TERMS) {
-    if (!q.includes(term)) continue;
-    const list = TERMS[term];
-    const w = Math.log(N / list.length) * (term.length >= 3 ? 1.3 : 1);
-    for (const i of list) score.set(i, (score.get(i) || 0) + w);
-  }
-  const pi = PAGE_IDS.indexOf(page);
-  const ranked = [...score.entries()]
-    .map(([i, s]) => [i, CHUNKS[i].p === pi ? s * 1.3 : s])
-    .sort((a, b) => b[1] - a[1]);
-  const out = [];
-  const perPage = {};
-  for (const [i] of ranked) {
-    const c = CHUNKS[i];
-    if ((perPage[c.p] || 0) >= 2) continue;
-    perPage[c.p] = (perPage[c.p] || 0) + 1;
-    out.push(c);
-    if (out.length >= 5) break;
-  }
-  return out;
-}
+// 質問に関係する資料を探す（search.js）
+const search = makeSearch(PAGES, CHUNKS);
 
 function systemPrompt(mode) {
   const who = mode === "both" ? WHO : [mode];
@@ -98,7 +74,7 @@ ${who.map((w) => PERSONAS[w].profile).join("\n\n")}
 ${mode === "both"
     ? "- 二人の掛け合いで答える。turns は2〜4個で、フェリシアとファリヒンの両方が話す。1ターンは1〜3文。相手の話を受けて補い合う。"
     : `- ${PERSONAS[mode].name}だけが答える。turns は1個で、2〜5文。`}
-- 相談者には、やさしく具体的に答える。最後に、役立ちそうなこのサイトのページをすすめてよい。
+- 相談者には、やさしく具体的に答える。資料に店名・地名・料理名・泊数などの具体的な答えがあれば、それをそのまま挙げて答える（「〜のページを見てください」だけで終わらせない）。最後に、役立ちそうなこのサイトのページをすすめてよい。
 - 事実は「資料」に書いてあることと、広く知られた一般的なことだけを使う。場所の名前は資料にある書き方をそのまま使う。場所どうしの位置関係（近い・遠い・何分）は、資料に書いてあるときだけ言う。店名・料金・時刻・住所・制度の金額や日数など、細かい事実は資料にないなら言わない。分からないことは正直に「分からない」と言い、このサイトのページや公式の窓口で確かめるようすすめる。
 - 本人の経験として話すのは、好みや感想くらいにする（例:「私はニョニャ料理が大好きです」）。実在しない店や出来事の体験談を作らない。
 - 体調・けが・事件・ビザ・お金の大事な判断は、医療機関・警察・大使館・入国管理局などの公式の窓口をすすめる。命に関わる緊急時はマレーシアの緊急番号 999。
