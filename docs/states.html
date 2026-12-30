@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>州めぐり：マレーシア13州と3つの連邦直轄領の特集 | ジャランジャラン・マレーシア</title>
-<meta name="description" content="マレーシアの13の州と3つの連邦直轄領を1つずつ紹介。州都、見どころ、名物料理、クアラルンプールからの行き方、旅のヒントを写真つきで。">
+<meta name="description" content="地図から選ぶ、マレーシアの13の州と3つの連邦直轄領の特集。見どころ、エリア別ガイド、泊まる・回るコツ、名物料理、クアラルンプールからの行き方を写真つきで。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ジャランジャラン・マレーシア">
-<meta property="og:title" content="州めぐり｜マレーシアの13州と3つの連邦直轄領">
-<meta property="og:description" content="州都、見どころ、名物料理、行き方、旅のヒントを州ごとに。">
+<meta property="og:title" content="州めぐり｜地図から選ぶマレーシアの13州と3つの連邦直轄領">
+<meta property="og:description" content="見どころ、エリア別ガイド、泊まる・回るコツ、名物、行き方を州ごとに。">
 <meta property="og:url" content="https://okatowa.github.io/malaysia-tour-spot/states.html">
 <meta property="og:locale" content="ja_JP">
 <meta name="theme-color" content="#7A3B1E">
@@ -19,76 +19,120 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/handbook.css">
 <style>
-/* 州めぐり：ハンドブックの部品を使い、色だけ赤土色に */
 :root { --sea: #7A3B1E; --sea-2: #94502F; }
-.region { margin: 0 0 26px; }
-.region h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; font-size: 19px; }
-.region h3 .ml { font-family: var(--latin, 'Nunito', sans-serif); font-weight: 800; font-size: 12.5px; color: var(--sea); letter-spacing: .05em; }
-.region h3 .nt { font-size: 12.5px; font-weight: 700; color: #6B5B4D; }
-.sgrid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 760px) { .sgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.scard { position: relative; display: flex; flex-direction: column; height: 100%; border-radius: 16px; overflow: hidden; background: #fff; border: 2px solid #E6DCCB; color: inherit; text-decoration: none; }
-.scard:hover, .scard:focus-within { border-color: var(--sea); }
-.scard .tx { color: inherit; text-decoration: none; }
-.scard .tx::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.scard .wm-credit { z-index: 3; }
-.scard .tx:focus-visible { outline: 3px solid #F2B33D; outline-offset: 2px; }
-.scard .ph { aspect-ratio: 4 / 3; background: #EFE6D8; }
-.scard .ph, .spot .ph, .st-head .ph { position: relative; overflow: hidden; }
-.scard .ph .wm, .spot .ph .wm, .st-head .ph .wm { position: absolute; inset: 0; height: 100%; }
-.scard .ph .wm-credit { font-size: 8.5px; padding-top: 10px; }
-.scard .tx { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; }
-.scard b { font-size: 16.5px; line-height: 1.35; }
-.scard .ml { font-family: var(--latin, 'Nunito', sans-serif); font-weight: 800; font-size: 11.5px; color: var(--sea); }
-.scard .hl { font-size: 12.5px; color: #5B4B3E; line-height: 1.5; }
-.scard .ft { align-self: flex-start; margin-top: 4px; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #F3E6D6; color: #7A3B1E; }
+.hero .lead { max-width: 46em; }
 
-/* 州を選んだあと：上に州の切りかえ */
-.jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
-.jump a { font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; border: 2px solid #E0D3BF; background: #fff; color: #5B4B3E; text-decoration: none; }
-.jump a[aria-current="true"] { background: var(--sea); border-color: var(--sea); color: #fff; }
-.jump a:focus-visible { outline: 3px solid #F2B33D; outline-offset: 2px; }
-.back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px; font-weight: 800; color: var(--sea); }
+/* 地図と選んだ州のカード */
+.mapwrap { display: grid; gap: 18px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 980px) { .mapwrap { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
+.mapcard { background: #DCEBEF; border-radius: 22px; padding: 12px; border: 2px solid #C9DDE2; }
+.maps { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); gap: 8px; align-items: center; }
+.maps svg { display: block; width: 100%; height: auto; }
+@media (max-width: 599px) { .maps { grid-template-columns: 1fr; } .maps .bor { margin-top: -10%; } }
+@media (max-width: 979px) { .pick.has { display: none; } }
+.maps .cap { font-family: var(--latin, 'Nunito', sans-serif); font-weight: 900; font-size: 22px; fill: #6C8B93; letter-spacing: .12em; }
+.nb { fill: #EEE7DA; stroke: #CDBFA9; stroke-width: 1.2; }
+.stp { cursor: pointer; }
+.stp path { fill: var(--l); stroke: #fff; stroke-width: 2; stroke-linejoin: round; transition: fill .15s; }
+.stp:hover path, .stp:focus path { fill: var(--c); }
+.stp:focus { outline: none; }
+.stp:focus-visible path { stroke: #F2B33D; stroke-width: 5; }
+.stp.on path { fill: var(--c); stroke: #2A211B; stroke-width: 2.5; }
+.stp .dot { fill: var(--c); stroke: #fff; stroke-width: 3; }
+.stp.on .dot { fill: #2A211B; }
+.lbl { font-size: 27px; font-weight: 900; fill: #2A211B; paint-order: stroke; stroke: rgba(255,255,255,.9); stroke-width: 7px; stroke-linejoin: round; pointer-events: none; }
+.lbl.s { font-size: 22px; }
+.bor .lbl { font-size: 44px; stroke-width: 10px; }
+.bor .lbl.s { font-size: 34px; }
+.lbl.on { fill: #fff; stroke: rgba(42,33,27,.85); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 4px 2px; font-size: 12.5px; font-weight: 700; color: #3D4F54; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+.chips a { font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; border: 2px solid #E0D3BF; background: #fff; color: #5B4B3E; text-decoration: none; }
+.chips a[aria-current="true"] { background: var(--sea); border-color: var(--sea); color: #fff; }
+.chips a:focus-visible { outline: 3px solid #F2B33D; outline-offset: 2px; }
+.chips .rg { width: 100%; font-size: 12px; font-weight: 800; color: #4E6267; margin-top: 4px; }
 
-.st[hidden] { display: none; }
-.st-head { display: grid; gap: 0; border-radius: 22px; overflow: hidden; background: #fff; border: 2px solid #E6DCCB; }
-@media (min-width: 860px) { .st-head { grid-template-columns: 1.1fr 1fr; } }
-.st-head .ph { min-height: 240px; background: #EFE6D8; }
-.st-head .ph .wm { height: 100%; }
-.st-head .tx { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
-.st-head .rg { font-size: 12.5px; font-weight: 800; color: var(--sea); letter-spacing: .04em; }
-.st-head h2 { margin: 0; font-size: 30px; line-height: 1.25; }
-.st-head h2 .ml { display: block; font-family: var(--latin, 'Nunito', sans-serif); font-weight: 900; font-size: 14px; color: var(--sea); letter-spacing: .06em; }
-.st-head p { margin: 0; font-size: 15px; line-height: 1.85; }
+.pick { background: #fff; border-radius: 22px; border: 2px solid #E6DCCB; overflow: hidden; }
+@media (min-width: 980px) { .pick { position: sticky; top: 76px; } }
+.pick .ph { position: relative; aspect-ratio: 16 / 10; background: #EFE6D8; overflow: hidden; }
+.pick .ph .wm { position: absolute; inset: 0; height: 100%; }
+.pick .tx { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; }
+.pick .rg { font-size: 12px; font-weight: 800; color: var(--sea); letter-spacing: .04em; }
+.pick h2 { margin: 0; font-size: 26px; line-height: 1.25; }
+.pick h2 .ml { display: block; font-family: var(--latin, 'Nunito', sans-serif); font-weight: 900; font-size: 13px; color: var(--sea); letter-spacing: .06em; }
+.pick p { margin: 0; font-size: 14.5px; line-height: 1.8; }
+.pick .go { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--sea); color: #fff; font-weight: 800; text-decoration: none; }
+.pick .go:focus-visible { outline: 3px solid #F2B33D; outline-offset: 2px; }
+.pick .intro { padding: 18px; }
+.pick .intro h2 { font-size: 21px; margin-bottom: 8px; }
+.pick .intro ul { margin: 8px 0 0; padding: 0 0 0 1.2em; font-size: 14px; line-height: 1.8; }
+
+/* 記事 */
+#article[hidden] { display: none; }
+.st-top { display: grid; gap: 0; border-radius: 22px; overflow: hidden; background: #fff; border: 2px solid #E6DCCB; }
+@media (min-width: 860px) { .st-top { grid-template-columns: 1.1fr 1fr; } }
+.st-top .ph { position: relative; min-height: 260px; background: #EFE6D8; overflow: hidden; }
+.st-top .ph .wm { position: absolute; inset: 0; height: 100%; }
+.st-top .tx { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.st-top .rg { font-size: 12.5px; font-weight: 800; color: var(--sea); letter-spacing: .04em; }
+.st-top h2 { margin: 0; font-size: 32px; line-height: 1.2; }
+.st-top h2 .ml { display: block; font-family: var(--latin, 'Nunito', sans-serif); font-weight: 900; font-size: 14px; color: var(--sea); letter-spacing: .06em; }
+.st-top p { margin: 0; font-size: 15px; line-height: 1.85; }
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
 .facts dt { font-weight: 800; color: #6B5B4D; }
 .facts dd { margin: 0; }
 .forwho { margin: 0; padding: 10px 14px; border-radius: 12px; background: #FFF4DE; font-size: 14px; line-height: 1.7; }
 .forwho b { color: #8A5A12; }
-.st h3.sh { display: flex; align-items: center; gap: 8px; margin: 26px 0 10px; font-size: 20px; }
-.st h3.sh .ml { font-family: var(--latin, 'Nunito', sans-serif); font-weight: 800; font-size: 12px; color: var(--sea); letter-spacing: .05em; }
+
+.tabs { position: sticky; top: 56px; z-index: 5; display: flex; gap: 6px; overflow-x: auto; margin: 18px 0 0; padding: 10px 0; background: #FBF6EE; scrollbar-width: thin; }
+.tabs button { flex: none; font: inherit; font-weight: 800; font-size: 14px; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 2px solid #E0D3BF; background: #fff; color: #5B4B3E; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--sea); border-color: var(--sea); color: #fff; }
+.tabs button:focus-visible { outline: 3px solid #F2B33D; outline-offset: 2px; }
+.tabs .n { font-family: var(--latin, 'Nunito', sans-serif); font-size: 11.5px; margin-left: 4px; opacity: .8; }
+.panel { padding: 8px 0 0; }
+.panel[hidden] { display: none; }
+.panel h3.sh { display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; font-size: 20px; }
+.panel h3.sh:first-child { margin-top: 6px; }
+.panel h3.sh .ml { font-family: var(--latin, 'Nunito', sans-serif); font-weight: 800; font-size: 12px; color: var(--sea); letter-spacing: .05em; }
+
 .spots { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: 1fr; }
 @media (min-width: 700px) { .spots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .spots { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1000px) { .spots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .spot { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #fff; border: 2px solid #E6DCCB; }
-.spot .ph { aspect-ratio: 16 / 10; background: #EFE6D8; }
-.spot .ph .wm { height: 100%; }
+.spot .ph { position: relative; aspect-ratio: 16 / 10; background: #EFE6D8; overflow: hidden; }
+.spot .ph .wm { position: absolute; inset: 0; height: 100%; }
 .spot .tx { padding: 12px 14px 14px; }
-.spot h4 { margin: 0 0 4px; font-size: 17px; }
+.spot .no { font-family: var(--latin, 'Nunito', sans-serif); font-weight: 900; font-size: 12px; color: var(--sea); }
+.spot h4 { margin: 0 0 4px; font-size: 17px; line-height: 1.4; }
 .spot p { margin: 0; font-size: 14px; line-height: 1.75; }
-.spot .wh { display: inline-block; margin: 0 0 6px; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #E3EEF8; color: #1F4E86; }
+.spot .wh { display: inline-block; margin: 0 0 6px 6px; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #E3EEF8; color: #1F4E86; }
+
+.areas { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.area { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; padding: 14px 16px; border-radius: 16px; background: #fff; border: 2px solid #E6DCCB; }
+.area .pin { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; background: var(--sea); color: #fff; display: grid; place-items: center; font-family: var(--latin, 'Nunito', sans-serif); font-weight: 900; }
+.area h4 { margin: 0; font-size: 17px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.area h4 small { font-size: 12px; font-weight: 800; padding: 2px 10px; border-radius: 999px; background: #F3E6D6; color: #7A3B1E; }
+.area p { margin: 0; font-size: 14.5px; line-height: 1.8; }
+.stay { display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .stay { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.stay div { padding: 14px 16px; border-radius: 16px; background: #FFF4DE; }
+.stay b { display: block; font-size: 14px; color: #8A5A12; margin-bottom: 4px; }
+.stay p { margin: 0; font-size: 14.5px; line-height: 1.75; }
+
 .foods { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
 @media (min-width: 700px) { .foods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .food { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; padding: 10px; border-radius: 14px; background: #fff; border: 2px solid #E6DCCB; }
-.food .ph { width: 96px; height: 96px; border-radius: 10px; overflow: hidden; background: #F3E6D6; display: grid; place-items: center; font-size: 34px; }
-.food .ph .wm { width: 100%; height: 100%; }
+.food .ph { position: relative; width: 96px; height: 96px; border-radius: 10px; overflow: hidden; background: #F3E6D6; display: grid; place-items: center; font-size: 34px; }
+.food .ph .wm { position: absolute; inset: 0; }
 .food .ph .wm-credit { font-size: 7.5px; padding: 8px 3px 2px; }
 .food h4 { margin: 0; font-size: 16px; }
 .food h4 small { display: block; font-family: var(--latin, 'Nunito', sans-serif); font-weight: 800; font-size: 11.5px; color: var(--sea); }
 .food p { margin: 2px 0 0; font-size: 13.5px; line-height: 1.65; }
-.howto { margin: 0; padding: 0 0 0 1.2em; font-size: 14.5px; line-height: 1.85; }
-.tips { margin: 0; padding: 0 0 0 1.2em; font-size: 14.5px; line-height: 1.85; }
-.acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+.list { margin: 0; padding: 0 0 0 1.2em; font-size: 14.5px; line-height: 1.9; }
+.empty { margin: 0; font-size: 14.5px; color: #4A3B30; line-height: 1.8; }
+
+.acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
 .acts a { display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 800; text-decoration: none; }
 .acts .pri { background: #C8243A; color: #fff; }
 .acts .sec { background: #fff; color: var(--sea); border: 2px solid var(--sea); }
@@ -96,48 +140,53 @@
 .pn { display: flex; justify-content: space-between; gap: 10px; margin: 26px 0 0; padding: 16px 0 0; border-top: 2px dashed #E0D3BF; }
 .pn a { font-weight: 800; color: var(--sea); text-decoration: none; }
 .pn a:hover { text-decoration: underline; }
-.disclaimer { margin: 16px 0 0; font-size: 13px; color: #6B5B4D; }
 </style>
 </head>
 <body>
 <script src="js/site.js" data-page="states" data-note="見どころの営業時間や交通は変わります。お出かけの前に、各施設や交通機関の公式の情報でご確認ください。"></script>
 <script src="js/wm-photos.js"></script>
+<script src="js/my-outline.js"></script>
+<script src="js/my-states.js"></script>
+<script src="js/states-data.js"></script>
 <main id="main">
   <div class="hero">
     <div class="wrap">
       <p class="crumb"><a href="index.html">ホーム</a> ／ <a href="index.html#for-travel">for Travel</a> ／ <span id="crumb-now">州めぐり</span></p>
-      <h1><span class="latin">NEGERI-NEGERI</span>州めぐり<span class="h1-sub">13の州と3つの連邦直轄領</span></h1>
-      <p class="lead">マレーシアは、13の州と3つの連邦直轄領からできています。州ごとに、景色も食べ物も、暮らす人々の顔ぶれも少しずつちがいます。気になる州を選んで、旅の行き先さがしに使ってください。</p>
+      <h1><span class="latin">NEGERI-NEGERI</span>州めぐり<span class="h1-sub">地図から選ぶ13の州と3つの連邦直轄領</span></h1>
+      <p class="lead">マレーシアは、13の州と3つの連邦直轄領からできています。地図で気になる州を押すと、見どころ、エリアごとの回り方、泊まる場所のコツ、名物の味、行き方を紹介します。</p>
       <span class="asof">2026年12月時点の情報</span>
     </div>
   </div>
 
-  <section id="list" aria-labelledby="list-t">
+  <section id="map" aria-labelledby="map-t">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">PILIH NEGERI</span>
-        <h2 id="list-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span>州をえらぶ</h2>
-        <p>マレー半島の11の州と、ボルネオ島のサバ州・サラワク州。首都クアラルンプール、行政都市プトラジャヤ、ラブアン島は、国が直接おさめる「連邦直轄領」です。</p>
-        <div class="key"><p>ポイント</p><ul><li>はじめてなら、クアラルンプール・ペナン・マラッカが回りやすい</li><li>東海岸（パハン・トレンガヌ・クランタン）は11〜2月ごろが雨季（モンスーン）</li><li>ボルネオ島へは、半島から飛行機で約2〜2.5時間</li></ul></div>
+        <span class="sec-no">PETA NEGERI</span>
+        <h2 id="map-t"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span>地図から州をえらぶ</h2>
+        <p>左がマレー半島、右がボルネオ島です。小さな州（クアラルンプール、プトラジャヤ、ラブアンなど）は丸い印を押してください。下の名前のボタンからも選べます。</p>
       </div>
-      <div id="regions"></div>
+      <div class="mapwrap">
+        <div class="mapcard">
+          <div class="maps" id="maps"></div>
+          <div class="legend" id="legend"></div>
+          <nav class="chips" id="chips" aria-label="州の一覧"></nav>
+        </div>
+        <div class="pick" id="pick" aria-live="polite"></div>
+      </div>
     </div>
   </section>
 
-  <section id="detail" aria-label="州の紹介" hidden>
-    <div class="wrap">
-      <a class="back" href="#list">← 州の一覧へ</a>
-      <nav class="jump" id="jump" aria-label="ほかの州へ"></nav>
-      <div id="articles"></div>
-    </div>
+  <section id="article" aria-label="州の紹介" hidden>
+    <div class="wrap" id="article-in"></div>
   </section>
 
   <section aria-labelledby="src-t">
     <div class="wrap">
       <div class="sec-head"><span class="sec-no">SOURCES</span><h2 id="src-t">出典・参考</h2>
-        <p>このページの説明は、サイト運営者が自分の言葉でまとめたものです。写真はそれぞれに出典を記しています。</p></div>
+        <p>このページの説明は、サイト運営者が自分の言葉でまとめたものです。移動時間や日数は目安です。写真はそれぞれに出典を記しています。</p></div>
       <div class="sources">
         <ul>
+          <li>地図：州の境界は <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>（パブリックドメイン）をもとに作成</li>
           <li>観光：<a href="https://www.malaysia.travel/" target="_blank" rel="noopener">マレーシア政府観光局（Tourism Malaysia）</a>／<a href="https://www.tourismmalaysia.or.jp/" target="_blank" rel="noopener">マレーシア政府観光局（日本語）</a></li>
           <li>世界遺産：<a href="https://whc.unesco.org/en/statesparties/my" target="_blank" rel="noopener">UNESCO World Heritage Centre：Malaysia</a></li>
           <li>鉄道：<a href="https://www.ktmb.com.my/" target="_blank" rel="noopener">KTMB（マレー鉄道）</a></li>
@@ -162,345 +211,165 @@
 <script>
 (function () {
   'use strict';
-  // 州のデータ
-  // ft: 連邦直轄領 / cap: 州都 / head: 州をおさめる人 / spots: 見どころ（wm: 写真のキー、wh: 世界遺産）/ foods: 名物（wm: 写真、dish: 料理図鑑にあるもの）
-  // go: クアラルンプールからの行き方 / tips: 旅のヒント / links: 関連ページ
-  var REGIONS = [
-    { id: 'north', name: '半島北部', ml: 'UTARA', states: ['perlis', 'kedah', 'penang', 'perak'] },
-    { id: 'central', name: '半島中部', ml: 'TENGAH', states: ['selangor', 'kl', 'putrajaya', 'ns'] },
-    { id: 'south', name: '半島南部', ml: 'SELATAN', states: ['melaka', 'johor'] },
-    { id: 'east', name: '東海岸', ml: 'PANTAI TIMUR', nt: '11〜2月ごろは雨季', states: ['pahang', 'terengganu', 'kelantan'] },
-    { id: 'borneo', name: 'ボルネオ島', ml: 'BORNEO', nt: '半島から飛行機で', states: ['sabah', 'sarawak', 'labuan'] }
-  ];
-  var S = {
-    perlis: { name: 'プルリス州', ml: 'Perlis', cap: 'カンガー', head: 'ラジャ（王）', img: 'rt-perlis',
-      hl: '石灰岩の山と田んぼ、タイとの国境',
-      lead: 'マレーシアでいちばん小さな州です。石灰岩の山と水田がどこまでも続き、北はタイと接しています。観光地は多くありませんが、そのぶん人が少なく、のんびりした田舎の景色に出会えます。',
-      forwho: '有名な観光地より、静かな田舎の景色を見たい人。ランカウイ島へ船で渡る途中に寄りたい人。',
-      spots: [
-        { name: 'カンガー', wm: 'rt-perlis', text: '州都。田園と石灰岩の山に囲まれた小さな町です。' },
-        { name: 'パダン・ブサール', text: 'タイとの国境の町。国境の近くには衣類や雑貨が並ぶ市場があり、鉄道の北の終点でもあります。' },
-        { name: 'クアラ・プルリス', text: 'ランカウイ島へのフェリーが出る港町。海辺で魚料理を食べられる店があります。' }
-      ],
-      foods: [
-        { name: 'ハルム・マニス・マンゴー', ml: 'Harum Manis', emoji: '🥭', text: 'プルリス名物の甘くて香りの強いマンゴー。季節（春から夏ごろ）には道ばたにも売り場が出ます。' }
-      ],
-      go: ['ETS（都市間の電車）で北の終点パダン・ブサールまで行けます', '空港はないので、飛行機ならクダ州のアロースター空港から車で'],
-      tips: ['ランカウイ島へは、クアラ・プルリスの港からフェリーで渡れます'],
-      links: [] },
-    kedah: { name: 'クダ州', ml: 'Kedah', cap: 'アロースター', head: 'スルタン（王）', img: 'rp-langkawi',
-      hl: 'ランカウイ島と一面の水田',
-      lead: '「マレーシアの米どころ」と呼ばれ、平野に水田が広がります。沖にはリゾートの島ランカウイがあり、旅行者の多くはこの島を目当てにやってきます。',
-      forwho: 'ビーチでのんびりしたい人、免税の買い物をしたい人。田園風景の中の素朴な町を歩きたい人。',
-      spots: [
-        { name: 'ランカウイ島', wm: 'rp-langkawi', text: '免税のリゾート島。ケーブルカーとスカイブリッジ、マングローブのボートツアー、ビーチを楽しめます。' },
-        { name: 'アロースター', wm: 'rt-alorsetar', text: '州都。白いザヒル・モスクや展望タワーがある、落ち着いた町です。' },
-        { name: '一面の水田', text: 'アロースターのまわりは見わたすかぎりの田んぼ。季節によって、緑や黄金色の景色になります。' }
-      ],
-      foods: [
-        { name: 'ラクサ・クダ', ml: 'Laksa Kedah', emoji: '🍜', dish: true, text: '魚のだしで作る、酸味のあるスープの米の麺。クダ州の名物です。' },
-        { name: 'ナシ・ウラム', ml: 'Nasi Ulam', wm: 'd-nasi-ulam', dish: true, text: '刻んだハーブをたっぷり混ぜたごはん。さわやかな香りが特徴です。' }
-      ],
-      go: ['ランカウイ島へは、KLから飛行機で約1時間', 'アロースターへは、ETS（都市間の電車）や飛行機で', 'ランカウイ島へは、クアラ・クダやクアラ・プルリスの港からフェリーも出ています'],
-      tips: ['クダ州は、週末が金曜日と土曜日です。役所などの休みの日がほかの州とちがうことがあります'],
-      links: [] },
-    penang: { name: 'ペナン州', ml: 'Pulau Pinang', cap: 'ジョージタウン', head: '州知事', img: 'rt-georgetown',
-      hl: '世界遺産の街ジョージタウンと屋台グルメ',
-      lead: 'ペナン島と、対岸の本土側からなる州です。島の中心ジョージタウンは、古い商家や寺院、ストリートアートが並ぶ世界遺産の街。マレー・中華・インドの料理がそろう「食の島」としても知られています。',
-      forwho: '食べ歩きが好きな人。古い街並みを歩くのが好きな人。はじめてのマレーシア旅行にも。',
-      spots: [
-        { name: 'ジョージタウン', wm: 'rt-georgetown', wh: true, text: 'マラッカとともに世界遺産に登録された街。ショップハウスの並ぶ通りを歩き、壁のアートや屋台をめぐれます。' },
-        { name: 'ペナン・ヒル', wm: 'rt-penanghill', text: 'ケーブルカーで登る丘。上からはジョージタウンの街と海を見わたせます。' },
-        { name: 'バトゥ・フェリンギ', wm: 'rp-ferringhi', text: '島の北側のビーチリゾート。夜はナイトマーケットが開きます。' }
-      ],
-      foods: [
-        { name: 'チャークイテオ', ml: 'Char Kway Teow', wm: 'd-char-kway-teow', dish: true, text: '平たい米の麺を強い火で炒めた一皿。ペナンの屋台の定番です。' },
-        { name: 'アッサムラクサ', ml: 'Asam Laksa', wm: 'd-asam-laksa', dish: true, text: '魚のだしの酸っぱいスープの麺。ペナン名物です。' },
-        { name: 'ナシカンダー', ml: 'Nasi Kandar', wm: 'd-nasi-kandar', dish: true, text: 'ごはんに好きなカレーやおかずをのせる、インド系ムスリムの食堂の料理。' },
-        { name: 'チェンドル', ml: 'Cendol', wm: 'd-cendol', dish: true, text: 'ココナッツミルクと黒糖みつのかき氷。暑い日にぴったりです。' }
-      ],
-      go: ['KLから飛行機で約1時間（ペナン国際空港）', 'ETS（都市間の電車）で本土側のバタワースへ。そこからフェリーで島へ渡れます', '高速バスでも行けます（島と本土は2本の橋でつながっています）'],
-      tips: ['ジョージタウンの中心は歩いて回れます。暑いので、朝と夕方に歩くのがおすすめ'],
-      links: [['food.html', '食べ物紹介'], ['souvenirs.html', 'お土産ガイド']] },
-    perak: { name: 'ペラ州', ml: 'Perak', cap: 'イポー', head: 'スルタン（王）', img: 'rt-ipoh',
-      hl: 'レトロな町イポーと洞窟寺院、静かな島',
-      lead: 'かつてスズの採掘で栄えた州です。州都イポーには当時の街並みが残り、ホワイトコーヒーやもやし料理などの食べ物で人気です。石灰岩の山の洞窟の中に造られた寺院も見どころです。',
-      forwho: 'レトロな街並みとカフェめぐりが好きな人。KLから気軽に足をのばしたい人。',
-      spots: [
-        { name: 'イポー', wm: 'rt-ipoh', text: '旧市街の古い建物と壁画、カフェが楽しい町。郊外には洞窟の中の寺院があります。' },
-        { name: 'タイピン', wm: 'rp-taiping', text: '雨の多い緑の町。大きな湖の公園（レイク・ガーデン）で静かに過ごせます。' },
-        { name: 'パンコール島', wm: 'rp-pangkor', text: '西海岸の小さな島。漁村とビーチがあり、のんびりできます。' },
-        { name: 'レンゴン渓谷', wh: true, text: '古い時代の人の暮らしのあとが見つかった考古遺跡で、世界遺産に登録されています。' }
-      ],
-      foods: [
-        { name: 'ホワイトコーヒー', ml: 'White Coffee', wm: 's-whitecoffee', text: 'イポー生まれといわれるコーヒー。豆をマーガリンなどで焙煎し、まろやかな味です。' },
-        { name: 'もやしと蒸し鶏', ml: 'Tauge Ayam', emoji: '🍗', text: '太くて短いイポーのもやしと、蒸した鶏の組み合わせ。イポー名物です。' }
-      ],
-      go: ['イポーへは、KLからETS（都市間の電車）で2時間半ほど', '高速バスでも行けます', 'パンコール島へは、ルムッの港からフェリーで'],
-      tips: ['キャメロンハイランド（パハン州）へは、イポーから車やバスで向かう人も多いです'],
-      links: [] },
-    selangor: { name: 'セランゴール州', ml: 'Selangor', cap: 'シャー・アラム', head: 'スルタン（王）', img: 'rt-batu',
-      hl: 'バトゥ洞窟、ホタル、KLのまわりの町',
-      lead: 'クアラルンプールとプトラジャヤを囲むように広がる州で、国の玄関口のクアラルンプール国際空港（KLIA）もこの州にあります。虹色の階段で有名なバトゥ洞窟や、夜にホタルが光る川辺など、KLから日帰りで行ける場所がたくさんあります。',
-      forwho: 'KLに泊まりながら、日帰りで郊外にも出かけたい人。',
-      spots: [
-        { name: 'バトゥ洞窟', wm: 'rt-batu', text: '石灰岩の山にあるヒンドゥー教の聖地。虹色の階段を登ると、大きな洞窟の中に寺院があります。' },
-        { name: 'クアラ・セランゴール', wm: 'rp-kselangor', text: '夜の川辺でホタルが光るのを、ボートから見られます。昼は、町を見おろす丘ブキッ・メラワティへ。' },
-        { name: 'スキンチャン', wm: 'rp-sekinchan', text: '一面の水田と漁村の町。のどかな景色と海鮮料理が楽しめます。' },
-        { name: 'クラン', wm: 'rt-klang', text: '港の近くの古い町。肉骨茶（バクテー）の本場として知られています。' }
-      ],
-      foods: [
-        { name: 'バクテー', ml: 'Bak Kut Teh', wm: 'd-bak-kut-teh', dish: true, text: '豚肉を薬草のスープで煮こんだ料理。クランが本場です。' },
-        { name: 'サテ', ml: 'Satay', wm: 'd-satay', dish: true, text: '甘いたれにつけた串焼き。ピーナッツソースをつけて食べます。' }
-      ],
-      go: ['バトゥ洞窟へは、KLの中心からKTMの通勤電車で', '郊外の町へは、Grab（配車アプリ）が便利です'],
-      tips: ['ホタルを見るなら、月の明るくない夜がよいといわれます'],
-      links: [['kl.html', 'クアラルンプール観光ガイド']] },
-    kl: { name: 'クアラルンプール', ml: 'Kuala Lumpur', ft: true, cap: '—（連邦直轄領）', head: '国が直接おさめる', img: 'rt-kl',
-      hl: '首都。ツインタワーと屋台街',
-      lead: 'マレーシアの首都です。高層ビルのすぐそばにモスクや中華寺院、インド系の街があり、さまざまな文化が一度に見られます。電車とGrabで回りやすく、多くの旅はここから始まります。',
-      forwho: 'はじめてのマレーシア。都市の観光、買い物、食べ歩きをまとめて楽しみたい人。',
-      spots: [
-        { name: 'ペトロナスツインタワー', text: '首都のシンボル。夜のライトアップも見ごたえがあります。' },
-        { name: 'ムルデカ広場', wm: 'rt-kl', text: '1957年の独立のとき、イギリスの旗が下ろされ、新しい国旗が揚げられた広場。まわりにはイギリス時代の建物が残ります。' },
-        { name: 'ジャラン・アロー', text: '夜になると屋台が並ぶ通り。中華料理を中心に、いろいろな料理を食べられます。' }
-      ],
-      foods: [
-        { name: 'ナシレマ', ml: 'Nasi Lemak', wm: 'd-nasi-lemak', dish: true, text: 'ココナッツミルクで炊いたごはんに、辛いサンバルを添えた国民食。' },
-        { name: 'ロティチャナイ', ml: 'Roti Canai', wm: 'd-roti-canai', dish: true, text: 'パリッと焼いた薄い生地を、カレーにつけて食べます。ママッ（インド系ムスリムの食堂）の定番。' }
-      ],
-      go: ['KLIA（空港）からKLセントラル駅へは、空港の特急電車で約30分'],
-      tips: ['おすすめの10か所とモデルコースは「クアラルンプール観光ガイド」へ'],
-      links: [['kl.html', 'クアラルンプール観光ガイド'], ['malls/index.html', 'ショッピングモール100']] },
-    putrajaya: { name: 'プトラジャヤ', ml: 'Putrajaya', ft: true, cap: '—（連邦直轄領）', head: '国が直接おさめる', img: 'rt-putra',
-      hl: '行政都市とピンクモスク',
-      lead: '首相府や省庁が集まる、計画して造られた行政都市です。大きな人造湖のまわりに、モスクや官庁の建物、デザインの異なる橋が並びます。',
-      forwho: 'KLから半日〜日帰りで、写真映えする景色を見たい人。',
-      spots: [
-        { name: 'プトラ・モスク（ピンクモスク）', text: '湖に面したピンク色のモスク。決められた時間に見学できます（服装の決まりあり）。' },
-        { name: '湖と街並み', wm: 'rt-putra', text: '湖のまわりには形のちがう橋がいくつも架かり、ボートで湖をめぐることもできます。' }
-      ],
-      foods: [],
-      go: ['KLIAトランジット（空港の電車）のプトラジャヤ＆サイバージャヤ駅から、バスやGrabで', 'KLから車で40分ほど'],
-      tips: ['モスクを見学するときは、腕や脚を覆う服装で。女性は髪も覆います（貸し出しのローブがあることも）'],
-      links: [['culture.html', '文化紹介（マナー）']] },
-    ns: { name: 'ヌグリ・スンビラン州', ml: 'Negeri Sembilan', cap: 'スレンバン', head: 'ヤン・ディプルトゥアン・ブサール（州の君主）', img: 'rp-seremban',
-      hl: 'ミナンカバウの伝統建築と海辺の町',
-      lead: '名前は「9つの国」という意味です。スマトラ島から移り住んだミナンカバウの人々の文化が残り、水牛の角のように反った屋根の建物が見られます。KLから近い海辺の町ポート・ディクソンもこの州です。',
-      forwho: 'ちょっと変わった伝統建築を見たい人。KLから近いビーチで休みたい人。',
-      spots: [
-        { name: 'スレンバン', wm: 'rp-seremban', text: '州都。角のような屋根のミナンカバウ建築の建物が見られます。' },
-        { name: 'ポート・ディクソン', wm: 'rp-pd', text: 'KLから近い海辺の町。週末には地元の家族連れでにぎわいます。' }
-      ],
-      foods: [
-        { name: 'グライ・ルマッ・チリ・アピ', ml: 'Masak Lemak Cili Api', emoji: '🍛', text: '青唐辛子とターメリック、ココナッツミルクで煮こむ黄色いカレー。この州の名物料理です。' },
-        { name: 'スレンバンのシューパウ', ml: 'Siew Pau', emoji: '🥟', text: '甘辛く味つけした豚肉入りの焼きまんじゅう。スレンバン名物として知られています。' }
-      ],
-      go: ['スレンバンへは、KLからKTMの通勤電車やETSで', 'ポート・ディクソンへは、車やバスで'],
-      tips: [],
-      links: [] },
-    melaka: { name: 'マラッカ州', ml: 'Melaka', cap: 'マラッカ市', head: '州知事', img: 'rt-melaka',
-      hl: '世界遺産の古都とニョニャ料理',
-      lead: '15世紀にマラッカ王国が栄え、その後ポルトガル、オランダ、イギリスが治めた港町です。赤いオランダ時代の建物や、中華とマレーの文化がまじったプラナカン（ニョニャ）の家並みが残り、ペナンのジョージタウンとともに世界遺産に登録されています。',
-      forwho: '歴史のある街を歩きたい人。ニョニャ料理を味わいたい人。KLから1泊で出かけたい人。',
-      spots: [
-        { name: '世界遺産の旧市街', wh: true, text: 'オランダ広場の赤い建物、セント・ポール教会の跡、ジョンカー・ストリートが歩いて回れる距離に集まっています。' },
-        { name: 'マラッカ川のクルーズ', wm: 'rt-melaka', text: '川沿いの家並みや壁画を船から見られます。夜のライトアップもきれいです。' },
-        { name: 'ジョンカー・ストリート', text: '古い店が並ぶ通り。週末の夜にはナイトマーケットが開かれます。' }
-      ],
-      foods: [
-        { name: 'アヤム・ポンテー', ml: 'Ayam Pongteh', wm: 'd-ayam-pongteh', dish: true, text: '鶏肉とじゃがいもを味噌と黒糖で煮こむ、ニョニャの家庭料理。' },
-        { name: 'アサム・プダス', ml: 'Asam Pedas', wm: 'd-asam-pedas', dish: true, text: '魚を酸っぱくて辛いスープで煮こんだ料理。マラッカ名物です。' },
-        { name: 'チェンドル', ml: 'Cendol', wm: 'd-cendol', dish: true, text: 'マラッカの黒糖（グラ・マラッカ）のみつをかけたかき氷。' }
-      ],
-      go: ['KLから高速バスで約2時間（KLのTBSバスターミナルから）', '鉄道の場合は、ETSでプラウ・スバン／タンピン駅へ行き、そこから車で'],
-      tips: ['週末は混み合います。平日に行くか、朝早く歩き始めるのがおすすめ'],
-      links: [['dishes.html', '料理図鑑'], ['food.html', '食べ物紹介']] },
-    johor: { name: 'ジョホール州', ml: 'Johor', cap: 'ジョホールバル', head: 'スルタン（王）', img: 'rt-jb',
-      hl: 'シンガポールのとなり、家族で楽しむ南の玄関口',
-      lead: '半島のいちばん南の州で、州都ジョホールバルはシンガポールと橋でつながっています。テーマパークやショッピングモールが多く、東の海岸にはビーチリゾートや、島へ渡る港町があります。',
-      forwho: '子ども連れの旅。シンガポールとあわせて旅したい人。',
-      spots: [
-        { name: 'ジョホールバル', wm: 'rt-jb', text: 'レゴランド・マレーシアなどの施設があり、旧市街には古い寺院やカフェもあります。' },
-        { name: 'デサル', wm: 'rp-desaru', text: '東海岸のビーチリゾート。ホテルやウォーターパークがあります。' },
-        { name: 'メルシン', wm: 'rp-mersing', text: 'ティオマン島など、沖の島々へのフェリーが出る港町です。' }
-      ],
-      foods: [
-        { name: 'ラクサ・ジョホール', ml: 'Laksa Johor', emoji: '🍝', dish: true, text: 'スパゲッティを使う、魚のカレースープのラクサ。ジョホールならではの一品です。' },
-        { name: 'オタオタ', ml: 'Otak-otak', wm: 'd-otak-otak', dish: true, text: '魚のすり身を香辛料で味つけし、葉で包んで焼いたもの。ムアルの町が有名です。' },
-        { name: 'ミー・ルブス', ml: 'Mee Rebus', wm: 'd-mee-rebus', dish: true, text: 'さつまいもなどでとろみをつけた甘辛いスープの麺。' }
-      ],
-      go: ['KLから飛行機で約1時間（スナイ国際空港）', '鉄道（KTMB）や高速バスでも行けます'],
-      tips: ['シンガポールとの国境は、朝夕と週末にとても混み合います。時間に余裕を持って'],
-      links: [] },
-    pahang: { name: 'パハン州', ml: 'Pahang', cap: 'クアンタン', head: 'スルタン（王）', img: 'rt-cameron',
-      hl: '高原、熱帯雨林、島。半島でいちばん広い州',
-      lead: '半島でいちばん広い州です。涼しい高原キャメロンハイランドとゲンティン・ハイランド、古い熱帯雨林のタマンヌガラ、透き通った海のティオマン島と、自然の見どころがそろっています。',
-      forwho: '自然の中で過ごしたい人。暑さを離れて涼しい高原で休みたい人。',
-      spots: [
-        { name: 'キャメロンハイランド', wm: 'rt-cameron', text: '標高が高く涼しい高原。一面の紅茶畑、イチゴ農園、苔の森を歩けます。' },
-        { name: 'タマンヌガラ', wm: 'rp-tamannegara', text: '古い熱帯雨林の国立公園。木の上の吊り橋（キャノピーウォーク）やボートでの川の旅ができます。' },
-        { name: 'ティオマン島', wm: 'rp-tioman', text: '透明な海に囲まれた島。シュノーケリングやダイビングが楽しめます（雨季は船の便が減ります）。' },
-        { name: 'ゲンティン・ハイランド', wm: 'rp-genting', text: 'KLから近い山の上のリゾート。ロープウェイとテーマパークがあります。' },
-        { name: 'フレイザーズ・ヒル', wm: 'rp-fraser', text: 'イギリス時代の面影が残る静かな高原。野鳥観察でも知られています。' },
-        { name: 'チェラティン', wm: 'rp-cherating', text: '東海岸ののんびりしたビーチの村。サーフィンをする人も訪れます。' }
-      ],
-      foods: [
-        { name: 'イカン・パティン・テンポヤ', ml: 'Ikan Patin Tempoyak', emoji: '🐟', text: '川魚パティンを、発酵させたドリアンのペーストで煮こむパハン名物。' },
-        { name: 'キャメロンの紅茶', ml: 'Teh Cameron', wm: 's-tea', text: '高原の紅茶畑でつくられる紅茶。茶畑の中のカフェで飲めます。' }
-      ],
-      go: ['キャメロンハイランドへは、KLからバスで4時間ほど（山道を通ります）', 'クアンタンへは、KLから高速バスや飛行機で', 'ティオマン島へは、ジョホール州のメルシンなどの港からフェリーで'],
-      tips: ['東海岸（クアンタン、チェラティン、ティオマン島）は、11〜2月ごろが雨季です', 'キャメロンハイランドは夜は冷えるので、上着を持っていきましょう'],
-      links: [['souvenirs.html', 'お土産ガイド（紅茶）']] },
-    terengganu: { name: 'トレンガヌ州', ml: 'Terengganu', cap: 'クアラ・トレンガヌ', head: 'スルタン（王）', img: 'rt-redang',
-      hl: '透明な海の島々とマレーの伝統',
-      lead: '南シナ海に面した東海岸の州です。沖にはレダン島やプルフンティアン島など、白い砂浜と透き通った海の島があり、シュノーケリングやダイビングで人気です。マレーの伝統工芸も多く残っています。',
-      forwho: 'きれいな海で泳ぎたい人、潜りたい人（乾季に）。',
-      spots: [
-        { name: 'レダン島', wm: 'rt-redang', text: '白い砂浜と青い海の島。リゾートに泊まってのんびり過ごせます。' },
-        { name: 'プルフンティアン島', wm: 'rt-perhentian', text: '大小2つの島からなる、バックパッカーにも人気の島。' },
-        { name: 'クアラ・トレンガヌ', wm: 'rp-kterengganu', text: '州都。ガラス張りのクリスタル・モスクや、にぎやかな市場があります。' }
-      ],
-      foods: [
-        { name: 'ナシ・ダガン', ml: 'Nasi Dagang', wm: 'd-nasi-dagang', dish: true, text: 'もち米をまぜて炊いたごはんに、魚のカレーを添えた東海岸の朝ごはん。' },
-        { name: 'クロポッ・レコー', ml: 'Keropok Lekor', emoji: '🐟', text: '魚のすり身を棒の形にして揚げたもの。おやつにぴったりです。' }
-      ],
-      go: ['クアラ・トレンガヌへは、KLから飛行機で約1時間', 'レダン島へはムランの港、プルフンティアン島へはクアラ・ブスッの港から船で'],
-      tips: ['11〜2月ごろは雨季で、島のリゾートの多くが休みになり、船も止まります。島へ行くなら乾季（3〜10月ごろ）に', 'トレンガヌ州は、週末が金曜日と土曜日です'],
-      links: [] },
-    kelantan: { name: 'クランタン州', ml: 'Kelantan', cap: 'コタバル', head: 'スルタン（王）', img: 'rt-kotabharu',
-      hl: 'マレーの伝統文化が息づく町',
-      lead: '半島の北東、タイと接する州です。凧あげ（ワウ）、影絵芝居、ろうけつ染め（バティック）、銀細工など、マレーの伝統文化が色濃く残っています。州都コタバルの市場は、色とりどりの食べ物や品物でにぎわいます。',
-      forwho: 'マレーの伝統文化や工芸にふれたい人。観光地らしくない旅をしたい人。',
-      spots: [
-        { name: 'コタバル', wm: 'rt-kotabharu', text: '州都。中央市場（シティ・カディジャ市場）や、伝統文化を紹介する施設があります。' },
-        { name: '伝統工芸の工房', text: '凧（ワウ）やバティック、銀細工の工房を見学できるところがあります。' }
-      ],
-      foods: [
-        { name: 'ナシ・クラブ', ml: 'Nasi Kerabu', wm: 'd-nasi-kerabu', dish: true, text: '花で青く色をつけたごはんに、ハーブや魚を添えた料理。' },
-        { name: 'アヤム・プルチッ', ml: 'Ayam Percik', emoji: '🍗', text: 'ココナッツミルクのたれを塗りながら焼く鶏肉。' }
-      ],
-      go: ['KLから飛行機で約1時間（コタバル空港）'],
-      tips: ['クランタン州は、週末が金曜日と土曜日です。金曜日の昼は、お祈りのため閉まる店があります', 'イスラムの決まりを大切にする州です。服装は肌の出ないものがおすすめ'],
-      links: [['culture.html', '文化紹介']] },
-    sabah: { name: 'サバ州', ml: 'Sabah', cap: 'コタキナバル', head: '州知事', img: 'rt-kinabalu',
-      hl: 'キナバル山、野生動物、海の楽園',
-      lead: 'ボルネオ島の北にある州です。東南アジア有数の高峰キナバル山、オランウータンなど野生動物が暮らす森、世界中のダイバーが目指す海があり、自然が好きな人にとってあこがれの場所です。',
-      forwho: '山、森、海の自然をまるごと楽しみたい人。野生動物を見たい人。',
-      spots: [
-        { name: 'キナバル公園', wm: 'rt-kinabalu', wh: true, text: 'キナバル山のまわりに広がる公園で、世界遺産に登録されています。山に登るには許可と山小屋の予約が必要です。' },
-        { name: 'コタキナバル', wm: 'rt-kk', text: '州都。海辺の街で、夕日と海鮮の屋台が楽しめます。沖の島へは船ですぐです。' },
-        { name: 'サンダカン', wm: 'rp-sandakan', text: 'オランウータンの保護センター（セピロック）がある町。' },
-        { name: 'キナバタンガン川', wm: 'rp-kinabatangan', text: 'ボートで川を進み、テングザルなどの野生動物を探します。' },
-        { name: 'センポルナ', wm: 'rp-semporna', text: 'シパダン島など、ダイビングで名高い海への入口の町。' }
-      ],
-      foods: [
-        { name: 'ヒナバ', ml: 'Hinava', wm: 'd-hinava', dish: true, text: '生の魚をライムの汁でしめ、唐辛子やしょうがとあえたカダザンドゥスンの料理。' },
-        { name: 'トゥアラン・ミー', ml: 'Mee Tuaran', emoji: '🍜', text: '卵を練りこんだ麺を炒めた、サバ州トゥアランの名物。' }
-      ],
-      go: ['KLから飛行機で約2時間半（コタキナバル国際空港）'],
-      tips: ['半島からサバ州に入るときも、入国審査があります。パスポートを持っていきましょう', 'キナバル山に登るなら、許可と山小屋の予約を早めに'],
-      links: [] },
-    sarawak: { name: 'サラワク州', ml: 'Sarawak', cap: 'クチン', head: '州知事', img: 'rt-kuching',
-      hl: '猫の町クチン、ロングハウス、巨大な洞窟',
-      lead: 'マレーシアでいちばん広い州です。イバンやビダユなど、さまざまな先住民族が暮らし、長い高床の家（ロングハウス）の文化が残ります。ムル国立公園の巨大な洞窟やニアの洞窟は世界遺産です。',
-      forwho: '先住民族の文化にふれたい人。洞窟や熱帯雨林を歩きたい人。',
-      spots: [
-        { name: 'クチン', wm: 'rt-kuching', text: '州都。川沿いの遊歩道と古い街並みが美しい町で、「猫の町」として知られています。' },
-        { name: 'バコ国立公園', wm: 'rp-bako', text: 'クチンから船で行ける国立公園。テングザルに出会えることもあります。' },
-        { name: 'ムル国立公園', wm: 'rp-mulu', wh: true, text: '巨大な洞窟と石灰岩の尖った岩が広がる世界遺産。飛行機で行く公園です。' },
-        { name: 'ミリ', wm: 'rp-miri', text: 'サラワク州北部の町。ニア国立公園（世界遺産の洞窟）やムルへの入口です。' }
-      ],
-      foods: [
-        { name: 'サラワク・ラクサ', ml: 'Sarawak Laksa', wm: 'd-sarawak-laksa', dish: true, text: 'スパイスの効いたスープに米の麺、えび、鶏、卵をのせた朝ごはんの定番。' },
-        { name: 'コロミー', ml: 'Kolo Mee', wm: 'd-kolo-mee', dish: true, text: 'ちぢれ麺をたれであえ、チャーシューをのせた汁なし麺。' },
-        { name: 'サラワクのこしょう', ml: 'Lada Sarawak', wm: 's-pepper', text: 'サラワクはこしょうの産地。お土産にも人気です。' }
-      ],
-      go: ['KLから飛行機で約1時間45分（クチン国際空港）', 'ムル国立公園へは、ミリなどから飛行機で'],
-      tips: ['半島からサラワク州に入るときも、入国審査があります。パスポートを持っていきましょう', 'ロングハウスを訪ねるなら、ツアーを使うと安心です'],
-      links: [['culture.html', '文化紹介（先住民族）']] },
-    labuan: { name: 'ラブアン', ml: 'Labuan', ft: true, cap: '—（連邦直轄領）', head: '国が直接おさめる', img: 'rt-labuan',
-      hl: '免税の島と沈没船ダイビング',
-      lead: 'ボルネオ島の沖にある島で、国が直接おさめる連邦直轄領です。免税の島として知られ、まわりの海には沈んだ船が眠り、ダイバーが潜りに訪れます。',
-      forwho: '人の少ない島で静かに過ごしたい人。沈没船のダイビングをしたい人。',
-      spots: [
-        { name: 'ラブアン島', wm: 'rt-labuan', text: '小さな島で、海沿いの公園や戦争の記念碑があります。' }
-      ],
-      foods: [],
-      go: ['KLやコタキナバルから飛行機で', 'コタキナバルから船も出ています'],
-      tips: [],
-      links: [] }
-  };
-  var ORDER = [];
-  REGIONS.forEach(function (r) { r.states.forEach(function (id) { ORDER.push(id); }); });
+  var D = window.MTS_STATES, S = D.states, SH = window.MY_STATES || {}, O = window.MY_OUTLINE || {};
+  var ORDER = [], REG = {};
+  D.regions.forEach(function (r) { r.states.forEach(function (id) { ORDER.push(id); REG[id] = r; }); });
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function fig(k, alt) { return window.WM && WM.has(k) ? WM.fig(k, alt) : ''; }
-  function shortName(s) { return s.name.replace(/州$/, ''); }
+  function fig(k, alt) { return k && window.WM && WM.has(k) ? WM.fig(k, alt) : ''; }
+  function short(s) { return s.name.replace(/州$/, ''); }
+  function tint(hex) { // 地域の色を淡くする
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255;
+    return 'rgb(' + [r, g, b].map(function (v) { return Math.round(v + (255 - v) * 0.68); }).join(',') + ')';
+  }
 
-  // 一覧
-  document.getElementById('regions').innerHTML = REGIONS.map(function (r) {
-    return '<div class="region"><h3>' + esc(r.name) + '<span class="ml">' + r.ml + '</span>' + (r.nt ? '<span class="nt">' + esc(r.nt) + '</span>' : '') + '</h3>' +
-      '<ul class="sgrid">' + r.states.map(function (id) {
-        var s = S[id];
-        return '<li class="scard"><div class="ph">' + fig(s.img, shortName(s) + 'の風景') + '</div>' +
-          '<a class="tx" href="#' + id + '"><b>' + esc(s.name) + '</b><span class="ml">' + esc(s.ml) + '</span><span class="hl">' + esc(s.hl) + '</span>' +
-          (s.ft ? '<span class="ft">連邦直轄領</span>' : '') + '</a></li>';
-      }).join('') + '</ul></div>';
+  // ---------- 地図 ----------
+  // 名前を置く位置（経度・緯度）。dot: 小さくて押しにくい州に丸い印。dx/dy: 名前をずらす。t: 地図に出す短い名前
+  var LB = {
+    perlis: [100.22, 6.68, { dx: -20, s: 1 }], kedah: [100.62, 5.95], penang: [100.33, 5.38, { dot: 1, dx: -18, s: 1 }], perak: [101.0, 4.75],
+    selangor: [101.3, 3.5, { dx: -30, s: 1 }], kl: [101.69, 3.15, { dot: 1, dx: 16, dy: -6, s: 1, t: 'KL' }], putrajaya: [101.7, 2.93, { dot: 1, dx: 16, dy: 14, s: 1, t: 'プトラジャヤ' }],
+    ns: [102.15, 2.78, { s: 1, t: 'ヌグリ' }], melaka: [102.3, 2.25, { dot: 1, dx: -16, dy: 10, s: 1 }], johor: [103.25, 1.95], pahang: [102.65, 3.75],
+    terengganu: [102.95, 5.0, { t: 'トレンガヌ' }], kelantan: [101.95, 5.4], sabah: [116.95, 5.3], sarawak: [113.1, 2.6], labuan: [115.24, 5.3, { dot: 1, dx: -30, dy: -20, s: 1 }]
+  };
+  function xy(lon, lat) { return [(lon - 98) * 100, (9 - lat) * 100]; }
+  function svgMap(ids, vb, cap, en) {
+    var h = '<svg class="' + (en === 'BORNEO' ? 'bor' : 'pen') + '" viewBox="' + vb.join(' ') + '" role="group" aria-label="' + esc(cap) + 'の州の地図">';
+    if (O.nb) h += '<path class="nb" d="' + O.nb + '"/>';
+    ids.forEach(function (id) {
+      var s = S[id], r = REG[id], L = LB[id], o = L[2] || {}, p = xy(L[0], L[1]);
+      h += '<a class="stp" href="#' + id + '" data-id="' + id + '" style="--c:' + r.color + ';--l:' + tint(r.color) + '" aria-label="' + esc(s.name) + '">' +
+        '<path d="' + (SH[id] || '') + '"/>' + (o.dot ? '<circle class="dot" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (id === 'labuan' ? 22 : 12) + '"/>' : '') + '</a>';
+    });
+    ids.forEach(function (id) {
+      var L = LB[id], o = L[2] || {}, p = xy(L[0], L[1]);
+      var anchor = o.dx < 0 ? 'end' : o.dx > 0 ? 'start' : 'middle';
+      h += '<text class="lbl' + (o.s ? ' s' : '') + '" data-for="' + id + '" x="' + (p[0] + (o.dx || 0)) + '" y="' + (p[1] + (o.dy || 0) + 5) + '" text-anchor="' + anchor + '">' + esc(o.t || short(S[id])) + '</text>';
+    });
+    return h + '<text class="cap" x="' + (vb[0] + 14) + '" y="' + (vb[1] + vb[3] - 16) + '">' + en + '</text></svg>';
+  }
+  var PEN = ['perlis', 'kedah', 'penang', 'perak', 'kelantan', 'terengganu', 'pahang', 'selangor', 'ns', 'melaka', 'johor', 'kl', 'putrajaya'];
+  var BOR = ['sarawak', 'sabah', 'labuan'];
+  document.getElementById('maps').innerHTML = svgMap(PEN, [70, 120, 600, 700], 'マレー半島', 'SEMENANJUNG') + svgMap(BOR, [1080, 50, 1100, 800], 'ボルネオ島', 'BORNEO');
+  document.getElementById('legend').innerHTML = D.regions.map(function (r) { return '<span><i style="background:' + r.color + '"></i>' + esc(r.name) + '</span>'; }).join('');
+  document.getElementById('chips').innerHTML = D.regions.map(function (r) {
+    return '<span class="rg">' + esc(r.name) + (r.nt ? '（' + esc(r.nt) + '）' : '') + '</span>' + r.states.map(function (id) { return '<a href="#' + id + '" data-id="' + id + '">' + esc(short(S[id])) + '</a>'; }).join('');
   }).join('');
 
-  // 州ごとの記事
-  var regionOf = {};
-  REGIONS.forEach(function (r) { r.states.forEach(function (id) { regionOf[id] = r; }); });
-  document.getElementById('jump').innerHTML = ORDER.map(function (id) { return '<a href="#' + id + '">' + esc(shortName(S[id])) + '</a>'; }).join('');
-  document.getElementById('articles').innerHTML = ORDER.map(function (id, i) {
-    var s = S[id], r = regionOf[id];
-    var prev = ORDER[i - 1], next = ORDER[i + 1];
-    var h = '<article class="st" id="st-' + id + '" aria-labelledby="st-' + id + '-t" hidden>' +
-      '<div class="st-head"><div class="ph">' + fig(s.img, shortName(s) + 'の風景') + '</div><div class="tx">' +
+  // ---------- 右の小さなカード ----------
+  function pickHtml(id) {
+    if (!id) {
+      return '<div class="intro"><h2>どの州に行きますか？</h2><p>地図の州を押すと、ここに紹介が出ます。</p><ul>' +
+        '<li>はじめてなら、<a href="#kl">クアラルンプール</a>・<a href="#penang">ペナン</a>・<a href="#melaka">マラッカ</a>が回りやすい</li>' +
+        '<li>自然なら、<a href="#pahang">パハン</a>（高原・森・島）や<a href="#sabah">サバ</a>（山・海・野生動物）</li>' +
+        '<li>東海岸は11〜2月ごろが雨季（モンスーン）</li>' +
+        '<li>ボルネオ島へは、半島から飛行機で約2〜2.5時間</li></ul></div>';
+    }
+    var s = S[id], r = REG[id];
+    return '<div class="ph">' + fig(s.img, short(s) + 'の風景') + '</div><div class="tx">' +
       '<span class="rg">' + esc(r.name) + (s.ft ? ' ・ 連邦直轄領' : ' ・ 州') + '</span>' +
-      '<h2 id="st-' + id + '-t"><span class="ml">' + esc(s.ml) + '</span>' + esc(s.name) + '</h2>' +
+      '<h2><span class="ml">' + esc(s.ml) + '</span>' + esc(s.name) + '</h2>' +
+      '<p>' + esc(s.hl) + '。' + (s.ft ? '国が直接おさめる連邦直轄領です。' : '州都は' + esc(s.cap) + 'です。') + '</p>' +
+      '<p>見どころ ' + s.spots.length + 'か所、エリア ' + s.areas.length + 'つ、泊まる・回るコツを紹介しています。</p>' +
+      '<a class="go" href="#article" data-scroll>くわしく見る ↓</a></div>';
+  }
+
+  // ---------- 記事 ----------
+  var TABS = [['about', '概要'], ['spots', '見どころ'], ['areas', 'エリアと泊まり方'], ['food', '名物の味'], ['go', '行き方']];
+  function articleHtml(id) {
+    var s = S[id], r = REG[id], i = ORDER.indexOf(id), prev = ORDER[i - 1], next = ORDER[i + 1];
+    var h = '<div class="st-top"><div class="ph">' + fig(s.img, short(s) + 'の風景') + '</div><div class="tx">' +
+      '<span class="rg">' + esc(r.name) + (s.ft ? ' ・ 連邦直轄領' : ' ・ 州') + '</span>' +
+      '<h2 id="st-t"><span class="ml">' + esc(s.ml) + '</span>' + esc(s.name) + '</h2>' +
       '<p>' + esc(s.lead) + '</p>' +
       '<dl class="facts"><dt>' + (s.ft ? '種類' : '州都') + '</dt><dd>' + (s.ft ? '連邦直轄領（国が直接おさめる）' : esc(s.cap)) + '</dd>' +
-      (s.ft ? '' : '<dt>おさめる人</dt><dd>' + esc(s.head) + '</dd>') + '</dl>' +
-      '<p class="forwho"><b>こんな人に</b>　' + esc(s.forwho) + '</p>' +
-      '</div></div>';
-    h += '<h3 class="sh">見どころ<span class="ml">TARIKAN</span></h3><ul class="spots">' + s.spots.map(function (p) {
-      var pw = p.wm !== s.img && p.wm; // 上の大きな写真と同じものは、くり返さない
-      return '<li class="spot">' + (pw && fig(p.wm, p.name) ? '<div class="ph">' + fig(p.wm, p.name) + '</div>' : '') +
-        '<div class="tx">' + (p.wh ? '<span class="wh">ユネスコ世界遺産</span>' : '') + '<h4>' + esc(p.name) + '</h4><p>' + esc(p.text) + '</p></div></li>';
-    }).join('') + '</ul>';
-    if (s.foods.length) {
-      h += '<h3 class="sh">名物の味<span class="ml">MAKANAN</span></h3><ul class="foods">' + s.foods.map(function (f) {
+      (s.ft ? '' : '<dt>おさめる人</dt><dd>' + esc(s.head) + '</dd>') + '<dt>日数の目安</dt><dd>' + esc(s.stay.days) + '</dd></dl>' +
+      '<p class="forwho"><b>こんな人に</b>　' + esc(s.forwho) + '</p></div></div>';
+    var count = { spots: s.spots.length, areas: s.areas.length, food: s.foods.length };
+    h += '<div class="tabs" role="tablist" aria-label="' + esc(s.name) + 'の紹介">' + TABS.map(function (t, k) {
+      return '<button type="button" role="tab" id="tab-' + t[0] + '" aria-controls="pn-' + t[0] + '" aria-selected="' + (k === 0) + '"' + (k ? ' tabindex="-1"' : '') + '>' + t[1] + (count[t[0]] ? '<span class="n">' + count[t[0]] + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+
+    // 概要
+    h += '<div class="panel" role="tabpanel" id="pn-about" aria-labelledby="tab-about">' +
+      '<h3 class="sh">' + esc(short(s)) + 'のおすすめ<span class="ml">SOROTAN</span></h3><ul class="list">' +
+      s.spots.slice(0, 3).map(function (p) { return '<li><b>' + esc(p.name) + '</b>：' + esc(p.text) + '</li>'; }).join('') + '</ul>' +
+      (s.tips.length ? '<h3 class="sh">旅のヒント<span class="ml">TIP</span></h3><ul class="list">' + s.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+    // 見どころ
+    h += '<div class="panel" role="tabpanel" id="pn-spots" aria-labelledby="tab-spots" hidden><h3 class="sh">見どころ<span class="ml">TARIKAN</span></h3><ul class="spots">' + s.spots.map(function (p, k) {
+      var ph = p.wm && p.wm !== s.img ? fig(p.wm, p.name) : '';
+      return '<li class="spot">' + (ph ? '<div class="ph">' + ph + '</div>' : '') + '<div class="tx"><span class="no">' + (k + 1 < 10 ? '0' : '') + (k + 1) + '</span>' +
+        (p.wh ? '<span class="wh">ユネスコ世界遺産</span>' : '') + '<h4>' + esc(p.name) + '</h4><p>' + esc(p.text) + '</p></div></li>';
+    }).join('') + '</ul></div>';
+    // エリアと泊まり方
+    h += '<div class="panel" role="tabpanel" id="pn-areas" aria-labelledby="tab-areas" hidden>' +
+      '<h3 class="sh">エリア別ガイド<span class="ml">KAWASAN</span></h3><ol class="areas">' + s.areas.map(function (a, k) {
+        return '<li class="area"><span class="pin" aria-hidden="true">' + (k + 1) + '</span><h4>' + esc(a.name) + '<small>' + esc(a.stay) + '</small></h4><p>' + esc(a.text) + '</p></li>';
+      }).join('') + '</ol>' +
+      '<h3 class="sh">泊まる・回るコツ<span class="ml">PENGINAPAN</span></h3><div class="stay">' +
+      '<div><b>泊まるなら</b><p>' + esc(s.stay.base) + '</p></div>' +
+      '<div><b>州の中の移動</b><p>' + esc(s.stay.move) + '</p></div>' +
+      '<div><b>日数の目安</b><p>' + esc(s.stay.days) + '</p></div></div></div>';
+    // 名物
+    h += '<div class="panel" role="tabpanel" id="pn-food" aria-labelledby="tab-food" hidden><h3 class="sh">名物の味<span class="ml">MAKANAN</span></h3>' +
+      (s.foods.length ? '<ul class="foods">' + s.foods.map(function (f) {
         var ph = f.wm ? fig(f.wm, f.name) : '';
         return '<li class="food"><div class="ph"' + (ph ? '' : ' aria-hidden="true"') + '>' + (ph || esc(f.emoji || '🍽')) + '</div>' +
           '<div><h4>' + esc(f.name) + '<small>' + esc(f.ml) + '</small></h4><p>' + esc(f.text) + (f.dish ? ' <a href="dishes.html">料理図鑑へ</a>' : '') + '</p></div></li>';
-      }).join('') + '</ul>';
-    }
-    h += '<h3 class="sh">クアラルンプールからの行き方<span class="ml">CARA KE SANA</span></h3><ul class="howto">' + s.go.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>';
-    if (s.tips.length) h += '<h3 class="sh">旅のヒント<span class="ml">TIP</span></h3><ul class="tips">' + s.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
-    h += '<div class="acts"><a class="pri" href="planner.html?state=' + id + '">' + esc(shortName(s)) + 'をふくむ旅をAIに提案してもらう →</a>' +
-      s.links.map(function (l) { return '<a class="sec" href="' + l[0] + '">' + esc(l[1]) + '</a>'; }).join('') + '</div>';
-    h += '<nav class="pn" aria-label="前後の州">' + (prev ? '<a href="#' + prev + '">← ' + esc(shortName(S[prev])) + '</a>' : '<span></span>') +
-      (next ? '<a href="#' + next + '">' + esc(shortName(S[next])) + ' →</a>' : '<span></span>') + '</nav>';
-    return h + '</article>';
-  }).join('');
+      }).join('') + '</ul>' : '<p class="empty">この地域ならではの料理は紹介していません。まわりの州の名物や、<a href="food.html">食べ物紹介</a>を見てください。</p>') + '</div>';
+    // 行き方
+    h += '<div class="panel" role="tabpanel" id="pn-go" aria-labelledby="tab-go" hidden><h3 class="sh">クアラルンプールからの行き方<span class="ml">CARA KE SANA</span></h3><ul class="list">' +
+      s.go.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>' +
+      '<h3 class="sh">州の中の移動<span class="ml">BERGERAK</span></h3><p class="empty">' + esc(s.stay.move) + '</p></div>';
 
-  // #penang などで州を表示。なければ一覧
-  var list = document.getElementById('list'), detail = document.getElementById('detail'), crumb = document.getElementById('crumb-now');
+    h += '<div class="acts"><a class="pri" href="planner.html?state=' + id + '">' + esc(short(s)) + 'をふくむ旅をAIに提案してもらう →</a>' +
+      s.links.map(function (l) { return '<a class="sec" href="' + l[0] + '">' + esc(l[1]) + '</a>'; }).join('') + '</div>';
+    h += '<nav class="pn" aria-label="前後の州">' + (prev ? '<a href="#' + prev + '">← ' + esc(short(S[prev])) + '</a>' : '<span></span>') +
+      (next ? '<a href="#' + next + '">' + esc(short(S[next])) + ' →</a>' : '<span></span>') + '</nav>';
+    return h;
+  }
+
+  // タブ（左右の矢印キーでも動く）
+  function bindTabs() {
+    var tabs = [].slice.call(document.querySelectorAll('.tabs [role=tab]'));
+    function sel(t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) t.focus();
+    }
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { sel(t); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); sel(tabs[(k + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true); }
+      });
+    });
+  }
+
+  // ---------- 選ぶ（#penang などで開く） ----------
+  var art = document.getElementById('article'), artIn = document.getElementById('article-in'), crumb = document.getElementById('crumb-now');
   function route(scroll) {
     var id = location.hash.slice(1);
+    if (!S[id] && id && scroll) return; // #map などのページ内リンクでは、選んだ州をそのままにする
     var on = !!S[id];
-    list.hidden = on; detail.hidden = !on;
-    ORDER.forEach(function (k) { document.getElementById('st-' + k).hidden = k !== id; });
-    [].forEach.call(document.querySelectorAll('#jump a'), function (a) { a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + id)); });
-    crumb.innerHTML = on ? '<a href="#list">州めぐり</a> ／ ' + esc(S[id].name) : '州めぐり';
-    document.title = (on ? S[id].name + '：見どころ・名物・行き方 | ' : '州めぐり：マレーシア13州と3つの連邦直轄領の特集 | ') + 'ジャランジャラン・マレーシア';
-    if (scroll) (on ? detail : list).scrollIntoView();
+    [].forEach.call(document.querySelectorAll('.stp'), function (a) { a.classList.toggle('on', a.getAttribute('data-id') === id); });
+    [].forEach.call(document.querySelectorAll('.lbl'), function (t) { t.classList.toggle('on', t.getAttribute('data-for') === id); });
+    [].forEach.call(document.querySelectorAll('#chips a'), function (a) { a.setAttribute('aria-current', String(a.getAttribute('data-id') === id)); });
+    var pk = document.getElementById('pick'); pk.innerHTML = pickHtml(on ? id : null); pk.classList.toggle('has', on);
+    art.hidden = !on;
+    artIn.innerHTML = on ? articleHtml(id) : '';
+    if (on) bindTabs();
+    crumb.innerHTML = on ? '<a href="#map">州めぐり</a> ／ ' + esc(S[id].name) : '州めぐり';
+    document.title = (on ? S[id].name + '：見どころ・エリア・泊まり方・名物 | ' : '州めぐり：マレーシア13州と3つの連邦直轄領の特集 | ') + 'ジャランジャラン・マレーシア';
+    if (scroll && on && window.innerWidth < 980) art.scrollIntoView({ block: 'start' }); // スマホは記事へ
   }
+  document.getElementById('pick').addEventListener('click', function (e) {
+    if (e.target.closest('[data-scroll]')) { e.preventDefault(); art.scrollIntoView({ block: 'start' }); }
+  });
   window.addEventListener('hashchange', function () { route(true); });
   route(false);
-  if (location.hash === '#list') list.scrollIntoView();
+  if (S[location.hash.slice(1)]) document.getElementById('map').scrollIntoView();
 })();
 </script>
 </body>

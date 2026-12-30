@@ -38,7 +38,7 @@ MTS.SECTIONS = [
     desc: 'カモメ、マレーシアスカウト、マイナビ転職、Indeed など、日本語を使う仕事が見つかるサイトと、応募の前に確かめること。',
     icon: '<rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"></path>' },
   { id: 'states', for: ['travel'], ready: true, href: 'states.html', title: '州めぐり', ml: 'Negeri-negeri', color: '#7A3B1E',
-    desc: '13の州と3つの連邦直轄領を1つずつ。見どころ、名物の味、KLからの行き方を写真つきで。',
+    desc: '地図から選ぶ13の州と3つの連邦直轄領。見どころ、エリア別ガイド、泊まる・回るコツ、名物の味を写真つきで。',
     icon: '<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"></path><path d="M9 4v14M15 6v14"></path><circle cx="12" cy="11" r="1.5"></circle>' },
   { id: 'flights', for: ['travel'], ready: true, href: 'flights.html', title: '直行便一覧', ml: 'Penerbangan', color: '#164B73',
     desc: '成田・羽田・関西・福岡・新千歳とクアラルンプールを結ぶ直行便。時刻と曜日、航空券の検索リンク。',
